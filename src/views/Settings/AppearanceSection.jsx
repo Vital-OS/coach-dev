@@ -1,11 +1,7 @@
-import { useState } from "react";
-import { LayoutGrid, ChevronDown } from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 import { DARK_THEMES, LIGHT_THEMES } from "../../constants/Themes";
 
 export default function AppearanceSection({
-  navMode, setNavMode,
-  sidebarPinned, setSidebarPinned,
-  layoutScale, setLayoutScale,
   themeMode, setModeState,
   circLight, setCircLight,
   circDark, setCircDark,
@@ -17,7 +13,7 @@ export default function AppearanceSection({
           <div className="w-10 h-10 rounded-xl bg-fit-accent/10 flex items-center justify-center">
             <LayoutGrid size={20} className="text-fit-accent" />
           </div>
-          <h3 className="text-xl font-black text-fit-ink">Appearance & UI</h3>
+          <h3 className="text-xl font-black text-fit-ink">Appearance</h3>
        </div>
 
        <div className="space-y-8">
@@ -80,52 +76,6 @@ export default function AppearanceSection({
                    </div>
                 </div>
              )}
-          </div>
-
-          {/* Layout & Navigation */}
-          <div className="border-t border-fit-line/50 pt-6 space-y-6">
-             <div className="text-[10px] font-black uppercase tracking-widest opacity-30 ml-1 mb-2">Layout & Navigation</div>
-
-             <div className="space-y-8">
-                {/* Mobile Navigation Mode */}
-                <div className="lg:hidden">
-                   <div className="text-[10px] font-black uppercase tracking-widest opacity-30 mb-3 ml-1">Mobile Navigation</div>
-                   <div className="flex gap-1 p-1 bg-fit-bg2 rounded-xl border border-fit-line">
-                      {[
-                        { id: 'tabs', label: 'Tabs + Navbar' },
-                        { id: 'home', label: 'Home Menü' },
-                      ].map(({ id, label }) => (
-                        <button key={id} onClick={() => setNavMode(id)}
-                           className={`flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${navMode === id ? 'bg-fit-card shadow-md text-fit-accent' : 'text-fit-dim hover:text-fit-ink'}`}>
-                           {label}
-                        </button>
-                      ))}
-                   </div>
-                </div>
-
-                {/* Desktop Sidebar Toggle */}
-                <div className="hidden lg:flex items-center justify-between">
-                   <div>
-                      <div className="text-sm font-black text-fit-ink">Desktop Sidebar</div>
-                      <div className="text-[10px] font-bold opacity-30 uppercase">Permanent fixiert</div>
-                   </div>
-                   <button onClick={() => setSidebarPinned(!sidebarPinned)}
-                      className={`w-12 h-6 rounded-full transition-colors relative border ${sidebarPinned ? 'bg-fit-accent border-fit-accent' : 'bg-fit-bg2 border-fit-line'}`}>
-                      <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all ${sidebarPinned ? 'left-7' : 'left-1'}`} />
-                   </button>
-                </div>
-
-                {/* Layout Scale */}
-                <div className="space-y-4">
-                   <div className="text-[10px] font-black uppercase tracking-widest opacity-30 ml-1">Layout Skalierung</div>
-                   <input type="range" min="70" max="150" step="5" value={layoutScale} onChange={(e) => setLayoutScale(parseInt(e.target.value))} className="w-full accent-[var(--accent)] h-1" />
-                   <div className="flex justify-between text-[10px] font-black opacity-30 uppercase">
-                      <span>70%</span>
-                      <span>{layoutScale}%</span>
-                      <span>150%</span>
-                   </div>
-                </div>
-             </div>
           </div>
        </div>
     </section>

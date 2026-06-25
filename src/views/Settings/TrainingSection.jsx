@@ -1,18 +1,19 @@
 import { useState } from "react";
-import { Zap, Settings2, RefreshCw, ChevronDown } from "lucide-react";
+import { Zap, RefreshCw, ChevronDown } from "lucide-react";
+import SegmentedControl from "./SegmentedControl";
 
 export default function TrainingSection({
   split, setSplit,
   gender, setGender,
   defaultLocation, setDefaultLocation,
-  muscleLanguage, setMuscleLanguage,
   cycleLength, setCycleLength,
   recentDays, setRecentDays,
   coverageThreshold, setCoverageThreshold,
-  showAdvanced, setShowAdvanced,
   swVersion, swUpdateAvailable, swChecking,
   onSwCheck, onSwApply,
 }) {
+  const [slidersOpen, setSlidersOpen] = useState(false);
+
   return (
     <section className="card p-8 space-y-10 border-t-4 border-t-fit-dim animate-in fade-in slide-in-from-right-4 duration-500">
        <div className="flex items-center gap-3">
@@ -23,101 +24,77 @@ export default function TrainingSection({
        </div>
 
        <div className="space-y-8">
-          {/* Training Split */}
-          <div>
-             <div className="text-[10px] font-black uppercase tracking-widest opacity-30 mb-3 ml-1">Training Split</div>
-             <div className="flex gap-1 p-1 bg-fit-bg2 rounded-xl border border-fit-line">
-                {[
-                  { id: 'PPL', label: 'PPL' },
-                  { id: 'Upper/Lower', label: 'Upper/Lower' },
-                  { id: 'Full Body', label: 'Full Body' },
-                ].map(({ id, label }) => (
-                  <button key={id} onClick={() => setSplit(id)}
-                     className={`flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${split === id ? 'bg-fit-card shadow-md text-fit-accent' : 'text-fit-dim hover:text-fit-ink'}`}>
-                     {label}
-                  </button>
-                ))}
-             </div>
-          </div>
+          <SegmentedControl
+            label="Training Split"
+            options={[
+              { id: 'PPL', label: 'PPL' },
+              { id: 'Upper/Lower', label: 'Upper/Lower' },
+              { id: 'Full Body', label: 'Full Body' },
+            ]}
+            value={split}
+            onChange={setSplit}
+          />
 
-          {/* Anatomy Model */}
-          <div>
-             <div className="text-[10px] font-black uppercase tracking-widest opacity-30 mb-3 ml-1">Anatomie-Modell (Visualisierung)</div>
-             <div className="flex gap-1 p-1 bg-fit-bg2 rounded-xl border border-fit-line">
-                {['male', 'female'].map(g => (
-                   <button key={g} onClick={() => setGender(g)}
-                      className={`flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${gender === g ? 'bg-fit-card shadow-md text-fit-accent' : 'text-fit-dim hover:text-fit-ink'}`}>
-                      {g === 'male' ? 'Male' : 'Female'}
-                   </button>
-                ))}
-             </div>
-          </div>
+          <SegmentedControl
+            label="Anatomie-Modell (Visualisierung)"
+            options={[
+              { id: 'male', label: 'Male' },
+              { id: 'female', label: 'Female' },
+            ]}
+            value={gender}
+            onChange={setGender}
+          />
 
-          {/* Default Location */}
-          <div>
-             <div className="text-[10px] font-black uppercase tracking-widest opacity-30 mb-3 ml-1">Standard Standort</div>
-             <div className="flex gap-1 p-1 bg-fit-bg2 rounded-xl border border-fit-line">
-                {[
-                  { id: 'Home', label: 'Home' },
-                  { id: 'Gym', label: 'Gym' },
-                  { id: 'Outdoor', label: 'Outdoor' },
-                ].map(({ id, label }) => (
-                  <button key={id} onClick={() => setDefaultLocation(id)}
-                     className={`flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${defaultLocation === id ? 'bg-fit-card shadow-md text-fit-accent' : 'text-fit-dim hover:text-fit-ink'}`}>
-                     {label}
-                  </button>
-                ))}
-             </div>
-          </div>
+          <SegmentedControl
+            label="Standard Standort"
+            options={[
+              { id: 'Home', label: 'Home' },
+              { id: 'Gym', label: 'Gym' },
+              { id: 'Outdoor', label: 'Outdoor' },
+            ]}
+            value={defaultLocation}
+            onChange={setDefaultLocation}
+          />
 
-          {/* Muscle Language */}
-          <div>
-             <div className="text-[10px] font-black uppercase tracking-widest opacity-30 mb-3 ml-1">Muskel-Terminologie</div>
-             <div className="flex gap-1 p-1 bg-fit-bg2 rounded-xl border border-fit-line">
-                {[
-                  { id: 'de', label: 'Deutsch' },
-                  { id: 'en', label: 'English' },
-                  { id: 'lat', label: 'Latein' },
-                ].map(({ id, label }) => (
-                  <button key={id} onClick={() => setMuscleLanguage(id)}
-                     className={`flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-lg transition-all ${muscleLanguage === id ? 'bg-fit-card shadow-md text-fit-accent' : 'text-fit-dim hover:text-fit-ink'}`}>
-                     {label}
-                  </button>
-                ))}
-             </div>
-          </div>
+          {/* Analyse & Zyklus (collapsible) */}
+          <div className="border-t border-fit-line/50 pt-6">
+             <button
+                onClick={() => setSlidersOpen(o => !o)}
+                className="w-full flex items-center justify-between mb-4 group"
+             >
+                <span className="text-[10px] font-black uppercase tracking-widest opacity-30 group-hover:opacity-60 transition-opacity ml-1">Analyse & Zyklus</span>
+                <ChevronDown size={14} className={`text-fit-dim transition-transform ${slidersOpen ? 'rotate-180' : ''}`} />
+             </button>
 
-          {/* Sliders */}
-          <div className="border-t border-fit-line/50 pt-6 space-y-6">
-             <div className="text-[10px] font-black uppercase tracking-widest opacity-30 ml-1 mb-2">Analyse & Zyklus</div>
-
-             <div className="space-y-6">
-                <div>
-                   <div className="flex items-center justify-between mb-3">
-                      <div className="text-[10px] font-black uppercase tracking-widest opacity-30 ml-1">Zyklus-Länge</div>
-                      <span className="text-[10px] font-black text-fit-accent bg-fit-accent/10 px-2 py-0.5 rounded-md">{cycleLength} Wochen</span>
+             {slidersOpen && (
+                <div className="space-y-6 animate-in fade-in slide-in-from-top-2 duration-300">
+                   <div>
+                      <div className="flex items-center justify-between mb-3">
+                         <div className="text-[10px] font-black uppercase tracking-widest opacity-30 ml-1">Zyklus-Länge</div>
+                         <span className="text-[10px] font-black text-fit-accent bg-fit-accent/10 px-2 py-0.5 rounded-md">{cycleLength} Wochen</span>
+                      </div>
+                      <input type="range" min="1" max="12" step="1" value={cycleLength} onChange={(e) => setCycleLength(parseInt(e.target.value))} className="w-full accent-[var(--accent)] h-1" />
+                      <div className="flex justify-between text-[10px] font-black opacity-30 uppercase mt-1">
+                         <span>1 W</span>
+                         <span>12 W</span>
+                      </div>
                    </div>
-                   <input type="range" min="1" max="12" step="1" value={cycleLength} onChange={(e) => setCycleLength(parseInt(e.target.value))} className="w-full accent-[var(--accent)] h-1" />
-                   <div className="flex justify-between text-[10px] font-black opacity-30 uppercase mt-1">
-                      <span>1 W</span>
-                      <span>12 W</span>
+                   <div>
+                      <div className="flex items-center justify-between mb-3">
+                         <div className="text-[10px] font-black uppercase tracking-widest opacity-30 ml-1">Analyse-Fenster (Recent)</div>
+                         <span className="text-[10px] font-black text-fit-accent bg-fit-accent/10 px-2 py-0.5 rounded-md">{recentDays} Tage</span>
+                      </div>
+                      <input type="range" min="1" max="30" value={recentDays} onChange={(e) => setRecentDays(parseInt(e.target.value))} className="w-full accent-[var(--accent)] h-1" />
+                   </div>
+                   <div>
+                      <div className="flex items-center justify-between mb-3">
+                         <div className="text-[10px] font-black uppercase tracking-widest opacity-30 ml-1">Coverage Threshold</div>
+                         <span className="text-[10px] font-black text-fit-accent bg-fit-accent/10 px-2 py-0.5 rounded-md">{coverageThreshold} Sätze</span>
+                      </div>
+                      <input type="range" min="0.5" max="10" step="0.5" value={coverageThreshold} onChange={(e) => setCoverageThreshold(parseFloat(e.target.value))} className="w-full accent-[var(--accent)] h-1" />
                    </div>
                 </div>
-                <div>
-                   <div className="flex items-center justify-between mb-3">
-                      <div className="text-[10px] font-black uppercase tracking-widest opacity-30 ml-1">Analyse-Fenster (Recent)</div>
-                      <span className="text-[10px] font-black text-fit-accent bg-fit-accent/10 px-2 py-0.5 rounded-md">{recentDays} Tage</span>
-                   </div>
-                   <input type="range" min="1" max="30" value={recentDays} onChange={(e) => setRecentDays(parseInt(e.target.value))} className="w-full accent-[var(--accent)] h-1" />
-                </div>
-                <div>
-                   <div className="flex items-center justify-between mb-3">
-                      <div className="text-[10px] font-black uppercase tracking-widest opacity-30 ml-1">Coverage Threshold</div>
-                      <span className="text-[10px] font-black text-fit-accent bg-fit-accent/10 px-2 py-0.5 rounded-md">{coverageThreshold} Sätze</span>
-                   </div>
-                   <input type="range" min="0.5" max="10" step="0.5" value={coverageThreshold} onChange={(e) => setCoverageThreshold(parseFloat(e.target.value))} className="w-full accent-[var(--accent)] h-1" />
-                </div>
-             </div>
+             )}
           </div>
 
           {/* App Version */}
@@ -146,17 +123,6 @@ export default function TrainingSection({
                    </button>
                 )}
              </div>
-          </div>
-
-          {/* Advanced Mode trigger */}
-          <div className="pt-4 flex justify-center">
-             <button
-                onClick={() => setShowAdvanced(!showAdvanced)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all font-black text-[9px] uppercase tracking-widest ${showAdvanced ? 'border-fit-accent bg-fit-accent/5 text-fit-accent shadow-lg shadow-fit-accent/5' : 'border-fit-line bg-fit-bg2 text-fit-dim hover:text-fit-ink'}`}
-             >
-                <Settings2 size={12} className={showAdvanced ? 'animate-pulse' : ''} />
-                {showAdvanced ? 'Advanced Mode: Ein' : 'Advanced Mode: Aus'}
-             </button>
           </div>
        </div>
     </section>

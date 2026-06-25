@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Settings2 } from "lucide-react";
 import { api, isLocalMode } from "@db";
 import AppearanceSection from "./AppearanceSection";
 import TrainingSection from "./TrainingSection";
@@ -6,6 +7,7 @@ import AdvancedSection from "./AdvancedSection";
 import LocalDevSection from "./LocalDevSection";
 
 export default function Settings({
+  user,
   layoutScale, setLayoutScale,
   gender, setGender,
   split, setSplit,
@@ -64,7 +66,12 @@ export default function Settings({
   }
 
   useEffect(() => {
-    if (!isLocalMode() || !api) return;
+    if (!isLocalMode()) {
+      // Im Firebase-Build läuft die App direkt auf Firestore — Status implizit "verbunden"
+      setFirestoreStatus({ ok: true, project: 'fitness-aos', source: 'native' })
+      return
+    }
+    if (!api) return;
     let alive = true;
     api.get('/health').then(d => alive && setHealth(d)).catch(() => alive && setHealth({ ok: false }))
     fetch('http://localhost:8000/api/v2/language/?format=json')
@@ -96,9 +103,6 @@ export default function Settings({
 
        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <AppearanceSection
-            navMode={navMode} setNavMode={setNavMode}
-            sidebarPinned={sidebarPinned} setSidebarPinned={setSidebarPinned}
-            layoutScale={layoutScale} setLayoutScale={setLayoutScale}
             themeMode={themeMode} setModeState={setModeState}
             circLight={circLight} setCircLight={setCircLight}
             circDark={circDark} setCircDark={setCircDark}
@@ -108,11 +112,9 @@ export default function Settings({
             split={split} setSplit={setSplit}
             gender={gender} setGender={setGender}
             defaultLocation={defaultLocation} setDefaultLocation={setDefaultLocation}
-            muscleLanguage={muscleLanguage} setMuscleLanguage={setMuscleLanguage}
             cycleLength={cycleLength} setCycleLength={setCycleLength}
             recentDays={recentDays} setRecentDays={setRecentDays}
             coverageThreshold={coverageThreshold} setCoverageThreshold={setCoverageThreshold}
-            showAdvanced={showAdvanced} setShowAdvanced={setShowAdvanced}
             swVersion={swVersion} swUpdateAvailable={swUpdateAvailable} swChecking={swChecking}
             onSwCheck={handleSwCheck} onSwApply={handleSwApply}
           />
@@ -126,10 +128,25 @@ export default function Settings({
          />
        )}
 
+       <div className="flex justify-center pt-2">
+          <button
+             onClick={() => setShowAdvanced(!showAdvanced)}
+             className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all font-black text-[9px] uppercase tracking-widest ${showAdvanced ? 'border-fit-accent bg-fit-accent/5 text-fit-accent shadow-lg shadow-fit-accent/5' : 'border-fit-line bg-fit-bg2 text-fit-dim hover:text-fit-ink'}`}
+          >
+             <Settings2 size={12} className={showAdvanced ? 'animate-pulse' : ''} />
+             {showAdvanced ? 'Advanced Mode: Ein' : 'Advanced Mode: Aus'}
+          </button>
+       </div>
+
        {showAdvanced && (
          <AdvancedSection
            swipeEnabled={swipeEnabled} setSwipeEnabled={setSwipeEnabled}
            dashboardHighlighter={dashboardHighlighter} setDashboardHighlighter={setDashboardHighlighter}
+           navMode={navMode} setNavMode={setNavMode}
+           sidebarPinned={sidebarPinned} setSidebarPinned={setSidebarPinned}
+           layoutScale={layoutScale} setLayoutScale={setLayoutScale}
+           muscleLanguage={muscleLanguage} setMuscleLanguage={setMuscleLanguage}
+           user={user}
          />
        )}
     </div>
