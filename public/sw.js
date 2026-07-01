@@ -1,7 +1,7 @@
 // fitness-dev Service Worker
 // v1: static cache + stale-while-revalidate reads + Background Sync für offline POSTs
 
-const CACHE = 'fitness-v114'
+const CACHE = 'fitness-v115'
 
 const STATIC = [
   '/',
