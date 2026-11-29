@@ -233,12 +233,14 @@ def build(anonymize: bool = False) -> dict[str, Any]:
 
 
 def _commit_and_push(path: Path, message: str) -> bool:
-    """Commit + push synchron — KEIN Thread.
+    """Commit + push **synchron** — bewusst KEIN Thread.
 
-    Anders als coach_org.py (FastAPI: Antwort soll nicht warten) ist dies ein
-    Batch-Skript (systemd Type=oneshot): Ein Daemon-Thread würde beim Prozessende
-    abgerissen und der Push ginge still verloren. Also blockierend, mit Timeouts.
-    Gibt True zurück, wenn gepusht wurde (bzw. nichts zu pushen war).
+    Anders als coach_org.py (FastAPI-Handler: Antwort soll nicht auf git warten)
+    ist dies ein Batch-Skript (systemd Type=oneshot): Ein Daemon-Thread würde beim
+    Prozessende abgerissen und der Push ginge still verloren (Beobachtung vom
+    2026-11-29: Commit lokal, Push nie gelaufen). Also blockierend, mit Timeouts.
+
+    True = gepusht oder nichts zu pushen; False = Fehler (Aufrufer meldet Exit 1).
     """
     repo = workspace_root()
     try:
@@ -246,18 +248,16 @@ def _commit_and_push(path: Path, message: str) -> bool:
     except ValueError:
         return False
     git = ["git", "-C", str(repo)]
-    add = subprocess.run([*git, "add", "--", rel], capture_output=True, timeout=30)
-    if add.returncode != 0:
+    if subprocess.run([*git, "add", "--", rel], capture_output=True, timeout=30).returncode != 0:
         return False
-    commit = subprocess.run([*git, "commit", "-q", "-m", message, "--", rel], capture_output=True, timeout=30)
-    if commit.returncode != 0:
-        # „Nichts zu committen" ist kein Fehler — aber dann gibt es auch nichts zu pushen.
-        return b"nothing to commit" in (commit.stdout + commit.stderr).lower() or commit.returncode == 1
-    pull = subprocess.run([*git, "pull", "-q", "--rebase", "--autostash"], capture_output=True, timeout=120)
-    if pull.returncode != 0:
+    # Sprachunabhängig prüfen, ob überhaupt etwas gestagt ist (rc 0 = leer).
+    if subprocess.run([*git, "diff", "--cached", "--quiet", "--", rel], capture_output=True, timeout=30).returncode == 0:
+        return True
+    if subprocess.run([*git, "commit", "-q", "-m", message, "--", rel], capture_output=True, timeout=30).returncode != 0:
         return False
-    push = subprocess.run([*git, "push", "-q"], capture_output=True, timeout=120)
-    return push.returncode == 0
+    if subprocess.run([*git, "pull", "-q", "--rebase", "--autostash"], capture_output=True, timeout=120).returncode != 0:
+        return False
+    return subprocess.run([*git, "push", "-q"], capture_output=True, timeout=120).returncode == 0
 
 
 def main(argv: list[str] | None = None) -> int:
