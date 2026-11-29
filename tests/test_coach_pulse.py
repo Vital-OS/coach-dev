@@ -129,60 +129,58 @@ class DecisionsStateTest(unittest.TestCase):
 
 
 class CommitAndPushTest(unittest.TestCase):
-    """Der Push muss synchron laufen — ein Daemon-Thread würde beim oneshot-Prozessende abgerissen."""
+    """Der Push muss synchron laufen — ein Daemon-Thread würde beim oneshot-Prozessende abgerissen.
 
-    def _run(self, results):
-        """results: Liste von (returncode, stdout, stderr) je git-Aufruf."""
-        runs = []
+    git-Aufruffolge in _commit_and_push:
+      add → diff --cached --quiet → commit → pull --rebase --autostash → push
+    """
+
+    def _git(self, returncodes):
+        calls = []
         def fake_run(cmd, **kwargs):
-            runs.append(cmd)
-            rc, out, err = results[len(runs) - 1]
+            calls.append(" ".join(str(c) for c in cmd))
             m = MagicMock()
-            m.returncode = rc
-            m.stdout = out
-            m.stderr = err
+            m.returncode = returncodes[len(calls) - 1]
+            m.stdout = m.stderr = b""
             return m
-        return runs, fake_run
+        return calls, fake_run
+
+    def _target(self, tmp):
+        ws = Path(tmp)
+        target = ws / "team" / "owner" / "COACH-PULSE.json"
+        target.parent.mkdir(parents=True)
+        target.write_text("{}", encoding="utf-8")
+        return ws, target
 
     def test_pushes_synchronously(self):
         with tempfile.TemporaryDirectory() as tmp:
-            ws = Path(tmp)
-            target = ws / "team" / "owner" / "COACH-PULSE.json"
-            target.parent.mkdir(parents=True)
-            target.write_text("{}", encoding="utf-8")
-            runs, fake = self._run([(0, b"", b""), (0, b"", b""), (0, b"", b""), (0, b"", b"")])
+            ws, target = self._target(tmp)
+            calls, fake = self._git([0, 1, 0, 0, 0])  # diff rc 1 = es gibt Änderungen
             with patch.object(cp, "workspace_root", return_value=ws), \
                  patch.object(cp.subprocess, "run", side_effect=fake), \
                  patch("threading.Thread") as thread_cls:
                 ok = cp._commit_and_push(target, "msg")
             self.assertTrue(ok)
-            cmds = [" ".join(c) for c in runs]
-            self.assertTrue(any("push" in c for c in cmds), cmds)
-            self.assertTrue(any("pull" in c and "--rebase" in c for c in cmds), cmds)
+            self.assertTrue(any("push" in c for c in calls), calls)
+            self.assertTrue(any("pull" in c and "--rebase" in c for c in calls), calls)
             thread_cls.assert_not_called()  # kein Hintergrund-Thread
 
     def test_push_failure_returns_false(self):
         with tempfile.TemporaryDirectory() as tmp:
-            ws = Path(tmp)
-            target = ws / "team" / "owner" / "COACH-PULSE.json"
-            target.parent.mkdir(parents=True)
-            target.write_text("{}", encoding="utf-8")
-            runs, fake = self._run([(0, b"", b""), (0, b"", b""), (0, b"", b""), (1, b"", b"rejected")])
+            ws, target = self._target(tmp)
+            calls, fake = self._git([0, 1, 0, 0, 1])  # push schlägt fehl
             with patch.object(cp, "workspace_root", return_value=ws), \
                  patch.object(cp.subprocess, "run", side_effect=fake):
                 self.assertFalse(cp._commit_and_push(target, "msg"))
 
-    def test_nothing_to_commit_is_ok(self):
+    def test_nothing_staged_skips_push(self):
         with tempfile.TemporaryDirectory() as tmp:
-            ws = Path(tmp)
-            target = ws / "team" / "owner" / "COACH-PULSE.json"
-            target.parent.mkdir(parents=True)
-            target.write_text("{}", encoding="utf-8")
-            runs, fake = self._run([(0, b"", b""), (1, b"nothing to commit, working tree clean", b"")])
+            ws, target = self._target(tmp)
+            calls, fake = self._git([0, 0])  # diff rc 0 = nichts gestagt
             with patch.object(cp, "workspace_root", return_value=ws), \
                  patch.object(cp.subprocess, "run", side_effect=fake):
                 self.assertTrue(cp._commit_and_push(target, "msg"))
-            self.assertEqual(len(runs), 2)  # kein pull/push ohne Commit
+            self.assertEqual(len(calls), 2)  # add + diff, kein commit/pull/push
 
 
 if __name__ == "__main__":
