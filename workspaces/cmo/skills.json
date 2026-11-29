@@ -165,6 +165,44 @@
       }
     },
     {
+      "name": "fitness_content",
+      "description": "PT-Content-Draft (IG Feed/Reels, Newsletter, Exercise-Tutorial) nach fitness-content-Playbook. evidence-based, kein Bro-Science, immer pending_approval — Review durch Daniel.",
+      "requiresApproval": true,
+      "source": "knowledge/fitness-content.md",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "instagram_feed",
+              "instagram_reel",
+              "newsletter",
+              "exercise_tutorial",
+              "tiktok"
+            ],
+            "description": "Zielformat."
+          },
+          "topic": {
+            "type": "string",
+            "description": "Thema / Übungsname / Newsletter-Schwerpunkt."
+          },
+          "audience": {
+            "type": "string",
+            "description": "Optional: Nische (z. B. Männer 40+)."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Anzahl Varianten (default 1)."
+          }
+        },
+        "required": [
+          "platform",
+          "topic"
+        ]
+      }
+    },
+    {
       "name": "plan_content_week",
       "description": "Skizziert 3–4 Content-Slots der Woche (Kanal, Thema, Status). Reine Planung — kein Publish, daher requiresApproval false.",
       "requiresApproval": false,
@@ -237,6 +275,50 @@
           "draft"
         ]
       }
+    },
+    {
+      "name": "vitaltrainer_business_advice",
+      "description": "MVP-Wrapper um vitaltrainer-advisor — nur Marketing/Akquise/Preis-Skizze. Workspace-MVP: Pfade unter ~/vitaltraining oft dünn (social-media leer). Nie selbst versenden; bei Outbound-Text pending_approval. Nicht für Gewerbe/Steuer/Verträge (→ CFO/Advisor manuell).",
+      "requiresApproval": false,
+      "source": "~/.claude/skills/vitaltrainer-advisor/SKILL.md",
+      "quality": "mvp",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Frage (z. B. lokale Akquise, Content-Mix, Paket-Teaser)."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "marketing",
+              "acquisition",
+              "pricing_sketch"
+            ],
+            "description": "Enger Scope — default marketing."
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      }
+    }
+  ],
+  "externalSkills": [
+    {
+      "id": "vitaltrainer-advisor",
+      "path": "~/.claude/skills/vitaltrainer-advisor/SKILL.md",
+      "quality": "mvp",
+      "useVia": "vitaltrainer_business_advice",
+      "notes": "Workspace-MVP / nie live getestet. Roleplay-Obersekretär; Referenzen teils leer. Nur als Inspiration/Checkliste, nicht als SOT."
+    },
+    {
+      "id": "fitness-content",
+      "path": "knowledge/fitness-content.md",
+      "quality": "ported",
+      "useVia": "fitness_content",
+      "notes": "Port von alexclowe personal-trainer fitness-content (evidence-based drafts)."
     }
   ],
   "collections": {
@@ -250,7 +332,7 @@
       "csuite/cmo/threads",
       "csuite/cmo/agent_logs"
     ],
-    "notes": "Reichweiten-/Lead-Rohdaten kommen später aus Coach-APIs oder manueller CEO-Eingabe. Außenwirkung nur über approvals mit status pending_approval."
+    "notes": "Reichweiten-/Lead-Rohdaten kommen später aus Coach-APIs oder manueller CEO-Eingabe. Außenwirkung nur über approvals mit status pending_approval. vitaltrainer-advisor = WS-MVP."
   },
   "llm": {
     "endpoint": "",
