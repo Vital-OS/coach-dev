@@ -6,6 +6,7 @@ Queue-Karte — nicht sechs Berichte. Daniel gibt frei oder passt an; nichts wir
 ohne Freigabe in den Kalender geschrieben.
 
 Quellen (alle lokal/readonly, kein Schreibzugriff nach außen):
+- Kalender: feste Termine der Woche via gog-CLI (Google Calendar, nur lesen)
 - COO:   Klientensignale aus COACH-PULSE.json (Rhythmus, überfällig/fällig) + Queue-Stand
 - CSO:   offene Interessenten / Next-Steps aus der CSO-Workspace-Notiz (optional)
 - CMO:   geplante Content-/Creator-Blöcke (optional)
@@ -21,15 +22,20 @@ CLI (systemd-Timer, siehe systemd/coach-weekplan.{service,timer}):
     python3 coach_weekplan.py --dry-run  # nur zeigen, was gesammelt würde
 
 Umgebung:
-    COACH_API_URL      Basis der Coach-API (Default http://127.0.0.1:9150)
+    COACH_API_URL        Basis der Coach-API (Default http://127.0.0.1:9150)
     COACH_WORKSPACE_DIR  Workspace-Root (Default ~/workspace)
     COACH_WEEKPLAN_STATE State-Datei (Default ~/.local/state/coach/weekplan.json)
+    COACH_GOG_CMD        Kalender-Kommando, muss JSON ausgeben
+                         (Default "gog calendar events --json --from {from} --to {to}";
+                         {from}/{to} werden als ISO-Datum ersetzt; leer = kein Kalender)
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import shlex
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -43,6 +49,7 @@ TODAY = date.today
 
 DEFAULT_API = "http://127.0.0.1:9150"
 REQUEST_TIMEOUT = 60
+GOG_TIMEOUT = 30
 
 ENGINE = "gemini"
 WORKSPACE = "coo"
@@ -56,7 +63,11 @@ CONTEXT_FILES = {
     "cfo": "team/cfo/CONTEXT.md",
     "cto": "team/cto/CONTEXT.md",
 }
-MAX_CONTEXT_CHARS = 3000  # pro Rubrik gekürzt, damit der Prompt lesbar bleibt
+MAX_CONTEXT_CHARS = 3000   # pro Rubrik gekürzt, damit der Prompt lesbar bleibt
+MAX_EVENTS = 30            # feste Termine der Woche, hart gedeckelt
+DEFAULT_GOG_CMD = "gog calendar events --json --from {from} --to {to}"
+
+WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 
 
 def workspace_root() -> Path:
@@ -110,6 +121,79 @@ def _read_pulse(path: Path) -> dict[str, Any] | None:
         return None
 
 
+# ---------------------------------------------------------------- Kalender
+
+def gog_command() -> list[str] | None:
+    """Kalender-Kommando aus der Umgebung; leer = Kalender deaktiviert."""
+    cmd = os.environ.get("COACH_GOG_CMD", DEFAULT_GOG_CMD).strip()
+    if not cmd:
+        return None
+    return shlex.split(cmd)
+
+
+def _parse_event_time(value: Any) -> datetime | None:
+    """gog/Google liefert entweder {dateTime|date: ...} oder einen rohen String."""
+    if isinstance(value, dict):
+        value = value.get("dateTime") or value.get("date")
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if parsed.tzinfo:
+        return parsed.astimezone(VIENNA)
+    return parsed.replace(tzinfo=VIENNA)  # Datum ohne Zeitzone = lokaler Termin
+
+
+def _format_event(event: dict[str, Any]) -> str | None:
+    start = _parse_event_time(event.get("start"))
+    if not start:
+        return None
+    end = _parse_event_time(event.get("end"))
+    title = str(event.get("summary") or event.get("title") or "(ohne Titel)").strip()
+    day = WEEKDAYS[start.weekday()]
+    is_allday = not (isinstance(event.get("start"), dict) and event["start"].get("dateTime")) \
+        and "T" not in str(event.get("start") or "")
+    if is_allday or (start.hour == 0 and start.minute == 0 and (not end or end.date() != start.date())):
+        return f"{day} {start.strftime('%d.%m.')} ganztägig — {title}"
+    span = start.strftime("%H:%M")
+    if end and end.date() == start.date():
+        span += f"–{end.strftime('%H:%M')}"
+    return f"{day} {start.strftime('%d.%m.')} {span} — {title}"
+
+
+def fetch_calendar(monday: date, cmd: list[str] | None = None) -> dict[str, Any]:
+    """Feste Termine der Woche (Mo–So) via gog. Rein lesend; Fehler = keine Daten."""
+    cmd = cmd if cmd is not None else gog_command()
+    if not cmd:
+        return {"available": False, "hinweis": "COACH_GOG_CMD leer — Kalender deaktiviert"}
+    sunday = monday + timedelta(days=6)
+    argv = [part.replace("{from}", monday.isoformat()).replace("{to}", sunday.isoformat()) for part in cmd]
+    try:
+        proc = subprocess.run(argv, capture_output=True, timeout=GOG_TIMEOUT)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"available": False, "hinweis": f"gog nicht erreichbar ({exc.__class__.__name__})"}
+    if proc.returncode != 0:
+        return {"available": False, "hinweis": f"gog rc={proc.returncode}"}
+    try:
+        raw = json.loads(proc.stdout.decode("utf-8"))
+    except ValueError:
+        return {"available": False, "hinweis": "gog gab kein JSON"}
+    events = raw.get("events") if isinstance(raw, dict) else raw
+    if not isinstance(events, list):
+        return {"available": False, "hinweis": "unerwartetes gog-Format"}
+    lines = []
+    for event in events:
+        if isinstance(event, dict):
+            line = _format_event(event)
+            if line:
+                lines.append(line)
+    return {"available": True, "termine": lines[:MAX_EVENTS], "anzahl": len(lines)}
+
+
+# ---------------------------------------------------------------- Sammeln
+
 def collect_coo(pulse: dict[str, Any] | None) -> dict[str, Any]:
     """COO-Rubrik: Klientensignale + Queue aus dem Puls. Anonyme IDs sind ok."""
     if not pulse:
@@ -143,10 +227,14 @@ def _read_context(root: Path, rel: str) -> str | None:
     return text[:MAX_CONTEXT_CHARS]
 
 
-def collect(root: Path | None = None) -> dict[str, Any]:
+def collect(root: Path | None = None, monday: date | None = None) -> dict[str, Any]:
     root = root or workspace_root()
+    monday = monday or week_monday(TODAY())
     pulse = _read_pulse(root / "team" / "owner" / "COACH-PULSE.json")
-    sections: dict[str, Any] = {"coo": collect_coo(pulse)}
+    sections: dict[str, Any] = {
+        "kalender": fetch_calendar(monday),
+        "coo": collect_coo(pulse),
+    }
     for role, rel in CONTEXT_FILES.items():
         text = _read_context(root, rel)
         sections[role] = {"available": text is not None, "kontext": text}
@@ -164,8 +252,18 @@ def build_prompt(sections: dict[str, Any], week: str, monday: date) -> str:
         "Ende mit einem Abschnitt 'Vorschlag Tagesblöcke' als einfache Liste",
         "(Tag — Block — Zweck), die Daniel freigeben oder anpassen kann.",
         "",
-        "## COO (Klienten & Queue)",
+        "## Feste Termine (Kalender)",
     ]
+    kal = sections.get("kalender", {})
+    if kal.get("available"):
+        for t in kal.get("termine", []):
+            lines.append(f"- {t}")
+        if not kal.get("termine"):
+            lines.append("- keine festen Termine diese Woche")
+    else:
+        lines.append(f"keine Daten ({kal.get('hinweis')})")
+    lines.append("")
+    lines.append("## COO (Klienten & Queue)")
     coo = sections.get("coo", {})
     if coo.get("available"):
         lines.append(f"Puls-Stand: {coo.get('stand')}; überfällig: {coo.get('ueberfaellig')}, fällig: {coo.get('faellig')}, Queue pending: {coo.get('queuePending')}")
@@ -224,7 +322,7 @@ def run(api: str, dry_run: bool = False, today: date | None = None, root: Path |
         result["runId"] = state["issued"][week].get("runId")
         return result
 
-    sections = collect(root)
+    sections = collect(root, monday)
     prompt = build_prompt(sections, week, monday)
     result["sections"] = {k: v.get("available") for k, v in sections.items()}
 
