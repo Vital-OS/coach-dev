@@ -30,5 +30,14 @@ class PersonTest(unittest.TestCase):
         self.assertEqual(r["rpe"], 7.5)
 
 
+class LageThresholdsTest(unittest.TestCase):
+    def test_thresholds_match_praxisboard(self):
+        self.assertEqual(coach_coaching.lage_label(None), "keine Einheit")
+        self.assertEqual(coach_coaching.lage_label(7), "im Rhythmus")
+        self.assertEqual(coach_coaching.lage_label(8), "fällig")
+        self.assertEqual(coach_coaching.lage_label(14), "fällig")
+        self.assertEqual(coach_coaching.lage_label(15), "überfällig")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -15,6 +15,10 @@ from pathlib import Path
 SPUR = {None: "Klient", "": "Klient", "aktiv": "Klient", "active": "Klient",
         "freund": "Freund", "interessent": "Interessent"}
 WINDOW = 28  # Rhythmus = Einheiten der letzten 4 Wochen / 4
+# Schwellen synchron zu coach_pulse.py und dem Praxisboard in vos
+# (coaching/report.py) — bei Änderung beide Seiten im selben Zug anpassen.
+RHYTHM_OK = 7
+RHYTHM_DUE = 14
 
 
 def _staged(client_dir: Path | None) -> list[dict]:
@@ -35,9 +39,9 @@ def _staged(client_dir: Path | None) -> list[dict]:
 def lage_label(pause: int | None) -> str:
     if pause is None:
         return "keine Einheit"
-    if pause <= 4:
+    if pause <= RHYTHM_OK:
         return "im Rhythmus"
-    if pause <= 10:
+    if pause <= RHYTHM_DUE:
         return "fällig"
     return "überfällig"
 
