@@ -32,7 +32,12 @@ Vor Änderungen daran diese Doku lesen.
 1. `coach_decisions.py` routet Entscheide aus
    `~/workspace/team/owner/ANTWORTEN.md` in C-Suite-Runs.
 2. `coach_pulse.py` misst Rhythmus/Queue/Entscheide und schreibt
-   `COACH-PULSE.json` (K/T-anonymisiert — einzige Schnittstelle Richtung vos).
+   `COACH-PULSE.json` (K/T-anonymisiert) nach `~/workspace/team/owner/`.
+   Zusätzlich liest vos **live** von coach-api: `/api/org/coaching`
+   (`coach_coaching.py`, Klarnamen, nur localhost/Tailnet-Guard) und
+   `/api/org/state` (`coach_org.py`, anonymisiert K/T über
+   `vos/coaching/report.py`) — das vos-Coaching-Board holt die Lage
+   seit vos-Commit `ef73f3d` dort direkt statt aus dem Snapshot.
 3. `coach_triggers.py` erzeugt aus „fällig“/„überfällig“
    `draft_checkin_reminder`-Entwürfe (7-Tage-Cooldown, nur `rolle == "client"`).
 
@@ -40,11 +45,14 @@ Leitplanken, die jeder Agent einhalten muss:
 
 - **Nichts geht automatisch raus.** Jede Route und jeder Trigger endet in
   `pending_approval`. Kein automatischer Versand an Klienten, keine Ausnahme.
-- **Anonymität nach außen.** Daten Richtung vos laufen nur über
-  `COACH-PULSE.json --anonymize`. Keine Klarnamen in vos-gerichteten Ausgaben.
-- **Schwellen bleiben synchron** zum Praxisboard in vos
+- **Anonymität nach außen.** Vos-gerichtete Ausgaben sind entweder
+  anonymisiert (`COACH-PULSE.json --anonymize`, `/api/org/state`) oder
+  strikt lokal (`/api/org/coaching` mit Klarnamen nur hinter dem
+  Localhost-/Tailnet-Guard in `coach_org.py`, niemals über Proxy/Funnel).
+- **Schwellen bleiben synchron** an allen drei Stellen — `coach_pulse.py`,
+  `coach_coaching.py` (Live-Lage) und Praxisboard in vos
   (`coaching/report.py`): ≤ 7 Tage im Rhythmus, 8–14 fällig, ≥ 15 überfällig.
-  Bei Änderung einer Seite die andere im selben Commit-Zug anpassen.
+  Bei Änderung einer Seite die anderen im selben Commit-Zug anpassen.
 - **Regeln als einfache Konstanten** oben in den Dateien halten — der Owner
   editiert sie ohne Programmierkenntnisse.
 - **Tests vor Commit:** `python3 -m unittest tests.test_coach_decisions
