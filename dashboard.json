@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T13:33:08+00:00",
+  "generated_at": "2026-11-29T13:44:39+00:00",
   "repo": "nimmsel23/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/nimmsel23/coach-dev",
-   "pushed_at": "2026-11-28T10:58:21Z",
+   "pushed_at": "2026-11-29T13:08:13Z",
    "default_branch": "dev",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/coach-dev/"
@@ -21,14 +21,20 @@
    "dev_behind": 0,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
-   "dev_head": "b92ed280 2026-11-28T11:57:10+01:00",
-   "master_head": "b92ed280 2026-11-28T11:57:10+01:00"
+   "dev_head": "d88af086 2026-11-29T08:43:58+01:00",
+   "master_head": "d88af086 2026-11-29T08:43:58+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "b92ed280ea601deeb86f959242a386450a861ef4"
+   "sha": "d88af08622a440a6a3f731633e36790fe1e6482f"
   },
   "commits": [
+   {
+    "sha": "d88af086",
+    "date": "2026-11-29T08:43:58+01:00",
+    "author": "nimmdaniel",
+    "subject": "feat(supabase): Zero-Dependency-Integration fuer Coach-Shell (#31)"
+   },
    {
     "sha": "b92ed280",
     "date": "2026-11-28T11:57:10+01:00",
@@ -142,22 +148,12 @@
     "date": "2026-11-25T11:34:05+01:00",
     "author": "Alpha",
     "subject": "Restrict GitHub source merges to the authorized worker executor"
-   },
-   {
-    "sha": "4cec677e",
-    "date": "2026-11-25T11:30:07+01:00",
-    "author": "Alpha",
-    "subject": "Implement explicit source fusion with durable candidate decisions"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-08",
-    "n": 0
-   },
-   {
     "day": "2026-11-09",
-    "n": 79
+    "n": 37
    },
    {
     "day": "2026-11-10",
@@ -234,18 +230,22 @@
    {
     "day": "2026-11-28",
     "n": 4
+   },
+   {
+    "day": "2026-11-29",
+    "n": 1
    }
   ],
   "workflows": [
    {
-    "name": "Merge-Agent",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "dev",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T12:05:21Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46142930831",
-    "sha": "b92ed28"
+    "created_at": "2026-11-29T11:00:00Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46255018498",
+    "sha": "d88af08"
    },
    {
     "name": "PR-AutoMerge (Dependabot -> dev)",
@@ -253,49 +253,29 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T11:57:55Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46142322991",
-    "sha": "b92ed28"
+    "created_at": "2026-11-29T10:36:47Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46253178909",
+    "sha": "d88af08"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dev",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T08:41:59Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46243836975",
+    "sha": "d88af08"
    },
    {
     "name": "Auto-Promote dev -> master (Check (Coach))",
     "branch": "dev",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:58:13Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46137630555",
-    "sha": "b92ed28"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dev",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:57:17Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46137565557",
-    "sha": "b92ed28"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "dev",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T10:15:09Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46134281240",
-    "sha": "76a4b42"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dev",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T04:59:40Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46110037117",
-    "sha": "a46de95"
+    "created_at": "2026-11-29T07:58:24Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46240394299",
+    "sha": "d88af08"
    },
    {
     "name": "Gemini CI Agent",
@@ -303,22 +283,190 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-27T17:33:24Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46042766044",
-    "sha": "a46de95"
+    "created_at": "2026-11-29T07:45:14Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46239425518",
+    "sha": "d88af08"
    },
    {
     "name": "Deploy Coach",
     "branch": "dev",
-    "event": "workflow_dispatch",
+    "event": "push",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-27T17:32:16Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46042615387",
-    "sha": "a46de95"
+    "created_at": "2026-11-29T07:44:01Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46239335371",
+    "sha": "d88af08"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dev",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T07:44:01Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46239335306",
+    "sha": "d88af08"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "feature/supabase",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T07:43:51Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46239322951",
+    "sha": "1954287"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "feature/supabase",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T07:43:51Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46239322945",
+    "sha": "1954287"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "feature/supabase",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T07:43:51Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46239322941",
+    "sha": "1954287"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "feature/supabase",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T07:43:51Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46239322886",
+    "sha": "1954287"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "dev",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T07:10:11Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46236743093",
+    "sha": "b92ed28"
    }
   ],
   "issues": [
+   {
+    "number": 43,
+    "title": "Vorhandene Coach-Flächen zu einem täglichen Arbeitsweg verbinden",
+    "created_at": "2026-11-29T12:14:09Z",
+    "updated_at": "2026-11-29T12:14:09Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/43",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 42,
+    "title": "Firebase-Datenfluss ins lokale Coach-Backend absichern",
+    "created_at": "2026-11-29T12:13:57Z",
+    "updated_at": "2026-11-29T12:13:57Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/42",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 41,
+    "title": "Supabase als zukünftiges Coach-Backend-Ziel planen",
+    "created_at": "2026-11-29T12:13:46Z",
+    "updated_at": "2026-11-29T12:13:46Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/41",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 40,
+    "title": "Durchgängigen Klientenkreislauf definieren und prüfen",
+    "created_at": "2026-11-29T12:13:34Z",
+    "updated_at": "2026-11-29T12:13:34Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/40",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 39,
+    "title": "COO-Fähigkeiten direkt in den Klientenarbeitsplatz integrieren",
+    "created_at": "2026-11-29T12:13:21Z",
+    "updated_at": "2026-11-29T12:13:21Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/39",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 38,
+    "title": "Roadmap: coach-dev zur vollständigen persönlichen Coach-App ausbauen",
+    "created_at": "2026-11-29T12:13:10Z",
+    "updated_at": "2026-11-29T12:13:10Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/38",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 37,
+    "title": "Epic: Firebase-Bestand nach Supabase migrieren (Auth + Firestore)",
+    "created_at": "2026-11-29T08:28:26Z",
+    "updated_at": "2026-11-29T08:28:26Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/37",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 36,
+    "title": "Supabase: E-Mail-Templates und Branding für OTP-Login",
+    "created_at": "2026-11-29T08:27:22Z",
+    "updated_at": "2026-11-29T08:27:22Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/36",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 35,
+    "title": "Supabase: Token-Refresh im Mini-Client nachrüsten",
+    "created_at": "2026-11-29T08:20:48Z",
+    "updated_at": "2026-11-29T08:20:48Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/35",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 34,
+    "title": "Supabase: Migration 0003 — Shell-Daten (Tagebuch/Vitals) modellieren",
+    "created_at": "2026-11-29T08:20:07Z",
+    "updated_at": "2026-11-29T08:20:07Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/34",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 33,
+    "title": "Supabase: Klientenverwaltung auf Supabase-Backend umstellen",
+    "created_at": "2026-11-29T07:48:34Z",
+    "updated_at": "2026-11-29T07:48:34Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/33",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 32,
+    "title": "Supabase: Auth-UI in der Coach-Shell verdrahten",
+    "created_at": "2026-11-29T07:47:32Z",
+    "updated_at": "2026-11-29T07:47:32Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/coach-dev/issues/32",
+    "author": "nimmdaniel"
+   },
    {
     "number": 29,
     "title": "Ausbaustufe: `gas-coach-summary/` (verwaist)",
