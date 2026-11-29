@@ -1,0 +1,10 @@
+[Unit]
+Description=Coach: Rhythmus-Trigger erzeugen Check-in-Entwürfe in der HITL-Queue (Issue #46)
+# Läuft nach dem Puls: coach-pulse.timer (06:45) schreibt COACH-PULSE.json,
+# dieser Lauf startet Entwürfe für fällige/überfällige Klienten.
+# Sperrfrist 7 Tage pro Klient und Stufe — kein tägliches Wiederholen.
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/dev/coach-dev
+ExecStart=/usr/bin/python3 %h/dev/coach-dev/coach_triggers.py
