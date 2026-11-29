@@ -107,7 +107,12 @@ Läuft nach dem Puls und erzeugt aus dem Rhythmus Check-in-Entwürfe.
 
 Verdichtet einmal pro Woche alle Signale zu **einem** Wochenplan-Entwurf.
 
-- **Quellen (alle readonly, fehlende Dateien = „keine Daten", nie erfunden):**
+- **Quellen (alle readonly, fehlende Quellen = „keine Daten", nie erfunden):**
+  - **Kalender:** feste Termine der Woche (Mo–So) via gog-CLI
+    (Google Calendar, nur lesen). Kommando über `COACH_GOG_CMD`
+    (Default `gog calendar events --json --from {from} --to {to}`;
+    leer = Kalender deaktiviert). Jeder Fehler (gog fehlt, rc ≠ 0,
+    kein JSON) wird zu „keine Daten" — der Plan bricht nie am Kalender.
   - COO: Klientensignale + Queue aus `COACH-PULSE.json`
   - CSO: `team/cso/CONTEXT.md` (offene Interessenten, Next-Steps)
   - CMO: `team/cmo/CONTEXT.md` (Creator-/Content-Blöcke)
@@ -156,7 +161,8 @@ python3 -m unittest tests.test_coach_decisions tests.test_coach_pulse tests.test
 Abgedeckt: Zeilen-Parsing, Routing-Regeln, Schwellen (identisch zum
 Praxisboard), Anonymisierung, Cooldown, Eskalation/Deeskalation,
 synchroner Commit/Push im Puls (kein Hintergrund-Thread), Wochenlogik
-(Montag/ISO-Woche), Wochenplan-Dedup pro Woche, Dry-Run- und Fehlerpfade.
+(Montag/ISO-Woche), Wochenplan-Dedup pro Woche, gog-Kalender (Format,
+Fehlerpfade, Deaktivierung), Dry-Run- und Fehlerpfade.
 
 ## Leitplanken
 
