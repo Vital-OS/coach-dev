@@ -106,3 +106,36 @@ async def nutrition_preferences(uid: str, request: Request):
             raise HTTPException(422, str(exc)) from exc
     from fastapi.responses import JSONResponse
     return JSONResponse(await asyncio.to_thread(read), headers={'Cache-Control': 'no-store'})
+
+
+async def authorize_recipe_catalog(request):
+    local_only(request)
+    scheme, _, token = request.headers.get('authorization', '').partition(' ')
+    if scheme.lower() != 'bearer' or not token.strip():
+        raise HTTPException(401, 'Coach-Anmeldung erforderlich.')
+    await asyncio.to_thread(require_coach, token.strip())
+
+
+@router.post('/api/clients/recipe-catalog', include_in_schema=False)
+async def backup_recipe(request: Request):
+    await authorize_recipe_catalog(request)
+    raw = await request.body()
+    if len(raw) > 80000:
+        raise HTTPException(413, 'Rezept ist zu groß.')
+    import json
+    from src.fuel_recipe_catalog import save_recipe
+    try:
+        value = json.loads(raw)
+        if not isinstance(value, dict): raise ValueError('Rezeptobjekt erforderlich.')
+        result = await asyncio.to_thread(save_recipe, value)
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return result
+
+
+@router.get('/api/clients/recipe-catalog', include_in_schema=False)
+async def recipe_catalog(request: Request, q: str = ''):
+    await authorize_recipe_catalog(request)
+    from src.fuel_recipe_catalog import list_recipes
+    from fastapi.responses import JSONResponse
+    return JSONResponse({'recipes': await asyncio.to_thread(list_recipes, q)}, headers={'Cache-Control': 'no-store'})
