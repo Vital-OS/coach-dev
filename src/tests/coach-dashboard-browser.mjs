@@ -16,6 +16,7 @@ const artifacts = await mkdtemp(join(tmpdir(), 'coach-dashboard-'));
 const profiles = { alice: { displayName: 'Anna Beispiel', clientStatus: 'client' }, bob: { displayName: 'Ben Muster', clientStatus: 'client' }, clara: { displayName: 'Clara Test', clientStatus: 'friend' } };
 const workspaces = [{ id: 'anna', name: 'Anna Beispiel', uids: ['alice'], plans: [{ id: 'p', name: 'Ganzkörper · Aufbau', status: 'ready', version: 2, deliveredVersion: 1 }], taskwarriorConfigured: true }, { id: 'local-only', name: 'Lokale Betreuung Beispiel', uids: [], plans: [], taskwarriorConfigured: false }];
 const mocks = {
+  '../../lib/nutrition/catalog.js': `export async function backupRecipe(){return {id:'fixture-catalog-id',created:true}}`,
   '../../contexts/UserContext.jsx': `export const useUser = () => ({user:{uid:'coach'},authLoading:false});`,
   './useNutritionPreferences.js': `export const useNutritionPreferences=()=>({status:'ready',source:'FUEL.md',rules:['kein Tofu'],excludedFoods:['tofu'],retry:()=>{}});`,
   '../../lib/nutrition/ideas.js': `export async function generateNutritionIdeas(input,targets,options={}){window.__nutritionCalls=(window.__nutritionCalls||0)+1;await new Promise(r=>setTimeout(r,100));if(window.__failDay2&&options.day===2){window.__failDay2=false;throw new Error('Testfehler für Mittwoch');}return {rationale:'Praktisch verteilt.',review:['Nährwerte im Fuel-Katalog prüfen.'],recipes:[{name:'Rezeptidee '+(options.day===null?'1':options.day+1),ingredients:['Erdäpfel 300 g roh'],steps:['Waschen.','Garen.','Anrichten.'],minutes:25,estimates:targets.mealTargets[options.mealIndex]}],model:'fixture'};}`,
@@ -107,7 +108,7 @@ try {
   }
   await setField('scope','general','select');await setField('age','35');await setField('weight','80');
   await setField('method','manual','select');await setField('maintenance','2400');
-  await setField('style','paleo','select');
+  await setField('style','mediterran, österreichisch','textarea');
   await waitFor(`document.querySelector('[aria-label="Berechnete Tagesziele"]')?.innerText.includes('2400')`);
   await evaluate(`Array.from(document.querySelectorAll('.coach-nutrition button')).find(b=>b.textContent.includes('Ein Gericht erstellen')).click()`);
   await waitFor(`document.body.innerText.includes('Rezeptidee 1')`);
@@ -127,7 +128,7 @@ try {
   await waitFor(`document.body.innerText.includes('Rezeptidee 1')`);
   assert.equal(await evaluate(`document.querySelector('[name="maintenance"]').value`),'2400');
   await evaluate(`window.__failDay2=true;Array.from(document.querySelectorAll('.coach-nutrition button')).find(b=>b.textContent.includes('Woche · 7')).click()`);
-  await waitFor(`document.body.innerText.includes('7/7 Läufe abgeschlossen')`);
+  await waitFor(`document.body.innerText.includes('7/7 Plätze bearbeitet')`);
   assert.equal(await evaluate('window.__nutritionCalls'),7); // reload reset counter; exactly seven calls
   assert.equal(await evaluate(`document.querySelectorAll('.coach-nutrition-recipes article').length`),8);
   assert.equal(await evaluate(`document.body.innerText.includes('Testfehler für Mittwoch')`),true);

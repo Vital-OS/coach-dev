@@ -1,5 +1,7 @@
 import { getGenerativeModel } from 'firebase/ai';
+import { backupRecipe } from './catalog.js';
 import { getVertexAI } from '../../firebase.js';
+import { recipeBudget } from './profile.js';
 import { buildRecipePrompt, validateRecipeRun } from './recipeRuns.js';
 
 // Exactly one provider call per dish. Shared prompt/validation with recipe-cli.mjs.
@@ -17,7 +19,10 @@ export async function generateNutritionIdeas(input, targets, options = {}) {
       new Promise((_, reject) => { abort = () => reject(new Error('Abgebrochen.')); options.signal?.addEventListener('abort', abort, { once: true }); }),
     ]);
     const raw = JSON.parse(result.response.text());
-    return { ...validateRecipeRun(raw, targets.mealTargets[options.mealIndex || 0], options.previousNames, { style: input.style, preferences: options.preferences }), model: 'gemini-2.5-flash', generatedAt: new Date().toISOString() };
+    const value = { ...validateRecipeRun(raw, recipeBudget(targets,options), options.previousNames, { style: input.style, preferences: options.preferences, environment:targets.environment }), model: 'gemini-2.5-flash', generatedAt: new Date().toISOString() };
+    if(options.signal?.aborted)throw new Error('Abgebrochen.');
+    try{value.catalog=await backupRecipe(value);}catch(error){value.catalogError=error.message;}
+    return value;
   } catch (error) {
     if (error instanceof SyntaxError) throw new Error('Gemini hat kein lesbares Rezeptformat geliefert. Bitte einzeln erneut versuchen.', { cause: error });
     throw error;

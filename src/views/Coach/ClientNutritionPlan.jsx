@@ -4,6 +4,8 @@ import { useUser } from '../../contexts/UserContext.jsx';
 import { calculateNutritionTargets, EMPTY_NUTRITION_INPUT, normalizeNutritionInput, normalizeNutritionIdeas, nutritionDraftKey, NUTRITION_SOURCES } from '../../lib/nutrition/targets.js';
 
 import { useNutritionPreferences } from './useNutritionPreferences.js';
+import { planRecipeSlots } from '../../lib/nutrition/profile.js';
+import { backupRecipe } from '../../lib/nutrition/catalog.js';
 import { runRecipeSlots, RECIPE_DAYS } from '../../lib/nutrition/recipeRuns.js';
 
 const field = 'coach-nutrition-input';
@@ -17,7 +19,7 @@ function readDraft(key) {
     const ideas = value.ideas?.entries ? value.ideas : value.ideas ? { entries: normalizeNutritionIdeas(value.ideas, calculateNutritionTargets(input).mealTargets.length).recipes.map((recipe, i) => ({ id: `legacy-${i}`, day: null, mealIndex: i, status: 'ready', value: { ...value.ideas, recipes: [recipe] } })) } : { entries: [] };
     if (!Array.isArray(ideas.entries) || ideas.entries.length > 100) throw new Error();
     for (const entry of ideas.entries) {
-      if (typeof entry.id !== 'string' || !Number.isInteger(entry.mealIndex) || entry.mealIndex < 0 || entry.mealIndex > 5 || !['ready', 'error'].includes(entry.status)) throw new Error();
+      if (typeof entry.id !== 'string' || !Number.isInteger(entry.mealIndex) || entry.mealIndex < 0 || entry.mealIndex > 7 || !['ready', 'error', 'skipped'].includes(entry.status)) throw new Error();
       if (entry.status === 'ready') normalizeNutritionIdeas(entry.value, 1);
     }
     return { input, ideas, savedAt: value.savedAt || '' };
@@ -77,9 +79,7 @@ function NutritionEditor({ draftKey, preferences }) {
     const revision = ++request.current;
     const nextController = new AbortController(); controller.current = nextController;
     setAiBusy(true); setAiError(''); setProgress('Startet …');
-    const slots = retrySlot ? [retrySlot] : mode === 'week'
-      ? RECIPE_DAYS.map((_, day) => ({ id: `week-${day}-${mealIndex}`, day, mealIndex }))
-      : [{ id: crypto.randomUUID(), day: null, mealIndex }];
+    const slots = retrySlot ? [retrySlot] : planRecipeSlots(targets,{week:mode==='week',mealIndex,id:crypto.randomUUID()});
     const replaced = new Set(slots.map((slot) => slot.id));
     const previousNames = ideas.entries.filter((entry) => !replaced.has(entry.id) && entry.status === 'ready').map((entry) => entry.value.recipes[0].name);
     try {
@@ -89,7 +89,7 @@ function NutritionEditor({ draftKey, preferences }) {
         onResult: (result, done, total) => {
           if (request.current !== revision) return;
           setIdeas((previous) => ({ entries: [...previous.entries.filter((entry) => entry.id !== result.id), result] }));
-          setDirty(true); setProgress(`${done}/${total} Läufe abgeschlossen`);
+          setDirty(true); setProgress(`${done}/${total} Plätze bearbeitet`);
         } });
     } catch (err) {
       if (request.current === revision) setAiError(err.message || 'Rezeptlauf fehlgeschlagen.');
@@ -112,15 +112,35 @@ function NutritionEditor({ draftKey, preferences }) {
           {input.goal !== 'maintain' && numberField('adjustment', `${input.goal === 'lose' ? 'Defizit' : 'Überschuss'} (% des Erhaltungsbedarfs)`, 0, 20)}
         </fieldset>
         <fieldset className="space-y-4"><legend className="mb-3 font-semibold">Makros & Mahlzeiten</legend>
-          <div className="coach-nutrition-fields">{numberField('proteinPerKg', 'Protein (g/kg Bezugsgewicht)', 0.8, 2.4, '0.1')}{numberField('fatPercent', 'Fett (% der Zielenergie)', 20, 35)}</div>
-          {numberField('referenceWeight', 'Optional: Bezugsgewicht für Protein/Fett (kg)', 35, 250, '0.1')}
-          <p className="text-xs text-fit-muted">Leer = Körpergewicht. Bei deutlich erhöhtem Körperfett Bezugsgewicht individuell festlegen. Kohlenhydrate decken die verbleibende Energie.</p>
-          {selectField('meals', 'Mahlzeiten pro Tag', [['2', '2 Mahlzeiten'], ['3', '3 Mahlzeiten'], ['4', '4 Mahlzeiten'], ['5', '5 Mahlzeiten'], ['6', '6 Mahlzeiten']])}
+          {selectField('macroMode','Makrovorgabe', [['bodyweight','Protein pro kg + Fettanteil'],['ratio','Prozent der Energie'],['grams','Konkrete Grammziele'],['qualitative','Noch zu konkretisieren']])}
+          {textField('macroIntent','Makroidee / Begründung (optional)','Zum Beispiel High Fat / High Protein. Die konkreten Zahlen bleiben separat sichtbar.')}
+          {input.macroMode==='bodyweight' && <><div className="coach-nutrition-fields">{numberField('proteinPerKg','Protein (g/kg Bezugsgewicht)',0.8,2.4,'0.1')}{numberField('fatPercent','Fett (% der Zielenergie)',20,35)}</div>{numberField('referenceWeight','Optional: Bezugsgewicht (kg)',35,250,'0.1')}</>}
+          {input.macroMode==='ratio' && <><div className="coach-nutrition-fields">{numberField('proteinPercent','Protein (% Energie)',0,100,'0.1')}{numberField('fatPercent','Fett (% Energie)',0,100,'0.1')}{numberField('carbsPercent','Kohlenhydrate (% Energie)',0,100,'0.1')}</div><p className="text-xs text-fit-muted">Reihenfolge Protein / Fett / Kohlenhydrate; zusammen 100 %. High Fat ist damit unabhängig von Paleo, mediterran oder anderen Lebensmittelvorgaben.</p></>}
+          {input.macroMode==='grams' && <div className="coach-nutrition-fields">{numberField('proteinGrams','Protein (g/Tag)',0,800)}{numberField('fatGrams','Fett (g/Tag)',0,700)}{numberField('carbsGrams','Kohlenhydrate (g/Tag)',0,1600)}</div>}
+        </fieldset>
+        <fieldset className="space-y-4"><legend className="mb-3 font-semibold">Essrhythmus & Woche</legend>
+          {selectField('rhythm','Grundrhythmus',[['meals','Mahlzeiten verteilen'],['omad','OMAD · eine Mahlzeit'],['nomad','NOMAD · keine Mahlzeit planen']])}
+          {input.rhythm==='meals' && numberField('meals','Mahlzeiten pro Tag',1,8)}
+          {textField('mealTimes','Uhrzeiten (optional)','Zum Beispiel 12:00, 16:00, 20:00')}
+          {input.rhythm==='meals' && textField('mealShares','Anteile pro Mahlzeit (optional)','Zum Beispiel 30, 30, 40. Leer = gleichmäßig.')}
+          <div className="coach-nutrition-fields"><label className="coach-nutrition-label">Essensfenster ab<input className={field} name="windowStart" type="time" value={input.windowStart} onChange={(event)=>change('windowStart',event.target.value)}/></label><label className="coach-nutrition-label">Essensfenster bis<input className={field} name="windowEnd" type="time" value={input.windowEnd} onChange={(event)=>change('windowEnd',event.target.value)}/></label></div>
+          <div className="space-y-2"><p className="text-sm font-medium">Abweichende Wochentage</p>{RECIPE_DAYS.map((day,i)=>{
+            let overrides=[];try{overrides=JSON.parse(input.weekOverrides||'[]');}catch{}
+            const override=overrides.find(v=>v.day===i);
+            function setDay(value){change('weekOverrides',JSON.stringify([...overrides.filter(v=>v.day!==i),...(value?[{day:i,rhythm:value,meals:input.meals,times:[],shares:[]}]:[])]));}
+            return <label key={day} className="flex flex-wrap items-center gap-2 text-sm">{day}<select aria-label={`${day} Essrhythmus`} className={field} style={{width:'auto'}} value={override?.rhythm||''} onChange={(event)=>setDay(event.target.value)}><option value="">Grundrhythmus</option><option value="meals">Mahlzeiten verteilen</option><option value="omad">OMAD</option><option value="nomad">NOMAD · kein Rezept</option></select></label>;
+          })}</div>
         </fieldset>
         <fieldset className="space-y-4"><legend className="mb-3 font-semibold">Gerichte, Stil & Alltag</legend>
-          {selectField('style', 'Ernährungsstil', [['mixed', 'Mischkost'], ['vegetarian', 'Vegetarisch'], ['pescatarian', 'Pescetarisch'], ['plant-based', 'Vegan · ausdrücklich pflanzlich'], ['paleo', 'Paleo · ohne Getreide, Milch, Hülsenfrüchte und Erdäpfel']])}
+          {textField('style','Lebensmittelauswahl / Stil (frei kombinierbar)','Zum Beispiel mediterran, österreichisch, vegetarisch; oder Paleo. Keine feste Liste, kein Zusammenhang mit der Makroverteilung.')}
           {textField('foods', 'Optional: Vorräte oder Vorlieben', 'Zum Beispiel: Kürbis ist noch da; gerne österreichische Küche. Leer lassen = passende Zutaten frei wählen.')}
           {textField('exclusions', 'Allergien, Unverträglichkeiten & Ausschlüsse', 'Keine bekannt — oder konkrete Lebensmittel/Zutaten eintragen')}
+          <div className="coach-nutrition-fields">{numberField('cookingMinutes','Maximale Kochzeit (Minuten)',1,240)}{numberField('budgetPerMeal','Budget pro Gericht (EUR)',0.1,200,'0.5')}</div>
+          {textField('equipment','Küche & Ausstattung','Zum Beispiel nur Mikrowelle, keine Kühlung, Pfanne und Topf')}
+          {textField('location','Wo wird gegessen?','Daheim, unterwegs, im Büro …')}
+          {textField('workSchedule','Arbeit & Tagesablauf','Schichtdienst, Pausen, Pendelzeit …')}
+          {textField('trainingSchedule','Training & Zeiten','Zum Beispiel Krafttraining um 18 Uhr')}
+          {textField('conditions','Weitere Bedingungen','Alles, was für diesen Klienten zusätzlich wichtig ist.')}
           {textField('logistics', 'Kochzeit, Budget, Vorlieben & Tagesablauf', 'Zum Beispiel: maximal 20 Minuten, Meal Prep, warmes Abendessen, Training am Nachmittag')}
         </fieldset>
       </div>
@@ -129,10 +149,10 @@ function NutritionEditor({ draftKey, preferences }) {
         {!targets ? <p role="status" className="text-sm text-fit-muted">{problem}</p> : <>
           <dl className="coach-nutrition-totals" aria-label="Berechnete Tagesziele">{[[targets.targetKcal, 'kcal / Tag'], [targets.proteinG, 'g Protein'], [targets.fatG, 'g Fett'], [targets.carbsG, 'g Kohlenhydrate']].map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           <p className="text-sm text-fit-muted">{targets.restingKcal ? `Ruhebedarf ≈ ${targets.restingKcal} → ` : ''}Erhaltung ≈ {targets.maintenanceKcal} kcal → Ziel {targets.deltaPct > 0 ? '+' : ''}{targets.deltaPct}%.</p>
-          <p className="text-xs text-fit-muted">Protein {input.proteinPerKg} g × {targets.referenceWeight} kg; Fett mindestens 0,6 g/kg und gewählter Energieanteil; Kohlenhydrate als Rest. Makroenergie {targets.macroKcal} kcal (Rundung).</p>
+          <p className="text-xs text-fit-muted">{targets.macroDescription}. Makroenergie {targets.macroKcal} kcal (Rundung).</p>
           <h4 className="text-sm font-semibold">Mahlzeitenbudgets</h4>
           <ul className="space-y-3 text-sm">{targets.mealTargets.map((meal, i) => <li key={i}><span className="font-medium">Mahlzeit {i + 1} · {meal.kcal} kcal</span><p className="text-xs text-fit-muted">{meal.protein} g Protein · {meal.fat} g Fett · {meal.carbs} g Kohlenhydrate</p></li>)}</ul>
-          <p className="text-xs text-fit-muted">Gleichmäßige Startaufteilung der Tagesziele; keine berechneten Nährwerte der Rezeptideen.</p>
+          <p className="text-xs text-fit-muted">Verteilung nach gewählten Mahlzeitenanteilen; keine berechneten Nährwerte der Rezeptideen.</p>
           <ul className="space-y-2 text-xs text-fit-muted">{targets.warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>
         </>}
         <div className="flex flex-wrap gap-2"><button type="button" disabled={!targets} className="vos-btn" onClick={save}><Save size={15} /> Entwurf speichern</button><button type="button" disabled={!targets} className="vos-btn" onClick={download}><Download size={15} /> JSON sichern</button></div>
@@ -158,16 +178,18 @@ function NutritionEditor({ draftKey, preferences }) {
         const recipe = entry.value?.recipes?.[0];
         return <article key={entry.id} className="space-y-3 min-w-0">
           <p className="text-xs text-fit-muted">{entry.day === null ? 'Einzelgericht' : RECIPE_DAYS[entry.day]} · Mahlzeit {entry.mealIndex + 1}</p>
-          {entry.status === 'error' ? <p role="alert" className="text-sm text-fit-red">{entry.error}</p> : <>
+          {entry.status === 'skipped' ? <p className="text-sm text-fit-muted">{entry.reason}</p> : entry.status === 'error' ? <p role="alert" className="text-sm text-fit-red">{entry.error}</p> : <>
             <h4 className="font-semibold">{recipe.name}</h4>
             <p className="text-xs text-fit-muted">{recipe.minutes ? `${recipe.minutes} Minuten · 1 Portion · ` : ''}Nährwerte geschätzt</p>
             {recipe.estimates && <p className="text-sm">{recipe.estimates.kcal} kcal · {recipe.estimates.protein} g Protein · {recipe.estimates.fat} g Fett · {recipe.estimates.carbs} g Kohlenhydrate</p>}
             <p className="text-sm text-fit-muted">{entry.value.rationale}</p>
+            <p className="text-xs text-fit-muted">{entry.value.catalog?.id?'Im globalen Fuel-Rezeptkatalog gesichert':entry.value.catalogError||'Katalog-Backup noch nicht bestätigt'}</p>
+            {!entry.value.catalog?.id && <button type="button" className="vos-btn" onClick={async()=>{try{const catalog=await backupRecipe(entry.value);setIdeas(prev=>({entries:prev.entries.map(item=>item.id===entry.id?{...item,value:{...item.value,catalog,catalogError:''}}:item)}));setDirty(true);}catch(error){setAiError(error.message);}}}>Ohne KI-Aufruf im Katalog sichern</button>}
             <ul className="space-y-1 text-sm">{recipe.ingredients.map((item, n) => <li key={n}>{item}</li>)}</ul>
             <ol className="list-decimal pl-5 space-y-2 text-sm">{recipe.steps.map((step, n) => <li key={n}>{step}</li>)}</ol>
             <details className="text-xs text-fit-muted"><summary className="min-h-11 cursor-pointer">Prüfpunkte</summary>{entry.value.review.map((item, i) => <p key={i}>{item}</p>)}</details>
           </>}
-          <button type="button" disabled={aiBusy || !targets || preferences.status !== 'ready'} className="vos-btn" onClick={() => generate('single', { id: entry.id, day: entry.day, mealIndex: entry.mealIndex })}>Dieses Gericht neu erstellen</button>
+          {entry.status!=='skipped' && <button type="button" disabled={aiBusy || !targets || preferences.status !== 'ready'} className="vos-btn" onClick={() => generate('single', { id: entry.id, day: entry.day, mealIndex: entry.mealIndex })}>Dieses Gericht neu erstellen</button>}
         </article>;
       })}</div>
     </section>}
