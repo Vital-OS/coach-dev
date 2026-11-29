@@ -23,6 +23,36 @@ inbox/`fitness.api`, embedded Relax, and Coach UI. Proxied domains only via
 upstream to loop back to Coach. Do not treat `~/dev/backend` / former
 `fitness-backend` / Node `:9100` as this API’s home. Freedom: [FREEDOM.md](FREEDOM.md). Focus: [FOCUS.md](FOCUS.md).
 
+## Automatik: Entscheide, Puls, Trigger (Owner 2026-11-29)
+
+Der tägliche Kreis lebt in drei Repo-Modulen — Doku:
+[docs/COACH-AUTOMATIK.md](docs/COACH-AUTOMATIK.md) (Issues #45, #46).
+Vor Änderungen daran diese Doku lesen.
+
+1. `coach_decisions.py` routet Entscheide aus
+   `~/workspace/team/owner/ANTWORTEN.md` in C-Suite-Runs.
+2. `coach_pulse.py` misst Rhythmus/Queue/Entscheide und schreibt
+   `COACH-PULSE.json` (K/T-anonymisiert — einzige Schnittstelle Richtung vos).
+3. `coach_triggers.py` erzeugt aus „fällig“/„überfällig“
+   `draft_checkin_reminder`-Entwürfe (7-Tage-Cooldown, nur `rolle == "client"`).
+
+Leitplanken, die jeder Agent einhalten muss:
+
+- **Nichts geht automatisch raus.** Jede Route und jeder Trigger endet in
+  `pending_approval`. Kein automatischer Versand an Klienten, keine Ausnahme.
+- **Anonymität nach außen.** Daten Richtung vos laufen nur über
+  `COACH-PULSE.json --anonymize`. Keine Klarnamen in vos-gerichteten Ausgaben.
+- **Schwellen bleiben synchron** zum Praxisboard in vos
+  (`coaching/report.py`): ≤ 7 Tage im Rhythmus, 8–14 fällig, ≥ 15 überfällig.
+  Bei Änderung einer Seite die andere im selben Commit-Zug anpassen.
+- **Regeln als einfache Konstanten** oben in den Dateien halten — der Owner
+  editiert sie ohne Programmierkenntnisse.
+- **Tests vor Commit:** `python3 -m unittest tests.test_coach_decisions
+  tests.test_coach_pulse tests.test_coach_triggers -v`.
+- Timer-Reihenfolge beachten: erst `coach-pulse.timer` (06:45), dann
+  `coach-triggers.timer` (06:55), dazu `coach-decisions.timer`
+  (06:15/12:15/18:15).
+
 ## `website/` alias (Owner 2026-11-09)
 
 Wenn Daniel **„website/“** sagt, meint er immer das Repo
