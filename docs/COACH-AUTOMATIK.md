@@ -1,15 +1,15 @@
 ---
-title: Coach Automatik — Entscheide, Puls und Trigger
+title: Coach Automatik — Entscheide, Puls, Trigger und Wochenplan
 ---
 
-# Coach Automatik — Entscheide, Puls und Trigger
+# Coach Automatik — Entscheide, Puls, Trigger und Wochenplan
 
-Drei Module bilden den täglichen, geschlossenen Kreis auf localhost. Sie
-lesen lokale Quellen, erzeugen **nur Entwürfe** in der C-Suite-Queue und
-gehen **niemals selbst nach außen**. Alles endet in `pending_approval` und
-wartet auf die Freigabe durch den Coach.
+Vier Module bilden den täglichen beziehungsweise wöchentlichen Kreis auf
+localhost. Sie lesen lokale Quellen, erzeugen **nur Entwürfe** in der
+C-Suite-Queue und gehen **niemals selbst nach außen**. Alles endet in
+`pending_approval` und wartet auf die Freigabe durch den Coach.
 
-Issues: #45 (Entscheide), #46 (Puls und Trigger).
+Issues: #45 (Entscheide), #46 (Puls und Trigger), #47 (Wochenplan).
 
 ## Der Kreis
 
@@ -17,17 +17,19 @@ Issues: #45 (Entscheide), #46 (Puls und Trigger).
 ANTWORTEN.md  ──►  coach_decisions.py  ──►  C-Suite-Queue (pending_approval)
                                                  ▲
 Firestore-Mirror  ──►  coach_pulse.py  ──►  COACH-PULSE.json (anonymisiert)
-                               │
-                               ▼
-                       coach_triggers.py  ──►  C-Suite-Queue (pending_approval)
+                               │                     │
+                               ▼                     ▼
+                       coach_triggers.py      coach_weekplan.py (montags)
+                               │                     │
+                               └──►  C-Suite-Queue (pending_approval)  ◄──┘
 ```
 
 - **Entscheide rein:** Entscheide aus `ANTWORTEN.md` werden in Jobs
   geroutet (`coach_decisions.py`).
-- **Lage messen:** Der Puls baut täglich den Lagestand
-  (`coach_pulse.py`).
-- **Regeln handeln:** Aus dem Puls feuern Trigger Entwürfe
-  (`coach_triggers.py`).
+- **Lage messen:** Der Puls baut täglich den Lagestand (`coach_pulse.py`).
+- **Regeln handeln:** Aus dem Puls feuern Trigger Entwürfe (`coach_triggers.py`).
+- **Woche planen:** Montags verdichtet der Wochenplan alle Signale zu
+  einem Entwurf (`coach_weekplan.py`).
 
 ## coach_decisions.py — Entscheide routen
 
@@ -101,6 +103,29 @@ Läuft nach dem Puls und erzeugt aus dem Rhythmus Check-in-Entwürfe.
 - **CLI:** `python3 coach_triggers.py --dry-run` listet die heute
   fälligen Trigger ohne Nebenwirkungen.
 
+## coach_weekplan.py — Woche planen (montags)
+
+Verdichtet einmal pro Woche alle Signale zu **einem** Wochenplan-Entwurf.
+
+- **Quellen (alle readonly, fehlende Dateien = „keine Daten", nie erfunden):**
+  - COO: Klientensignale + Queue aus `COACH-PULSE.json`
+  - CSO: `team/cso/CONTEXT.md` (offene Interessenten, Next-Steps)
+  - CMO: `team/cmo/CONTEXT.md` (Creator-/Content-Blöcke)
+  - CFO: `team/cfo/CONTEXT.md` (nur Abweichungen, kein Routineblock)
+  - CTO: `team/cto/CONTEXT.md` (nur offene Betriebsprobleme)
+- **Ergebnis:** ein Verdichtungs-Run (Workspace `coo`, Engine `gemini`)
+  mit der Anweisung: eine ruhige Wochenübersicht nach Dringlichkeit,
+  feste Termine zuerst, am Ende „Vorschlag Tagesblöcke" als einfache
+  Liste — landet als `pending_approval` in der Queue.
+- **Einmal pro Woche:** State `~/.local/state/coach/weekplan.json`
+  merkt sich die ISO-Woche; ein zweiter Lauf in derselben Woche wird
+  übersprungen.
+- **Leitplanke:** Nichts wird ohne Freigabe in den Kalender geschrieben.
+  Die Übernahme freigegebener Tagesblöcke in den Kalender ist ein
+  separates, rückgängig machbares Opt-in (nicht Teil dieses Moduls).
+- **CLI:** `python3 coach_weekplan.py --dry-run` zeigt die gesammelten
+  Rubriken und den Prompt ohne Nebenwirkungen.
+
 ## systemd
 
 | Timer | Zeiten | Läuft |
@@ -108,34 +133,39 @@ Läuft nach dem Puls und erzeugt aus dem Rhythmus Check-in-Entwürfe.
 | `coach-decisions.timer` | 06:15, 12:15, 18:15 | Entscheide routen |
 | `coach-pulse.timer` | täglich 06:45 | `coach_pulse.py --write --anonymize` |
 | `coach-triggers.timer` | täglich 06:55 | Trigger aus dem frischen Puls |
+| `coach-weekplan.timer` | Montag 07:00 | Wochenplan-Entwurf aus frischem Puls |
 
 Alle Timer: `Persistent=true` (Versäumtes wird nachgeholt). Reihenfolge
-ist bewusst: erst Puls, dann Trigger.
+ist bewusst: erst Puls, dann Trigger, montags danach der Wochenplan.
 
 ```sh
-cp systemd/coach-{decisions,pulse,triggers}.{service,timer} ~/.config/systemd/user/
+cp systemd/coach-{decisions,pulse,triggers,weekplan}.{service,timer} ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now coach-pulse.timer coach-triggers.timer coach-decisions.timer
+systemctl --user enable --now coach-pulse.timer coach-triggers.timer coach-decisions.timer coach-weekplan.timer
 systemctl --user list-timers 'coach-*'
 ```
 
-Logs: `journalctl --user -u coach-pulse -u coach-triggers -u coach-decisions`.
+Logs: `journalctl --user -u coach-pulse -u coach-triggers -u coach-decisions -u coach-weekplan`.
 
 ## Tests
 
 ```sh
-python3 -m unittest tests.test_coach_decisions tests.test_coach_pulse tests.test_coach_triggers -v
+python3 -m unittest tests.test_coach_decisions tests.test_coach_pulse tests.test_coach_triggers tests.test_coach_weekplan -v
 ```
 
 Abgedeckt: Zeilen-Parsing, Routing-Regeln, Schwellen (identisch zum
 Praxisboard), Anonymisierung, Cooldown, Eskalation/Deeskalation,
-synchroner Commit/Push im Puls (kein Hintergrund-Thread),
-Dry-Run- und Fehlerpfade.
+synchroner Commit/Push im Puls (kein Hintergrund-Thread), Wochenlogik
+(Montag/ISO-Woche), Wochenplan-Dedup pro Woche, Dry-Run- und Fehlerpfade.
 
 ## Leitplanken
 
-- **Nichts geht automatisch raus.** Jeder Trigger und jede Route endet
-  in der Queue; Versand passiert erst nach menschlicher Freigabe.
+- **Nichts geht automatisch raus.** Jeder Trigger, jede Route und jeder
+  Wochenplan endet in der Queue; Versand passiert erst nach menschlicher
+  Freigabe.
+- **Kein Autopilot beim Wochenplan:** Er ist ein Vorschlag auf
+  vorhandenen Daten — keine Zeiterfassung, keine Produktivitätsüberwachung,
+  kein Kalender-Schreiben ohne Opt-in.
 - **Anonymität nach außen:** `COACH-PULSE.json` ist K/T-anonymisiert
   und die einzige Schnittstelle Richtung vos.
 - **Lesbar vor clever:** Schwellen, Routen und Regeln stehen als
