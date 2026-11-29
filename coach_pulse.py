@@ -8,7 +8,7 @@ nach Firestore geschrieben und nichts neu geholt):
 - Klienten aus `~/.local/Klienten/*/client.json` (wie coach_local_plans.clients_root())
 - Trainingsdaten aus dem lokalen Fitness-Mirror (`fitness_workout_logs_for_uid`)
 - Queue-Stand aus der C-Suite-SQLite (`coach_csuite_runtime`, optional)
-- letzte Entscheide aus ANTWORTEN.md (Parsing aus coach_org, ohne Import)
+- letzte Entscheide aus ANTWORTEN.md (Parsing ohne coach_org-Import, kein FastAPI nötig)
 
 Ergebnis als JSON auf stdout oder per `--write` nach
 `~/workspace/team/owner/COACH-PULSE.json` — von dort kann vos (#173) es als
@@ -29,7 +29,7 @@ import sqlite3
 import subprocess
 import sys
 import threading
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -40,6 +40,9 @@ TODAY = date.today
 # Schwellen wie im Praxisboard (vos coaching/DASHBOARD.md): bis 7 im Rhythmus, 8–14 fällig, ab 15 überfällig.
 RHYTHM_OK = 7
 RHYTHM_DUE = 14
+
+# Laufende/unfertige Einheiten zählen nicht als abgeschlossenes Training.
+INCOMPLETE_STATES = {"running", "started", "draft"}
 
 
 def clients_root() -> Path:
@@ -93,6 +96,15 @@ def _parse_ts(value: Any) -> datetime | None:
         return None
 
 
+def _is_finished(row: dict[str, Any]) -> bool:
+    """Eine Einheit zählt nur, wenn sie beendet und nicht im Entwurfs-/Laufzustand ist."""
+    if not isinstance(row, dict) or not row.get("finished_at"):
+        return False
+    if row.get("sessionState") in INCOMPLETE_STATES:
+        return False
+    return _parse_ts(row.get("finished_at")) is not None
+
+
 def _workouts_for(uids: list[str]) -> list[dict[str, Any]]:
     """Trainingsdaten aus dem lokalen Mirror; Import lazy, damit Tests ohne Repo-Code laufen."""
     from coach_local_plans import fitness_workout_logs_for_uid
@@ -105,21 +117,19 @@ def _workouts_for(uids: list[str]) -> list[dict[str, Any]]:
         if not available:
             continue
         for row in records:
-            if not isinstance(row, dict) or not row.get("finished_at"):
-                continue
-            if row.get("sessionState") in {"running", "started", "draft"}:
-                continue
-            merged[str(row.get("id"))] = row
+            if _is_finished(row):
+                merged[str(row.get("id"))] = row
     return sorted(merged.values(), key=lambda r: str(r.get("finished_at") or ""), reverse=True)
 
 
 def _rhythm(workouts: list[dict[str, Any]], today: date) -> dict[str, Any]:
-    days = set()
-    for row in workouts:
-        ts = _parse_ts(row.get("finished_at"))
-        if ts:
-            days.add(ts.astimezone(VIENNA).date())
-    units = len(workouts)
+    # Auch hier filtern: _rhythm muss alleinstehend korrekt sein (Tests, künftige Aufrufer).
+    finished = [row for row in workouts if _is_finished(row)]
+    days = {
+        _parse_ts(row.get("finished_at")).astimezone(VIENNA).date()  # noqa: union-attr — _is_finished garantiert den Timestamp
+        for row in finished
+    }
+    units = len(finished)
     last = max(days) if days else None
     pause = (today - last).days if last else None
     first = min(days) if days else None
