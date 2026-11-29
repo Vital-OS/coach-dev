@@ -1,0 +1,9 @@
+[Unit]
+Description=coach-dev Trigger-Regeln (täglich, Issue #46)
+
+[Timer]
+OnCalendar=*-*-* 06:55:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
