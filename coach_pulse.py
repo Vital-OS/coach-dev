@@ -17,7 +17,7 @@ Zentrale-Quelle lesen. Anonyme Ausgabe mit `--anonymize` (K-01/T-01…, keine Na
 CLI:
     python3 coach_pulse.py                  # JSON auf stdout
     python3 coach_pulse.py --anonymize      # ohne Namen (für vos/öffentliche Nähe)
-    python3 coach_pulse.py --write          # nach COACH-PULSE.json + git commit/push
+    python3 coach_pulse.py --write          # nach COACH-PULSE.json + git commit + push (synchron)
 """
 from __future__ import annotations
 
@@ -28,7 +28,6 @@ import re
 import sqlite3
 import subprocess
 import sys
-import threading
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -233,27 +232,38 @@ def build(anonymize: bool = False) -> dict[str, Any]:
     }
 
 
-def _commit_and_push(path: Path, message: str) -> None:
+def _commit_and_push(path: Path, message: str) -> bool:
+    """Commit + push synchron — KEIN Thread.
+
+    Anders als coach_org.py (FastAPI: Antwort soll nicht warten) ist dies ein
+    Batch-Skript (systemd Type=oneshot): Ein Daemon-Thread würde beim Prozessende
+    abgerissen und der Push ginge still verloren. Also blockierend, mit Timeouts.
+    Gibt True zurück, wenn gepusht wurde (bzw. nichts zu pushen war).
+    """
     repo = workspace_root()
     try:
         rel = str(path.relative_to(repo))
     except ValueError:
-        return
+        return False
     git = ["git", "-C", str(repo)]
-    subprocess.run([*git, "add", "--", rel], capture_output=True, timeout=30)
-    subprocess.run([*git, "commit", "-q", "-m", message, "--", rel], capture_output=True, timeout=30)
-
-    def push() -> None:
-        subprocess.run([*git, "pull", "-q", "--rebase", "--autostash"], capture_output=True, timeout=120)
-        subprocess.run([*git, "push", "-q"], capture_output=True, timeout=120)
-
-    threading.Thread(target=push, daemon=True).start()
+    add = subprocess.run([*git, "add", "--", rel], capture_output=True, timeout=30)
+    if add.returncode != 0:
+        return False
+    commit = subprocess.run([*git, "commit", "-q", "-m", message, "--", rel], capture_output=True, timeout=30)
+    if commit.returncode != 0:
+        # „Nichts zu committen" ist kein Fehler — aber dann gibt es auch nichts zu pushen.
+        return b"nothing to commit" in (commit.stdout + commit.stderr).lower() or commit.returncode == 1
+    pull = subprocess.run([*git, "pull", "-q", "--rebase", "--autostash"], capture_output=True, timeout=120)
+    if pull.returncode != 0:
+        return False
+    push = subprocess.run([*git, "push", "-q"], capture_output=True, timeout=120)
+    return push.returncode == 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--anonymize", action="store_true", help="K-/T-IDs statt Namen und Slugs")
-    parser.add_argument("--write", action="store_true", help="Nach ~/workspace/team/owner/COACH-PULSE.json schreiben und committen")
+    parser.add_argument("--write", action="store_true", help="Nach ~/workspace/team/owner/COACH-PULSE.json schreiben, committen und pushen")
     args = parser.parse_args(argv)
     pulse = build(anonymize=args.anonymize)
     text = json.dumps(pulse, ensure_ascii=False, indent=2)
@@ -261,7 +271,9 @@ def main(argv: list[str] | None = None) -> int:
         path = workspace_root() / "team" / "owner" / "COACH-PULSE.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text + "\n", encoding="utf-8")
-        _commit_and_push(path, "coach-pulse: Rhythmus, Queue, Entscheide")
+        if not _commit_and_push(path, "coach-pulse: Rhythmus, Queue, Entscheide"):
+            print("coach_pulse: git commit/push fehlgeschlagen", file=sys.stderr)
+            return 1
     print(text)
     return 0
 
