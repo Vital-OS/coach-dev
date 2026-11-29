@@ -3,13 +3,13 @@
 
 Daniel entscheidet im Org-Dashboard (Ja/Nein, „Eine Zeile"). Diese Entscheidungen
 landen über coach-api `/api/org` in `~/workspace/team/owner/ANTWORTEN.md`. Bisher
-liess das nur Ilse für den Wochenbrief. Dieses Modul macht daraus Aufträge:
+las das nur Ilse für den Wochenbrief. Dieses Modul macht daraus Aufträge:
 
 1. liest ANTWORTEN.md (gleiches Zeilenformat wie in coach_org.py)
 2. übersetzt jede neue Zeile über ein Mapping in einen C-Suite-Auftrag
 3. startet den Auftrag gegen die lokale Coach-API (`POST /api/csuite/runs`)
 4. schreibt verarbeitete Zeilen in einen Checkpoint — nichts wird doppelt ausgeführt
-5. nicht routbare Zeilen landen als Hinweis in der Queue-Datei, nie als Rateversuch
+5. nicht routbare Zeilen landen als Hinweis in der State-Datei, nie als Rateversuch
 
 Leitplanken: Das Modul erzeugt ausschließlich C-Suite-Entwürfe in der bestehenden
 HITL-Queue (`pending_approval`). Es versendet nichts und führt keine Außenwirkung
@@ -21,8 +21,8 @@ CLI (systemd-Timer, siehe systemd/coach-decisions.{service,timer}):
     python3 coach_decisions.py --dry-run  # nur zeigen, was passieren würde
 
 Umgebung:
-    COACH_API_URL        Basis der Coach-API (Default http://127.0.0.1:9150)
-    COACH_WORKSPACE_DIR  Workspace-Root (Default ~/workspace, wie coach_workspace)
+    COACH_API_URL          Basis der Coach-API (Default http://127.0.0.1:9150)
+    COACH_WORKSPACE_DIR    Workspace-Root (Default ~/workspace, wie coach_workspace)
     COACH_DECISIONS_STATE  State-Datei (Default ~/.local/state/coach/decisions.json)
 """
 from __future__ import annotations
@@ -46,7 +46,6 @@ ENTRY = re.compile(r"^- (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) · (Entscheid|Zeile)(?: 
 
 DEFAULT_API = "http://127.0.0.1:9150"
 REQUEST_TIMEOUT = 30
-MAX_LINE_LENGTH = 500  # wie coach_org.append
 
 
 def workspace_root() -> Path:
@@ -105,12 +104,26 @@ def line_key(row: dict[str, Any]) -> str:
 # --- Routing: Antwort-Zeile -> C-Suite-Auftrag ----------------------------------------
 #
 # Bewusst als lesbare Tabelle statt Engine-Magie: Daniel sieht und ändert hier direkt,
-# welche Entscheidung wohin läuft. Eintrag:
-#   match:   Regex gegen den Entscheid-Text (id + text, kleingeschrieben)
-#   run:     Aufbau des Auftrags für /api/csuite/runs
-#
-# Rückgabe von run(): dict mit workspaceId, engine, skillId?, context, message
-# oder None, wenn die Zeile nicht routbar ist.
+# welche Entscheidung wohin läuft. Der Klienten-Hinweis kommt aus dem Entscheid-TEXT
+# (nie aus der Entscheid-ID — die enthält oft selbst das Keyword wie „checkin").
+
+def _client_after(keyword: re.Pattern[str], row: dict[str, Any]) -> str:
+    """Klienten-Slug aus dem Entscheid-Text: erst „für/mit/bei <slug>", sonst der erste
+    Bindestrich-Slug nach dem Keyword, sonst „fehlt" (die Queue klärt das mit Daniel)."""
+    text = (row.get("text") or "").lower()
+    m = keyword.search(text)
+    tail = text[m.end():m.end() + 120] if m else text
+    prep = re.search(r"(?:für|fur|mit|bei)\s+([a-z0-9][a-z0-9-]{1,40})", tail)
+    if prep:
+        return prep.group(1)
+    slug = re.search(r"\b([a-z][a-z0-9]*(?:-[a-z0-9]+)+)\b", tail)
+    return slug.group(1) if slug else "fehlt"
+
+
+def _days_from(row: dict[str, Any]) -> int | None:
+    m = re.search(r"(\d{1,3})\s*(?:tag|tage)", row.get("text", ""), re.I)
+    return int(m.group(1)) if m else None
+
 
 def _checkin_run(client_hint: str, days: int | None) -> dict[str, Any]:
     return {
@@ -132,27 +145,21 @@ def _followup_run(client_hint: str) -> dict[str, Any]:
     }
 
 
+_CHECKIN = re.compile(r"check[- ]?in", re.I)
+_FOLLOWUP = re.compile(r"follow[- ]?up", re.I)
+_PREPARE = re.compile(r"gesprächsvorbereitung|vorbereitung", re.I)
+
 ROUTES: list[tuple[re.Pattern[str], Any]] = [
-    # „Entscheid <id>: angenommen — check-in <klient>" o. ä. Freitext-Muster.
-    (re.compile(r"check[- ]?in.*?(?:für|fur|mit|bei)?\s*([a-z0-9-]{2,40})?", re.I),
-     lambda row, m: _checkin_run(m.group(1) or "fehlt", _days_from(row))),
-    (re.compile(r"follow[- ]?up.*?(?:für|fur|mit|bei)?\s*([a-z0-9-]{2,40})?", re.I),
-     lambda row, m: _followup_run(m.group(1) or "fehlt"),
-     ),
-    (re.compile(r"gesprächsvorbereitung|vorbereitung.*?(?:für|fur)?\s*([a-z0-9-]{2,40})?", re.I),
-     lambda row, m: {
-         "workspaceId": "coo",
-         "engine": "gemini",
-         "skillId": "deep_dive_notes",
-         "context": {"clientId": m.group(1) or "fehlt", "clientName": m.group(1) or "fehlt"},
-         "message": "Gesprächsvorbereitung auf Basis der vorhandenen Notizen und des Trainingsstands.",
-     }),
+    (_CHECKIN, lambda row, m: _checkin_run(_client_after(_CHECKIN, row), _days_from(row))),
+    (_FOLLOWUP, lambda row, m: _followup_run(_client_after(_FOLLOWUP, row))),
+    (_PREPARE, lambda row, m: {
+        "workspaceId": "coo",
+        "engine": "gemini",
+        "skillId": "deep_dive_notes",
+        "context": {"clientId": _client_after(_PREPARE, row), "clientName": _client_after(_PREPARE, row)},
+        "message": "Gesprächsvorbereitung auf Basis der vorhandenen Notizen und des Trainingsstands.",
+    }),
 ]
-
-
-def _days_from(row: dict[str, Any]) -> int | None:
-    m = re.search(r"(\d{1,3})\s*(?:tag|tage)", row.get("text", ""), re.I)
-    return int(m.group(1)) if m else None
 
 
 def route(row: dict[str, Any]) -> dict[str, Any] | None:
@@ -163,7 +170,8 @@ def route(row: dict[str, Any]) -> dict[str, Any] | None:
             return None
         if not text.startswith("angenommen"):
             return None  # weder angenommen noch abgelehnt → nicht anfassen
-    haystack = f"{row.get('id') or ''} {row.get('text') or ''}".lower()
+    # Suche im Text, nicht in der ID (die ID kann das Keyword selbst enthalten).
+    haystack = (row.get("text") or "").lower()
     for pattern, builder in ROUTES:
         m = pattern.search(haystack)
         if m:
