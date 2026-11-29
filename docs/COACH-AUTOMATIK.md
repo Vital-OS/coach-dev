@@ -51,8 +51,10 @@ Liest neue Entscheid-Zeilen aus `~/workspace/team/owner/ANTWORTEN.md`
 ## coach_pulse.py — Lage messen
 
 Baut den täglichen Lagestand und schreibt ihn mit `--write --anonymize`
-nach `~/workspace/team/owner/COACH-PULSE.json` (inklusive Commit und Push
-ins Workspace, selbes Muster wie `coach_org.py`).
+nach `~/workspace/team/owner/COACH-PULSE.json` — **inklusive synchronem
+Commit und Push** ins Workspace (nicht threaded: ein Daemon-Thread würde
+beim Prozessende des oneshot-Service abgerissen, der Push ginge still
+verloren).
 
 - **Rhythmus:** aus `*/client.json` unter `CLIENTS_ROOT` (Default
   `~/.local/Klienten`, Filter `coach_visible`) plus
@@ -67,6 +69,11 @@ ins Workspace, selbes Muster wie `coach_org.py`).
   | ≥ 15 Tage | überfällig |
 - **Queue:** Anzahl und ältester Run mit Status `pending_approval`
   (SQLite read-only, `~/.local/state/coach/csuite.sqlite3`).
+  **Achtung Schema:** `runs` ist ein Key-Value-Store (`id`, `data` als
+  JSON) — es gibt **keine** Spalte `status`. Manuelle Prüfung:
+  ```bash
+  python3 -c "import sqlite3,os; db=sqlite3.connect('file:'+os.path.expanduser('~/.local/state/coach/csuite.sqlite3')+'?mode=ro',uri=True); print(db.execute(\"select json_extract(data,'\$.status'),count(*) from runs group by 1\").fetchall())"
+  ```
 - **Entscheide:** offene/neue Entscheide aus `ANTWORTEN.md`.
 - **Anonymisierung:** mit `--anonymize` werden Klienten zu `K-01, K-02 …`
   und Kontakte/Testpersonen zu `T-01, T-02 …` — Voraussetzung für den
@@ -122,6 +129,7 @@ python3 -m unittest tests.test_coach_decisions tests.test_coach_pulse tests.test
 
 Abgedeckt: Zeilen-Parsing, Routing-Regeln, Schwellen (identisch zum
 Praxisboard), Anonymisierung, Cooldown, Eskalation/Deeskalation,
+synchroner Commit/Push im Puls (kein Hintergrund-Thread),
 Dry-Run- und Fehlerpfade.
 
 ## Leitplanken
