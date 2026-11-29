@@ -1,0 +1,11 @@
+[Unit]
+Description=Coach: Entscheidungen aus ANTWORTEN.md regelmäßig verarbeiten
+
+[Timer]
+OnCalendar=*-*-* 06:15:00
+OnCalendar=*-*-* 12:15:00
+OnCalendar=*-*-* 18:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
