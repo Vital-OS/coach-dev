@@ -1,0 +1,8 @@
+[Unit]
+Description=coach-dev Wochenplan-Entwurf (Issue #47)
+# Läuft montags nach Puls (06:45) und Triggern (06:55), damit COACH-PULSE.json frisch ist.
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/dev/coach-dev
+ExecStart=/usr/bin/python3 %h/dev/coach-dev/coach_weekplan.py
