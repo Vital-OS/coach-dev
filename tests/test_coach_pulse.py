@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -70,12 +70,10 @@ class BuildRhythmTest(unittest.TestCase):
         def fake_logs(uid):
             return workouts.get(uid, []), uid in workouts, None
 
-        with patch("coach_local_plans.fitness_workout_logs_for_uid", side_effect=fake_logs, create=True):
-            # lazy Import im Modul: Patch auf den Importpfad
-            with patch.dict("sys.modules", {"coach_local_plans": type(sys)("coach_local_plans")}):
-                import sys as _s
-                _s.modules["coach_local_plans"].fitness_workout_logs_for_uid = fake_logs
-                rows = cp.build_rhythm(root=self.root, today=TODAY, anonymize=True)
+        with patch.dict("sys.modules", {"coach_local_plans": type(sys)("coach_local_plans")}):
+            import sys as _s
+            _s.modules["coach_local_plans"].fitness_workout_logs_for_uid = fake_logs
+            rows = cp.build_rhythm(root=self.root, today=TODAY, anonymize=True)
         ids = [r["id"] for r in rows]
         self.assertIn("K-01", ids)
         self.assertIn("T-01", ids)
@@ -128,6 +126,63 @@ class DecisionsStateTest(unittest.TestCase):
         self.assertTrue(state["available"])
         self.assertEqual(state["total"], 2)
         self.assertEqual(state["recent"][0]["kind"], "Zeile")  # neueste zuerst
+
+
+class CommitAndPushTest(unittest.TestCase):
+    """Der Push muss synchron laufen — ein Daemon-Thread würde beim oneshot-Prozessende abgerissen."""
+
+    def _run(self, results):
+        """results: Liste von (returncode, stdout, stderr) je git-Aufruf."""
+        runs = []
+        def fake_run(cmd, **kwargs):
+            runs.append(cmd)
+            rc, out, err = results[len(runs) - 1]
+            m = MagicMock()
+            m.returncode = rc
+            m.stdout = out
+            m.stderr = err
+            return m
+        return runs, fake_run
+
+    def test_pushes_synchronously(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            target = ws / "team" / "owner" / "COACH-PULSE.json"
+            target.parent.mkdir(parents=True)
+            target.write_text("{}", encoding="utf-8")
+            runs, fake = self._run([(0, b"", b""), (0, b"", b""), (0, b"", b""), (0, b"", b"")])
+            with patch.object(cp, "workspace_root", return_value=ws), \
+                 patch.object(cp.subprocess, "run", side_effect=fake), \
+                 patch("threading.Thread") as thread_cls:
+                ok = cp._commit_and_push(target, "msg")
+            self.assertTrue(ok)
+            cmds = [" ".join(c) for c in runs]
+            self.assertTrue(any("push" in c for c in cmds), cmds)
+            self.assertTrue(any("pull" in c and "--rebase" in c for c in cmds), cmds)
+            thread_cls.assert_not_called()  # kein Hintergrund-Thread
+
+    def test_push_failure_returns_false(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            target = ws / "team" / "owner" / "COACH-PULSE.json"
+            target.parent.mkdir(parents=True)
+            target.write_text("{}", encoding="utf-8")
+            runs, fake = self._run([(0, b"", b""), (0, b"", b""), (0, b"", b""), (1, b"", b"rejected")])
+            with patch.object(cp, "workspace_root", return_value=ws), \
+                 patch.object(cp.subprocess, "run", side_effect=fake):
+                self.assertFalse(cp._commit_and_push(target, "msg"))
+
+    def test_nothing_to_commit_is_ok(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            target = ws / "team" / "owner" / "COACH-PULSE.json"
+            target.parent.mkdir(parents=True)
+            target.write_text("{}", encoding="utf-8")
+            runs, fake = self._run([(0, b"", b""), (1, b"nothing to commit, working tree clean", b"")])
+            with patch.object(cp, "workspace_root", return_value=ws), \
+                 patch.object(cp.subprocess, "run", side_effect=fake):
+                self.assertTrue(cp._commit_and_push(target, "msg"))
+            self.assertEqual(len(runs), 2)  # kein pull/push ohne Commit
 
 
 if __name__ == "__main__":
