@@ -30,6 +30,14 @@ class DeskWorkspaceLinksTest(unittest.TestCase):
             self.assertEqual(rows[role], "null")
             self.assertFalse((ROOT / "workspaces" / role).exists())
 
+    def test_github_layout_keeps_crm_at_0003_and_a_config(self):
+        crm = (ROOT / "supabase/migrations/0003_crm_clients_anamnesis_notes.sql").read_text()
+        config = (ROOT / "supabase/config.toml").read_text()
+        self.assertIn("create table public.crm_clients", crm)
+        self.assertIn('project_id = "vos"', config)
+        self.assertIn("major_version = 17", config)
+        self.assertNotIn("[remotes.", config)
+
     def test_anon_cannot_read_and_payloads_are_absent(self):
         self.assertIn("enable row level security", SQL)
         self.assertIn("revoke all on public.desk_workspace_links from public, anon, authenticated", SQL)

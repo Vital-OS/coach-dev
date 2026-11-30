@@ -1,4 +1,4 @@
-// Referenz fuer Supabase-Projekt "vos" (Stand 2026-11-30, Migrationen 0001, 0002 und 0004).
+// Referenz fuer Supabase-Projekt "vos" (Stand 2026-11-30, Migrationen 0001-0004).
 // Nur Referenz fuer Editor/TypeScript-Checks; das Projekt ist JavaScript.
 export type Json =
   | string
@@ -46,6 +46,117 @@ export type Database = {
             columns: ["coach_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_anamnesis: {
+        Row: {
+          client_id: string
+          data: Json
+          goals: string | null
+          medical: string | null
+          restrictions: string | null
+          updated_at: string
+        }
+        Insert: {
+          client_id: string
+          data?: Json
+          goals?: string | null
+          medical?: string | null
+          restrictions?: string | null
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          data?: Json
+          goals?: string | null
+          medical?: string | null
+          restrictions?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_anamnesis_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: true
+            referencedRelation: "crm_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_clients: {
+        Row: {
+          created_at: string
+          email: string | null
+          fire_enrollment_id: string | null
+          full_name: string
+          id: string
+          phone: string | null
+          source: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          fire_enrollment_id?: string | null
+          full_name: string
+          id?: string
+          phone?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          fire_enrollment_id?: string | null
+          full_name?: string
+          id?: string
+          phone?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_clients_fire_enrollment_id_fkey"
+            columns: ["fire_enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "the_fire_enrollments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_notes: {
+        Row: {
+          body: string
+          client_id: string
+          id: number
+          kind: string
+          occurred_at: string
+        }
+        Insert: {
+          body: string
+          client_id: string
+          id?: never
+          kind?: string
+          occurred_at?: string
+        }
+        Update: {
+          body?: string
+          client_id?: string
+          id?: never
+          kind?: string
+          occurred_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_notes_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "crm_clients"
             referencedColumns: ["id"]
           },
         ]
@@ -126,3 +237,6 @@ export type Database = {
 
 export type Profile = Database["public"]["Tables"]["profiles"]["Row"]
 export type CoachClient = Database["public"]["Tables"]["coach_clients"]["Row"]
+export type CrmClient = Database["public"]["Tables"]["crm_clients"]["Row"]
+export type CrmAnamnesis = Database["public"]["Tables"]["crm_anamnesis"]["Row"]
+export type CrmNote = Database["public"]["Tables"]["crm_notes"]["Row"]
