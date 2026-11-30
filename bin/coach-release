@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Release the published Coach dev commit through Coach-owned CI.
+# Release the published Coach master commit through Coach-owned CI.
 set -euo pipefail
 repo=nimmsel23/coach-dev
-ref=dev
+ref=master
 yes=0
 dry=0
 for arg in "$@"; do
@@ -11,7 +11,7 @@ for arg in "$@"; do
     --dry-run) dry=1 ;;
     -h|--help)
       echo 'Usage: coach-release [--yes] [--dry-run]'
-      echo 'Release published origin/dev through Coach CI; verify its live commit.'
+      echo 'Release published origin/master through Coach CI; verify its live commit.'
       echo 'Does not push local changes, deploy rules, or build the VitalOS shell.'
       exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 2 ;;

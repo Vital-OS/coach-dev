@@ -1,4 +1,4 @@
-> Current Coach architecture and releases: [COACH-ARCHITECTURE.md](COACH-ARCHITECTURE.md). The inherited Fitness release paths below do not define Coach releases.
+> Current Coach architecture and releases: [COACH-ARCHITECTURE.md](COACH-ARCHITECTURE.md). The inherited Fitness release paths below do not define Coach releases. Trunk seit 30.11.2026: Pull Requests gegen `master`, Check auf dem PR und auf `master`. Kein Promote `dev` → `master`.
 
 # CLAUDE.md
 

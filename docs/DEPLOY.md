@@ -61,7 +61,7 @@ rot, solange der Pointer noch auf das alte Modul zeigt. Lockfile und Pointer mü
 
 Manuell, falls nötig: `cd ~/vitalos && pnpm install --lockfile-only --no-frozen-lockfile`, dann
 `git commit -m "fix(lock): …" -- pnpm-lock.yaml`, `vos-release` wiederholen, Live-Deploy neu starten
-(`gh workflow run "Live Deploy (Fitness master)" -R nimmsel23/fitness-dev --ref master`).
+(`gh workflow run "Live Deploy (Fitness master)" -R Vital-OS/fitness-dev --ref master`).
 
 **Lösung auf Dauer: der Standalone-Weg (4).** Er braucht den Root-Lockfile nicht. Der Root-Lockfile wird bei
 `vos-release` weiterhin für die Shell nachgezogen, das ist aber unabhängig vom Fitness-Live-Deploy.

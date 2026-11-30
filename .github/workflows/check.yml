@@ -1,4 +1,5 @@
-# Check für Coach: Build auf jedem PR/dev-Push, ohne Deploy und ohne Firebase-Secrets.
+# Check für Coach: Build auf jedem PR gegen master und jedem Push auf master,
+# ohne Deploy und ohne Firebase-Secrets.
 # Gleiche Build-Kette wie deploy-coach.yml (KB + Plan-Pin + npm run build:firebase:coach).
 
 name: Check (Coach)
@@ -6,9 +7,9 @@ name: Check (Coach)
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: [master]
   pull_request:
-    branches: [dev]
+    branches: [master]
 
 concurrency:
   group: check-${{ github.ref }}
@@ -42,7 +43,7 @@ jobs:
       - name: fitness-dev auschecken
         uses: actions/checkout@v4
         with:
-          repository: nimmsel23/fitness-dev
+          repository: Vital-OS/fitness-dev
           ref: ${{ steps.fitref.outputs.ref }}
           path: .fitness-dev
           token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
@@ -73,7 +74,7 @@ jobs:
 
       - name: sixpack-dev auschecken (KB-Daten)
         run: |
-          git clone --depth 1 --branch master https://github.com/nimmsel23/6pack-dev.git ../6pack-dev
+          git clone --depth 1 --branch master https://github.com/Vital-OS/6pack-dev.git ../6pack-dev
 
       - name: Install
         run: |
