@@ -27,7 +27,7 @@ Plan ownership and update procedure: [Plan editor integration](COACH-PLAN-WORKFL
 
 ## Coach releases
 
-- Pull Requests gegen `master` bekommen einen eigenen Preview-Kanal `pr<Nummer>` (24 Stunden). Der feste Kanal `dev` entfällt.
+- Der feste Kanal `dev` entfällt. Hosting-Deploys laufen nicht auf `pull_request`: der Lauf käme aus dem PR-Code und hätte die Firebase-Secrets. Der Build auf dem PR bleibt `check.yml`.
 - Check läuft auf jedem Pull Request gegen `master` und auf jedem Push auf `master`.
 - Live bleibt manuell: `Deploy Coach` mit `production=true` auf `master`, oder `bin/coach-release`.
 - `vos-ship coach --yes` delegates to `bin/coach-release --yes`: deploy the published Coach `master` SHA through Coach CI, wait for success, then verify `release.json` on Hosting. `--dry-run` prints the flow. Local dirty files are never deployed by this command. It does not push source, merge branches, bump VitalOS or deploy rules.

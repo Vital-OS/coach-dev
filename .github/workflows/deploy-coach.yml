@@ -1,8 +1,10 @@
-# Coach owns its preview and production Hosting releases.
+# Coach owns its production Hosting releases.
 # Firestore rules remain owned by VitalOS.
-# Trunk (30.11.2026): master ist der Hauptbranch. Pull Requests bekommen einen
-# eigenen Preview-Kanal. Der feste Kanal "dev" entfällt. Live bleibt
-# workflow_dispatch mit production=true auf master (bin/coach-release).
+# Trunk (30.11.2026): master ist der Hauptbranch. Der feste Kanal "dev" entfällt.
+# Kein pull_request-Deploy: der Workflow liefe sonst aus dem PR-Merge-Commit und
+# hätte FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS, WEBSITE_DEPLOY_KEY und
+# GH_SUBMODULE_TOKEN. Live nur per workflow_dispatch mit production=true auf master
+# (bin/coach-release). Ein Push auf master deployt nicht.
 
 name: Deploy Coach
 
@@ -42,35 +44,9 @@ on:
       - '!**/*.txt'
       - '!**/*.bak*'
       - '!docs/**'
-  pull_request:
-    branches: [master]
-    paths:
-      - '.gitmodules'
-      - 'modules/plan'
-      - 'src/**'
-      - 'ceo.html'
-      - 'workspaces/**'
-      - 'coach.html'
-      - 'coach-shell.html'
-      - 'local.html'
-      - 'clientforge.html'
-      - 'public-coach/**'
-      - 'website'
-      - 'fitness/catalog/kb/**'
-      - 'scripts/**'
-      - 'vite.config.js'
-      - 'src/vue-shell/**'
-      - 'tailwind.config.cjs'
-      - 'postcss.config.cjs'
-      - 'package.json'
-      - 'mini-app.json'
-      - 'firebase.json'
-      - 'firebase.config.js'
-      - '.github/workflows/deploy-coach.yml'
-      - '!**/*.md'
-      - '!**/*.txt'
-      - '!**/*.bak*'
-      - '!docs/**'
+
+permissions:
+  contents: read
 
 concurrency:
   group: coach-${{ github.event_name == 'workflow_dispatch' && inputs.production && 'production' || 'preview' }}
@@ -82,10 +58,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Kein fester Preview-Kanal, kein automatisches Live
-        run: echo "Push auf master startet keinen Hosting-Deploy. Der feste Kanal dev entfällt. Live bleibt workflow_dispatch production=true, Previews laufen je Pull Request."
+        run: echo "Push auf master startet keinen Hosting-Deploy. Der feste Kanal dev entfällt. Live bleibt workflow_dispatch production=true auf master."
 
   deploy:
-    if: github.event_name != 'push'
+    if: github.event_name == 'workflow_dispatch' && inputs.production
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -177,26 +153,17 @@ jobs:
 
       - name: Deploy hosting:coach
         env:
-          EVENT: ${{ github.event_name }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PRODUCTION: ${{ github.event_name == 'workflow_dispatch' && inputs.production }}
           SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS }}
         run: |
           if [ -z "$SERVICE_ACCOUNT" ]; then
             echo "::error::Secret FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS fehlt."
             exit 1
           fi
-          if [ "$PRODUCTION" = true ] && [ "$GITHUB_REF" != refs/heads/master ]; then
+          if [ "$GITHUB_REF" != refs/heads/master ]; then
             echo "::error::Production releases must use the Coach master branch."
             exit 1
           fi
           trap 'rm -f "$RUNNER_TEMP/sa.json"' EXIT
           printf '%s' "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          if [ "$EVENT" = "pull_request" ]; then
-            npx --yes firebase-tools@13 hosting:channel:deploy "pr${PR_NUMBER}" --only coach --expires 24h --project fitness-aos --non-interactive
-          elif [ "$PRODUCTION" = true ]; then
-            npx --yes firebase-tools@13 deploy --only hosting:coach --project fitness-aos --non-interactive
-          else
-            echo "Push auf master startet keinen Hosting-Deploy. Der feste Kanal dev entfällt. Live bleibt workflow_dispatch production=true, Previews laufen je Pull Request."
-          fi
+          npx --yes firebase-tools@13 deploy --only hosting:coach --project fitness-aos --non-interactive
