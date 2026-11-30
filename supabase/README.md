@@ -46,7 +46,7 @@ if (getCurrentUser()) {
 }
 ```
 
-## Desk-Verknuepfung (Migration 0003)
+## Desk-Verknuepfung (Migration 0004)
 
 `public.desk_workspace_links` verbindet jeden vos-Desk mit der C-Suite-Arbeitsflaeche
 unter `workspaces/<rolle>`. Verknuepft sind COO, CMO, CSO, CPO, CTO und CFO.
@@ -67,5 +67,5 @@ Ein angemeldeter Coach liest die Zuordnung ueber `listDeskLinks()` in
 
 1. Coach-Rolle fuer das Produktivkonto setzen (SQL: `update profiles set role = 'coach'`).
 2. Auth-UI in der Coach-Shell verdrahten.
-3. Shell-Daten (Tagebuch, Vitals) als Migration 0003 modellieren.
+3. Shell-Daten (Tagebuch, Vitals) als naechste Migration modellieren. Die Nummer 0003 gehoert dem CRM auf `feature/supabase` (`0003_crm_clients_anamnesis_notes.sql`, produktiv seit 29.11.2026).
 4. Firebase-Datenbestand migrieren, dann Firebase abloesen.
