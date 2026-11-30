@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SQL = (ROOT / "supabase/migrations/0003_desk_workspace_links.sql").read_text()
+SQL = (ROOT / "supabase/migrations/0004_desk_workspace_links.sql").read_text()
 
 
 class DeskWorkspaceLinksTest(unittest.TestCase):

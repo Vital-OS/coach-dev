@@ -1,4 +1,4 @@
-// Generiert aus Supabase-Projekt "vos" (Stand 2026-11-30, Migrationen 0001-0003).
+// Referenz fuer Supabase-Projekt "vos" (Stand 2026-11-30, Migrationen 0001, 0002 und 0004).
 // Nur Referenz fuer Editor/TypeScript-Checks; das Projekt ist JavaScript.
 export type Json =
   | string
