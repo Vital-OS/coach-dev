@@ -1,6 +1,6 @@
 // Zuordnung vos-Desk -> coach-dev/workspaces.
 // Die Tabelle enthaelt Pfade, keine Fuehrungsboard-Inhalte.
-// RLS laesst nur ein angemeldetes Coach-Profil lesen (Migration 0003).
+// RLS laesst nur ein angemeldetes Coach-Profil lesen (Migration 0004).
 import { db, getCurrentUser } from "./client.js";
 
 export async function listDeskLinks() {
