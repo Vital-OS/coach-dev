@@ -97,6 +97,6 @@ erneut gegen die Produktion laufen lassen.
 ## Naechste Schritte
 
 1. Coach-Rolle fuer das Produktivkonto setzen (SQL: `update profiles set role = 'coach'`).
-2. Pilot-View in der Coach-Shell: Klientenliste + Detail auf `crm_clients`.
-3. Lokalen Klientenbestand (Anamnese etc.) in die CRM-Tabellen importieren.
+2. Klientenliste, Notizen und Anamnese: `crm.html` im Coach-Hub („Klientenakten“), Route `/coach/crm.html`.
+3. Lokalen Klientenbestand nur auf ausdrückliche Anweisung importieren. Die Ordner unter `~/.local/Klienten` bleiben sonst unangetastet.
 4. CFO-Board als erster C-Suite-Pilot auf Supabase-Daten.

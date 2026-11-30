@@ -75,6 +75,14 @@
           "destination": "/workspaces/cfo/dashboard.html"
         },
         {
+          "source": "/coach/crm",
+          "destination": "/crm.html"
+        },
+        {
+          "source": "/coach/crm/",
+          "destination": "/crm.html"
+        },
+        {
           "source": "/portal",
           "destination": "/portal.html"
         },

@@ -595,6 +595,11 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
             name="csuite-workspaces-coach",
         )
 
+    @app.api_route("/coach/crm", methods=["GET", "HEAD"])
+    @app.api_route("/coach/crm/", methods=["GET", "HEAD"])
+    async def coach_crm_ui():
+        return frontend(coach, "crm.html")
+
     @app.api_route("/coach/shell", methods=["GET", "HEAD"])
     @app.api_route("/coach/shell/", methods=["GET", "HEAD"])
     async def coach_shell_ui():
