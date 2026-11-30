@@ -5,7 +5,11 @@
 import { db, getCurrentUser } from "./client.js";
 
 export async function getMyProfile() {
-  const rows = await db.select("profiles", "?select=*");
+  const user = getCurrentUser();
+  if (!user) throw new Error("Nicht eingeloggt");
+  // Explizit nach eigener ID filtern: Ein Coach darf per RLS auch die Profile
+  // seiner aktiven Klienten lesen, rows[0] waere sonst unter Umstaenden fremd.
+  const rows = await db.select("profiles", `?select=*&id=eq.${encodeURIComponent(user.id)}`);
   return rows[0] ?? null;
 }
 
