@@ -83,6 +83,14 @@
           "destination": "/crm.html"
         },
         {
+          "source": "/coach/heute",
+          "destination": "/crm.html"
+        },
+        {
+          "source": "/coach/heute/",
+          "destination": "/crm.html"
+        },
+        {
           "source": "/portal",
           "destination": "/portal.html"
         },

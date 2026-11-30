@@ -21,17 +21,26 @@ class CrmEntryTest(unittest.TestCase):
         hub = (ROOT / "hub.html").read_text()
         self.assertIn('href="./crm.html"', hub)
         self.assertIn("Klientenakten", hub)
+        self.assertIn("Nach der Session", hub)
+        self.assertIn("./crm.html#/heute", hub)
         page = (ROOT / "src/crm/crm-main.js").read_text()
         self.assertIn("listCrmClients", page)
         self.assertIn("addCrmNote", page)
+        self.assertIn('kind: "session"', page)
+        self.assertIn("https://linear.app/new", page)
         self.assertNotIn("KLIENT.md", page)
         self.assertNotIn("klienten-python", page)
+        stand = (ROOT / "workspaces/_shared/stand.js").read_text()
+        self.assertIn("role === 'coo'", stand)
+        self.assertIn("kind=eq.session", stand)
 
     def test_coach_route_serves_the_crm_page(self):
         hosting = json.loads((ROOT / "firebase.json").read_text())
         rewrites = {item["source"]: item["destination"] for item in hosting["hosting"][0]["rewrites"]}
         self.assertEqual(rewrites["/coach/crm"], "/crm.html")
         self.assertEqual(rewrites["/coach/crm/"], "/crm.html")
+        self.assertEqual(rewrites["/coach/heute"], "/crm.html")
+        self.assertEqual(rewrites["/coach/heute/"], "/crm.html")
 
         with tempfile.TemporaryDirectory() as tmp:
             coach = Path(tmp)
@@ -46,6 +55,9 @@ class CrmEntryTest(unittest.TestCase):
             response = client.get("/coach/crm")
             self.assertEqual(response.status_code, 200)
             self.assertIn("Akten", response.text)
+            heute = client.get("/coach/heute")
+            self.assertEqual(heute.status_code, 200)
+            self.assertIn("Akten", heute.text)
 
 
 if __name__ == "__main__":
