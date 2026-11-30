@@ -58,6 +58,12 @@ async function guarded(statusEl, fn) {
     note(statusEl, "", "");
     return await fn();
   } catch (e) {
+    if (/jwt expired/i.test(e.message || "")) {
+      // kein Token-Refresh im Client (siehe supabase/README.md): neu anmelden
+      note(statusEl, "Sitzung abgelaufen, bitte neu anmelden.", "err");
+      signOut().catch(() => {});
+      return undefined;
+    }
     note(statusEl, e.message || String(e), "err");
     return undefined;
   }
@@ -128,14 +134,18 @@ function loginView() {
 }
 
 function noCoachView() {
+  const missingRole = state.coach === false;
   mount(
     topbar(),
     h(
       "div",
       { class: "card" },
-      h("h2", {}, "Keine CRM-Freigabe"),
+      h("h2", {}, missingRole ? "Keine CRM-Freigabe" : "Berechtigung nicht pruefbar"),
       h("p", {}, state.coachError || "Dieses Konto hat nicht die Rolle coach."),
-      h("p", { class: "mut" }, "Die Rolle wird einmalig serverseitig gesetzt (siehe supabase/README.md)."),
+      missingRole
+        ? h("p", { class: "mut" }, "Die Rolle wird einmalig serverseitig gesetzt (siehe supabase/README.md).")
+        : null,
+      h("button", { onclick: () => { state.coach = undefined; render(); } }, "Erneut pruefen"),
     ),
   );
 }
@@ -241,6 +251,9 @@ async function detailView(id, token) {
     guarded(aStatus, async () => {
       let parsed;
       try { parsed = JSON.parse(data.value || "{}"); } catch { throw new Error("Zusatzdaten sind kein gueltiges JSON"); }
+      if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("Zusatzdaten muessen ein JSON-Objekt sein");
+      }
       await saveAnamnesis(c.id, {
         goals: goals.value.trim() || null,
         restrictions: restrictions.value.trim() || null,
@@ -296,12 +309,15 @@ async function render() {
       state.coach = true;
       state.coachError = "";
     } catch (e) {
-      state.coach = false;
-      state.coachError = e.message || String(e);
+      // false = Rolle fehlt, null = Pruefung selbst fehlgeschlagen (Netz, abgelaufene Sitzung)
+      state.coach = e.code === "no_coach" ? false : null;
+      state.coachError = /jwt expired/i.test(e.message || "")
+        ? "Sitzung abgelaufen, bitte abmelden und neu anmelden."
+        : e.message || String(e);
     }
     if (token !== renderToken) return;
   }
-  if (!state.coach) return noCoachView();
+  if (state.coach !== true) return noCoachView();
   const r = route();
   if (r.name === "new") return newView();
   if (r.name === "detail") return detailView(r.id, token);

@@ -32,7 +32,8 @@ export async function requireCoach() {
   if (!getCurrentUser()) throw new Error("Nicht eingeloggt");
   const profile = await getMyProfile();
   if (profile?.role !== "coach") {
-    throw new Error("Keine Coach-Rolle: CRM-Daten sind nicht freigegeben");
+    // code erlaubt der UI, fehlende Rolle von Netz-/Auth-Fehlern zu unterscheiden
+    throw Object.assign(new Error("Keine Coach-Rolle: CRM-Daten sind nicht freigegeben"), { code: "no_coach" });
   }
   return profile;
 }
@@ -71,7 +72,9 @@ export async function updateCrmClient(id, patch) {
     throw new Error("full_name darf nicht leer sein");
   }
   const rows = await db.update("crm_clients", `?id=${eq(id)}`, pick(patch, CLIENT_FIELDS));
-  return rows[0] ?? null;
+  // RLS/falsche ID: PATCH trifft dann 0 Zeilen und PostgREST antwortet trotzdem 200
+  if (!rows?.length) throw new Error("Akte nicht gefunden oder keine Berechtigung");
+  return rows[0];
 }
 
 // Anamnese anlegen oder aendern (1:1 zur Akte).
