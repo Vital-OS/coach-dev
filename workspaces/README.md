@@ -4,6 +4,10 @@ Sechs Rollen mit einem gemeinsamen lokalen Auftragsablauf: COO, CMO, CSO,
 CPO, CTO und CFO. Einstieg: `http://127.0.0.1:9150/coach/ceo`, direkt z. B.
 `http://127.0.0.1:9150/coach/coo`.
 
+Die Zuordnung zum gleichnamigen Desk im vos-Repo liegt in Supabase-Projekt `vos`,
+Tabelle `public.desk_workspace_links` (Migration `supabase/migrations/0003_desk_workspace_links.sql`).
+CEO, CRO und Senior-CEO bleiben ohne Arbeitsfläche, bis hier ein Ordner existiert.
+
 ## Was tatsächlich funktioniert
 
 1. Rolle/Skill wählen und einen eigenen Auftrag mit Kontext eingeben.

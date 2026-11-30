@@ -46,6 +46,15 @@ if (getCurrentUser()) {
 }
 ```
 
+## Desk-Verknuepfung (Migration 0003)
+
+`public.desk_workspace_links` verbindet jeden vos-Desk mit der C-Suite-Arbeitsflaeche
+unter `workspaces/<rolle>`. Verknuepft sind COO, CMO, CSO, CPO, CTO und CFO.
+CEO, CRO und Senior-CEO haben einen vos-Desk und noch keinen Ordner in `workspaces/`.
+Die Tabelle speichert Pfade, keine Fuehrungsboard-Inhalte. `anon` hat keine Rechte.
+Ein angemeldeter Coach liest die Zuordnung ueber `listDeskLinks()` in
+`src/lib/supabase/deskLinks.js`.
+
 ## Bekannte Grenzen (v1)
 
 - Kein automatischer Token-Refresh; nach Ablauf neu per OTP einloggen.

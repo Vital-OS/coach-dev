@@ -1,4 +1,4 @@
-// Generiert aus Supabase-Projekt "vos" (Stand 2026-11-28, Migrationen 0001-0002).
+// Generiert aus Supabase-Projekt "vos" (Stand 2026-11-30, Migrationen 0001-0003).
 // Nur Referenz fuer Editor/TypeScript-Checks; das Projekt ist JavaScript.
 export type Json =
   | string
@@ -71,6 +71,24 @@ export type Database = {
           id?: string
           role?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      desk_workspace_links: {
+        Row: {
+          role: string
+          vos_desk: string
+          coach_workspace: string | null
+        }
+        Insert: {
+          role: string
+          vos_desk: string
+          coach_workspace?: string | null
+        }
+        Update: {
+          role?: string
+          vos_desk?: string
+          coach_workspace?: string | null
         }
         Relationships: []
       }
