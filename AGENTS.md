@@ -1,6 +1,6 @@
 # Coach repository
 
-**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine: Check → automerge-pr → automerge → Deploy (CI.md §1).
+**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: PR gegen `master`, Check auf dem PR und auf `master`, Org-Bot mergt bei Grün. Kein Promote `dev` → `master`.
 
 Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ warten).
 
@@ -8,11 +8,11 @@ Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ wa
 keine globalen Sammellisten. `RESULTS.md` bleibt lokal und ignoriert; niemals
 tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 
-Coach is the standalone coach-facing product on `dev`. The `vitalos/` submodule is a local checkout used only as historical context and, where needed, for Git merges. It is not a Coach build or Hosting dependency. Do not directly edit files inside this checkout; make changes in their owning source repository and bring them in through the intended Git merge. See `docs/COACH-ARCHITECTURE.md` for checkout and release instructions. Do not add Coach beneath VitalOS or restore the former `vitalos/coach-app` release path.
+Coach is the standalone coach-facing product. Trunk ist `master` (Entscheid 30.11.2026, vos#187). Der Default-Branch ist bis zur Owner-Umstellung noch `dev`; `dev` wird nicht gelöscht und nicht neu angelegt. The `vitalos/` submodule is a local checkout used only as historical context and, where needed, for Git merges. It is not a Coach build or Hosting dependency. Do not directly edit files inside this checkout; make changes in their owning source repository and bring them in through the intended Git merge. See `docs/COACH-ARCHITECTURE.md` for checkout and release instructions. Do not add Coach beneath VitalOS or restore the former `vitalos/coach-app` release path.
 
-Make source-code changes in the owning repository on `dev`, and always commit scoped finished changes. Every `*-app` checkout is for intended Git merges/integration only and must not be edited directly.
+Make source-code changes in the owning repository on `codex/`, `vibe/`, `claude/`, `research/` or `orch/`, and always commit scoped finished changes. Every `*-app` checkout is for intended Git merges/integration only and must not be edited directly.
 
-Use npm (package-lock.json). Commit scoped completed changes; push completed work to `dev` (CI promotes it; never force-push). Do not update the historical VitalOS gitlink as a prerequisite for Coach releases. Preserve unrelated changes.
+Use npm (package-lock.json). Commit scoped completed changes and open a PR against `master` (the Org-Bot merges when checks are green; never force-push, never push `master` directly). Do not update the historical VitalOS gitlink as a prerequisite for Coach releases. Preserve unrelated changes.
 
 Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` and `bin/coach-release`. Rules are owned by VitalOS. Coach owns `firestore.rules.part`; VitalOS imports a committed copy through `scripts/import-coach-rules.mjs` and composes/deploys the shared ruleset. Do not deploy Firestore rules from Coach.
 

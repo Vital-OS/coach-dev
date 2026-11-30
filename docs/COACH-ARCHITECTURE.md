@@ -1,6 +1,6 @@
 # Coach and its client Shell
 
-Coach is the standalone coach-facing product, developed on `coach-dev/dev`. The historical `vitalos/` gitlink remains available as optional integration context; Coach neither builds nor ships that checkout. Its local changes are preserved. VitalOS no longer contains a direct Coach submodule, workspace package, or Coach deployment job.
+Coach is the standalone coach-facing product. Trunk ist `master` (Entscheid 30.11.2026). Der Default-Branch bleibt `dev`, bis der Owner ihn umstellt. The historical `vitalos/` gitlink remains available as optional integration context; Coach neither builds nor ships that checkout. Its local changes are preserved. VitalOS no longer contains a direct Coach submodule, workspace package, or Coach deployment job.
 
 ```text
 coach-dev/                  Coach product (dev)
@@ -27,9 +27,10 @@ Plan ownership and update procedure: [Plan editor integration](COACH-PLAN-WORKFL
 
 ## Coach releases
 
-- Pushes on `dev` build the Coach preview (24-hour `dev` channel).
-- Manually run Coach's `Deploy Coach` workflow on `dev` with `production=true` to publish `https://vos-coach.web.app`.
-- `vos-ship coach --yes` delegates to `bin/coach-release --yes`: deploy the published Coach `dev` SHA through Coach CI, wait for success, then verify `release.json` on Hosting. `--dry-run` prints the flow. Local dirty files are never deployed by this command. It does not push source, merge branches, bump VitalOS or deploy rules.
+- Der feste Kanal `dev` entfällt. Hosting-Deploys laufen nicht auf `pull_request`: der Lauf käme aus dem PR-Code und hätte die Firebase-Secrets. Der Build auf dem PR bleibt `check.yml`.
+- Check läuft auf jedem Pull Request gegen `master` und auf jedem Push auf `master`.
+- Live bleibt manuell: `Deploy Coach` mit `production=true` auf `master`, oder `bin/coach-release`.
+- `vos-ship coach --yes` delegates to `bin/coach-release --yes`: deploy the published Coach `master` SHA through Coach CI, wait for success, then verify `release.json` on Hosting. `--dry-run` prints the flow. Local dirty files are never deployed by this command. It does not push source, merge branches, bump VitalOS or deploy rules.
 - `npm run firebase` also builds and deploys the current checkout directly.
 - `~/vitalos/bin/coach-release` is a compatibility entrypoint to Coach's command. Coach is excluded from `vos-release --all`.
 - Firestore rules remain owned by VitalOS. Coach only deploys `hosting:coach`.

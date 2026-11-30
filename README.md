@@ -45,14 +45,14 @@ Aus [`.gitmodules`](./.gitmodules):
 | Pfad | Remote | Branch im Eintrag |
 | --- | --- | --- |
 | `fitness/catalog/kb` | `git@github.com:nimmsel23/fitness.git` | `main` |
-| `modules/plan` | `https://github.com/nimmsel23/plan-dev.git` | `dev` |
-| `vitalos` | `git@github.com:nimmsel23/vitalos.git` | `coach` |
+| `modules/plan` | `https://github.com/Vital-OS/plan-dev.git` | `master` |
+| `vitalos` | `git@github.com:Vital-OS/vitalos.git` | `master` |
 | `website` | `git@github.com:nimmsel23/daniel-vitaltrainer-firebase.git` | `main` |
 
 `fitness/catalog/kb` ist die YAML-Wissensbasis. Der Katalog-Python-Code liegt
 im umgebenden Paket `fitness/catalog/` in diesem Repo. `modules/plan` ist der
 Plan-Editor; Vite löst `@plan` dorthin auf. Der Gitlink pinnt einen Commit,
-der Branch-Eintrag `dev` benennt nur die Quelllinie. `website` ist das
+der Branch-Eintrag `master` benennt nur die Quelllinie. `website` ist das
 Vitaltrainer-Portal. `vitalos` ist ein optionales, historisches Checkout; der
 Deploy-Workflow [`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
 initialisiert es nicht.
