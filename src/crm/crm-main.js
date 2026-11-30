@@ -22,7 +22,7 @@ import {
 } from "../lib/supabase/crm.js";
 
 const app = document.getElementById("app");
-const state = { coach: undefined, coachError: "", filter: "", email: "", codeSent: false };
+const state = { coach: undefined, coachError: "", filter: "", email: "", codeSent: false, captureId: "", captureSaved: null };
 let renderToken = 0;
 
 function h(tag, props, ...kids) {
@@ -71,9 +71,18 @@ async function guarded(statusEl, fn) {
 
 function route() {
   const hash = location.hash.replace(/^#\/?/, "");
+  if (hash === "heute" || (hash === "" && /\/heute\/?$/.test(location.pathname))) return { name: "heute" };
   if (hash === "new") return { name: "new" };
   if (hash.startsWith("c/")) return { name: "detail", id: decodeURIComponent(hash.slice(2)) };
   return { name: "list" };
+}
+
+function sessionIssueUrl(name, body) {
+  const url = new URL("https://linear.app/new");
+  url.searchParams.set("team", "ELD");
+  url.searchParams.set("title", `Session · ${name}`.slice(0, 120));
+  url.searchParams.set("description", body.slice(0, 1500));
+  return url.href;
 }
 
 function mount(...nodes) {
@@ -230,6 +239,50 @@ function newView() {
   );
 }
 
+async function heuteView(token) {
+  const status = h("div", {});
+  mount(topbar(), h("p", { class: "mut" }, "Lade Akten …"), status);
+  const clients = await guarded(status, () => listCrmClients());
+  if (token !== renderToken || !clients) return;
+  const open = clients.filter((c) => c.status !== "archived");
+  const selected = open.find((c) => c.id === state.captureId) || null;
+  const body = h("textarea", { class: "session", placeholder: "Wie war es heute mit diesem Klienten?" });
+  const save = h("button", { class: "primary", disabled: !selected }, "In die Akte legen");
+  save.addEventListener("click", () =>
+    guarded(status, async () => {
+      const text = body.value.trim();
+      if (!selected) throw new Error("Zuerst eine Akte wählen.");
+      if (!text) throw new Error("Der Satz fehlt.");
+      await addCrmNote(selected.id, { kind: "session", body: text });
+      state.captureSaved = { name: selected.full_name, body: text };
+      body.value = "";
+      render();
+    }),
+  );
+  const saved = state.captureSaved;
+  mount(
+    topbar(),
+    h("h2", {}, "Nach der Session"),
+    h("p", { class: "mut" }, "Ein Satz landet in der Akte. Ein Issue entsteht erst, wenn du es öffnest."),
+    open.length
+      ? h("div", { class: "choice" }, open.map((c) =>
+          h("button", {
+            class: c.id === state.captureId ? "primary" : "",
+            onclick: () => { state.captureId = c.id; state.captureSaved = null; render(); },
+          }, `${c.full_name} · ${c.status}`),
+        ))
+      : h("p", {}, "Keine Akten. ", h("a", { href: "#/new" }, "Akte anlegen"), "."),
+    selected
+      ? h("div", { class: "card" }, field("Was heute war", body), h("div", { class: "row", style: "margin-top:12px" }, save), status)
+      : status,
+    saved
+      ? h("p", { class: "ok" }, "Liegt in der Akte. ",
+          h("a", { href: sessionIssueUrl(saved.name, saved.body), target: "_blank", rel: "noreferrer" }, "Als Linear-Issue öffnen"))
+      : null,
+    h("p", {}, h("a", { href: "#/" }, "Alle Akten")),
+  );
+}
+
 async function detailView(id, token) {
   const status = h("div", {});
   mount(topbar(), h("p", { class: "mut" }, "Lade …"), status);
@@ -319,6 +372,7 @@ async function render() {
   }
   if (state.coach !== true) return noCoachView();
   const r = route();
+  if (r.name === "heute") return heuteView(token);
   if (r.name === "new") return newView();
   if (r.name === "detail") return detailView(r.id, token);
   return listView(token);

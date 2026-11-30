@@ -597,6 +597,8 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
 
     @app.api_route("/coach/crm", methods=["GET", "HEAD"])
     @app.api_route("/coach/crm/", methods=["GET", "HEAD"])
+    @app.api_route("/coach/heute", methods=["GET", "HEAD"])
+    @app.api_route("/coach/heute/", methods=["GET", "HEAD"])
     async def coach_crm_ui():
         return frontend(coach, "crm.html")
 
