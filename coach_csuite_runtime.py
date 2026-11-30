@@ -27,7 +27,8 @@ class Decision(BaseModel):
 
 
 class Runtime:
-    def __init__(self, path=None, runner=None, operations=None):
+    def __init__(self, path=None, runner=None, operations=None, publisher=None):
+        self.publisher = publisher
         self.path = Path(path or os.environ.get('COACH_CSUITE_DB', Path.home() / '.local/state/coach/csuite.sqlite3'))
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.operations = operations
@@ -65,7 +66,21 @@ class Runtime:
         item['updatedAt'] = now()
         item['events'].append({'status': item['status'], 'at': item['updatedAt']})
         db.execute('INSERT OR REPLACE INTO runs VALUES (?, ?)', (item['id'], json.dumps(item, ensure_ascii=False)))
+        self._publish(item)
         return item
+
+    def _publish(self, item):
+        if not self.publisher:
+            return
+        snapshot = {
+            'id': item.get('id'), 'workspaceId': item.get('workspaceId'), 'status': item.get('status'),
+            'title': item.get('title'), 'revision': item.get('revision'), 'preview': item.get('preview'),
+            'updatedAt': item.get('updatedAt'),
+        }
+        try:
+            self.publisher(snapshot)
+        except Exception:
+            return
 
     def get(self, run_id, db=None):
         if db is None:
@@ -205,9 +220,24 @@ def install_routes(router, runtime, guard):
         except (OSError, ValueError, ImportError) as error:
             raise HTTPException(503, 'fitness-log ist derzeit nicht verfügbar. Lokale Datenablage prüfen.') from error
 
+    @router.get('/stand')
+    def stand(request: Request, workspaceId: str = 'coo'):
+        guard(request)
+        from coach_workspace_stand import ROLES, configured_client, maybe_sync_linear, stand_payload
+        if workspaceId not in ROLES:
+            raise HTTPException(422, 'Unbekannte Arbeitsfläche.')
+        client = configured_client()
+        if client is not None:
+            maybe_sync_linear(client)
+        return stand_payload(workspaceId, runtime.list(workspaceId), client)
+
     @router.get('/runs')
     def runs(request: Request, workspaceId: str = 'coo'):
         guard(request)
+        from coach_workspace_stand import configured_client, maybe_sync_linear
+        client = configured_client()
+        if client is not None:
+            maybe_sync_linear(client)
         return {'ok': True, 'runs': runtime.list(workspaceId)}
 
     @router.post('/runs', status_code=202)
