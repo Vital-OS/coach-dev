@@ -172,7 +172,7 @@ async function listView(token) {
   const rows = await guarded(status, () => listCrmClients({ status: state.filter || undefined }));
   if (token !== renderToken || !rows) return;
   if (!rows.length) {
-    tbody.replaceChildren(h("tr", {}, h("td", { colspan: 4, class: "mut" }, "Keine Akten.")));
+    tbody.replaceChildren(h("tr", {}, h("td", { colspan: 4, class: "mut" }, "Keine Akten. Eine neue Akte liegt in Supabase. Lokale Klientenordner werden nicht eingelesen.")));
     return;
   }
   tbody.replaceChildren(
