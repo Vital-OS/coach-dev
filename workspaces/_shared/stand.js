@@ -63,14 +63,21 @@ export async function loadStand(role) {
   const current = session()
   const stand = { role, source: 'none', signedIn: Boolean(current), runs: [], issues: [], clients: [] }
   if (current) {
-    const [runs, issues, clients] = await Promise.all([
+    const [runs, issues, clients, notes] = await Promise.all([
       rest(`csuite_runs?role=eq.${role}&select=id,role,status,title,revision,preview,updated_at&order=updated_at.desc`, current.access_token),
       rest(`workspace_issues?role=eq.${role}&select=identifier,title,url,state,updated_at&order=updated_at.desc`, current.access_token),
       rest('crm_clients?select=id,full_name,status&order=updated_at.desc&limit=12', current.access_token),
+      role === 'coo'
+        ? rest('crm_notes?kind=eq.session&select=body,occurred_at,client_id&order=occurred_at.desc&limit=1', current.access_token)
+        : Promise.resolve([]),
     ])
     stand.runs = runs.map(jobFromRow)
     stand.issues = issues
     stand.clients = clients
+    const latest = notes[0]
+    stand.session = latest
+      ? { body: latest.body, name: clients.find((row) => row.id === latest.client_id)?.full_name || '' }
+      : null
     stand.source = 'supabase'
   }
   try {
@@ -124,6 +131,12 @@ function render(root, stand) {
     ? `Akten: ${stand.clients.map((row) => `${row.full_name || 'Ohne Namen'} (${row.status || 'offen'})`).join(' · ')}`
     : 'Keine Akten in Supabase.')
   root.append(files)
+  if (stand.session?.body) {
+    const spoken = document.createElement('p')
+    const who = stand.session.name ? `${stand.session.name}: ` : ''
+    text(spoken, `Letzte Session. ${who}${String(stand.session.body).slice(0, 180)}`)
+    root.append(spoken)
+  }
   const issues = document.createElement('div')
   if (!stand.issues.length) text(issues, 'Keine Linear-Issues mit dieser Rolle im Text.')
   else {
