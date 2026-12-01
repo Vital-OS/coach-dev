@@ -274,7 +274,7 @@ dort liegt auch der Hash-Router. Details, Datenfluss, Deploy-Stand: `docs/PUSH-N
 |-------|-----|------|
 | **Coach-API (SOT)** | `~/dev/coach-dev/server.py` + `fitness/api` | **9150** |
 | Node/Hono + Cloud Functions | `~/dev/backend` (historisch auch als fitness-backend) | optional Dev `:9100` — **nicht** Coach-Laufzeit |
-| Fuel (fremd, Proxy) | VitalOS Docker `vitalos_api` | `:8000/api/fuel` via `coach-backends.json` |
+| Fuel (in-process) | `attach_fuel_api()` / `backend/fuel` | `:9150/api/fuel` (kein Proxy-Default) |
 
 Coach-Edits nur in coach-dev. `~/dev/backend` nicht als zweites Coach-API-Zuhause
 nutzen. Siehe [COACH-SERVER.md](COACH-SERVER.md).

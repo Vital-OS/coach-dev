@@ -31,10 +31,10 @@ The Coach web app is one unit under `app/` (HTML entries, `app/src/`, `app/publi
 
 Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
 `server.py` on port 9150 (`coach-api.service`) — one process for catalog/
-inbox/`fitness.api`, embedded Relax, and Coach UI. Proxied domains only via
-`coach-backends.json` (today: Fuel → VitalOS `:8000`). Never configure a domain
-upstream to loop back to Coach. Do not treat `~/dev/backend` / former
-`fitness-backend` / Node `:9100` as this API’s home. Freedom: [FREEDOM.md](FREEDOM.md). Focus: [FOCUS.md](FOCUS.md).
+inbox/`fitness.api`, Fuel, Relax, and Coach UI. `coach-backends.json` is `{}`
+(no proxied domains). Never configure a domain upstream to loop back to Coach.
+Do not treat `~/dev/backend` / former `fitness-backend` / Node `:9100` as this
+API’s home. Freedom: [FREEDOM.md](FREEDOM.md). Focus: [FOCUS.md](FOCUS.md).
 
 ## Automatik: Entscheide, Puls, Trigger (Owner 2026-11-29)
 
