@@ -26,6 +26,13 @@ class Decision(BaseModel):
     preview: str | None = None
 
 
+class _InFlight:
+    """Queue slot reserved while Supabase publish runs outside the write lock."""
+
+    def done(self):
+        return False
+
+
 class Runtime:
     def __init__(self, path=None, runner=None, operations=None, publisher=None):
         self.publisher = publisher
@@ -36,6 +43,7 @@ class Runtime:
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='csuite')
         self.futures = {}
         self.lock = threading.Lock()
+        self._pending = {}
         with self.db() as db:
             db.execute('CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
             # A terminated process cannot safely resume an engine invocation.
@@ -52,11 +60,24 @@ class Runtime:
         return self.operations
 
     @contextmanager
-    def db(self):
+    def db(self, publish_after=None):
         conn = sqlite3.connect(self.path, timeout=10)
+        key = id(conn)
+        self._pending[key] = []
         try:
-            with conn:
-                yield conn
+            try:
+                with conn:
+                    yield conn
+            except BaseException:
+                self._pending.pop(key, [])
+                raise
+            else:
+                queued = self._pending.pop(key, [])
+                if publish_after is not None:
+                    publish_after.extend(queued)
+                else:
+                    for snapshot in queued:
+                        self._publish_snapshot(snapshot)
         finally:
             conn.close()
 
@@ -66,17 +87,25 @@ class Runtime:
         item['updatedAt'] = now()
         item['events'].append({'status': item['status'], 'at': item['updatedAt']})
         db.execute('INSERT OR REPLACE INTO runs VALUES (?, ?)', (item['id'], json.dumps(item, ensure_ascii=False)))
-        self._publish(item)
+        # Network I/O waits until the write transaction commits.
+        pending = self._pending.get(id(db))
+        snapshot = self._snapshot(item)
+        if pending is None:
+            self._publish_snapshot(snapshot)
+        else:
+            pending.append(snapshot)
         return item
 
-    def _publish(self, item):
-        if not self.publisher:
-            return
-        snapshot = {
+    def _snapshot(self, item):
+        return {
             'id': item.get('id'), 'workspaceId': item.get('workspaceId'), 'status': item.get('status'),
             'title': item.get('title'), 'revision': item.get('revision'), 'preview': item.get('preview'),
             'updatedAt': item.get('updatedAt'),
         }
+
+    def _publish_snapshot(self, snapshot):
+        if not self.publisher:
+            return
         try:
             self.publisher(snapshot)
         except Exception:
@@ -131,13 +160,27 @@ class Runtime:
                     requiresApproval=True, status='queued', createdAt=now(), revision=0,
                     events=[], context=body.context, message=body.message,
                     brain={'systemPrompt': system, 'skill': skill, 'sha256': hashlib.sha256((system + json.dumps(skill, sort_keys=True)).encode()).hexdigest()}, source='runtime')
+        publish_after = []
         with self.lock:
             if sum(not f.done() for f in self.futures.values()) >= 8:
                 raise HTTPException(429, 'Die Warteschlange ist voll. Bitte später erneut versuchen.')
-            with self.db() as db:
+            with self.db(publish_after=publish_after) as db:
                 self._change(db, item)
-            self.futures[item['id']] = self.pool.submit(self._execute, item['id'], body, system, user, skill)
-            self.futures = {key: f for key, f in self.futures.items() if not f.done() or key == item['id']}
+            # Keep the queue slot while Supabase runs outside this lock.
+            self.futures[item['id']] = _InFlight()
+        for snapshot in publish_after:
+            self._publish_snapshot(snapshot)
+        try:
+            future = self.pool.submit(self._execute, item['id'], body, system, user, skill)
+        except BaseException:
+            with self.lock:
+                placeholder = self.futures.get(item['id'])
+                if isinstance(placeholder, _InFlight):
+                    self.futures.pop(item['id'], None)
+            raise
+        with self.lock:
+            self.futures[item['id']] = future
+            self.futures = {key: value for key, value in self.futures.items() if not value.done() or key == item['id']}
         return item
 
     def _execute(self, run_id, body, system, user, skill):
