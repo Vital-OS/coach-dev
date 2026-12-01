@@ -76,10 +76,9 @@ Upstream-Port.
 `COACH_FITNESS_BACKEND_ROOT=~/dev/coach-dev` (Repo-Root mit Ordner `backend/`).
 Fehlt die Datei, startet Coach ohne diesen Mount. Die Unit setzt die Variable.
 
-**Fuel-Proxy.** [`coach-backends.json`](./coach-backends.json) enthält als
-einzigen Eintrag `fuel` → `http://127.0.0.1:8000/api/fuel`. Daraus werden
-`/api/fuel` und `/fuel-api` weitergereicht. Ein Upstream auf den eigenen
-Coach-Port wird abgelehnt. Weitere Proxys stehen in derselben Datei bzw. über
+**Fuel in-process.** `attach_fuel_api()` mountet `/api/fuel` und `/fuel-api`
+aus `backend/fuel`. [`coach-backends.json`](./coach-backends.json) ist `{}` —
+kein Fuel-Proxy mehr. Optionale Proxys nur über diese Datei bzw.
 `COACH_<NAME>_API_URL`; siehe [coach-backends.README.md](./coach-backends.README.md).
 
 **Relax**, wenn vorhanden: `relax_api.py` im Repo-Root lädt eine fremde FastAPI-`app`

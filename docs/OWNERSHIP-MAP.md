@@ -50,7 +50,7 @@ für feinere App-Features. Catalog/KB = Coach-Werkzeug, nicht Kern der Fitness-/
 | Workout-/Plan-Schmiede UI + Plan-Editor | Plan (`~/dev/plan-dev`) konsumiert von Coach (`modules/plan`) | Plan owns editor; Coach hosts Schmiede |
 | Node/Hono + Cloud Functions | `~/dev/backend` (+ `fuel/`) | **kein** Coach-Inbox/Sessions-Python-SOT |
 | Fitness Firebase PWA (Logging, Overlay) | `~/dev/fitness-dev` | Hosting/UI; kein nested Python-`backend/` mehr |
-| Fuel App | `~/dev/fuel-dev` + Node/Python in `~/dev/backend/fuel` | Fuel Node/Python getrennt; Coach proxied Fuel → `:8000` |
+| Fuel App | `~/dev/fuel-dev`; API in Coach via `backend/fuel` | Coach `attach_fuel_api` auf `:9150`; kein Proxy-Default auf `:8000` |
 | Klienten-Python / Praxis-CLIs | `~/dev/coach-dev/klienten-python`, Sibling `~/dev/praxis-dev` | `coach klientenctl`, `coach praxis` |
 
 **Korrektur:** Coach-Laufzeit-SOT ist **coach-dev** (`server.py` :9150).
