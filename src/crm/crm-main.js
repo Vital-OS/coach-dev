@@ -7,6 +7,7 @@ import {
   signOut,
   getCurrentUser,
   onAuthChange,
+  consumeAuthRedirect,
 } from "../lib/supabase/client.js";
 import {
   requireCoach,
@@ -133,7 +134,12 @@ function loginView() {
     h(
       "div",
       { class: "card" },
-      h("h2", {}, "Anmeldung per E-Mail-Code"),
+      h("h2", {}, "Anmeldung per E-Mail"),
+      h(
+        "p",
+        { class: "mut" },
+        "Cloud-CRM auf vos-coach.web.app. Code hier eingeben; falls die Mail einen Link hat, oeffnet er dasselbe CRM (nicht den Laptop). Absender oft noreply@mail.app.supabase.io — Spam prüfen.",
+      ),
       field("E-Mail", email),
       state.codeSent ? field("Code aus der E-Mail", code) : null,
       h("div", { class: "row", style: "margin-top:12px" }, sendBtn, state.codeSent ? verifyBtn : null),
@@ -380,4 +386,10 @@ async function render() {
 
 window.addEventListener("hashchange", render);
 onAuthChange(() => { state.coach = undefined; render(); });
-render();
+consumeAuthRedirect()
+  .catch((e) => {
+    console.warn("auth redirect", e);
+  })
+  .finally(() => {
+    render();
+  });
