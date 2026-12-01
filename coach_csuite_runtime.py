@@ -43,14 +43,18 @@ class Runtime:
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='csuite')
         self.futures = {}
         self.lock = threading.Lock()
+        # Orders publishes without holding the SQLite write lock during HTTP.
+        # A later revision cannot commit until the previous snapshot has been sent.
+        self.publish_lock = threading.Lock()
         self._pending = {}
-        with self.db() as db:
-            db.execute('CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
-            # A terminated process cannot safely resume an engine invocation.
-            for (raw,) in db.execute('SELECT data FROM runs').fetchall():
-                item = json.loads(raw)
-                if item['status'] in ('queued', 'running'):
-                    self._change(db, item, status='failed', error='Server wurde unterbrochen. Auftrag erneut starten.')
+        with self.publish_lock:
+            with self.db() as db:
+                db.execute('CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
+                # A terminated process cannot safely resume an engine invocation.
+                for (raw,) in db.execute('SELECT data FROM runs').fetchall():
+                    item = json.loads(raw)
+                    if item['status'] in ('queued', 'running'):
+                        self._change(db, item, status='failed', error='Server wurde unterbrochen. Auftrag erneut starten.')
         self.path.chmod(0o600)
 
     def coo(self):
@@ -161,15 +165,16 @@ class Runtime:
                     events=[], context=body.context, message=body.message,
                     brain={'systemPrompt': system, 'skill': skill, 'sha256': hashlib.sha256((system + json.dumps(skill, sort_keys=True)).encode()).hexdigest()}, source='runtime')
         publish_after = []
-        with self.lock:
-            if sum(not f.done() for f in self.futures.values()) >= 8:
-                raise HTTPException(429, 'Die Warteschlange ist voll. Bitte später erneut versuchen.')
-            with self.db(publish_after=publish_after) as db:
-                self._change(db, item)
-            # Keep the queue slot while Supabase runs outside this lock.
-            self.futures[item['id']] = _InFlight()
-        for snapshot in publish_after:
-            self._publish_snapshot(snapshot)
+        with self.publish_lock:
+            with self.lock:
+                if sum(not f.done() for f in self.futures.values()) >= 8:
+                    raise HTTPException(429, 'Die Warteschlange ist voll. Bitte später erneut versuchen.')
+                with self.db(publish_after=publish_after) as db:
+                    self._change(db, item)
+                # Keep the queue slot while Supabase runs outside this lock.
+                self.futures[item['id']] = _InFlight()
+            for snapshot in publish_after:
+                self._publish_snapshot(snapshot)
         try:
             future = self.pool.submit(self._execute, item['id'], body, system, user, skill)
         except BaseException:
@@ -186,17 +191,20 @@ class Runtime:
     def _execute(self, run_id, body, system, user, skill):
         from coach_csuite import run_engine
         try:
-            with self.db() as db:
-                self._change(db, self.get(run_id, db), status='running')
+            with self.publish_lock:
+                with self.db() as db:
+                    self._change(db, self.get(run_id, db), status='running')
             text, engine = (self.runner or run_engine)(body.engine, system, user, skill, body)
             if not text.strip():
                 raise ValueError('Engine lieferte keinen Entwurf')
-            with self.db() as db:
-                self._change(db, self.get(run_id, db), status='pending_approval', preview=text, generatedPreview=text, engine=engine)
+            with self.publish_lock:
+                with self.db() as db:
+                    self._change(db, self.get(run_id, db), status='pending_approval', preview=text, generatedPreview=text, engine=engine)
         except Exception as exc:
             detail = str(exc.detail) if isinstance(exc, HTTPException) else str(exc)
-            with self.db() as db:
-                self._change(db, self.get(run_id, db), status='failed', error=detail[:2000])
+            with self.publish_lock:
+                with self.db() as db:
+                    self._change(db, self.get(run_id, db), status='failed', error=detail[:2000])
 
     def wait(self, run_id):
         future = self.futures.get(run_id)
@@ -206,6 +214,10 @@ class Runtime:
 
     def decide(self, run_id, body):
         allowed = {'pending_approval': {'approved', 'rejected'}, 'approved': {'completed', 'rejected'}}
+        with self.publish_lock:
+            return self._decide_locked(run_id, body, allowed)
+
+    def _decide_locked(self, run_id, body, allowed):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             item = self.get(run_id, db)
