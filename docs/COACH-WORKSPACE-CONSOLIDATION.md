@@ -40,8 +40,8 @@ Keine Dienste wurden für diese Arbeiten neu gestartet.
 
 ## Verbleibende Schritte
 
-1. Shell auf die neue Fitness-Trainingsquelle pinnen und die alten Gitlinks erst
-   nach vollständiger Verbraucherprüfung entfernen.
+1. Shell-Cutover ist live: `Vital-OS/vitalos` Commit `7eb8115`, erfolgreicher
+   Deploy 46663693689. Alte Gitlinks erst nach vollständiger Verbraucherprüfung entfernen.
 2. Erhaltene Kalender-/Video-Control-Entwürfe aus dem alten 6Pack-Checkout gezielt
    in die neue Quelle übernehmen und separat prüfen.
 3. Vercel-Previews mit bewusst gewählter Datenumgebung einrichten. Firebase bleibt
