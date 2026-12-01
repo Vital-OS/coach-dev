@@ -43,3 +43,5 @@ nachziehen. `FOCUS.md` / `FREEDOM.md` aktiv; `FRAME.md` optional später.
 - [x] Lokales Video-Control über bestehenden Coach-Server :9150/videos/ ausliefern (bin/coach-video-control).
 
 - [ ] Cloud-Planeditor und expliziter Import/Export zwischen lokalem Plan-Editor und Supabase-Praxis; kein automatischer Sync.
+
+- [x] Biome als gemeinsamen JS-Formatter, ESLint für App/Workspace und Ruff für Python samt CI eingerichtet.

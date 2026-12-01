@@ -7,7 +7,8 @@ export const supabase = createClient(supabaseConfig.url, supabaseConfig.publisha
 
 export async function signInWithEmail(email) {
   const { error } = await supabase.auth.signInWithOtp({
-    email, options: { shouldCreateUser: false, emailRedirectTo: new URL('practice.html', location.href).href },
+    email,
+    options: { shouldCreateUser: false, emailRedirectTo: new URL('practice.html', location.href).href },
   })
   if (error) throw error
 }

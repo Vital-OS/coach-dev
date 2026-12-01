@@ -154,3 +154,18 @@ CI ([`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
 | [docs/COACH-PLAN-WORKFLOW.md](./docs/COACH-PLAN-WORKFLOW.md) | Plan-Editor und Pointer |
 | [docs/COACH-CLI.md](./docs/COACH-CLI.md) | `bin/coach` |
 | [AGENTS.md](./AGENTS.md) | Arbeitsregeln für dieses Repo |
+
+## Code-Prüfungen
+
+- `npm run tooling:check`: ESLint, Biome und Ruff zusammen; Knip bleibt ein separater Bericht (`npm run tooling:knip`).
+- `npm run lint`: ESLint für `app/src/` und `workspace-ui/`.
+- `npm run format:check`: Biome-Formatprüfung geänderter JS-/JSX-/TS-Dateien gegenüber `origin/master`.
+- `npm run format`: dieselben Dateien mit Biome formatieren. Vorher `git fetch origin` für eine aktuelle Vergleichsbasis.
+- `npm run lint:python`: Ruff 0.17.6 isoliert über `uvx`; keine globale Python-Installation nötig.
+
+Biome formatiert, ESLint prüft JavaScript-Fehler, Ruff prüft Python-Syntax und
+undefinierte Namen (`E9`, `F63`, `F7`, `F82`). Bestehender Python-Code wird
+nicht automatisch umformatiert. Submodule, fremde Checkouts und lokale
+Worktrees bleiben außerhalb des Ruff-Scopes. CI verwendet für Biome den
+PR-Basiscommit bzw. den vorherigen Trunk-Commit und prüft Python mit derselben
+festgelegten Ruff-Version und Konfiguration.

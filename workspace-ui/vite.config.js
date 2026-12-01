@@ -14,7 +14,12 @@ export default async (env) => {
       outDir: resolve(import.meta.dirname, '../dist-workspace'),
       rollupOptions: {
         ...config.build.rollupOptions,
-        input: Object.fromEntries(['hub', 'local', 'clientforge', 'ceo', 'coo', 'practice'].map(name => [name, resolve(import.meta.dirname, `${name}.html`)])),
+        input: Object.fromEntries(
+          ['hub', 'local', 'clientforge', 'ceo', 'coo', 'practice'].map((name) => [
+            name,
+            resolve(import.meta.dirname, `${name}.html`),
+          ]),
+        ),
       },
     },
   }

@@ -1,5 +1,7 @@
 # Aktuell: Coach-Workspace trennen
 
+- [x] Biome/ESLint für App und Workspace sowie Ruff für Python eingerichtet; Prüfungen und CI ergänzt.
+
 - [x] App, Workspace und Cloud-Praxis getrennt gebaut; lokale Routen und Planeditor im Browser geprüft.
 - [x] Supabase-Rechte und Konfliktschutz geprüft.
 - [ ] Mit echtem Coach-Login Notiz speichern, neu laden und in zweitem Tab Konflikt prüfen.

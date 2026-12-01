@@ -49,10 +49,7 @@ export default function SkillConsole({ messages, busy, onChat, onSkill }) {
             <h3>Neuen Klienten onboarden</h3>
             <label>
               Name
-              <input
-                value={onboard.name}
-                onChange={(e) => setOnboard({ ...onboard, name: e.target.value })}
-              />
+              <input value={onboard.name} onChange={(e) => setOnboard({ ...onboard, name: e.target.value })} />
             </label>
             <label>
               E-Mail
@@ -64,10 +61,7 @@ export default function SkillConsole({ messages, busy, onChat, onSkill }) {
             </label>
             <label>
               Paket
-              <input
-                value={onboard.package}
-                onChange={(e) => setOnboard({ ...onboard, package: e.target.value })}
-              />
+              <input value={onboard.package} onChange={(e) => setOnboard({ ...onboard, package: e.target.value })} />
             </label>
             <button
               type="button"
@@ -82,9 +76,7 @@ export default function SkillConsole({ messages, busy, onChat, onSkill }) {
 
         <div className="coo-chat">
           <div className="coo-chat-log" aria-live="polite">
-            {!messages.length && (
-              <p className="coo-empty">Kontext-Chat — freie Rückfragen an den COO-Stub.</p>
-            )}
+            {!messages.length && <p className="coo-empty">Kontext-Chat — freie Rückfragen an den COO-Stub.</p>}
             {messages.map((m) => (
               <div key={m.id} className={`coo-chat-msg ${m.role}`}>
                 <strong>{m.role === 'user' ? 'Du' : 'COO'}:</strong> {m.content}
