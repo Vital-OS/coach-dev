@@ -31,7 +31,7 @@ class Command:
 
 
 COMMANDS = {
-    'workspace': Command('coach_workspace', 'Quellen, Apps und Branches des Coach-Workspace anzeigen'),
+    'workspace': Command('coach_app_sources', 'Quellen, Apps und Branches des Coach-Workspace anzeigen'),
     'clients': Command('fitness.log.cli', 'Klienten-Logs ansehen und filtern', ('clients',)),
     'log': Command('fitness.log.cli', 'Sessions: ls, show, week, history, stats, add, wizard'),
     'console': Command('fitness.log.cli', 'Coach-Konsole mit Klienten-Logs und Analyse', ('console',)),
