@@ -21,9 +21,9 @@ if (!SIXPACK_SRC) {
 const { loadMuscles, exerciseContent } = await import(pathToFileURL(join(SIXPACK_SRC, 'catalogContent.mjs')).href)
 const SIXPACK_DIR = join(REPO_ROOT, 'fitness/catalog/kb/exercises/6pack')
 const CALISTHENICS_DIR = join(REPO_ROOT, 'fitness/catalog/kb/exercises/calisthenics')
-const OUT_FILE = join(REPO_ROOT, 'src/views/SixPack/sixpackData.generated.js')
+const OUT_FILE = join(REPO_ROOT, 'app/src/views/SixPack/sixpackData.generated.js')
 // Eigene Clips (public/videos/<exercise_id>.mp4) ersetzen die Katalog-Demo, siehe 6pack-dev docs/VIDEO_URLS.md.
-const CLIPS_DIR = join(REPO_ROOT, 'public/videos')
+const CLIPS_DIR = join(REPO_ROOT, 'app/public/videos')
 
 // Tag → grobe Learn/Shuffle-Kategorie. Neue Tags fallen auf 'lower' zurück
 // (häufigste Kategorie) statt den Build brechen zu lassen.

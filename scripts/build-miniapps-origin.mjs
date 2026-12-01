@@ -53,7 +53,7 @@ for (const app of list) {
   // Eigener Cache-Präfix je App: Der SW räumt in activate alle Caches mit seinem Präfix ab, die er nicht kennt. Teilten sich
   // Haupt-App ("fitness-") und Unterpfad-Apps den Präfix, löschten sie einander die Shell-Caches (Offline kaputt).
   // "vos-<id>-" beginnt nicht mit "fitness-"; dataCache ebenfalls je App (Quota/Versionierung getrennt).
-  const cfg = JSON.parse(readFileSync(resolve(root, 'mini-app.json'), 'utf8'))
+  const cfg = JSON.parse(readFileSync(resolve(root, 'app/mini-app.json'), 'utf8'))
   cfg.apps.fitness.sw = { ...cfg.apps.fitness.sw, prefix: `vos-${app.id}-` }
   const cfgPath = `dist-origin/_cfg-${app.id}.json`
   writeFileSync(resolve(root, cfgPath), JSON.stringify(cfg))

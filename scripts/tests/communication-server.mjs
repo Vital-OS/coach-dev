@@ -2,7 +2,7 @@ import { createServer } from 'vite'
 import { resolve } from 'node:path'
 const clientRoot = process.env.FITNESS_SOURCE || resolve('../fitness-dev')
 const server = await createServer({
-  configFile: resolve('vite.config.js'),
+  configFile: resolve('app/vite.config.js'),
   mode: 'development',
   plugins: [
     {

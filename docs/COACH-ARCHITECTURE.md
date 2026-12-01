@@ -21,7 +21,7 @@ General VitalOS changes start on its `master` branch. Merge them into `coach` de
 
 To update the Shell pin, commit changes on `vitalos/coach`, publish that branch when authorized, then commit the `vitalos` gitlink in Coach. `git submodule update --remote vitalos` follows remote `coach`; normal checkout uses the recorded commit.
 
-The deployed entrypoint is the Vue shell (`/` → `coach-shell.html` → `src/vue-shell/main.js`), adapted from the Coach wrapper in `~/workspace/VitalOS/app`. On hosted origins it embeds the authenticated React Coach app from `/coach.html`; on loopback origins it opens `/local.html`, the local client and planning workspace. The local header links back to Cloud Coach, and each selected client's planning view links to its existing local client record. Both pages ship in `dist-coach` through one Coach build and Firebase Hosting target; Workbench source itself is not imported by CI or runtime. See [Coach Vue Workbench](COACH-VUE-WORKBENCH.md). The Plan editor remains owned by the pinned `modules/plan` submodule; client delivery uses its established Firebase contract.
+The deployed entrypoint is the Vue shell (`/` → `coach-shell.html` → `app/src/vue-shell/main.js`), adapted from the Coach wrapper in `~/workspace/VitalOS/app`. The Coach web app lives under `app/` (HTML entries, `app/src/`, Vite/Tailwind/PostCSS, `app/public` and `app/public-coach`). The build still writes `dist-coach/` at the repo root. On hosted origins it embeds the authenticated React Coach app from `/coach.html`; on loopback origins it opens `/local.html`, the local client and planning workspace. The local header links back to Cloud Coach, and each selected client's planning view links to its existing local client record. Both pages ship in `dist-coach` through one Coach build and Firebase Hosting target; Workbench source itself is not imported by CI or runtime. See [Coach Vue Workbench](COACH-VUE-WORKBENCH.md). The Plan editor remains owned by the pinned `modules/plan` submodule; client delivery uses its established Firebase contract.
 
 Plan ownership and update procedure: [Plan editor integration](COACH-PLAN-WORKFLOW.md).
 
@@ -40,7 +40,7 @@ No VitalOS-pointer update is required for Coach Hosting. Publish the pinned Plan
 
 ## Local commands and inherited tooling audit (2026-10-20)
 
-`npm run dev` and `npm run ui:dev` run Vite in Coach mode and open `/coach.html`; they do not launch or reuse the Fitness Node API. `npm start` runs the Python Coach server on loopback port 9150; Catalog UI is at `/` and `dist-coach` at `/coach/`. See [COACH-SERVER.md](COACH-SERVER.md). The Vite API proxy points to the shared Coach backend on `9150`. Fitness, Fuel and Relax use explicit domain namespaces there.
+`npm run dev` and `npm run ui:dev` run Vite in Coach mode (`--config app/vite.config.js`, port 5902) and open `/coach.html`; they do not launch or reuse the Fitness Node API. `npm start` runs the Python Coach server on loopback port 9150; Catalog UI is at `/` and `dist-coach` at `/coach/`. See [COACH-SERVER.md](COACH-SERVER.md). The Vite API proxy points to the shared Coach backend on `9150`. Fitness, Fuel and Relax use explicit domain namespaces there.
 
 `npm run deploy` builds and deploys Coach Hosting, as does `npm run firebase`. Local systemd staging/prod deployment is not implemented for Coach. `deploy.sh`, `deploy:local`, `deploy:prod`, and the inherited `fitness*ctl` executables return an error before accessing Fitness directories or services. Manage real Fitness services from the Fitness repository.
 
@@ -169,7 +169,7 @@ Coach owns `firestore.rules.part` for `coachConversations`; Plan owns `planRespo
 ## Functional checks before Hosting builds (2026-11-12)
 
 `npm run test:coach:functional` runs the offline Firestore adapter tests,
-Insights adapter contract tests and `src/views/Coach/*.test.mjs` (client console
+Insights adapter contract tests and `app/src/views/Coach/*.test.mjs` (client console
 aggregation, routing, feed highlights and 6Pack progress). Both `Check (Coach)`
 and `Deploy Coach` run it as a required step before generating KB data/building.
 A failed test stops the workflow before publication.

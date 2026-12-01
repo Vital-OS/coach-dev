@@ -17,7 +17,7 @@
 import { readdirSync, readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { homedir } from 'node:os'
-import { SWIM_STYLE_MUSCLES } from '../src/constants/ActivityConstants.js'
+import { SWIM_STYLE_MUSCLES } from '../app/src/constants/ActivityConstants.js'
 
 const SESSIONS_DIR = join(homedir(), '.aos', 'fitness', 'sessions')
 const args = process.argv.slice(2)

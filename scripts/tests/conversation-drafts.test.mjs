@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readConversationDraft, saveConversationDraft } from '../../src/lib/conversationDrafts.js'
+import { readConversationDraft, saveConversationDraft } from '../../app/src/lib/conversationDrafts.js'
 const values = new Map()
 globalThis.localStorage = {
   getItem: (key) => values.get(key) || null,

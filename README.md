@@ -13,7 +13,7 @@ Zuständigkeiten: [docs/OWNERSHIP-MAP.md](./docs/OWNERSHIP-MAP.md).
 | Katalog-CLI / Inbox | [`fitness/catalog/cli.py`](./fitness/catalog/cli.py) | Typer-CLI (`fitness-catalog`); Inbox-Befehle als Unterkommando `inbox` |
 | Dispatcher | [`bin/coach`](./bin/coach) | `catalog`, `inbox`, `server`, `release` und weitere Werkzeuge |
 | Plan-Editor | [`modules/plan`](./modules/plan) | Gepinntes Submodul; Coach baut ihn ein, besitzt ihn nicht |
-| Coach-UI | `src/`, `coach.html`, `coach-shell.html`, `local.html` | Vite-Build nach `dist-coach/` |
+| Coach-UI | `app/` (`app/src/`, `app/coach.html`, `app/coach-shell.html`, `app/local.html`, weitere HTML-Einstiege) | Vite-Build nach `dist-coach/` im Repo-Root |
 | Katalog-UI | `catalog-ui/` | Build nach `dist-catalog/` (`npm run build:catalog-ui`) |
 | Hosting | [`.firebaserc`](./.firebaserc), [`firebase.json`](./firebase.json) | Target `coach`, Site `vos-coach`, Ausgabeverzeichnis `dist-coach` |
 
@@ -35,8 +35,8 @@ Coach-UI auf `/coach/` und Dateien aus dem Submodul `website/` auf `/website/`.
 - **Frontend:** React und Vite 8 (`package.json`, Paketmanager npm, `package-lock.json`).
   Der Dev-Server lauscht auf Port **5902** und proxyt API-Pfade nach
   `http://localhost:9150`. Der Coach-Build enthält zusätzlich die Vue-Shell
-  `coach-shell.html` neben den React-Seiten `coach.html`, `local.html` und
-  `clientforge.html`.
+  `app/coach-shell.html` neben den React-Seiten `app/coach.html`, `app/local.html` und
+  `app/clientforge.html`. Config: `app/vite.config.js`.
 
 ## Submodule
 
@@ -82,7 +82,7 @@ einzigen Eintrag `fuel` → `http://127.0.0.1:8000/api/fuel`. Daraus werden
 Coach-Port wird abgelehnt. Weitere Proxys stehen in derselben Datei bzw. über
 `COACH_<NAME>_API_URL`; siehe [coach-backends.README.md](./coach-backends.README.md).
 
-**Relax**, wenn vorhanden: `src/relax_api.py` lädt eine fremde FastAPI-`app`
+**Relax**, wenn vorhanden: `relax_api.py` im Repo-Root lädt eine fremde FastAPI-`app`
 (`COACH_RELAX_API_FILE`, Code-Default `~/dev/relax-dev/server.py`) und mountet
 sie unter `/api/relax` und `/relax-api`. Fehlt die Datei, entfallen die Routen.
 
@@ -125,7 +125,7 @@ Firebase-Projekt `fitness-aos`, nur Hosting-Target `coach` (Site `vos-coach`,
 `firebase.json` und werden von hier nicht ausgerollt.
 
 ```sh
-npm run build:firebase:coach   # vite build --mode coach → dist-coach/
+npm run build:firebase:coach   # vite --config app/vite.config.js --mode coach → dist-coach/
 npm run firebase               # dieser Build plus firebase deploy --only hosting:coach
 ```
 

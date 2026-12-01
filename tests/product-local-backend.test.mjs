@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createLocalFitnessFetch } from '../src/lib/db/firestore/localBackend.js';
+import { createLocalFitnessFetch } from '../app/src/lib/db/firestore/localBackend.js';
 
 test('product build rejects local calls without invoking fetch', async () => {
   let calls = 0;

@@ -2,12 +2,12 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
     "scripts/**/*.{js,mjs,cjs}",
-    "vite.config.*",
+    "app/vite.config.*",
     "vitest.config.*"
   ],
   "project": [
     "scripts/**/*.{js,mjs,cjs}",
-    "src/**/*.{js,jsx,mjs,cjs}"
+    "app/src/**/*.{js,jsx,mjs,cjs}"
   ],
   "ignore": [
     "**/dist/**",
