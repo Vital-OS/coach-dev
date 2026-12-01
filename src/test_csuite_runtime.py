@@ -129,6 +129,46 @@ class RuntimeTests(unittest.TestCase):
         self.assertNotIn(True, sqlite_blocked)
         self.assertNotIn(True, queue_lock_held)
 
+    def test_older_publish_cannot_overtake_a_newer_decision(self):
+        order = []
+        entered = threading.Event()
+        release = threading.Event()
+        stale = []
+
+        def publisher(snapshot):
+            order.append(snapshot['status'])
+            if snapshot['status'] == 'pending_approval':
+                entered.set()
+                if not release.wait(3) or 'approved' in order:
+                    stale.append(snapshot['status'])
+
+        self.runtime.publisher = publisher
+        response = self.client.post('/api/csuite/runs', json={'workspaceId': 'coo', 'engine': 'gemini', 'message': 'Erstelle eine Agenda für einen Ersttermin.'})
+        self.assertEqual(response.status_code, 202, response.text)
+        self.assertTrue(entered.wait(2))
+        current = self.runtime.get(response.json()['id'])
+        self.assertEqual(current['status'], 'pending_approval')
+        decided = {}
+
+        def approve():
+            try:
+                decided['item'] = self.runtime.decide(current['id'], Decision(expectedRevision=current['revision'], status='approved', preview='Korrigierter Entwurf'))
+            except Exception as exc:
+                decided['error'] = exc
+
+        worker = threading.Thread(target=approve)
+        worker.start()
+        release.set()
+        worker.join(3)
+        self.assertFalse(worker.is_alive())
+        self.runtime.wait(current['id'])
+        self.assertEqual(stale, [])
+        self.assertNotIn('error', decided)
+        self.assertEqual(decided['item']['status'], 'approved')
+        self.assertLess(order.index('pending_approval'), order.index('approved'))
+        self.assertEqual(order[-1], 'approved')
+        self.assertEqual(self.runtime.get(current['id'])['status'], 'approved')
+
     def test_open_transaction_does_not_publish_and_rollback_drops_it(self):
         seen = []
         self.runtime.publisher = seen.append
