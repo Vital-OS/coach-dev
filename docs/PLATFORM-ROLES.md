@@ -69,25 +69,41 @@ ist unsere gewaehlte Arbeitsweise, keine technische Grenze der Anbieter.
 - [Cloudflare Grundlagen](https://developers.cloudflare.com/fundamentals/)
 - [Webflow CMS](https://webflow.com/feature/cms)
 
-## Erste Vercel-Teststände (2026-12-01)
+## Vercel-Teststände (2026-12-01)
 
-- [Fitness](https://vos-fitness-preview.vercel.app)
-- [6Pack](https://vos-sixpack-preview.vercel.app)
-- [Core Skills](https://vos-skills-preview.vercel.app)
+| App | Testlink |
+| --- | --- |
+| VitalOS Shell | https://vos-shell-preview.vercel.app |
+| Fitness | https://vos-fitness-preview.vercel.app |
+| 6Pack | https://vos-sixpack-preview.vercel.app |
+| Core Skills | https://vos-skills-preview.vercel.app |
+| Video Control | https://vos-videos-preview.vercel.app |
+| Fuel | https://vos-fuel-preview.vercel.app |
+| Relax | https://vos-relax-preview.vercel.app |
+| Coach | https://vos-coach-preview.vercel.app |
+| Plan | https://vos-plan-preview.vercel.app |
+| Journal | https://vos-journal-preview.vercel.app |
+| Learn | https://vos-learn-preview.vercel.app |
 
-Alle drei Deployments sind READY; HTML wurde über den authentifizierten
-Vercel-Zugang mit HTTP 200 geprüft. Vercel-Deployment-Protection ist aktiv.
-Der erste Deploy eines neuen Projekts wird von Vercel als Production bezeichnet;
-es sind dennoch unsere getrennten Testprojekte, keine Firebase-Produktionsfreigabe.
-Weitere Deploys ohne `--prod` werden Vercel-Previews.
+Alle elf Deployments sind READY. Die festen Testdomains sind in Firebase Auth
+freigegeben. Deployment Protection ist aktiv: Zugriff erfolgt mit Vercel-Anmeldung.
+Journal enthält die eigenständigen Einstiege unter `/mini/door/`, `/mini/voice/`,
+`/mini/game/`, `/mini/tent/`, `/mini/habits/` und die vier Game-Maps.
+Die Journal-Familie bleibt technisch eigenständig; kein AlphaOS-Repo wurde verändert.
 
-Die veröffentlichten statischen Builds stammen aus dem getesteten Fitness-Stand
-63afadfe (gemeinsame Trainingsquelle aus 028d51a2). Offene lokale Entwürfe wurden
-nicht neu gebaut oder mitveröffentlicht. Anmeldung/Datenanbindung sind noch die
-bestehende Firebase-Konfiguration. Keine Datenmigration oder Schreibtests.
+Die ersten Deploys nennt Vercel Production, weil es neue Testprojekte sind.
+Firebase bleibt Stable-Prod. Weitere Deploys ohne `--prod` werden Vercel-Previews.
+Die statischen Builds wurden manuell veröffentlicht; automatische Git-Builds
+sind noch nicht eingerichtet. Ein Hosting-Deploy zieht lokale Python-/Node-APIs
+nicht in die Cloud um. Lokale API-Funktionen brauchen weiter den Coach-Server.
 
-Die CLI veröffentlichte die fertigen Output-Ordner mit `vercel deploy <dist>
---project <vos-APP-preview> --scope vitalos1 --yes`. Diese Exporte erhalten eine
-vercel.json mit `framework: null`, `buildCommand: null`, `outputDirectory: "."`
-und SPA-Rewrite. Automatische Git-Builds und eine getrennte Testdatenumgebung
-bleiben der nächste Schritt; die Links allein belegen keine Offline-/Login-Abnahme.
+Die vorhandene Firebase-Datenanbindung ist erhalten. Die Testdomains sind keine
+separate Testdatenbank. Keine Datenmigration oder angemeldeten Schreibtests.
+Supabase bleibt der vorhandene Coach-Pilot; keine Produktdaten wurden umgezogen.
+Echte Anmeldung, iPhone-Offlineneustart und Cloud-Ersetzung nach Schnitt sind
+noch praktisch abzunehmen. HTTP-Abruf und erfolgreicher Build ersetzen das nicht.
+
+Die CLI veröffentlichte fertige Output-Ordner mit `vercel deploy <dist>
+--project <vos-APP-preview> --scope vitalos1 --yes`. Die Exporte verwenden statisches
+Hosting mit SPA-Fallback; Journal prüft zuerst Dateien und danach die einzelnen
+Mini-App-Fallbacks. Vor dem nächsten Deploy neu bauen und Konfiguration hinzufügen.
