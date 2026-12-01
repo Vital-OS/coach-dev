@@ -2,8 +2,10 @@
 // Der Publishable Key ist kein Secret: Der Zugriff wird serverseitig per
 // Row Level Security erzwungen. Service-Role-Keys gehoeren nie in dieses Repo.
 //
-// Cloud-SOT fuer CRM-UI: Firebase Hosting `vos-coach` — nicht Laptop/coach-api.
-// Auth-Redirects und email_redirect_to zielen immer hierher.
+// Supabase = Ops-/Klientenebene (frueher Laptop-Zwischenstueck), getrennt von
+// Firebase/Google User-Daten. CRM_PUBLIC_* = erste UI-Flaeche (Akten) auf
+// Hosting `vos-coach` (`app/` = frueher src). Auth-Redirects zielen hierher,
+// nie auf 127.0.0.1.
 export const CRM_PUBLIC_ORIGIN = "https://vos-coach.web.app";
 export const CRM_PUBLIC_PATH = "/crm.html";
 export const CRM_PUBLIC_URL = `${CRM_PUBLIC_ORIGIN}${CRM_PUBLIC_PATH}`;
