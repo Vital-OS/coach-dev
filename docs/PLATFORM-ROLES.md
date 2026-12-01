@@ -73,17 +73,17 @@ ist unsere gewaehlte Arbeitsweise, keine technische Grenze der Anbieter.
 
 | App | Testlink |
 | --- | --- |
-| VitalOS Shell | https://vos-shell-preview.vercel.app |
-| Fitness | https://vos-fitness-preview.vercel.app |
-| 6Pack | https://vos-sixpack-preview.vercel.app |
-| Core Skills | https://vos-skills-preview.vercel.app |
-| Video Control | https://vos-videos-preview.vercel.app |
-| Fuel | https://vos-fuel-preview.vercel.app |
-| Relax | https://vos-relax-preview.vercel.app |
-| Coach | https://vos-coach-preview.vercel.app |
-| Plan | https://vos-plan-preview.vercel.app |
-| Journal | https://vos-journal-preview.vercel.app |
-| Learn | https://vos-learn-preview.vercel.app |
+| VitalOS Shell | https://vos-shell.vercel.app |
+| Fitness | https://vos-fitness.vercel.app |
+| 6Pack | https://vos-sixpack.vercel.app |
+| Core Skills | https://vos-skills.vercel.app |
+| Video Control | https://vos-video-control.vercel.app |
+| Fuel | https://vos-fuel.vercel.app |
+| Relax | https://vos-relax.vercel.app |
+| Coach | https://vos-coach.vercel.app |
+| Plan | https://vos-plan.vercel.app |
+| Journal | https://vos-journal.vercel.app |
+| Learn | https://vos-learn.vercel.app |
 
 Alle elf Deployments sind READY. Die festen Testdomains sind in Firebase Auth
 freigegeben. Deployment Protection ist aktiv: Zugriff erfolgt mit Vercel-Anmeldung.
@@ -104,6 +104,6 @@ Echte Anmeldung, iPhone-Offlineneustart und Cloud-Ersetzung nach Schnitt sind
 noch praktisch abzunehmen. HTTP-Abruf und erfolgreicher Build ersetzen das nicht.
 
 Die CLI veröffentlichte fertige Output-Ordner mit `vercel deploy <dist>
---project <vos-APP-preview> --scope vitalos1 --yes`. Die Exporte verwenden statisches
+--project <vos-APP> --scope vitalos1 --yes`. Die Exporte verwenden statisches
 Hosting mit SPA-Fallback; Journal prüft zuerst Dateien und danach die einzelnen
 Mini-App-Fallbacks. Vor dem nächsten Deploy neu bauen und Konfiguration hinzufügen.
