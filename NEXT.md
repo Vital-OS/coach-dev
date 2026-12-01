@@ -1,3 +1,13 @@
+## Aktive Reihenfolge — Owner 2026-12-01
+
+1. Skills-Deployment aus skills-dev nach 6pack-dev umstellen; beide Standalone-Sites erhalten.
+2. Gemeinsame 6Pack/Skills-Quelle in Fitness aufnehmen, eigenständige Builds prüfen.
+3. Fitness als App unter dem Coach-Workspace aufnehmen; Coach bleibt Backend-/Tool-SOT.
+4. Coach-Org-Transfer und Backend-Restabgleich separat abschließen.
+
+Details und Abnahmen: [Konsolidierungsplan](docs/COACH-WORKSPACE-CONSOLIDATION.md).
+Videocache/Schnitt sind lokal committed; Veröffentlichungen und Geräte-Abnahme offen.
+
 - [ ] Nach Owner-Reload von `coach-api.service` den ClientForge-Button „Push Firestore“ für Matthias-Mayer erneut prüfen; fehlende POST-Route in `server.py` ist korrigiert (405).
 - [ ] Erweiterte CLI-Profile und globalen Rezeptkatalog in der Web-Oberfläche fertig integrieren; explizite Klienten-Zustellung separat umsetzen und abnehmen. CLI/SQLite sind abgeschlossen; Provider-Verfügbarkeit bleibt extern zu prüfen.
 - [ ] Nach autorisiertem Coach-API-Reload FUEL.md-Regeln im echten Coach-Login prüfen. Vollständigen Paleo-Wochenlauf erst bei geklärtem HTTP 402 erneut testen; vier echte Gerichte liegen geprüft vor, drei Slots waren Providerfehler.

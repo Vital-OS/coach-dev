@@ -2,24 +2,25 @@
 
 **SOT:** `~/dev/coach-dev/server.py` (`coach-api.service`) owns the shared Coach
 HTTP entrypoint at `http://127.0.0.1:9150`. One listening process: Fitness/
-Catalog/`fitness.api`, Fuel proxy, embedded Relax, Coach domains, Catalog UI
+Catalog/`fitness.api`, embedded Fuel/Relax, Coach domains, Catalog UI
 (`/` / `/catalog-ui/`), Katalog-UI unter `/fitness/` (Coach-Dist; Legacy-SPA nur mit `COACH_FITNESS_FRONTEND_DIR`), Firebase Coach UI
 (`/coach/`).
 
 Quartals-FOCUS (3 Monatsmissionen): [FOCUS.md](../FOCUS.md). Ownership: [OWNERSHIP-MAP.md](OWNERSHIP-MAP.md).
 
 Domain **data** (DBs, client files, YAML-KB repo) stay with their owners. No
-second catalog implementation and no mandatory tree-move of `~/dev/backend`
-into this repo.
+second catalog implementation. Gemeinsamer Backend-Code liegt bereits unter
+`coach-dev/backend/`; Restrepo-Abgleich und App-Zusammenführung siehe
+[Coach-Workspace-Konsolidierung](COACH-WORKSPACE-CONSOLIDATION.md).
 
-## Domain APIs (Keeper-Audit 2026-11-09)
+## Domain APIs (Quellprüfung 2026-12-01; laufende Unit separat prüfen)
 
 | Coach route | Mode | Notes |
 | --- | --- | --- |
 | `/fitness/inbox/*`, `/session`, `/exercises`, … | **local** — `fitness.api` in-process | Former fitness-python-backend; service rename only. No `:8100` hop. |
 | `/fitness-api/*` | **local** — `~/dev/coach-dev/backend/` | Sessions/UI FastAPI under `/fitness-api` (Coach mounted); not the inbox API |
 | `/api/relax/*`, `/relax-api/*` | **local** — `relax-dev/server.py` embedded | Same process; no Relax worker required |
-| `/api/fuel/*`, `/fuel-api/*` | **proxy** → VitalOS `:8000/api/fuel` | Only remaining entry in `coach-backends.json`. Fuel source/SQLite stay Fuel-owned (`vitalos_api` Docker). |
+| `/api/fuel/*`, `/fuel-api/*` | **local** — `backend/fuel/api/integration.py` | `attach_fuel_api()` mountet beide Prefixes; `coach-backends.json` ist leer. |
 
 Catalog/Inbox/Enrichment on the laptop live here (`:9150`). Firebase Coach UI
 talks via `coachCommands`/`coachInbox`; `coach-sync.service` executes the same
@@ -38,10 +39,11 @@ returns 502 without taking down other domains or static UI.
 - Node-Hono `:9100` / `~/dev/fitness-backend` → **kein** Coach-Upstream und kein
   Edit-SOT für diese API.
 
-### Bewusst offen (Upstream bleibt)
+### Verbleibende Quellabhängigkeit
 
-- **Fuel** → `http://127.0.0.1:8000/api/fuel` bis ein eigener Cutover Fuel in-process
-  oder anders bindet. Nicht durch Tree-Move „lösen“.
+- **Relax** läuft in-process, aber `src/relax_api.py` lädt weiterhin
+  `~/dev/relax-dev/server.py` (oder `COACH_RELAX_API_FILE`). Physischer
+  Source-Umzug und Laufzeit-Cutover sind getrennte Abnahmen.
 
 ## Start and manage
 
