@@ -10,19 +10,29 @@ Das ist Absicht.
 `coach-dev` ist der Coach-Workspace. `app/` / vos-coach.web.app ist nur das
 mobile Firebase-Portal darin — nicht der ganze Workspace.
 
-## Was live liegt (Migration 0006)
+## Was live liegt
 
-| Tabelle | Entspricht lokal |
-|---|---|
-| `client_workspaces` | Ordner + `client.json` (+ `client.env`) |
-| `client_documents` | `KLIENT.md`, `ANAMNESE.md`, `coaching-notes/*` |
-| `client_plans` | `data/plan.json`, `data/training-plans/**` |
+| Tabelle | Entspricht lokal | Migration |
+|---|---|---|
+| `client_workspaces` | `~/.local/Klienten/<slug>/` + `client.json` | 0006 |
+| `client_documents` | `KLIENT.md`, `ANAMNESE.md`, `coaching-notes/*` | 0006 |
+| `client_plans` | `data/plan.json`, `data/training-plans/**` | 0006 |
+| `csuite_workspace_files` | `workspaces/{coo,cmo,…}/*` (Prompt/Skills/Knowledge/Dashboard) | 0007 |
+| `csuite_runs` / `workspace_issues` | Runtime-Aufträge / Linear-Snapshot | 0005 |
 
-RLS: nur `profiles.role = 'coach'`.
+RLS: Coach-Session. Sync:
+- `bin/coach-supabase-sync-workspaces`
+- `bin/coach-supabase-sync-csuite`  
+(beide: `SUPABASE_SECRET_KEY` in Env oder `~/.env/supabase.env`)
 
-Stand nach erstem Spiegel (2026-12-01): Workspaces + Docs + Pläne aus dem
-lokalen Tree. Sync erneut: `bin/coach-supabase-sync-workspaces` (braucht
-`SUPABASE_SECRET_KEY` in Env oder `~/.env/supabase.env`).
+## coach-api — wozu überhaupt
+
+`coach-api` = lokaler Prozess `server.py` auf dem Laptop (`:9150`). Der klebt
+zusammen: UI-Serve (dist/Schmiede/Konsole), Fitness/Fuel/Relax-Router,
+lokale Klienten-APIs, C-Suite-Bridge. **Kein Cloud-Ersatz.** Daten nach
+Supabase ≠ API in die Cloud. Ohne Laptop stirbt diese Runtime — genau deshalb
+fühlst du dich gefesselt. Nächster echter Schritt wäre, die nötigen API-Teile
+als Cloud-Functions/Host zu ersetzen, nicht nur Tabellen zu füllen.
 
 ## Was das nicht ist
 
