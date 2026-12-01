@@ -1,0 +1,17 @@
+---
+description: Coach-dev workspace surfaces — do not conflate
+alwaysApply: true
+---
+
+# Coach workspace surfaces (Owner 2026-12-01)
+
+- `coach-dev` = the Coach workspace (whole thing).
+- `app/` = `vos-coach.web.app` = mobile Firebase portal inside it (former `src/`).
+- Hub = possible laptop start page — not the mobile portal.
+- Coach practice data = notes/plans in local Klienten-workspaces (`~/.local/Klienten`) → Supabase (off Google). No mythical "Akten".
+- App/user data from client-facing apps (Firebase-hosted) → Firestore is fine.
+- `crm.html` only displaced unused Espo/Konsole UI.
+- Klientenschmiede = ClientForge on those workspaces. Konsole/Espo = unused, don't care.
+- Vue shell = leftover frame, not architecture center.
+- Trunk/default: `master`.
+Keep answers short. Do not re-bucket after Owner correction.

@@ -8,7 +8,18 @@ Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ wa
 keine globalen Sammellisten. `RESULTS.md` bleibt lokal und ignoriert; niemals
 tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 
-Coach is the standalone coach-facing product. Trunk ist `master` (Entscheid 30.11.2026, vos#187). Der Default-Branch ist bis zur Owner-Umstellung noch `dev`; `dev` wird nicht gelöscht und nicht neu angelegt. The `vitalos/` submodule is a local checkout used only as historical context and, where needed, for Git merges. It is not a Coach build or Hosting dependency. Do not directly edit files inside this checkout; make changes in their owning source repository and bring them in through the intended Git merge. See `docs/COACH-ARCHITECTURE.md` for checkout and release instructions. Do not add Coach beneath VitalOS or restore the former `vitalos/coach-app` release path.
+`coach-dev` ist der Coach-Workspace. Trunk und Default-Branch: `master`. `dev` bleibt Altast, kein Arbeitsziel. The `vitalos/` submodule is a local checkout used only as historical context and, where needed, for Git merges. It is not a Coach build or Hosting dependency. Do not directly edit files inside this checkout; make changes in their owning source repository and bring them in through the intended Git merge. See `docs/COACH-ARCHITECTURE.md` for checkout and release instructions. Do not add Coach beneath VitalOS or restore the former `vitalos/coach-app` release path.
+
+### Oberflächen — nicht vermischen (Owner 2026-12-01)
+
+- **`coach-dev`** = Coach-Workspace (alles).
+- **`app/` = vos-coach.web.app** = mobiles Firebase-Portal darin (ex-`src/`). Nicht der ganze Workspace.
+- **Hub** = mögliche Laptop-Startseite. Nicht das mobile Portal.
+- Als Coach: **keine mythischen Akten** — Notizen/Daten und Pläne in lokalen Klienten-Workspaces → **Supabase** (nicht Google).
+- **App-/User-Daten** der klientenseitigen Apps (Firebase-Hosting) dürfen in **Firestore** liegen.
+- `crm.html` ersetzt nur ungenutzte Espo/Konsole-UI.
+- **Klientenschmiede** = ClientForge auf diesen Workspaces. Konsole/Espo egal.
+- **Vue-Shell** = Rahmen-Altlast, kein Architektur-Zentrum.
 
 Make source-code changes in the owning repository on `codex/`, `vibe/`, `claude/`, `research/` or `orch/`, and always commit scoped finished changes. Every `*-app` checkout is for intended Git merges/integration only and must not be edited directly.
 
