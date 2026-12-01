@@ -15,7 +15,7 @@ koennen mehr; eine App muss nicht alle Dienste gleichzeitig verwenden.
 | Dienst | Aufgabe | Konkreter Einsatz bei uns |
 | --- | --- | --- |
 | GitHub | Code-Versionen, Zusammenarbeit, automatische Tests/Builds | Vital-OS-Repos; Actions bauen und veroeffentlichen ausgewaehlte Apps. |
-| Vercel | Web-Apps bauen, hosten und als Preview bereitstellen | Vorgesehen fuer Dev/Previews. CLI-Anmeldung ist geprueft; die neue Preview-Struktur ist noch einzurichten. |
+| Vercel | Web-Apps bauen, hosten und als Preview bereitstellen | Trainings-Testprojekte sind live: Fitness, 6Pack und Skills. Noch manuelle Artefakt-Deploys, keine Git-Automatik. |
 | Firebase | App-Backend und Hosting | Bleibt Stable-Prod der vorhandenen Apps, mit bestehenden Auth-/Firestore-Vertraegen. |
 | Supabase | Postgres-Datenbank plus Auth, Storage und Realtime | Coach enthaelt bereits die Anbindung fuer CRM und Arbeitsflaechen. Die Produkt-Apps behalten ihren Firebase-Vertrag. |
 | PostHog | Nutzung verstehen, Fehler/Abbrueche untersuchen, Features gezielt freischalten | Als naechster kleiner Test: wenige definierte Testereignisse. Keine Anamnese-/Klientenfelder in Analytics uebertragen. |
@@ -68,3 +68,26 @@ ist unsere gewaehlte Arbeitsweise, keine technische Grenze der Anbieter.
 - [PostHog Sessions](https://posthog.com/docs/data/sessions)
 - [Cloudflare Grundlagen](https://developers.cloudflare.com/fundamentals/)
 - [Webflow CMS](https://webflow.com/feature/cms)
+
+## Erste Vercel-Teststände (2026-12-01)
+
+- [Fitness](https://vos-fitness-preview.vercel.app)
+- [6Pack](https://vos-sixpack-preview.vercel.app)
+- [Core Skills](https://vos-skills-preview.vercel.app)
+
+Alle drei Deployments sind READY; HTML wurde über den authentifizierten
+Vercel-Zugang mit HTTP 200 geprüft. Vercel-Deployment-Protection ist aktiv.
+Der erste Deploy eines neuen Projekts wird von Vercel als Production bezeichnet;
+es sind dennoch unsere getrennten Testprojekte, keine Firebase-Produktionsfreigabe.
+Weitere Deploys ohne `--prod` werden Vercel-Previews.
+
+Die veröffentlichten statischen Builds stammen aus dem getesteten Fitness-Stand
+63afadfe (gemeinsame Trainingsquelle aus 028d51a2). Offene lokale Entwürfe wurden
+nicht neu gebaut oder mitveröffentlicht. Anmeldung/Datenanbindung sind noch die
+bestehende Firebase-Konfiguration. Keine Datenmigration oder Schreibtests.
+
+Die CLI veröffentlichte die fertigen Output-Ordner mit `vercel deploy <dist>
+--project <vos-APP-preview> --scope vitalos1 --yes`. Diese Exporte erhalten eine
+vercel.json mit `framework: null`, `buildCommand: null`, `outputDirectory: "."`
+und SPA-Rewrite. Automatische Git-Builds und eine getrennte Testdatenumgebung
+bleiben der nächste Schritt; die Links allein belegen keine Offline-/Login-Abnahme.
