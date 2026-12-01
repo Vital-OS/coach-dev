@@ -1,5 +1,6 @@
 ## Aktive Reihenfolge — Owner 2026-12-01
 
+0. **Option 3 / Supabase-CRM (#33):** OTP auf `http://127.0.0.1:9150/coach/crm.html`, danach Coach-Rolle setzen, UI+RLS abnehmen, Testdaten löschen. Schema/`crm.html` sind auf `dev`; `auth.users` noch leer. Optional: `~/.env/supabase.env` mit `SUPABASE_SECRET_KEY` für `csuite_runs`.
 1. Skills-Deployment aus skills-dev nach 6pack-dev umstellen; beide Standalone-Sites erhalten.
 2. Gemeinsame 6Pack/Skills-Quelle in Fitness aufnehmen, eigenständige Builds prüfen.
 3. Fitness als App unter dem Coach-Workspace aufnehmen; Coach bleibt Backend-/Tool-SOT.
