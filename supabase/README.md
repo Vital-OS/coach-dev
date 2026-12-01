@@ -3,6 +3,10 @@
 Operatives Backend der Coach-Ebene in `coach-dev`: Konsole, Klientenschmiede
 und C-Suite-Boards. Auth + Postgres (RLS).
 
+**Cloud-SOT (CRM):** Daten + Login = Supabase `vos`. UI = Firebase Hosting
+`https://vos-coach.web.app/crm.html` (Alias `/coach/crm`). Laptop/`coach-api`
+ist optionaler Lokalspiegel, **nicht** Source of Truth und nicht Auth-Ziel.
+
 **Abgrenzung:** Die Produkt-Apps (`vitalos`, 6Pack, Fitness usw.) bleiben
 vorerst bei Firebase. Supabase ist hier ein Pilot fuer die operative Ebene und
 kein Ersatz fuer das Firebase-Backend der Apps.
@@ -18,7 +22,7 @@ kein Ersatz fuer das Firebase-Backend der Apps.
 
 Der verwendete Key ist ein **Publishable Key** (`sb_publishable_...`). Er ist
 oeffentlich sicher: Zugriff regeln ausschliesslich die RLS-Policies. Er darf
-committet werden und steht in `src/lib/supabase/config.js`. Service-Role-Keys
+committet werden und steht in `app/src/lib/supabase/config.js`. Service-Role-Keys
 gehoeren niemals ins Repo.
 
 ## Datenmodell (Migrationen 0001-0005)
@@ -49,7 +53,7 @@ auswertende Notebooks und Boards ueber die Service Role umgehen RLS.
 ## Verwendung
 
 ```js
-import { signInWithEmail, verifyEmailCode, getCurrentUser, db } from "../../src/lib/supabase/client.js";
+import { signInWithEmail, verifyEmailCode, getCurrentUser, db } from "../../app/src/lib/supabase/client.js";
 
 await signInWithEmail("coach@example.com");   // sendet 6-stelligen Code
 await verifyEmailCode("coach@example.com", "123456");
@@ -60,7 +64,7 @@ if (getCurrentUser()) {
 }
 ```
 
-Typen: `src/lib/supabase/database.types.d.ts` (`CrmClient`, `CrmAnamnesis`,
+Typen: `app/src/lib/supabase/database.types.d.ts` (`CrmClient`, `CrmAnamnesis`,
 `CrmNote`, `Profile`, `CoachClient`).
 
 ## Arbeitsstand (Migration 0005)
@@ -83,7 +87,7 @@ unter `workspaces/<rolle>`. Verknuepft sind COO, CMO, CSO, CPO, CTO und CFO.
 CEO, CRO und Senior-CEO haben einen vos-Desk und noch keinen Ordner in `workspaces/`.
 Die Tabelle speichert Pfade, keine Fuehrungsboard-Inhalte. `anon` hat keine Rechte.
 Ein angemeldeter Coach liest die Zuordnung ueber `listDeskLinks()` in
-`src/lib/supabase/deskLinks.js`.
+`app/src/lib/supabase/deskLinks.js`.
 
 ## GitHub-Anbindung
 
@@ -103,13 +107,22 @@ erneut gegen die Produktion laufen lassen.
 - Kein automatischer Token-Refresh; nach Ablauf neu per OTP einloggen.
 - OTP-Codes laufen ueber die Standard-Mailtemplates des Projekts
   (Supabase Dashboard -> Authentication -> Email Templates anpassen).
+  Absender default: `noreply@mail.app.supabase.io` (Spam-Ordner pruefen).
+  Erste Registrierung mit Confirm-email schickt oft einen **Confirm-Link**
+  (`mail_type=confirmation`), danach Magic-Link inkl. `{{ .Token }}`.
+  **Site URL** im Dashboard: `https://vos-coach.web.app/crm.html`.
+  **Redirect Allow-List:** dieselbe URL plus `https://vos-coach.web.app/coach/crm`
+  (optional lokal `http://127.0.0.1:9150/coach/crm.html` nur fuer Dev).
+  `email_redirect_to` im Client ist fest `CRM_PUBLIC_URL` (vos-coach), nie 127.0.0.1.
 - `the_fire_enrollments` ist bewusst ohne Policies (service-only Tabelle,
   Zugriff nur mit Service Role).
 - Ohne Coach-Rolle liefern die `crm_*`-Tabellen ueber die API keine Zeilen.
 
 ## Naechste Schritte
 
-1. Coach-Rolle fuer das Produktivkonto setzen (SQL: `update profiles set role = 'coach'`).
-2. Klientenliste, Notizen und Anamnese: `crm.html` im Coach-Hub („Klientenakten“), Route `/coach/crm.html`. Nach der Session: `/coach/heute` legt einen Satzeintrag (`kind=session`) in dieselbe Akte. Ein Linear-Issue entsteht nur ueber den anschliessenden Link.
-3. Lokalen Klientenbestand nur auf ausdrückliche Anweisung importieren. Die Ordner unter `~/.local/Klienten` bleiben sonst unangetastet.
-4. `SUPABASE_SECRET_KEY` auf dem Coach-Rechner setzen, damit neue Auftraege in `csuite_runs` erscheinen. `LINEAR_API_KEY` haelt `workspace_issues` aktuell.
+1. ~~Coach-Rolle setzen~~ — `nimmdaniel@gmail.com` / `profiles.role=coach` (2026-12-01).
+2. Supabase Auth URL Configuration: Site URL + Allow-List auf `https://vos-coach.web.app/crm.html` (siehe oben).
+3. CRM live: `https://vos-coach.web.app/crm.html` (nach `firebase deploy --only hosting:coach`). Lokal nur Spiegel unter `/coach/crm.html`.
+4. Nach der Session: `/coach/heute` legt `kind=session` in dieselbe Akte; Linear nur ueber den Folge-Link.
+5. Lokalen Klientenbestand nur auf ausdrückliche Anweisung importieren (`~/.local/Klienten` sonst unangetastet).
+6. `SUPABASE_SECRET_KEY` optional fuer `csuite_runs`; `LINEAR_API_KEY` fuer `workspace_issues`.
