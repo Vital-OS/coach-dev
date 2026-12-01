@@ -58,5 +58,9 @@ async function boot(){render();try{const [prompt,skills]=await Promise.all([fetc
 window.addEventListener('beforeunload',e=>{if(state.busy||state.drafts.some(d=>d.status==='pending_approval')){e.preventDefault();e.returnValue='';}});
 boot();
 </script>
+<script type="module">
+import { mountWorkspaceStand } from '/workspaces/_shared/stand.js';
+mountWorkspaceStand('cmo');
+</script>
 </body>
 </html>

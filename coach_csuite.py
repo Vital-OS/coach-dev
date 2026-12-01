@@ -464,7 +464,8 @@ def default_title(skill: dict[str, Any] | None, body: RunBody) -> str:
 
 def create_router(runtime=None) -> APIRouter:
     from coach_csuite_runtime import Runtime, install_routes
-    runtime = runtime or Runtime()
+    from coach_workspace_stand import publish_run
+    runtime = runtime or Runtime(publisher=publish_run)
     router = APIRouter(prefix="/api/csuite", tags=["csuite"])
     install_routes(router, runtime, guard)
 
