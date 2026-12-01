@@ -21,7 +21,7 @@ oeffentlich sicher: Zugriff regeln ausschliesslich die RLS-Policies. Er darf
 committet werden und steht in `src/lib/supabase/config.js`. Service-Role-Keys
 gehoeren niemals ins Repo.
 
-## Datenmodell (Migrationen 0001-0004)
+## Datenmodell (Migrationen 0001-0005)
 
 Portal-Brücke (optional, fuer spaeteren Klienten-Login):
 
@@ -63,6 +63,19 @@ if (getCurrentUser()) {
 Typen: `src/lib/supabase/database.types.d.ts` (`CrmClient`, `CrmAnamnesis`,
 `CrmNote`, `Profile`, `CoachClient`).
 
+## Arbeitsstand (Migration 0005)
+
+`public.csuite_runs` haelt den schlanken Auftrag einer Arbeitsflaeche: Rolle,
+Status, Titel, Revision, Entwurf, Zeit. Kein Prompt und kein Klientenkontext.
+`public.workspace_issues` haelt den Linear-Snapshot. Die Rolle wird aus dem
+Issue-Text gelesen (`COO`, `CMO`, `CSO`, `CPO`, `CTO`, `CFO`), nicht aus einem
+Label. Beide Tabellen liest nur ein angemeldeter Coach. Schreiben tut die
+Runtime mit `SUPABASE_SECRET_KEY` bzw. `LINEAR_API_KEY`.
+
+Die sechs Dashboards zeigen diesen Stand auch dann, wenn der lokale
+`/api/csuite`-Aufruf fehlschlaegt. Freigeben bleibt an die laufende Runtime
+gebunden. CEO, CRO und Senior-CEO haben keine Zeile in diesen Tabellen.
+
 ## Desk-Verknuepfung (Migration 0004)
 
 `public.desk_workspace_links` verbindet jeden vos-Desk mit der C-Suite-Arbeitsflaeche
@@ -79,7 +92,7 @@ Die Integration im Projekt `vos` liest `supabase/` aus dem Branch `dev`
 Postgres 17. Auth, API und Storage bleiben die Einstellungen des Projekts.
 
 Die produktiv angewendeten Migrationen tragen Zeitstempel
-(`20261128180640` und folgende). Die Dateien hier heissen `0001` bis `0004`.
+(`20261128180640` und folgende). Die Dateien hier heissen `0001` bis `0005`.
 Ein Preview-Branch baut das Schema aus diesen Dateien. „Deploy to production“
 scheitert, solange die Versionsnamen in `schema_migrations` nicht zu den
 Dateinamen passen. Die Tabellen sind bereits angelegt; diese Dateien nicht
@@ -97,6 +110,6 @@ erneut gegen die Produktion laufen lassen.
 ## Naechste Schritte
 
 1. Coach-Rolle fuer das Produktivkonto setzen (SQL: `update profiles set role = 'coach'`).
-2. Pilot-View in der Coach-Shell: Klientenliste + Detail auf `crm_clients`.
-3. Lokalen Klientenbestand (Anamnese etc.) in die CRM-Tabellen importieren.
-4. CFO-Board als erster C-Suite-Pilot auf Supabase-Daten.
+2. Klientenliste, Notizen und Anamnese: `crm.html` im Coach-Hub („Klientenakten“), Route `/coach/crm.html`. Nach der Session: `/coach/heute` legt einen Satzeintrag (`kind=session`) in dieselbe Akte. Ein Linear-Issue entsteht nur ueber den anschliessenden Link.
+3. Lokalen Klientenbestand nur auf ausdrückliche Anweisung importieren. Die Ordner unter `~/.local/Klienten` bleiben sonst unangetastet.
+4. `SUPABASE_SECRET_KEY` auf dem Coach-Rechner setzen, damit neue Auftraege in `csuite_runs` erscheinen. `LINEAR_API_KEY` haelt `workspace_issues` aktuell.
