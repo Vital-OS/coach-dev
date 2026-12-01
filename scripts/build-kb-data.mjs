@@ -25,7 +25,7 @@ const sibling = (names) => {
   if (!dir) throw new Error(`Checkout fehlt: ${names.map((n) => join(REPO, '..', n)).join(' | ')}`)
   return dir
 }
-const SIXPACK = sibling(['6pack-app', '6pack-dev'])
+const SIXPACK = sibling(['fitness-app/training/6pack', 'fitness-dev/training/6pack', '6pack-app', '6pack-dev'])
 const PLAN = sibling(['plan-app', 'plan-dev'])
 
 const SKIP_DIRS = new Set([
