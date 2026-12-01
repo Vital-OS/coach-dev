@@ -1,0 +1,46 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build:workspace:cloud",
+  "outputDirectory": "dist-workspace-cloud",
+  "rewrites": [
+    {
+      "source": "/coach/practice",
+      "destination": "/practice.html"
+    },
+    {
+      "source": "/coach/crm",
+      "destination": "/practice.html"
+    },
+    {
+      "source": "/coach/heute",
+      "destination": "/practice.html"
+    },
+    {
+      "source": "/coach/hub",
+      "destination": "/hub.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/crm.html",
+      "destination": "/practice.html",
+      "permanent": false
+    }
+  ]
+}

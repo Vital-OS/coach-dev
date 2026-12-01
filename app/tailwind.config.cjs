@@ -4,6 +4,7 @@ const path = require("path")
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
+    path.join(__dirname, "../workspace-ui/src/**/*.{js,jsx}"),
     path.join(__dirname, "coach.html"),
     path.join(sharedPlanRoot(), "src", "**", "*.{js,jsx}"),
     path.join(sharedFitnessRoot(), "src", "**", "*.{js,jsx}"),

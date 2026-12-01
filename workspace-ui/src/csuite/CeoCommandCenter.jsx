@@ -5,7 +5,7 @@ import {
   signInWithPopup,
   signOut,
 } from 'firebase/auth'
-import { auth } from '../firebase.js'
+import { auth } from '@cloud/firebase.js'
 
 /**
  * CEO Command Center — embeds Git-brain HTML dashboards from /workspaces/<role>/.

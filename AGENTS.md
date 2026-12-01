@@ -27,7 +27,13 @@ Use npm (package-lock.json). Commit scoped completed changes and open a PR again
 
 Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` and `bin/coach-release`. Rules are owned by VitalOS. Coach owns `firestore.rules.part`; VitalOS imports a committed copy through `scripts/import-coach-rules.mjs` and composes/deploys the shared ruleset. Do not deploy Firestore rules from Coach.
 
-The Coach web app is one unit under `app/` (HTML entries, `app/src/`, `app/public/`, `app/public-coach/`, Vite/Tailwind/PostCSS, `app/firebase.config.js`, `app/mini-app.json`). `npm run build:firebase:coach` still writes `dist-coach/` at the repo root, so `firebase.json` hosting stays unchanged. Python that used to live in `src/` (`relax_api.py`, `coach_workspace_api.py`, `fuel_recipe_catalog.py`, `coach_nutrition_preferences.py`) stays at the repo root; its tests are in `tests/`. The Coach API (`server.py`, `coach_*.py`, `fitness/`, `backend/`, `modules/plan/`, `workspaces/`, `bin/`, `tests/`, `docs/`, `scripts/`) stays at the root. `package.json` stays at the root and calls Vite with `--config app/vite.config.js`.
+The Firebase portal lives under `app/` and builds to `dist-coach/`.
+Workspace surfaces (Hub, local planning, practice, C-Suite entries) live under
+`workspace-ui/` and build separately to `dist-workspace/`. Do not copy prompts,
+knowledge or local configuration into a public build. Historical downloads live
+under `resources/public/`. One root npm lockfile; one existing Coach API.
+See `docs/COACH-WORKSPACE-LAYOUT.md` and `supabase/README.md`. Supabase practice
+edits are cloud-owned; do not restore blind disk-to-cloud mirror commands.
 
 Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
 `server.py` on port 9150 (`coach-api.service`) — one process for catalog/

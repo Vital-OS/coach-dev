@@ -44,7 +44,11 @@
     "tooling:check": "npm run tooling:biome && npm run tooling:knip",
     "test": "node --test scripts/smoke.test.mjs",
     "test:coach:functional": "node --test app/src/lib/db/firestore/*.test.mjs app/src/lib/db/insights.test.mjs app/src/views/Coach/*.test.mjs",
-    "tooling:biome:lint": "npx --yes @biomejs/biome@2.6.6 check --formatter-enabled=true --linter-enabled=true --no-errors-on-unmatched scripts"
+    "tooling:biome:lint": "npx --yes @biomejs/biome@2.6.6 check --formatter-enabled=true --linter-enabled=true --no-errors-on-unmatched scripts",
+    "workspace:dev": "vite --config workspace-ui/vite.config.js --open /hub.html",
+    "build:workspace": "node scripts/prepare-shared-plan.mjs && vite build --config workspace-ui/vite.config.js && node scripts/fix-vite-preload-markers.mjs dist-workspace && node scripts/prepare-workspace-dist.mjs",
+    "test:workspace": "node --test workspace-ui/tests/*.test.mjs",
+    "build:workspace:cloud": "vite build --config workspace-ui/vite.cloud.config.js && node scripts/prepare-workspace-cloud.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -53,6 +57,7 @@
     "@hono/node-server": "^2.1.6",
     "@hono/swagger-ui": "^0.6.2",
     "@hono/zod-openapi": "^1.6.3",
+    "@supabase/supabase-js": "2.119.2",
     "@tanstack/react-query": "^5.107.1",
     "better-sqlite3": "^13.0.3",
     "body-muscles": "^1.0.0",
