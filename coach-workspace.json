@@ -1,0 +1,9 @@
+{
+  "name": "Coach-Workspace",
+  "repos": [
+    {"id":"coach","path":".","branch":"dev","role":"Coach-Oberfläche, Backends und Werkzeuge","apps":[{"name":"Coach","path":"."}]},
+    {"id":"fitness","path":"../fitness-dev","branch":"master","role":"Gemeinsame Trainingsquelle","apps":[{"name":"Fitness","path":"."},{"name":"6Pack","path":"training/6pack"},{"name":"Core Skills","path":"training/6pack/skills"}]},
+    {"id":"fuel","path":"../fuel-dev","branch":"master","role":"Ernährungs-App; Backend unter Coach","apps":[{"name":"Fuel","path":"."}]},
+    {"id":"relax","path":"../relax-dev","branch":"master","role":"Entspannungs-App; API durch Coach geladen","apps":[{"name":"Relax","path":"."}]}
+  ]
+}
