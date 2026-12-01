@@ -33,12 +33,12 @@ bin/firestore-sync
 serviceAccountKey.json
 
 # Build-time aus der KB generiert (scripts/build-sixpack-data.mjs), KB ist SSOT
-src/views/Session/sixpackData.generated.js
-src/lib/db/firestore/exerciseBulkData.generated.js
-src/lib/db/firestore/push.generated.js
-src/lib/db/firestore/pull.generated.js
-src/lib/db/firestore/legs.generated.js
-src/lib/coachNotesData.generated.js
+app/src/views/Session/sixpackData.generated.js
+app/src/lib/db/firestore/exerciseBulkData.generated.js
+app/src/lib/db/firestore/push.generated.js
+app/src/lib/db/firestore/pull.generated.js
+app/src/lib/db/firestore/legs.generated.js
+app/src/lib/coachNotesData.generated.js
 
 # Isolated CI checkout for shared Plan components
 .shared/
@@ -62,4 +62,4 @@ dist-coach.pre-*/
 /RESULTS.md
 
 # Local build of the Firebase video management UI
-/public-coach/videos/
+/app/public-coach/videos/

@@ -4,8 +4,8 @@ import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 const fakeUrl = new URL('./firestore-double.mjs', import.meta.url).href
-const macrosUrl = new URL('../../src/lib/db/firestore/macrocycles.js', import.meta.url).href
-const routinesUrl = new URL('../../src/lib/db/firestore/routines.js', import.meta.url).href
+const macrosUrl = new URL('../../app/src/lib/db/firestore/macrocycles.js', import.meta.url).href
+const routinesUrl = new URL('../../app/src/lib/db/firestore/routines.js', import.meta.url).href
 const barrel = `export * from ${JSON.stringify(macrosUrl)}; export {createRoutine, getRoutine, listRoutines, updateRoutine as updateWorkoutRoutine, deleteRoutine as deleteWorkoutRoutine} from ${JSON.stringify(routinesUrl)};`
 registerHooks({
   resolve(specifier, context, next) {
@@ -23,7 +23,7 @@ registerHooks({
 })
 const macros = await import(macrosUrl)
 const routines = await import(routinesUrl)
-const store = await import('../../src/views/Coach/trainingProgramStore.js')
+const store = await import('../../app/src/views/Coach/trainingProgramStore.js')
 const fake = await import(fakeUrl)
 const ex = {
   exercise_id: 'bench',

@@ -2,9 +2,9 @@ import { watchClientUnread } from './communication-fixture-coach.js';
 import { watchCoachUnread } from '/@client-store';
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import ClientMessages from '../../src/views/Coach/ClientMessages.jsx';
+import ClientMessages from '../../app/src/views/Coach/ClientMessages.jsx';
 import CoachConversation from '/@client-conversation';
-import '../../src/styles.css';
+import '../../app/src/styles.css';
 function Fixture() {
   const [side, setSide] = useState('coach');
   const [client, setClient] = useState('client-a');

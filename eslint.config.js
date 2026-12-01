@@ -7,7 +7,7 @@ export default [
   { ignores: ['**/dist/**', '**/dist-*/**', '**/.firebase/**'] },
   js.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx,mjs}'],
+    files: ['app/src/**/*.{js,jsx,mjs}'],
     plugins: { react: reactPlugin },
     languageOptions: {
       ecmaVersion: 2022,
@@ -28,7 +28,7 @@ export default [
     },
   },
   {
-    files: ['scripts/**/*.mjs', 'vite.config.js'],
+    files: ['scripts/**/*.mjs', 'app/vite.config.js'],
     languageOptions: { globals: { ...globals.node } },
   },
 ];

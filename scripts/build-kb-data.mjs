@@ -84,10 +84,10 @@ const STEPS = [
       join(KB, 'exercises/6pack'),
       join(KB, 'exercises/calisthenics'),
       join(KB, 'muscles'),
-      r('public/videos'),
+      r('app/public/videos'),
       SIXPACK,
     ],
-    outputs: [r('src/views/SixPack/sixpackData.generated.js')],
+    outputs: [r('app/src/views/SixPack/sixpackData.generated.js')],
   },
   {
     name: 'exercise-data',
@@ -98,17 +98,17 @@ const STEPS = [
       r('scripts/build-ppl-data.mjs'),
       join(KB, 'exercises'),
       join(KB, 'registry/non_exercises.yml'),
-      r('src/lib/db/shared/nonExercises.js'),
+      r('app/src/lib/db/shared/nonExercises.js'),
     ],
     outputs: ['exerciseBulkData', 'push', 'pull', 'legs']
-      .map((n) => r(`src/lib/db/firestore/${n}.generated.js`))
-      .concat(r('src/lib/db/shared/nonExercises.generated.js')),
+      .map((n) => r(`app/src/lib/db/firestore/${n}.generated.js`))
+      .concat(r('app/src/lib/db/shared/nonExercises.generated.js')),
   },
   {
     name: 'coaching-notes',
     script: r('scripts/build-coaching-notes.mjs'),
     inputs: [r('scripts/build-coaching-notes.mjs'), join(KB, 'coaching_notes')],
-    outputs: [r('src/lib/coachNotesData.generated.js')],
+    outputs: [r('app/src/lib/coachNotesData.generated.js')],
   },
   {
     // Der Plan-Checkout liest und schreibt seinen eigenen Baum (REPO_ROOT = Plan-Wurzel),

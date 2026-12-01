@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "../../src/views/Coach/ClientConsoleView.jsx";
+@source "../../app/src/views/Coach/ClientConsoleView.jsx";
 
 :root {
   --bg: #0b0e14;

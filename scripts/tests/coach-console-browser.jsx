@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './coach-console-preview.css'
-import { buildClientConsole } from '../../src/views/Coach/clientConsoleStats.js'
-import ClientConsoleView from '../../src/views/Coach/ClientConsoleView.jsx'
+import { buildClientConsole } from '../../app/src/views/Coach/clientConsoleStats.js'
+import ClientConsoleView from '../../app/src/views/Coach/ClientConsoleView.jsx'
 
 const push = (id, date, name, reps) => ({
   id,

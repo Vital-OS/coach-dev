@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ProgramEditor from '@plan/views/Plan/ProgramEditor.jsx';
-import '../../src/styles.css';
+import '../../app/src/styles.css';
 function Fixture() {
   const [saved, setSaved] = useState(false);
   return saved ? <p role="status">Programm gespeichert</p> : <ProgramEditor
