@@ -16,8 +16,8 @@ Dieses Dokument beschreibt die einfache und klare Architektur der Fitness-App. D
 Stattdessen teilt sich die Architektur in zwei klare Modi:
 
 ## 1. Frontend
-Das Frontend ist eine mit **Vite** und **React** gebaute Single Page Application (SPA).
-Der gesamte Datenfluss wird dynamisch über den Alias `@db` in der `vite.config.js` gesteuert. Je nach Build-Modus wird dieser Alias unterschiedlich aufgelöst.
+Das Frontend ist eine mit **Vite** und **React** gebaute Single Page Application (SPA) unter `app/` (`app/src/`, Config `app/vite.config.js`).
+Der gesamte Datenfluss wird dynamisch über den Alias `@db` in `app/vite.config.js` gesteuert. Je nach Build-Modus wird dieser Alias unterschiedlich aufgelöst. Die Build-Ausgabe der Coach-App bleibt `dist-coach/` im Repo-Root.
 
 ## 2. Datenfluss & Modi
 

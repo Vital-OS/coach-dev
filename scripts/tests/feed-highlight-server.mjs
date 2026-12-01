@@ -2,7 +2,7 @@ import { createServer } from 'vite'
 import { resolve } from 'node:path'
 
 const server = await createServer({
-  configFile: resolve('vite.config.js'),
+  configFile: resolve('app/vite.config.js'),
   mode: 'development',
   resolve: { alias: { '@db': resolve('scripts/tests/feed-highlight-fixture-db.js') } },
   server: { host: '127.0.0.1', port: 15906, strictPort: true },

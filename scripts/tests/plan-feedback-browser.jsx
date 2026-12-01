@@ -5,7 +5,7 @@ import PlanFeedback from '/@plan-feedback';
 import PlanDeliveryOverview from '/@plan-overview';
 import { createPlanResponseStore } from '/@plan-response-store';
 import { coachDb, clientDb, plan } from './communication-fixture-db.js';
-import '../../src/styles.css';
+import '../../app/src/styles.css';
 for (const version of [2, 3]) await setDoc(doc(coachDb, `fitness/client-a/macrocycles/plan-a/versions/v${version}`), { number: version, snapshot: { name: plan.name, routines: [] } });
 const coach = createPlanResponseStore({ db: coachDb, getActor: () => ({ uid: 'coach-browser' }) });
 const client = createPlanResponseStore({ db: clientDb, getActor: () => ({ uid: 'client-a' }) });

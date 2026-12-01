@@ -13,7 +13,7 @@ const oldPath = process.argv.includes('--old')
   ? process.argv[process.argv.indexOf('--old') + 1]
   : 'docs/archive/sw.fitness-main-v1.js'
 const appName = process.argv.includes('--app') ? process.argv[process.argv.indexOf('--app') + 1] : 'fitness'
-const cfg = JSON.parse(readFileSync(resolve(root, 'mini-app.json'), 'utf8')).apps[appName]
+const cfg = JSON.parse(readFileSync(resolve(root, 'app/mini-app.json'), 'utf8')).apps[appName]
 
 const OLD_CACHE = 'fitness-vTEST'
 const oldSrc = readFileSync(resolve(root, oldPath), 'utf8').replace(/fitness-v0\b/, OLD_CACHE)

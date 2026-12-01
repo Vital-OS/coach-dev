@@ -302,7 +302,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     relax_embedded = "relax" not in backends
     relax_app = None
     if relax_embedded:
-        loader_path = ROOT / "src" / "relax_api.py"
+        loader_path = ROOT / "relax_api.py"
         loader_spec = importlib.util.spec_from_file_location("coach_relax_loader", loader_path)
         if loader_spec is None or loader_spec.loader is None:
             raise RuntimeError(f"Cannot load Coach Relax route module: {loader_path}")
@@ -438,7 +438,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     app.include_router(create_router())
     from coach_local_traction import router as local_traction_router
     app.include_router(local_traction_router)
-    from src.coach_workspace_api import router as workspace_router
+    from coach_workspace_api import router as workspace_router
     app.include_router(workspace_router)
     from coach_org import create_router as create_org_router
     app.include_router(create_org_router())
@@ -621,12 +621,12 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
 
     # Statische Coach-Dateien unter :9150 — früher lag Website-Kram in public-coach/,
     # damit man ihn lokal ohne Firebase erreicht. Seit dem Submodul gilt:
-    # public-coach = APKs/Entwürfe; website/coach = Portal/Icons; website/src =
+    # app/public-coach = APKs/Entwürfe; website/coach = Portal/Icons; website/src =
     # Vitaltrainer-Seiten (index/vitalos/6pack/…); optional gebautes Dashboard.
     # Root = Vital Centre (ehem. vital-hub :8788 public/); Catalog bleibt /catalog-ui/.
     # Root-Dateien (/vitalos.html) UND Prefix /website/… zeigen auf denselben Stand.
     public_dirs = [
-        ROOT / "public-coach",
+        ROOT / "app" / "public-coach",
         ROOT / "website" / "coach",
         ROOT / "website" / "src",
         ROOT / "website" / "vitalos-dashboard" / "dist",

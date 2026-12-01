@@ -9,7 +9,7 @@ Registry **only for proxied** domain workers. Local keepers are not listed.
 **Not listed (in-process on `:9150`):**
 
 - Fitness / catalog / inbox → `attach_fitness_api()` (`fitness.api`)
-- Relax → embedded via `src/relax_api.py` → `~/dev/relax-dev/server.py`
+- Relax → embedded via `relax_api.py` → `~/dev/relax-dev/server.py`
 
 Do **not** re-add `"fitness": "http://127.0.0.1:8100"` (dead preview). Do not point
 any backend at Coach’s own `:9150` (self-proxy rejected).
