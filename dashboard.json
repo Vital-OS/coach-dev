@@ -1,13 +1,13 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T12:20:40+00:00",
+  "generated_at": "2026-12-01T13:02:58+00:00",
   "repo": "nimmsel23/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/nimmsel23/coach-dev",
-   "pushed_at": "2026-12-01T12:20:20Z",
-   "default_branch": "dev",
+   "pushed_at": "2026-12-01T13:02:35Z",
+   "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/coach-dev/"
   },
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 4,
+   "dev_behind": 5,
    "dev_ahead": 3,
    "oldest_unpromoted": "2026-11-30T23:31:43+01:00",
    "dev_head": "86e33c16 2026-12-01T00:37:04+01:00",
-   "master_head": "bd471843 2026-12-01T12:20:18Z"
+   "master_head": "fda28f15 2026-12-01T13:02:32Z"
   },
   "work": {
    "branch": "master",
-   "sha": "bd47184333e6f90494eb2d195c111534f663d6b3"
+   "sha": "fda28f15f3535bcf97f25d3e904796ef31d16b51"
   },
   "commits": [
+   {
+    "sha": "fda28f15",
+    "date": "2026-12-01T13:02:32Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "Move the Coach web app under app/ without changing dist-coach. (#78)"
+   },
    {
     "sha": "bd471843",
     "date": "2026-12-01T12:20:18Z",
@@ -142,12 +148,6 @@
     "date": "2026-11-29T22:06:21+01:00",
     "author": "nimmsel23",
     "subject": "systemd: coach-weekplan.service (Issue #47)"
-   },
-   {
-    "sha": "532341a6",
-    "date": "2026-11-29T22:06:17+01:00",
-    "author": "nimmsel23",
-    "subject": "test(weekplan): 11 Tests — Wochenlogik, Sammeln, Prompt, Dedup, Fehlerpfade"
    }
   ],
   "activity": [
@@ -233,16 +233,146 @@
    },
    {
     "day": "2026-12-01",
-    "n": 3
+    "n": 4
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/coach-app-folder",
+    "event": "pull_request_target",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T13:02:41Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46652242365",
+    "sha": "9bbabfe"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T13:02:41Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46652242104",
+    "sha": "fda28f1"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T13:02:37Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46652229661",
+    "sha": "fda28f1"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T13:02:36Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46652229399",
+    "sha": "fda28f1"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/coach-app-folder",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T12:59:33Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46651691117",
+    "sha": "9bbabfe"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/backend/functions/fitness/glob-14.0.7",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T12:45:19Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649287037",
+    "sha": "5e086c3"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/npm_and_yarn/backend/functions/fitness/glob-14.0.7",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T12:45:18Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649283478",
+    "sha": "5e086c3"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T12:45:17Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649282911",
+    "sha": "1045600"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T12:45:16Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649277976",
+    "sha": "1045600"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/backend/functions/journal/glob-14.0.7",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T12:45:14Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649273032",
+    "sha": "3c04ef3"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/npm_and_yarn/backend/functions/journal/glob-14.0.7",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T12:45:12Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649267467",
+    "sha": "3c04ef3"
+   },
+   {
+    "name": "Auto-Promote dev -> master (Check (Coach))",
+    "branch": "dev",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T12:21:17Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645284718",
+    "sha": "86e33c1"
+   },
+   {
+    "name": "PR-AutoMerge (Dependabot -> dev)",
+    "branch": "dev",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T12:21:17Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645284574",
+    "sha": "86e33c1"
+   },
+   {
     "name": "Gemini CI Agent",
     "branch": "dev",
     "event": "workflow_run",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-01T12:20:31Z",
     "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645158130",
     "sha": "86e33c1"
@@ -261,50 +391,10 @@
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "dev",
     "event": "check_suite",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-01T12:20:25Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645141465",
-    "sha": "86e33c1"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-01T12:20:22Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645133615",
-    "sha": "bd47184"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-01T12:20:22Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645133513",
-    "sha": "bd47184"
-   },
-   {
-    "name": "Auto-Promote dev -> master (Check (Coach))",
-    "branch": "dev",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T12:11:28Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46643669698",
-    "sha": "86e33c1"
-   },
-   {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
-    "branch": "dev",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T12:11:28Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46643668917",
+    "created_at": "2026-12-01T12:20:25Z",
+    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645141465",
     "sha": "86e33c1"
    },
    {
@@ -376,36 +466,6 @@
     "created_at": "2026-12-01T12:06:58Z",
     "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46642949531",
     "sha": "c62cac6"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/fix-bugbot-supabase-sync",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T11:53:41Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46640816666",
-    "sha": "20dd716"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/sync-dev-into-master",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T11:46:07Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46639612522",
-    "sha": "bf68794"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "codex/sync-dev-into-master",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T11:37:55Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46638296034",
-    "sha": "bf68794"
    }
   ],
   "issues": [
@@ -422,7 +482,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-01T12:05:10Z",
+    "updated_at": "2026-12-01T12:20:49Z",
     "labels": [
      "dashboard"
     ],
@@ -454,15 +514,6 @@
     "updated_at": "2026-12-01T11:02:40Z",
     "labels": [],
     "url": "https://github.com/nimmsel23/coach-dev/issues/62",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 61,
-    "title": "Coach-Web-App geschlossen nach app/ verschieben (reiner Struktur-PR)",
-    "created_at": "2026-12-01T11:02:25Z",
-    "updated_at": "2026-12-01T11:03:33Z",
-    "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/61",
     "author": "nimmsel23"
    },
    {
@@ -703,6 +754,51 @@
   ],
   "pulls": [
    {
+    "number": 77,
+    "title": "chore(deps): bump glob from 14.0.3 to 14.0.7 in /backend/functions/fitness",
+    "created_at": "2026-12-01T12:45:11Z",
+    "updated_at": "2026-12-01T12:45:47Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/nimmsel23/coach-dev/pull/77",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/backend/functions/fitness/glob-14.0.7",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 76,
+    "title": "chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2",
+    "created_at": "2026-12-01T12:45:09Z",
+    "updated_at": "2026-12-01T12:45:40Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/nimmsel23/coach-dev/pull/76",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 75,
+    "title": "chore(deps): bump glob from 14.0.5 to 14.0.7 in /backend/functions/journal",
+    "created_at": "2026-12-01T12:45:06Z",
+    "updated_at": "2026-12-01T12:45:44Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/nimmsel23/coach-dev/pull/75",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/backend/functions/journal/glob-14.0.7",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 65,
     "title": "gas-klienten-wache: Klientenmanagement-Automationen als eigenes Apps Script",
     "created_at": "2026-12-01T11:27:57Z",
@@ -737,7 +833,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (3 vor, 4 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (3 vor, 5 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
