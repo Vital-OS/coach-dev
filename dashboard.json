@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T17:56:03+00:00",
+  "generated_at": "2026-12-01T17:56:57+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-01T17:55:49Z",
+   "pushed_at": "2026-12-01T17:56:13Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 9,
+   "dev_behind": 10,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "07e4558a 2026-12-01T18:55:34+01:00"
+   "master_head": "b5881224 2026-12-01T18:55:47+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "07e4558a4cfc748c48530a758f1490da90064cbb"
+   "sha": "b5881224bf283821bc418b28cc383ccbac765d4f"
   },
   "commits": [
+   {
+    "sha": "b5881224",
+    "date": "2026-12-01T18:55:47+01:00",
+    "author": "Alpha",
+    "subject": "docs(supabase): note C-Suite mirror and coach-api as laptop runtime"
+   },
    {
     "sha": "07e4558a",
     "date": "2026-12-01T18:55:34+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-11-29T22:40:04+01:00",
     "author": "nimmsel23",
     "subject": "docs: gog-Kalender-Leser im Wochenplan dokumentieren (Issue #47)"
-   },
-   {
-    "sha": "af4c55d4",
-    "date": "2026-11-29T22:39:40+01:00",
-    "author": "nimmsel23",
-    "subject": "test(weekplan): Kalender-Leser abgesichert — Format, Fehlerpfade, Deaktivierung (Issue #47)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-01",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
@@ -241,8 +241,8 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-01T17:55:52Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46708843916",
     "sha": "b588122"
@@ -452,7 +452,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-01T17:53:21Z",
+    "updated_at": "2026-12-01T17:56:11Z",
     "labels": [
      "dashboard"
     ],
@@ -827,7 +827,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 9 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 10 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
