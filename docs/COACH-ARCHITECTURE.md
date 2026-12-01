@@ -1,6 +1,6 @@
 # Coach and its client Shell
 
-Coach is the standalone coach-facing product. Trunk ist `master` (Entscheid 30.11.2026). Der Default-Branch bleibt `dev`, bis der Owner ihn umstellt. The historical `vitalos/` gitlink remains available as optional integration context; Coach neither builds nor ships that checkout. Its local changes are preserved. VitalOS no longer contains a direct Coach submodule, workspace package, or Coach deployment job.
+Coach is the standalone coach-facing product. Trunk und Default-Branch: `master`. The historical `vitalos/` gitlink remains available as optional integration context; Coach neither builds nor ships that checkout. Its local changes are preserved. VitalOS no longer contains a direct Coach submodule, workspace package, or Coach deployment job.
 
 ```text
 coach-dev/                  Coach product (dev)
@@ -21,7 +21,15 @@ General VitalOS changes start on its `master` branch. Merge them into `coach` de
 
 To update the Shell pin, commit changes on `vitalos/coach`, publish that branch when authorized, then commit the `vitalos` gitlink in Coach. `git submodule update --remote vitalos` follows remote `coach`; normal checkout uses the recorded commit.
 
-The deployed entrypoint is the Vue shell (`/` → `coach-shell.html` → `app/src/vue-shell/main.js`), adapted from the Coach wrapper in `~/workspace/VitalOS/app`. The Coach web app lives under `app/` (HTML entries, `app/src/`, Vite/Tailwind/PostCSS, `app/public` and `app/public-coach`). The build still writes `dist-coach/` at the repo root. On hosted origins it embeds the authenticated React Coach app from `/coach.html`; on loopback origins it opens `/local.html`, the local client and planning workspace. The local header links back to Cloud Coach, and each selected client's planning view links to its existing local client record. Both pages ship in `dist-coach` through one Coach build and Firebase Hosting target; Workbench source itself is not imported by CI or runtime. See [Coach Vue Workbench](COACH-VUE-WORKBENCH.md). The Plan editor remains owned by the pinned `modules/plan` submodule; client delivery uses its established Firebase contract.
+The deployed entrypoint is the Vue shell (`/` → `coach-shell.html` → `app/src/vue-shell/main.js`), adapted from the Coach wrapper in `~/workspace/VitalOS/app`. **`app/` is only the former `src/` tree for Firebase Hosting** (HTML entries, `app/src/`, Vite/Tailwind/PostCSS, `app/public` and `app/public-coach`) — a hosting separation, not a bucket for Schmiede, Konsole, Hub, or laptop workflows. The build still writes `dist-coach/` at the repo root. On hosted origins it embeds the authenticated React Coach app from `/coach.html`; on loopback origins it opens `/local.html`, the local client and planning workspace. The local header links back to Cloud Coach, and each selected client's planning view links to its existing local client record. Both pages ship in `dist-coach` through one Coach build and Firebase Hosting target; Workbench source itself is not imported by CI or runtime. See [Coach Vue Workbench](COACH-VUE-WORKBENCH.md). The Plan editor remains owned by the pinned `modules/plan` submodule; client delivery uses its established Firebase contract.
+
+### Data planes (Owner 2026-12-01)
+
+Klientendaten wurden bewusst von User-/Produktdaten getrennt, damit sie nicht
+gemeinsam bei Google landen. Der Laptop war dieses Zwischenstück. **Supabase
+`vos` übernimmt diese Rolle** (Ops-/Klientenebene). Firebase bleibt Produkt/User.
+`crm_*` / `crm.html` ist nur die erste Ops-Fläche darauf — nicht „CRM-only“ als
+Endziel und nicht der Ort, um Hub/Schmiede/Konsole in `app/` zusammenzuschütten.
 
 Plan ownership and update procedure: [Plan editor integration](COACH-PLAN-WORKFLOW.md).
 

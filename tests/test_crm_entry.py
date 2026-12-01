@@ -28,6 +28,8 @@ class CrmEntryTest(unittest.TestCase):
         self.assertIn("addCrmNote", page)
         self.assertIn('kind: "session"', page)
         self.assertIn("https://linear.app/new", page)
+        self.assertIn("Klientenakten", page)
+        self.assertNotIn("Klientenschmiede CRM", page)
         self.assertNotIn("KLIENT.md", page)
         self.assertNotIn("klienten-python", page)
         stand = (ROOT / "workspaces/_shared/stand.js").read_text()

@@ -1,15 +1,25 @@
 # Supabase (Projekt `vos`)
 
-Operatives Backend der Coach-Ebene in `coach-dev`: Konsole, Klientenschmiede
-und C-Suite-Boards. Auth + Postgres (RLS).
+**Rolle:** Zwischenstück fuer **Klientendaten / operative Coach-Daten**, die
+nicht bei Google/Firebase landen sollen. Frueher war das der Laptop
+(`~/.local/Klienten`, lokale Dienste). Supabase ersetzt diese Trennung in der
+Cloud — **nicht** als „CRM-only“-Spielwiese und **nicht** als Eimer fuer alles.
 
-**Cloud-SOT (CRM):** Daten + Login = Supabase `vos`. UI = Firebase Hosting
-`https://vos-coach.web.app/crm.html` (Alias `/coach/crm`). Laptop/`coach-api`
-ist optionaler Lokalspiegel, **nicht** Source of Truth und nicht Auth-Ziel.
+**Trennung der Ebenen:**
 
-**Abgrenzung:** Die Produkt-Apps (`vitalos`, 6Pack, Fitness usw.) bleiben
-vorerst bei Firebase. Supabase ist hier ein Pilot fuer die operative Ebene und
-kein Ersatz fuer das Firebase-Backend der Apps.
+| Ebene | Wo | Was |
+|---|---|---|
+| Produkt / User | Firebase / Google | Fitness-Apps, Cloud-Coach-UIDs, App-Nutzung |
+| Klient / Ops | Supabase `vos` | Akten, Anamnese, Verlauf, spaeter mehr Ops-Daten |
+| Hosted Coach-UI | Firebase Hosting `vos-coach` (`app/` = frueher `src/`) | Nur die Web-App, die gegen die Ebenen spricht |
+
+`app/` ist **kein** Hub und kein Sammelbecken fuer Schmiede/Konsole/Laptop-Kram.
+Es ist der Firebase-Hosted-Tree der Coach-Webapp.
+
+**Nicht Supabase:** Klientenschmiede (`/schmiede/`, Disk/ClientForge) und Konsole
+(`/konsole/`, Espo lokal) bleiben eigene Pfade, bis Owner sie bewusst umzieht.
+
+Auth + Postgres (RLS) im Projekt `vos`.
 
 ## Projekt
 
@@ -20,14 +30,14 @@ kein Ersatz fuer das Firebase-Backend der Apps.
 | Region | `eu-west-1` |
 | Postgres | 17 |
 
-Der verwendete Key ist ein **Publishable Key** (`sb_publishable_...`). Er ist
+Der verwendbare Key ist ein **Publishable Key** (`sb_publishable_...`). Er ist
 oeffentlich sicher: Zugriff regeln ausschliesslich die RLS-Policies. Er darf
 committet werden und steht in `app/src/lib/supabase/config.js`. Service-Role-Keys
 gehoeren niemals ins Repo.
 
 ## Datenmodell (Migrationen 0001-0005)
 
-Portal-Brücke (optional, fuer spaeteren Klienten-Login):
+Portal-Bruecke (optional, fuer spaeteren Klienten-Login):
 
 - `public.profiles` — 1:1 zu `auth.users`, `role` in `user|coach`.
   Profil wird per Trigger bei Registrierung angelegt.
@@ -36,7 +46,9 @@ Portal-Brücke (optional, fuer spaeteren Klienten-Login):
 - Schema `private` — interne Hilfsfunktionen (`my_role`, `is_coach_of`),
   per PostgREST nicht erreichbar, nur serverseitig in Policies nutzbar.
 
-Klientenschmiede-CRM (Migration 0003, Klienten sind Akten ohne Login):
+Erste Ops-Flaeche (Migration 0003): **Klientenakten** (`crm_*`) — Akten ohne
+Klienten-Login. Das ist der erste Schnitt der Laptop-Trennung, nicht die
+gesamte Ops-Welt und nicht die Klientenschmiede.
 
 - `public.crm_clients` — Stammakte; `status` in
   `lead|active|paused|archived`; optional `fire_enrollment_id` auf
@@ -67,6 +79,10 @@ if (getCurrentUser()) {
 Typen: `app/src/lib/supabase/database.types.d.ts` (`CrmClient`, `CrmAnamnesis`,
 `CrmNote`, `Profile`, `CoachClient`).
 
+UI-Einstieg der ersten Flaeche: `https://vos-coach.web.app/crm.html`
+(Alias `/coach/crm`). `email_redirect_to` / Site URL zielen dorthin — Cloud,
+nicht Laptop.
+
 ## Arbeitsstand (Migration 0005)
 
 `public.csuite_runs` haelt den schlanken Auftrag einer Arbeitsflaeche: Rolle,
@@ -91,7 +107,7 @@ Ein angemeldeter Coach liest die Zuordnung ueber `listDeskLinks()` in
 
 ## GitHub-Anbindung
 
-Die Integration im Projekt `vos` liest `supabase/` aus dem Branch `dev`
+Die Integration im Projekt `vos` liest `supabase/` aus dem Branch `master`
 (Arbeitsverzeichnis `.`). `config.toml` setzt nur die lokale Kennung und
 Postgres 17. Auth, API und Storage bleiben die Einstellungen des Projekts.
 
@@ -108,21 +124,20 @@ erneut gegen die Produktion laufen lassen.
 - OTP-Codes laufen ueber die Standard-Mailtemplates des Projekts
   (Supabase Dashboard -> Authentication -> Email Templates anpassen).
   Absender default: `noreply@mail.app.supabase.io` (Spam-Ordner pruefen).
-  Erste Registrierung mit Confirm-email schickt oft einen **Confirm-Link**
-  (`mail_type=confirmation`), danach Magic-Link inkl. `{{ .Token }}`.
-  **Site URL** im Dashboard: `https://vos-coach.web.app/crm.html`.
-  **Redirect Allow-List:** dieselbe URL plus `https://vos-coach.web.app/coach/crm`
-  (optional lokal `http://127.0.0.1:9150/coach/crm.html` nur fuer Dev).
+  **Site URL:** `https://vos-coach.web.app/crm.html`.
+  **Redirect Allow-List:** dieselbe URL plus `https://vos-coach.web.app/coach/crm`.
   `email_redirect_to` im Client ist fest `CRM_PUBLIC_URL` (vos-coach), nie 127.0.0.1.
 - `the_fire_enrollments` ist bewusst ohne Policies (service-only Tabelle,
   Zugriff nur mit Service Role).
 - Ohne Coach-Rolle liefern die `crm_*`-Tabellen ueber die API keine Zeilen.
+- `crm_*` ist erst der Anfang der Ops-Ebene; Laptop-Disk und Konsole sind noch
+  nicht vollstaendig hierher gezogen.
 
 ## Naechste Schritte
 
-1. ~~Coach-Rolle setzen~~ — `nimmdaniel@gmail.com` / `profiles.role=coach` (2026-12-01).
-2. Supabase Auth URL Configuration: Site URL + Allow-List auf `https://vos-coach.web.app/crm.html` (siehe oben).
-3. CRM live: `https://vos-coach.web.app/crm.html` (nach `firebase deploy --only hosting:coach`). Lokal nur Spiegel unter `/coach/crm.html`.
-4. Nach der Session: `/coach/heute` legt `kind=session` in dieselbe Akte; Linear nur ueber den Folge-Link.
-5. Lokalen Klientenbestand nur auf ausdrückliche Anweisung importieren (`~/.local/Klienten` sonst unangetastet).
-6. `SUPABASE_SECRET_KEY` optional fuer `csuite_runs`; `LINEAR_API_KEY` fuer `workspace_issues`.
+1. ~~Coach-Rolle setzen~~ — `profiles.role=coach` (2026-12-01).
+2. Owner: Auth Site URL + Allow-List auf `https://vos-coach.web.app/crm.html`.
+3. Erste Flaeche live abnehmen (Akten OTP / RLS), danach weitere Ops-Daten
+   bewusst von Laptop/Disk nach Supabase ziehen — nicht Hub/app zum Eimer machen.
+4. Lokalen Klientenbestand nur auf ausdrückliche Anweisung importieren.
+5. `SUPABASE_SECRET_KEY` optional fuer `csuite_runs`; `LINEAR_API_KEY` fuer `workspace_issues`.

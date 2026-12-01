@@ -1,6 +1,6 @@
-// Klientenschmiede-CRM: eigenstaendige Seite auf Supabase (Migration 0003).
-// Ohne Framework; Daten werden nie per innerHTML eingesetzt (nur textContent / value).
-// Zugriff regelt RLS: nur profiles.role = 'coach' sieht crm_*-Daten.
+// Klientenakten: eigene Cloud-Seite auf Supabase (crm_* / Migration 0003).
+// Nicht die Klientenschmiede (/schmiede/) und nicht die Konsole (/konsole/).
+// Ohne Framework; kein innerHTML. RLS: nur profiles.role = 'coach'.
 import {
   signInWithEmail,
   verifyEmailCode,
@@ -95,7 +95,7 @@ function topbar() {
   return h(
     "header",
     { class: "top" },
-    h("h1", {}, h("a", { href: "#/", style: "text-decoration:none;color:inherit" }, "Klientenschmiede CRM")),
+    h("h1", {}, h("a", { href: "#/", style: "text-decoration:none;color:inherit" }, "Klientenakten")),
     user
       ? h(
           "div",
@@ -134,11 +134,11 @@ function loginView() {
     h(
       "div",
       { class: "card" },
-      h("h2", {}, "Anmeldung per E-Mail"),
+      h("h2", {}, "Anmelden"),
       h(
         "p",
         { class: "mut" },
-        "Cloud-CRM auf vos-coach.web.app. Code hier eingeben; falls die Mail einen Link hat, oeffnet er dasselbe CRM (nicht den Laptop). Absender oft noreply@mail.app.supabase.io — Spam prüfen.",
+        "6-stelligen Code aus der E-Mail eingeben. Spam prüfen (noreply@mail.app.supabase.io).",
       ),
       field("E-Mail", email),
       state.codeSent ? field("Code aus der E-Mail", code) : null,

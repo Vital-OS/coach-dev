@@ -1,4 +1,4 @@
-// Datenzugriff fuer das Klientenschmiede-CRM (Migration 0003).
+// Datenzugriff fuer Klientenakten (crm_*, Migration 0003). Nicht Schmiede/Konsole.
 // Alle Rechte erzwingt RLS: crm_* ist nur fuer profiles.role = 'coach' lesbar.
 // Ohne Coach-Rolle liefert PostgREST leere Listen, keine Fehler -> requireCoach()
 // vor dem ersten Zugriff aufrufen, damit die UI einen klaren Hinweis zeigen kann.
