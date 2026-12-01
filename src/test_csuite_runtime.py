@@ -1,4 +1,5 @@
 """Real HTTP/state pipeline with an isolated engine and temporary SQLite store."""
+import sqlite3
 import tempfile
 import threading
 import unittest
@@ -100,6 +101,64 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(self.client.post('/api/csuite/runs', json={'message': 'x'}, headers={'Origin': 'https://evil.example'}).status_code, 403)
         self.assertEqual(self.client.post('/api/csuite/runs', json={'skillId': 'not-real', 'message': 'x', 'engine': 'gemini'}).status_code, 400)
         self.assertEqual(self.client.get('/api/csuite/runs').json()['runs'], [])
+
+    def test_publish_waits_until_the_sqlite_write_lock_is_free(self):
+        sqlite_blocked = []
+        queue_lock_held = []
+
+        def publisher(snapshot):
+            acquired = self.runtime.lock.acquire(timeout=0.2)
+            queue_lock_held.append(not acquired)
+            if acquired:
+                self.runtime.lock.release()
+            conn = sqlite3.connect(self.runtime.path, timeout=0.2)
+            try:
+                conn.execute('BEGIN IMMEDIATE')
+                conn.commit()
+                sqlite_blocked.append(False)
+            except sqlite3.OperationalError:
+                sqlite_blocked.append(True)
+            finally:
+                conn.close()
+
+        self.runtime.publisher = publisher
+        item = self.start()
+        approved = self.decide(item, 'approved', preview='Korrigierter Entwurf')
+        self.assertEqual(approved.status_code, 200, approved.text)
+        self.assertGreaterEqual(len(sqlite_blocked), 4)
+        self.assertNotIn(True, sqlite_blocked)
+        self.assertNotIn(True, queue_lock_held)
+
+    def test_open_transaction_does_not_publish_and_rollback_drops_it(self):
+        seen = []
+        self.runtime.publisher = seen.append
+        item = {
+            'id': 'job-abort', 'status': 'queued', 'revision': 0, 'events': [],
+            'workspaceId': 'coo', 'title': 'Auftrag', 'preview': '',
+        }
+        with self.runtime.db() as db:
+            self.runtime._change(db, item, status='pending_approval')
+            self.assertEqual(seen, [])
+            conn = sqlite3.connect(self.runtime.path, timeout=0.2)
+            try:
+                with self.assertRaises(sqlite3.OperationalError):
+                    conn.execute('BEGIN IMMEDIATE')
+            finally:
+                conn.close()
+        self.assertEqual(seen[0]['status'], 'pending_approval')
+        self.assertNotIn('context', seen[0])
+
+        seen.clear()
+        aborted = {
+            'id': 'job-rollback', 'status': 'queued', 'revision': 0, 'events': [],
+            'workspaceId': 'coo', 'title': 'Auftrag', 'preview': '',
+        }
+        with self.assertRaises(RuntimeError):
+            with self.runtime.db() as db:
+                self.runtime._change(db, aborted, status='failed', error='stop')
+                raise RuntimeError('stop')
+        self.assertEqual(seen, [])
+        self.assertEqual(self.client.get('/api/csuite/runs/job-rollback').status_code, 404)
 
     def test_server_uses_git_brain_instead_of_browser_override(self):
         captured = []

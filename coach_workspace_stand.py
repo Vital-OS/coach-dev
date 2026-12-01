@@ -1,8 +1,10 @@
 """Publish a slim C-suite stand to Supabase and read Linear into that stand.
 
 The laptop sqlite file remains the queue the engine updates. Supabase is what
-a workspace shows after the chat or the laptop is gone. Service-role keys stay
-in the environment. This module never prints them.
+a workspace shows after the chat or the laptop is gone. The runtime publishes
+only after that SQLite transaction commits. Service-role keys stay in the
+environment. This module never prints them. An empty Linear result clears the
+stored issue snapshot.
 """
 
 import json
@@ -181,6 +183,10 @@ class SupabaseRest:
 
     def replace_issues(self, rows):
         if not rows:
+            # Every open issue was filtered out. Drop the previous snapshot.
+            self.request('DELETE', '/rest/v1/workspace_issues?identifier=not.is.null', extra_headers={
+                'Prefer': 'return=minimal',
+            })
             return
         self.request('POST', '/rest/v1/workspace_issues?on_conflict=identifier', rows, {
             'Prefer': 'resolution=merge-duplicates,return=minimal',

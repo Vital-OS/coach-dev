@@ -121,6 +121,22 @@ class WorkspaceStandTests(unittest.TestCase):
         self.assertTrue(any('workspace_issues?on_conflict=identifier' in url for _, url in opener.calls))
         self.assertTrue(any('identifier=not.in.(ELD-212)' in url for _, url in opener.calls))
 
+    def test_linear_sync_clears_stored_issues_when_none_stay_open(self):
+        opener = Opener([
+            ('graphql', {'data': {'issues': {'nodes': [
+                {'identifier': 'ELD-1', 'title': 'Fertig', 'url': 'https://linear.app/eldanioo/issue/ELD-1/fertig',
+                 'description': 'CTO.', 'updatedAt': '2026-11-30T18:02:18+00:00', 'state': {'name': 'Done', 'type': 'completed'}},
+                {'identifier': 'ELD-2', 'title': 'Abbruch', 'url': 'https://linear.app/eldanioo/issue/ELD-2/abbruch',
+                 'description': 'CMO.', 'updatedAt': '2026-11-30T18:02:18+00:00', 'state': {'name': 'Canceled', 'type': 'canceled'}},
+            ], 'pageInfo': {'hasNextPage': False, 'endCursor': None}}}}),
+        ])
+        client = stand.SupabaseRest('https://example.test', 'secret', opener)
+        self.assertEqual(sync_linear(client, 'test-key', opener), [])
+        posts = [url for method, url in opener.calls if method == 'POST' and 'workspace_issues' in url]
+        deletes = [url for method, url in opener.calls if method == 'DELETE']
+        self.assertEqual(posts, [])
+        self.assertTrue(any('workspace_issues?identifier=not.is.null' in url for url in deletes))
+
     def test_linear_sync_is_throttled(self):
         stand._last_linear_sync = 0
         opener = Opener([
