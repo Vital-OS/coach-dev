@@ -1,15 +1,15 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T13:02:58+00:00",
-  "repo": "nimmsel23/coach-dev",
+  "generated_at": "2026-12-01T17:03:32+00:00",
+  "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
-   "html_url": "https://github.com/nimmsel23/coach-dev",
-   "pushed_at": "2026-12-01T13:02:35Z",
+   "html_url": "https://github.com/Vital-OS/coach-dev",
+   "pushed_at": "2026-12-01T17:03:07Z",
    "default_branch": "master",
    "visibility": "public",
-   "pages_url": "https://nimmsel23.github.io/coach-dev/"
+   "pages_url": "https://vital-os.github.io/coach-dev/"
   },
   "package": {
    "name": "coach",
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 5,
-   "dev_ahead": 3,
-   "oldest_unpromoted": "2026-11-30T23:31:43+01:00",
-   "dev_head": "86e33c16 2026-12-01T00:37:04+01:00",
-   "master_head": "fda28f15 2026-12-01T13:02:32Z"
+   "dev_behind": 6,
+   "dev_ahead": 16,
+   "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
+   "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
+   "master_head": "5a82dae3 2026-12-01T18:02:38+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "fda28f15f3535bcf97f25d3e904796ef31d16b51"
+   "sha": "5a82dae3b1613efb8e341ad5ebaa0e3b0d1c2089"
   },
   "commits": [
+   {
+    "sha": "5a82dae3",
+    "date": "2026-12-01T18:02:38+01:00",
+    "author": "Alpha",
+    "subject": "fix(crm): make vos-coach cloud the CRM auth/UI SOT"
+   },
    {
     "sha": "fda28f15",
     "date": "2026-12-01T13:02:32Z",
@@ -142,12 +148,6 @@
     "date": "2026-11-29T22:06:26+01:00",
     "author": "nimmsel23",
     "subject": "systemd: coach-weekplan.timer (montags 07:00, Issue #47)"
-   },
-   {
-    "sha": "6cf7a26a",
-    "date": "2026-11-29T22:06:21+01:00",
-    "author": "nimmsel23",
-    "subject": "systemd: coach-weekplan.service (Issue #47)"
    }
   ],
   "activity": [
@@ -233,29 +233,19 @@
    },
    {
     "day": "2026-12-01",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/coach-app-folder",
-    "event": "pull_request_target",
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-01T13:02:41Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46652242365",
-    "sha": "9bbabfe"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T13:02:41Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46652242104",
-    "sha": "fda28f1"
+    "created_at": "2026-12-01T17:03:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46698553240",
+    "sha": "5a82dae"
    },
    {
     "name": "Deploy Coach",
@@ -263,19 +253,69 @@
     "event": "push",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-01T13:02:37Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46652229661",
-    "sha": "fda28f1"
+    "created_at": "2026-12-01T17:03:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46698552996",
+    "sha": "5a82dae"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "dev",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T16:54:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46696819794",
+    "sha": "fd1bb29"
    },
    {
     "name": "Check (Coach)",
-    "branch": "master",
+    "branch": "dev",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-01T13:02:36Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46652229399",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-01T16:54:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46696819649",
+    "sha": "fd1bb29"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/ci-fix-coach-dev-org-bot-guard",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:05:12Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46663375128",
+    "sha": "aafe8ac"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-coach-dev-org-bot-guard",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:05:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46663369897",
+    "sha": "aafe8ac"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-01T13:49:54Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46660537634",
     "sha": "fda28f1"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/coach-app-folder",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T13:02:41Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46652242365",
+    "sha": "9bbabfe"
    },
    {
     "name": "Check (Coach)",
@@ -284,7 +324,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:59:33Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46651691117",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46651691117",
     "sha": "9bbabfe"
    },
    {
@@ -294,7 +334,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:45:19Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649287037",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46649287037",
     "sha": "5e086c3"
    },
    {
@@ -304,7 +344,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:45:18Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649283478",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46649283478",
     "sha": "5e086c3"
    },
    {
@@ -314,7 +354,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:45:17Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649282911",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46649282911",
     "sha": "1045600"
    },
    {
@@ -324,7 +364,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:45:16Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649277976",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46649277976",
     "sha": "1045600"
    },
    {
@@ -334,7 +374,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:45:14Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649273032",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46649273032",
     "sha": "3c04ef3"
    },
    {
@@ -344,7 +384,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:45:12Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46649267467",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46649267467",
     "sha": "3c04ef3"
    },
    {
@@ -354,7 +394,7 @@
     "status": "completed",
     "conclusion": "skipped",
     "created_at": "2026-12-01T12:21:17Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645284718",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46645284718",
     "sha": "86e33c1"
    },
    {
@@ -364,7 +404,7 @@
     "status": "completed",
     "conclusion": "skipped",
     "created_at": "2026-12-01T12:21:17Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645284574",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46645284574",
     "sha": "86e33c1"
    },
    {
@@ -374,7 +414,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:20:31Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645158130",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46645158130",
     "sha": "86e33c1"
    },
    {
@@ -384,7 +424,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:20:26Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645144718",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46645144718",
     "sha": "976d111"
    },
    {
@@ -394,7 +434,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:20:25Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46645141465",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46645141465",
     "sha": "86e33c1"
    },
    {
@@ -404,7 +444,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:10:26Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46643505182",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46643505182",
     "sha": "976d111"
    },
    {
@@ -414,58 +454,8 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-12-01T12:10:26Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46643504981",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46643504981",
     "sha": "976d111"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "cursor/fix-publish-order-e6e9",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:09:39Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46643376492",
-    "sha": "976d111"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "cursor/fix-publish-order-e6e9",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:09:37Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46643371070",
-    "sha": "976d111"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "cursor/fix-publish-order-e6e9",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:09:37Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46643370947",
-    "sha": "976d111"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/fix-bugbot-supabase-sync",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T12:06:58Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46642949743",
-    "sha": "c62cac6"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "codex/fix-bugbot-supabase-sync",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-01T12:06:58Z",
-    "url": "https://github.com/nimmsel23/coach-dev/actions/runs/46642949531",
-    "sha": "c62cac6"
    }
   ],
   "issues": [
@@ -475,18 +465,18 @@
     "created_at": "2026-12-01T11:51:10Z",
     "updated_at": "2026-12-01T11:51:10Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/69",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/69",
     "author": "cursor[bot]"
    },
    {
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-01T12:20:49Z",
+    "updated_at": "2026-12-01T13:03:10Z",
     "labels": [
      "dashboard"
     ],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/68",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/68",
     "author": "github-actions[bot]"
    },
    {
@@ -495,7 +485,7 @@
     "created_at": "2026-12-01T11:03:15Z",
     "updated_at": "2026-12-01T11:03:15Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/64",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/64",
     "author": "nimmsel23"
    },
    {
@@ -504,7 +494,7 @@
     "created_at": "2026-12-01T11:02:58Z",
     "updated_at": "2026-12-01T11:03:35Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/63",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/63",
     "author": "nimmsel23"
    },
    {
@@ -513,7 +503,7 @@
     "created_at": "2026-12-01T11:02:40Z",
     "updated_at": "2026-12-01T11:02:40Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/62",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/62",
     "author": "nimmsel23"
    },
    {
@@ -522,7 +512,7 @@
     "created_at": "2026-12-01T11:02:00Z",
     "updated_at": "2026-12-01T11:02:00Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/60",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/60",
     "author": "nimmsel23"
    },
    {
@@ -531,7 +521,7 @@
     "created_at": "2026-12-01T11:01:48Z",
     "updated_at": "2026-12-01T11:03:32Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/59",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/59",
     "author": "nimmsel23"
    },
    {
@@ -540,7 +530,7 @@
     "created_at": "2026-11-29T23:19:58Z",
     "updated_at": "2026-11-29T23:19:58Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/51",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/51",
     "author": "nimmdaniel"
    },
    {
@@ -549,7 +539,7 @@
     "created_at": "2026-11-29T22:38:46Z",
     "updated_at": "2026-11-29T22:38:46Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/50",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/50",
     "author": "nimmdaniel"
    },
    {
@@ -558,97 +548,97 @@
     "created_at": "2026-11-29T21:56:56Z",
     "updated_at": "2026-11-29T21:56:56Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/49",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/49",
     "author": "nimmdaniel"
    },
    {
     "number": 48,
     "title": "Coach-Backend auf Supabase: dauerhaftes Gehirn statt Laptop-Abhängigkeit",
     "created_at": "2026-11-29T15:17:50Z",
-    "updated_at": "2026-11-29T15:17:50Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/48",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/48",
     "author": "nimmsel23"
    },
    {
     "number": 47,
     "title": "Wochenplan: C-Suite erstellt montags einen Wochenplan-Entwurf",
     "created_at": "2026-11-29T15:17:24Z",
-    "updated_at": "2026-11-29T21:40:12Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/47",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/47",
     "author": "nimmsel23"
    },
    {
     "number": 46,
     "title": "VitalOS-Überwachungsloop: Datenrückfluss triggert Coach-Entwürfe",
     "created_at": "2026-11-29T15:17:00Z",
-    "updated_at": "2026-11-29T18:19:03Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/46",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/46",
     "author": "nimmsel23"
    },
    {
     "number": 45,
     "title": "Geschlossener Kreislauf: ANTWORTEN.md als Auftragsquelle der C-Suite",
     "created_at": "2026-11-29T15:16:31Z",
-    "updated_at": "2026-11-29T15:30:37Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/45",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/45",
     "author": "nimmsel23"
    },
    {
     "number": 43,
     "title": "Vorhandene Coach-Flächen zu einem täglichen Arbeitsweg verbinden",
     "created_at": "2026-11-29T12:14:09Z",
-    "updated_at": "2026-11-29T12:14:09Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/43",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/43",
     "author": "nimmsel23"
    },
    {
     "number": 42,
     "title": "Firebase-Datenfluss ins lokale Coach-Backend absichern",
     "created_at": "2026-11-29T12:13:57Z",
-    "updated_at": "2026-11-29T12:13:57Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/42",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/42",
     "author": "nimmsel23"
    },
    {
     "number": 41,
     "title": "Supabase als zukünftiges Coach-Backend-Ziel planen",
     "created_at": "2026-11-29T12:13:46Z",
-    "updated_at": "2026-11-29T12:13:46Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/41",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/41",
     "author": "nimmsel23"
    },
    {
     "number": 40,
     "title": "Durchgängigen Klientenkreislauf definieren und prüfen",
     "created_at": "2026-11-29T12:13:34Z",
-    "updated_at": "2026-11-29T12:13:34Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/40",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/40",
     "author": "nimmsel23"
    },
    {
     "number": 39,
     "title": "COO-Fähigkeiten direkt in den Klientenarbeitsplatz integrieren",
     "created_at": "2026-11-29T12:13:21Z",
-    "updated_at": "2026-11-29T12:13:21Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/39",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/39",
     "author": "nimmsel23"
    },
    {
     "number": 38,
     "title": "Roadmap: coach-dev zur vollständigen persönlichen Coach-App ausbauen",
     "created_at": "2026-11-29T12:13:10Z",
-    "updated_at": "2026-11-29T12:13:10Z",
+    "updated_at": "2026-12-01T13:50:01Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/38",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/38",
     "author": "nimmsel23"
    },
    {
@@ -657,7 +647,7 @@
     "created_at": "2026-11-29T08:28:26Z",
     "updated_at": "2026-11-29T21:06:59Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/37",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/37",
     "author": "nimmdaniel"
    },
    {
@@ -666,7 +656,7 @@
     "created_at": "2026-11-29T08:27:22Z",
     "updated_at": "2026-11-29T21:26:25Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/36",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/36",
     "author": "nimmdaniel"
    },
    {
@@ -675,16 +665,16 @@
     "created_at": "2026-11-29T08:20:48Z",
     "updated_at": "2026-11-29T08:20:48Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/35",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/35",
     "author": "nimmdaniel"
    },
    {
     "number": 33,
     "title": "Klientenschmiede-CRM: Pilot-View auf crm_clients",
     "created_at": "2026-11-29T07:48:34Z",
-    "updated_at": "2026-11-30T02:44:58Z",
+    "updated_at": "2026-12-01T16:52:43Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/33",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/33",
     "author": "nimmdaniel"
    },
    {
@@ -693,7 +683,7 @@
     "created_at": "2026-11-29T07:47:32Z",
     "updated_at": "2026-11-29T21:23:57Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/32",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/32",
     "author": "nimmdaniel"
    },
    {
@@ -704,7 +694,7 @@
     "labels": [
      "ausbaustufe"
     ],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/29",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/29",
     "author": "github-actions[bot]"
    },
    {
@@ -715,7 +705,7 @@
     "labels": [
      "ausbaustufe"
     ],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/27",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/27",
     "author": "github-actions[bot]"
    },
    {
@@ -726,7 +716,7 @@
     "labels": [
      "ausbaustufe"
     ],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/24",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/24",
     "author": "github-actions[bot]"
    },
    {
@@ -737,7 +727,7 @@
     "labels": [
      "ausbaustufe"
     ],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/23",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/23",
     "author": "github-actions[bot]"
    },
    {
@@ -748,11 +738,23 @@
     "labels": [
      "ausbaustufe"
     ],
-    "url": "https://github.com/nimmsel23/coach-dev/issues/22",
+    "url": "https://github.com/Vital-OS/coach-dev/issues/22",
     "author": "github-actions[bot]"
    }
   ],
   "pulls": [
+   {
+    "number": 79,
+    "title": "fix(ci): classify-merge nicht auf Trunk-Check-Events",
+    "created_at": "2026-12-01T13:56:29Z",
+    "updated_at": "2026-12-01T14:05:20Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/79",
+    "author": "vitalos-org-bot[bot]",
+    "head": "codex/ci-fix-coach-dev-org-bot-guard",
+    "base": "master",
+    "draft": false
+   },
    {
     "number": 77,
     "title": "chore(deps): bump glob from 14.0.3 to 14.0.7 in /backend/functions/fitness",
@@ -762,7 +764,7 @@
      "dependencies",
      "javascript"
     ],
-    "url": "https://github.com/nimmsel23/coach-dev/pull/77",
+    "url": "https://github.com/Vital-OS/coach-dev/pull/77",
     "author": "dependabot[bot]",
     "head": "dependabot/npm_and_yarn/backend/functions/fitness/glob-14.0.7",
     "base": "master",
@@ -777,7 +779,7 @@
      "dependencies",
      "javascript"
     ],
-    "url": "https://github.com/nimmsel23/coach-dev/pull/76",
+    "url": "https://github.com/Vital-OS/coach-dev/pull/76",
     "author": "dependabot[bot]",
     "head": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
     "base": "master",
@@ -792,7 +794,7 @@
      "dependencies",
      "javascript"
     ],
-    "url": "https://github.com/nimmsel23/coach-dev/pull/75",
+    "url": "https://github.com/Vital-OS/coach-dev/pull/75",
     "author": "dependabot[bot]",
     "head": "dependabot/npm_and_yarn/backend/functions/journal/glob-14.0.7",
     "base": "master",
@@ -804,7 +806,7 @@
     "created_at": "2026-12-01T11:27:57Z",
     "updated_at": "2026-12-01T11:27:57Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/pull/65",
+    "url": "https://github.com/Vital-OS/coach-dev/pull/65",
     "author": "nimmsel23",
     "head": "mara/klienten-wache-gas",
     "base": "dev",
@@ -816,7 +818,7 @@
     "created_at": "2026-11-29T14:08:47Z",
     "updated_at": "2026-11-30T02:11:25Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/coach-dev/pull/44",
+    "url": "https://github.com/Vital-OS/coach-dev/pull/44",
     "author": "nimmsel23",
     "head": "migration/vitalos-org-engine-cutover",
     "base": "dev",
@@ -832,8 +834,20 @@
   "signals": [
    {
     "level": "red",
+    "key": "ci:Check (Coach):dev",
+    "text": "„Check (Coach)“ auf dev ist rot (failure, fd1bb29)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46696819649"
+   },
+   {
+    "level": "red",
+    "key": "ci:Org-Bot (PR anlegen & mergen):master",
+    "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (failure, fda28f1)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46660537634"
+   },
+   {
+    "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (3 vor, 5 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 6 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
