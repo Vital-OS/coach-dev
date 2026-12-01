@@ -13,7 +13,7 @@ import * as yaml from 'js-yaml'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
 // 6Pack-Quelle: Nachbar-Checkout (~/dev/6pack-dev bzw. im vitalos-Workspace 6pack-app).
-const SIXPACK_SRC = ['6pack-app', '6pack-dev'].map((n) => join(REPO_ROOT, '..', n)).find(existsSync)
+const SIXPACK_SRC = ['fitness-app/training/6pack', 'fitness-dev/training/6pack', '6pack-app', '6pack-dev'].map((n) => join(REPO_ROOT, '..', n)).find(existsSync)
 if (!SIXPACK_SRC) {
   console.error('build-sixpack-data: Checkout ../6pack-app bzw. ../6pack-dev fehlt')
   process.exit(1)
