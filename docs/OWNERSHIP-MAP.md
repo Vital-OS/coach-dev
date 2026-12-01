@@ -1,6 +1,6 @@
 # Ownership-Map: Fitness-Agent → Catalog → Coach/Plan
 
-Stand 2026-11-09. **Einstieg für Agenten** — bei Zweifel diese Datei zuerst.
+Quellstand geprüft 2026-12-01. **Einstieg für Agenten** — bei Zweifel diese Datei zuerst.
 
 | Was | Wo |
 |---|---|
@@ -12,6 +12,14 @@ Stand 2026-11-09. **Einstieg für Agenten** — bei Zweifel diese Datei zuerst.
 | Fuel Node + Python | `~/dev/coach-dev/backend/fuel/` |
 | Fitness PWA | `~/dev/fitness-dev` (kein `fitness/`-Package mehr) |
 | KB YAML | `~/dev/fitness` |
+
+## Workspace
+
+`coach-dev` ist der Entwicklungsworkspace als Coach: Apps, gemeinsame Backends
+und Arbeitswerkzeuge. Fitness/Fuel/Relax/6Pack/Skills gehören fachlich darunter;
+ihre Builds und Hosting-Freigaben bleiben eigenständig. Ist-Stand und gestufter
+Umzug: [Coach-Workspace-Konsolidierung](COACH-WORKSPACE-CONSOLIDATION.md).
+Die folgende Zuordnung beschreibt Quellen, keinen aktuellen Service-Status.
 
 ## Herkunft (kurz)
 
@@ -45,18 +53,18 @@ für feinere App-Features. Catalog/KB = Coach-Werkzeug, nicht Kern der Fitness-/
 | Catalog-**Python** (CLI, Enrichment, Audit, Inbox) | `~/dev/coach-dev/fitness/catalog/` | `coach catalog` — Werkzeug, nicht App-Kern |
 | **Coach-HTTP-Server** (`server.py`, Keepers) | `~/dev/coach-dev` | `coach-api.service` **:9150** — ein Prozess |
 | FastAPI Catalog/Inbox/Workouts (in-process) | `~/dev/coach-dev/fitness/api/` | von `server.py` gemountet; kein `:8100` |
-| FastAPI Sessions/UI (`/fitness-api`) | `~/dev/coach-dev/backend/` | Coach: `COACH_FITNESS_BACKEND_ROOT` = Repo mit Ordner `backend/` (Default `~/dev/coach-dev`) |
+| FastAPI Sessions/UI (`/fitness-api`) | `~/dev/coach-dev/backend/` | Coach: `COACH_FITNESS_BACKEND_ROOT` = Package-Root (Default `~/dev/coach-dev/backend`) |
 | anatomy-kb | `~/dev/coach-dev/anatomy-kb` | Symlink in fitness-dev; Units WD hier |
 | Workout-/Plan-Schmiede UI + Plan-Editor | Plan (`~/dev/plan-dev`) konsumiert von Coach (`modules/plan`) | Plan owns editor; Coach hosts Schmiede |
-| Node/Hono + Cloud Functions | `~/dev/backend` (+ `fuel/`) | **kein** Coach-Inbox/Sessions-Python-SOT |
+| Node/Hono + Cloud Functions | `~/dev/coach-dev/backend/node`, `backend/functions` | alte Backend-Repo-Reste vor Stilllegung abgleichen |
 | Fitness Firebase PWA (Logging, Overlay) | `~/dev/fitness-dev` | Hosting/UI; kein nested Python-`backend/` mehr |
-| Fuel App | `~/dev/fuel-dev` + Node/Python in `~/dev/backend/fuel` | Fuel Node/Python getrennt; Coach proxied Fuel → `:8000` |
+| Fuel App | `~/dev/fuel-dev`; Node/Python unter `~/dev/coach-dev/backend/fuel` | `server.py` mountet die Fuel-API in-process |
 | Klienten-Python / Praxis-CLIs | `~/dev/coach-dev/klienten-python`, Sibling `~/dev/praxis-dev` | `coach klientenctl`, `coach praxis` |
 
 **Korrektur:** Coach-Laufzeit-SOT ist **coach-dev** (`server.py` :9150).
 Inbox/Catalog und Sessions-Code (`backend/`, Mount `/fitness-api`)
-liegen in `coach-dev`. Node/Functions in `~/dev/backend` bleiben getrennt
-(`backend/fitness/` = Pointer). Die **YAML-KB** gehört dem Daten-Repo
+liegen in `coach-dev`. Node/Functions und Fuel liegen ebenfalls unter Coachs `backend/`.
+`~/dev/backend` ist ein verbliebener Abgleich-/Stilllegungskandidat, keine neue Pflege-SOT. Die **YAML-KB** gehört dem Daten-Repo
 `~/dev/fitness` und ist seit 2026-11-09 als Git-Submodul unter
 `fitness/catalog/kb` angebunden. KB-Edits dort = Working Tree des Daten-Repos
 → in `~/dev/fitness` / dem Submodul committen und den Gitlink in Coach nachziehen.
@@ -76,7 +84,7 @@ liegen in `coach-dev`. Node/Functions in `~/dev/backend` bleiben getrennt
 |---|---|---|
 | `~/dev/fitness` | **KB-Daten-SOT** | YAML hier versionieren |
 | `~/dev/coach-dev/fitness/` | **Python/API-SOT** (`fitness.*`); `catalog/kb` = Submodul → fitness | einzige Pflege |
-| `~/dev/coach-dev/backend/` | Sammelordner Domain-Pakete (`fitness/`, bald `fuel/`, …) | `PYTHONPATH` += dieser Ordner |
+| `~/dev/coach-dev/backend/` | Sammelordner Domain-Pakete (`fitness/`, `fuel/`, `node/`, `functions/`) | `PYTHONPATH` += dieser Ordner |
 | `~/dev/coach-dev/backend/fitness/` | **Fitness-Package** (`fitness.*`, `/fitness-api`) | einzige Fitness-Python-SOT |
 | `~/dev/coach-dev/anatomy-kb/` | **anatomy-kb SOT** | fitness-dev Symlink |
 | `~/dev/backend/fitness/` | Pointer-Docs only | kein Python-Tree |
@@ -84,7 +92,7 @@ liegen in `coach-dev`. Node/Functions in `~/dev/backend` bleiben getrennt
 | `~/dev/plan-dev/fitness/` | **kein** Python-Paket mehr | Fork-Schuld schon archiviert |
 | `~/dev/fitness-cli` | ungenutzte Teilkopie | → `~/dev/_archive/2026-11-09-fitness-orphans/` |
 | `~/dev/fitness-backend` | WD der **disabled** `fitness-dev.service` | → Archiv; Unit WD → `fitness-dev` |
-| `~/dev/backend/fuel` | Fuel Fastify-Node (ehem. fuel-backend) | SOT für Fuel-Server |
+| `~/dev/backend/fuel` | alter Fuel-Bestand | gegen `coach-dev/backend/fuel` abgleichen, nicht parallel pflegen |
 | `plan-dev/catalog`, `plan-dev/fitness_cli` | kaputte Symlinks | → `archive/fitness-fork-schuld-2026-11-09/` |
 | `plan-dev/fitnessctl*` u. ä. | Fork-Schuld | → `plan-dev/archive/` |
 | `fitness/coach/deploy/fitness-preview.service` | tote `:8100`-Upstream-Unit | → `archive/obsolete-units-2026-11-09/` |
@@ -95,7 +103,7 @@ liegen in `coach-dev`. Node/Functions in `~/dev/backend` bleiben getrennt
    (= `~/dev/fitness`) committen + pushen; Coach-Gitlink bumpen.
 2. Catalog-**Code**/Enrichment-CLI: unter `coach-dev/fitness/catalog/` (`coach catalog`).
 3. Workout-/Plan-UI: Plan-Repo; Coach-Pointer bewusst bumpen.
-4. Keine neuen Kopien von `fitness/`-Python in plan-dev oder backend anlegen
-   (`backend/fitness/` bleibt Pointer).
+4. Domain-Code nur unter `coach-dev/backend/` pflegen; keine neuen Kopien
+   in App-Repos oder im alten Repo `~/dev/backend` anlegen.
 5. Vor dem Löschen weiterer Bäume: systemd-WDs prüfen
    (`systemctl --user show <unit> -p WorkingDirectory`).
