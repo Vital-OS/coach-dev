@@ -19,7 +19,7 @@ Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` a
 Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
 `server.py` on port 9150 (`coach-api.service`) — one process for catalog/
 inbox/`fitness.api`, embedded Relax, and Coach UI. Proxied domains only via
-`coach-backends.json` (today: Fuel → VitalOS `:8000`). Never configure a domain
+`coach-backends.json` (currently empty; Fitness and Fuel are mounted in-process). Never configure a domain
 upstream to loop back to Coach. Do not treat `~/dev/backend` / former
 `fitness-backend` / Node `:9100` as this API’s home. Freedom: [FREEDOM.md](FREEDOM.md). Focus: [FOCUS.md](FOCUS.md).
 
