@@ -247,11 +247,13 @@ def configured_backends(overrides: dict[str, str] | None = None) -> dict[str, ht
 
 def create_app(*, catalog_directory: Path | None = None, coach_directory: Path | None = None,
                fitness_directory: Path | None = None, hub_directory: Path | None = None,
+               workspace_directory: Path | None = None,
                upstream_url: str | None = None, backend_urls: dict[str, str] | None = None,
                transport=None, include_fitness_api: bool = True,
                include_fuel_api: bool = True) -> FastAPI:
     catalog = (catalog_directory or catalog_dist()).resolve()
     coach = (coach_directory or Path(os.environ.get("COACH_UI_DIR", ROOT / "dist-coach"))).resolve()
+    workspace_ui = (workspace_directory or coach_directory or Path(os.environ.get("COACH_WORKSPACE_UI_DIR", ROOT / "dist-workspace"))).resolve()
     fitness_ui = (fitness_directory or fitness_frontend_dist()).resolve()
     # hub_directory=None → Defaultpfad; explizit fehlender Ordner = Hub aus (Tests).
     hub = (hub_directory if hub_directory is not None else hub_public_dist()).resolve()
@@ -524,7 +526,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     @app.api_route("/coach/hub/", methods=["GET", "HEAD"])
     async def coach_hub_ui():
         # Gleichrangiger Link-Hub (kein Schmiede-Haupteinstieg).
-        return frontend(coach, "hub.html")
+        return frontend(workspace_ui, "hub.html")
 
     @app.api_route("/coach/coo", methods=["GET", "HEAD"])
     @app.api_route("/coach/coo/", methods=["GET", "HEAD"])
@@ -535,7 +537,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     @app.api_route("/coach/coo/react", methods=["GET", "HEAD"])
     @app.api_route("/coach/coo/react/", methods=["GET", "HEAD"])
     async def coach_coo_react_ui():
-        return frontend(coach, "coo.html")
+        return frontend(workspace_ui, "coo.html")
 
     def _workspace_dashboard(role: str):
         path = (ROOT / "workspaces" / role / "dashboard.html").resolve()
@@ -582,7 +584,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     @app.api_route("/coach/portal", methods=["GET", "HEAD"])
     @app.api_route("/coach/portal/", methods=["GET", "HEAD"])
     async def coach_ceo_portal():
-        return frontend(coach, "ceo.html")
+        return frontend(workspace_ui, "ceo.html")
 
     # Git-Brain static: /workspaces/* and /coach/workspaces/* (Tailnet already proxies /coach).
     workspaces_dir = (ROOT / "workspaces").resolve()
@@ -595,12 +597,13 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
             name="csuite-workspaces-coach",
         )
 
+    @app.api_route("/coach/practice", methods=["GET", "HEAD"])
     @app.api_route("/coach/crm", methods=["GET", "HEAD"])
     @app.api_route("/coach/crm/", methods=["GET", "HEAD"])
     @app.api_route("/coach/heute", methods=["GET", "HEAD"])
     @app.api_route("/coach/heute/", methods=["GET", "HEAD"])
     async def coach_crm_ui():
-        return frontend(coach, "crm.html")
+        return frontend(workspace_ui, "practice.html")
 
     @app.api_route("/coach/shell", methods=["GET", "HEAD"])
     @app.api_route("/coach/shell/", methods=["GET", "HEAD"])
@@ -609,6 +612,9 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
 
     @app.api_route("/coach/{path:path}", methods=["GET", "HEAD"])
     async def coach_ui(path: str):
+        candidate = (workspace_ui / path).resolve()
+        if candidate.is_relative_to(workspace_ui) and candidate.is_file():
+            return frontend(workspace_ui, path)
         return frontend(coach, path)
 
     @app.api_route("/catalog-ui", methods=["GET", "HEAD"])
@@ -621,12 +627,12 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
 
     # Statische Coach-Dateien unter :9150 — früher lag Website-Kram in public-coach/,
     # damit man ihn lokal ohne Firebase erreicht. Seit dem Submodul gilt:
-    # app/public-coach = APKs/Entwürfe; website/coach = Portal/Icons; website/src =
+    # resources/public = APKs/Entwürfe; website/coach = Portal/Icons; website/src =
     # Vitaltrainer-Seiten (index/vitalos/6pack/…); optional gebautes Dashboard.
     # Root = Vital Centre (ehem. vital-hub :8788 public/); Catalog bleibt /catalog-ui/.
     # Root-Dateien (/vitalos.html) UND Prefix /website/… zeigen auf denselben Stand.
     public_dirs = [
-        ROOT / "app" / "public-coach",
+        ROOT / "resources" / "public",
         ROOT / "website" / "coach",
         ROOT / "website" / "src",
         ROOT / "website" / "vitalos-dashboard" / "dist",

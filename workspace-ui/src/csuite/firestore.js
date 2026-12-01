@@ -13,7 +13,7 @@ import {
   orderBy,
   serverTimestamp,
 } from 'firebase/firestore'
-import { db, auth } from '../firebase.js'
+import { db, auth } from '@cloud/firebase.js'
 
 const ROLE = 'coo'
 const LS_APPROVALS = 'csuite-coo-approvals-v1'

@@ -1,3 +1,6 @@
+> Aktueller Aufbau (2026-12-01): [Coach-Workspace](COACH-WORKSPACE-LAYOUT.md).
+> Frühere Beschreibungen gemeinsamer Hosting-Einträge unten sind historisch.
+
 # Coach and its client Shell
 
 Coach is the standalone coach-facing product. Trunk und Default-Branch: `master`. The historical `vitalos/` gitlink remains available as optional integration context; Coach neither builds nor ships that checkout. Its local changes are preserved. VitalOS no longer contains a direct Coach submodule, workspace package, or Coach deployment job.

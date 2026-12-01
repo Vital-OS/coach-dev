@@ -63,3 +63,10 @@ dist-coach.pre-*/
 
 # Local build of the Firebase video management UI
 /app/public-coach/videos/
+
+/dist-workspace/
+/resources/public/videos/
+
+/workspaces/_shared/supabase.js
+
+/dist-workspace-cloud/

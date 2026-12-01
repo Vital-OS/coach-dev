@@ -28,14 +28,6 @@ jobs:
       - name: Initialize pinned Plan source
         run: git submodule update --init modules/plan
 
-      - name: website auschecken
-        uses: actions/checkout@v4
-        with:
-          repository: nimmsel23/daniel-vitaltrainer-firebase
-          ref: main
-          path: website
-          ssh-key: ${{ secrets.WEBSITE_DEPLOY_KEY }}
-
       - name: fitness-dev-Stand lesen
         id: fitref
         run: echo "ref=$(tr -d '[:space:]' < modules/plan/fitness.ref)" >> "$GITHUB_OUTPUT"
@@ -110,3 +102,9 @@ jobs:
 
       - name: Build (Coach)
         run: npm run build:firebase:coach
+
+      - name: Workspace tests and separate build
+        run: |
+          npm run test:workspace
+          npm run build:workspace
+          npm run build:workspace:cloud
