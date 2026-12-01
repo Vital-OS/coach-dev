@@ -8,14 +8,7 @@ const FALLBACK_ENGINES = [
   { id: 'stub', label: 'Stub (offline)' },
 ]
 
-export default function Header({
-  versionLabel,
-  engine,
-  onEngineChange,
-  engines,
-  kpis,
-  dataSource,
-}) {
+export default function Header({ versionLabel, engine, onEngineChange, engines, kpis, dataSource }) {
   const options = (engines?.length ? engines : FALLBACK_ENGINES).map((e) => {
     if (typeof e === 'string') return { id: e, label: e, available: true }
     const base = FALLBACK_ENGINES.find((f) => f.id === e.id)
@@ -40,11 +33,7 @@ export default function Header({
       <div className="coo-header-controls">
         <label>
           <span className="coo-status">Engine </span>
-          <select
-            value={engine}
-            onChange={(e) => onEngineChange(e.target.value)}
-            aria-label="Agent-Engine wählen"
-          >
+          <select value={engine} onChange={(e) => onEngineChange(e.target.value)} aria-label="Agent-Engine wählen">
             {options.map((m) => (
               <option key={m.id} value={m.id} disabled={m.available === false}>
                 {m.label}

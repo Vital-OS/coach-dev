@@ -3,16 +3,7 @@
  * MVP: no rules deploy yet — write Firestore when possible, else persist locally.
  */
 
-import {
-  collection,
-  doc,
-  addDoc,
-  updateDoc,
-  onSnapshot,
-  query,
-  orderBy,
-  serverTimestamp,
-} from 'firebase/firestore'
+import { collection, doc, addDoc, updateDoc, onSnapshot, query, orderBy, serverTimestamp } from 'firebase/firestore'
 import { db, auth } from '@cloud/firebase.js'
 
 const ROLE = 'coo'

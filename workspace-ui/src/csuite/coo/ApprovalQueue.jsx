@@ -33,7 +33,10 @@ export default function ApprovalQueue({ items, busy, onApprove, onReject, onSave
               {item.title}
               <span className={`coo-badge ${badgeClass(item.status)}`}>{badgeLabel(item.status)}</span>
             </h3>
-            <p className="sub">{item.skillId}{item.clientName ? ` · ${item.clientName}` : ''}</p>
+            <p className="sub">
+              {item.skillId}
+              {item.clientName ? ` · ${item.clientName}` : ''}
+            </p>
             {editingId === item.id ? (
               <textarea className="coo-edit" value={draft} onChange={(e) => setDraft(e.target.value)} />
             ) : (

@@ -9,6 +9,10 @@ import subprocess
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from rich.text import Text
 
 from ...constants import WEEKDAYS_DE
 from ...data import load_client_registry, parse_date_stem, performed_exercises
