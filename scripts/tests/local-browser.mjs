@@ -101,11 +101,10 @@ try {
   await click('Fixture Client', false)
   await click('Neuen Plan schmieden', false)
   await fill('[aria-label="Neuer Planname"]', 'Laptop Plan')
-  await click('Plan gestalten')
+  await click('Anlegen & gestalten')
   await click('+ Trainingstag')
   await labelFill('Name des Trainingstags', 'Ganzkörper A')
-  // Modul-Workouts (6Pack-Tage, Calisthenics-Skills) kommen aus dem Katalog und lassen sich an einen Tag anhängen (hier an einen Wegwerf-Tag).
-  await click('+ Trainingstag')
+  // Modul-Workouts (6Pack-Tage, Calisthenics-Skills) kommen aus dem Katalog und lassen sich an einen Tag anhängen (das Modul legt seinen eigenen Wegwerf-Tag an).
   await wait(
     `!!document.querySelector('[aria-label="Modul-Workout an diesen Tag anhängen"]')`,
     'Modul-Auswahl im Planstudio',

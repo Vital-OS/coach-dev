@@ -166,7 +166,7 @@ class WorkspaceStandTests(unittest.TestCase):
         self.assertNotIn('brain', seen[0])
 
     def test_pages_and_migration_agree(self):
-        config = (ROOT / 'app/src/lib/supabase/config.js').read_text(encoding='utf-8')
+        config = (ROOT / 'workspace-ui/src/lib/supabase/config.js').read_text(encoding='utf-8')
         stand_js = (ROOT / 'workspaces/_shared/stand.js').read_text(encoding='utf-8')
         runtime_js = (ROOT / 'workspaces/_shared/runtime.js').read_text(encoding='utf-8')
         sql = (ROOT / 'supabase/migrations/0005_csuite_runs_and_workspace_issues.sql').read_text(encoding='utf-8')
@@ -175,7 +175,7 @@ class WorkspaceStandTests(unittest.TestCase):
         self.assertIn(key, stand_js)
         self.assertIn('csuite_runs', stand_js)
         self.assertIn('workspace_issues', stand_js)
-        self.assertIn('crm_clients', stand_js)
+        self.assertIn('client_workspaces', stand_js)
         self.assertNotIn('SERVICE_ROLE', stand_js)
         self.assertIn('readSupabaseRuns', runtime_js)
         self.assertIn('mountWorkspaceStand', (ROOT / 'workspaces/cmo/dashboard.html').read_text(encoding='utf-8'))
