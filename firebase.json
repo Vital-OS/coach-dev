@@ -9,58 +9,6 @@
         "**/.*",
         "**/node_modules/**"
       ],
-      "redirects": [
-        {
-          "source": "/catalog-ui",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/catalog-ui/",
-          "type": 302
-        },
-        {
-          "source": "/catalog-ui/**",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/catalog-ui/",
-          "type": 302
-        },
-        {
-          "source": "/app",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/catalog-ui/",
-          "type": 302
-        },
-        {
-          "source": "/app/**",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/catalog-ui/",
-          "type": 302
-        },
-        {
-          "source": "/hub",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/coach/",
-          "type": 302
-        },
-        {
-          "source": "/hub/**",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/coach/",
-          "type": 302
-        },
-        {
-          "source": "/schmiede",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/schmiede/",
-          "type": 302
-        },
-        {
-          "source": "/schmiede/**",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/schmiede/",
-          "type": 302
-        },
-        {
-          "source": "/workspaces",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/coach/workspaces/",
-          "type": 302
-        },
-        {
-          "source": "/workspaces/**",
-          "destination": "https://ideapad.tail7a15d6.ts.net:8443/coach/workspaces/",
-          "type": 302
-        }
-      ],
       "rewrites": [
         {
           "source": "/portal",
