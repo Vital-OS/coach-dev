@@ -1,8 +1,17 @@
 export const WORKSPACE_API_ORIGIN = 'https://ideapad.tail7a15d6.ts.net:8443';
 
+export function laptopOrigin(location = window.location) {
+  return ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+    ? location.origin
+    : WORKSPACE_API_ORIGIN;
+}
+
+export function laptopUrl(path, location = window.location) {
+  return new URL(path, `${laptopOrigin(location)}/`).href;
+}
+
 export function localWorkspaceUrl(id, location = window.location) {
-  const origin = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ? location.origin : WORKSPACE_API_ORIGIN;
-  const url = new URL('/coach/local.html', origin);
+  const url = new URL(laptopUrl('/coach/local.html', location));
   url.searchParams.set('client', id);
   return url.href;
 }

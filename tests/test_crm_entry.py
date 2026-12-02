@@ -31,6 +31,7 @@ class CrmEntryTest(unittest.TestCase):
             (coach / "index.html").write_text("<!doctype html><title>Coach</title>", encoding="utf-8")
             app = create_app(
                 coach_directory=coach,
+                workspace_directory=coach,
                 include_fitness_api=False,
                 include_fuel_api=False,
             )
