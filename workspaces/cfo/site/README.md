@@ -7,9 +7,8 @@ This static site is the hosted finance view for the existing `workspaces/cfo/` r
 - Vercel project: `vos-cfo`
 - Git repository: `Vital-OS/coach-dev`
 - Root directory: `workspaces/cfo/site`
-- Framework preset: Other / static
-- Build command: none
-- Output directory: none
+- The repository's shared Vercel configuration runs `npm run build:workspace:cloud` and serves `dist-workspace-cloud/`.
+- The site folder provides that script locally; it copies only the three static site assets into Vercel's output directory.
 - Access: Vercel team SSO protection; Supabase login and `profiles.role = 'coach'` are required for data access.
 
 The Supabase URL and publishable key are public client settings. Row-level security protects the ledger. No service-role key or Stripe/PayPal secret is shipped to the browser.
