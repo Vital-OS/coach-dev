@@ -120,47 +120,47 @@
           <strong>Konsole</strong>
           <span>CRM, Zahlung, Übersicht, neuer Klient.</span>
         </a>
-        <a class="card" href="./crm.html">
-          <strong>Klientenakten</strong>
+        <a class="card" href="./practice.html">
+          <strong>Klienten · Notizen & Pläne</strong>
           <span>Liste, Notizen und Anamnese in Supabase. Lokale Ordner bleiben liegen.</span>
         </a>
-        <a class="card" href="./crm.html#/heute">
+        <a class="card" href="./practice.html">
           <strong>Nach der Session</strong>
-          <span>Am Handy einen Satz in die Akte legen. Ein Linear-Issue öffnet sich nur auf Tipp.</span>
+          <span>Notizen direkt in Supabase speichern und vorhandene Pläne nachlesen.</span>
         </a>
-        <a class="card" href="./local.html">
+        <a class="card" href="./local.html" data-runtime="local.html">
           <strong>Lokal · Planung</strong>
-          <span>Pläne &amp; Workspace ohne Cloud-Login.</span>
+          <span>Bestehender Planeditor auf dem Laptop.</span>
         </a>
       </div>
 
       <p class="section">C-Suite (Coach-only)</p>
       <div class="grid">
-        <a class="card" href="./ceo">
+        <a class="card" href="./ceo" data-runtime="ceo">
           <strong>CEO Cockpit</strong>
           <span>Auth-Portal · alle Rollen per Tab / iframe.</span>
         </a>
-        <a class="card" href="./coo/dashboard">
+        <a class="card" href="./coo/dashboard" data-runtime="coo/dashboard">
           <strong>COO</strong>
           <span>Delivery · Sessions · Follow-ups.</span>
         </a>
-        <a class="card" href="./cmo">
+        <a class="card" href="./cmo" data-runtime="cmo">
           <strong>CMO</strong>
           <span>Content · Leads · Markenstimme.</span>
         </a>
-        <a class="card" href="./cso">
+        <a class="card" href="./cso" data-runtime="cso">
           <strong>CSO</strong>
           <span>Sales · Call-Briefs · Follow-ups.</span>
         </a>
-        <a class="card" href="./cpo">
+        <a class="card" href="./cpo" data-runtime="cpo">
           <strong>CPO</strong>
           <span>Angebot · Coach-Produkt · Backlog.</span>
         </a>
-        <a class="card" href="./cto">
+        <a class="card" href="./cto" data-runtime="cto">
           <strong>CTO</strong>
           <span>Werkstatt · Schreibpfade · CI.</span>
         </a>
-        <a class="card" href="./cfo">
+        <a class="card" href="./cfo" data-runtime="cfo">
           <strong>CFO</strong>
           <span>Umsatz · Offene Posten · Belege.</span>
         </a>
@@ -168,15 +168,15 @@
 
       <p class="section">Cloud &amp; Shell</p>
       <div class="grid">
-        <a class="card" href="./coach.html">
+        <a class="card" href="https://vos-coach.web.app/coach.html">
           <strong>Cloud Coach</strong>
           <span>Inbox, Katalog, Messages, Traction.</span>
         </a>
-        <a class="card" href="./coo/react">
+        <a class="card" href="./coo/react" data-runtime="coo/react">
           <strong>COO React</strong>
           <span>Legacy Vite-Cockpit (optional).</span>
         </a>
-        <a class="card" href="./shell">
+        <a class="card" href="./shell" data-runtime="shell">
           <strong>Arbeitsplatz-Shell</strong>
           <span>Vue-Rahmen mit eingebettetem Coach.</span>
         </a>
@@ -186,5 +186,6 @@
         Tailnet: <code>https://ideapad.tail7a15d6.ts.net:8443/coach/</code>
       </footer>
     </main>
+    <script type="module" src="/src/hub.js"></script>
   </body>
 </html>

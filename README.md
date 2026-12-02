@@ -13,7 +13,8 @@ Zuständigkeiten: [docs/OWNERSHIP-MAP.md](./docs/OWNERSHIP-MAP.md).
 | Katalog-CLI / Inbox | [`fitness/catalog/cli.py`](./fitness/catalog/cli.py) | Typer-CLI (`fitness-catalog`); Inbox-Befehle als Unterkommando `inbox` |
 | Dispatcher | [`bin/coach`](./bin/coach) | `catalog`, `inbox`, `server`, `release` und weitere Werkzeuge |
 | Plan-Editor | [`modules/plan`](./modules/plan) | Gepinntes Submodul; Coach baut ihn ein, besitzt ihn nicht |
-| Coach-UI | `app/` (`app/src/`, `app/coach.html`, `app/coach-shell.html`, `app/local.html`, weitere HTML-Einstiege) | Vite-Build nach `dist-coach/` im Repo-Root |
+| Coach-Portal | `app/` | Firebase-Build nach `dist-coach/` |
+| Coach-Arbeitsplatz | `workspace-ui/` | Lokal: `dist-workspace/`; Vercel-Praxis: `dist-workspace-cloud/` |
 | Katalog-UI | `catalog-ui/` | Build nach `dist-catalog/` (`npm run build:catalog-ui`) |
 | Hosting | [`.firebaserc`](./.firebaserc), [`firebase.json`](./firebase.json) | Target `coach`, Site `vos-coach`, Ausgabeverzeichnis `dist-coach` |
 
@@ -35,8 +36,9 @@ Coach-UI auf `/coach/` und Dateien aus dem Submodul `website/` auf `/website/`.
 - **Frontend:** React und Vite 8 (`package.json`, Paketmanager npm, `package-lock.json`).
   Der Dev-Server lauscht auf Port **5902** und proxyt API-Pfade nach
   `http://localhost:9150`. Der Coach-Build enthält zusätzlich die Vue-Shell
-  `app/coach-shell.html` neben den React-Seiten `app/coach.html`, `app/local.html` und
-  `app/clientforge.html`. Config: `app/vite.config.js`.
+  `app/coach-shell.html` und `app/coach.html`. Config: `app/vite.config.js`.
+  Hub, Praxis, lokale Planung und C-Suite liegen in `workspace-ui/`.
+  Details: [Workspace-Aufbau](docs/COACH-WORKSPACE-LAYOUT.md).
 
 ## Submodule
 
@@ -152,3 +154,18 @@ CI ([`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
 | [docs/COACH-PLAN-WORKFLOW.md](./docs/COACH-PLAN-WORKFLOW.md) | Plan-Editor und Pointer |
 | [docs/COACH-CLI.md](./docs/COACH-CLI.md) | `bin/coach` |
 | [AGENTS.md](./AGENTS.md) | Arbeitsregeln für dieses Repo |
+
+## Code-Prüfungen
+
+- `npm run tooling:check`: ESLint, Biome und Ruff zusammen; Knip bleibt ein separater Bericht (`npm run tooling:knip`).
+- `npm run lint`: ESLint für `app/src/` und `workspace-ui/`.
+- `npm run format:check`: Biome-Formatprüfung geänderter JS-/JSX-/TS-Dateien gegenüber `origin/master`.
+- `npm run format`: dieselben Dateien mit Biome formatieren. Vorher `git fetch origin` für eine aktuelle Vergleichsbasis.
+- `npm run lint:python`: Ruff 0.17.6 isoliert über `uvx`; keine globale Python-Installation nötig.
+
+Biome formatiert, ESLint prüft JavaScript-Fehler, Ruff prüft Python-Syntax und
+undefinierte Namen (`E9`, `F63`, `F7`, `F82`). Bestehender Python-Code wird
+nicht automatisch umformatiert. Submodule, fremde Checkouts und lokale
+Worktrees bleiben außerhalb des Ruff-Scopes. CI verwendet für Biome den
+PR-Basiscommit bzw. den vorherigen Trunk-Commit und prüft Python mit derselben
+festgelegten Ruff-Version und Konfiguration.

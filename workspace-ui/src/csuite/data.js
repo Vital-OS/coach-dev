@@ -30,7 +30,10 @@ export async function fetchPlanToday(clientId) {
       weekday: data.weekday,
       todayDone: Boolean(data.todayDone),
       unitName: first?.name || null,
-      exerciseNames: exercises.map((e) => e.name).filter(Boolean).slice(0, 6),
+      exerciseNames: exercises
+        .map((e) => e.name)
+        .filter(Boolean)
+        .slice(0, 6),
       unitCount: units.length,
     }
   } catch {
@@ -56,10 +59,7 @@ export async function buildTodayFocus(clients) {
   const deliverable = clients.filter((c) => c.canDeliver || c.role === 'client')
   const cards = await Promise.all(
     deliverable.map(async (client) => {
-      const [today, notes] = await Promise.all([
-        fetchPlanToday(client.id),
-        fetchCoachingNotes(client.id),
-      ])
+      const [today, notes] = await Promise.all([fetchPlanToday(client.id), fetchCoachingNotes(client.id)])
       const lastNote = notes[0]
       const noteHint = lastNote?.text || lastNote?.body || lastNote?.content || null
       const briefing = [

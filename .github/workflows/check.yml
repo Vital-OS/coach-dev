@@ -24,17 +24,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Initialize pinned Plan source
         run: git submodule update --init modules/plan
-
-      - name: website auschecken
-        uses: actions/checkout@v4
-        with:
-          repository: nimmsel23/daniel-vitaltrainer-firebase
-          ref: main
-          path: website
-          ssh-key: ${{ secrets.WEBSITE_DEPLOY_KEY }}
 
       - name: fitness-dev-Stand lesen
         id: fitref
@@ -84,8 +78,11 @@ jobs:
           mkdir -p ../6pack-dev/node_modules
           ln -sfn "$PWD/node_modules/js-yaml" ../6pack-dev/node_modules/js-yaml
 
-      - name: Tooling (Biome format scripts/)
-        run: npm run tooling:biome
+      - name: JavaScript lint (ESLint)
+        run: npm run lint
+
+      - name: Format changed JavaScript (Biome)
+        run: npx --yes @biomejs/biome@2.6.6 format --changed --since="${{ github.event.pull_request.base.sha || github.event.before || 'origin/master' }}"
 
       - name: Tooling (knip report)
         continue-on-error: true
@@ -96,6 +93,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Python lint (Ruff)
+        run: |
+          python -m pip install 'ruff==0.17.6'
+          ruff check .
 
       - name: Workspace runtime tests
         run: |
@@ -110,3 +112,9 @@ jobs:
 
       - name: Build (Coach)
         run: npm run build:firebase:coach
+
+      - name: Workspace tests and separate build
+        run: |
+          npm run test:workspace
+          npm run build:workspace
+          npm run build:workspace:cloud

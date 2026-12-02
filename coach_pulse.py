@@ -125,7 +125,7 @@ def _rhythm(workouts: list[dict[str, Any]], today: date) -> dict[str, Any]:
     # Auch hier filtern: _rhythm muss alleinstehend korrekt sein (Tests, künftige Aufrufer).
     finished = [row for row in workouts if _is_finished(row)]
     days = {
-        _parse_ts(row.get("finished_at")).astimezone(VIENNA).date()  # noqa: union-attr — _is_finished garantiert den Timestamp
+        _parse_ts(row.get("finished_at")).astimezone(VIENNA).date()  # type: ignore[union-attr]  # _is_finished garantiert den Timestamp
         for row in finished
     }
     units = len(finished)

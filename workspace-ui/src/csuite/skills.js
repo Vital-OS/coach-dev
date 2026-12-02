@@ -73,9 +73,7 @@ function stubPreview(skillId, ctx) {
 async function persistResult(brain, skillId, ctx, { title, preview, engine, requiresApproval }) {
   const skill = skillById(brain.skills, skillId)
   const needsApproval =
-    typeof requiresApproval === 'boolean'
-      ? requiresApproval
-      : skillRequiresApproval(brain.config, skill)
+    typeof requiresApproval === 'boolean' ? requiresApproval : skillRequiresApproval(brain.config, skill)
 
   const item = await createApproval({
     skillId,

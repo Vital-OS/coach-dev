@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react'
-import {
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-} from 'firebase/auth'
-import { auth } from '../firebase.js'
+import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth'
+import { auth } from '@cloud/firebase.js'
 
 /**
  * CEO Command Center — embeds Git-brain HTML dashboards from /workspaces/<role>/.
@@ -136,32 +131,29 @@ export default function CeoCommandCenter() {
           <p className="ceo-pill">CEO Kommandozentrale</p>
           <h1>Coaching C-Suite</h1>
           <p className="ceo-muted">
-            Anmelden für die Rollen-Dashboards. Aufträge laufen auf dem lokalen Coach-Server. Brain bleibt Git
-            (<code>workspaces/&lt;rolle&gt;/</code>).
+            Anmelden für die Rollen-Dashboards. Aufträge laufen auf dem lokalen Coach-Server. Brain bleibt Git (
+            <code>workspaces/&lt;rolle&gt;/</code>).
           </p>
           {authError ? <p className="ceo-error">{authError}</p> : null}
           <button type="button" className="ceo-btn primary" onClick={handleLogin}>
             Mit Google anmelden
           </button>
           <p className="ceo-hint">
-            Die Anmeldung verbindet noch keine Runtime. Lokal direkt starten: <a href="http://127.0.0.1:9150/coach/coo">COO öffnen</a>.
+            Die Anmeldung verbindet noch keine Runtime. Lokal direkt starten:{' '}
+            <a href="http://127.0.0.1:9150/coach/coo">COO öffnen</a>.
           </p>
         </div>
       </div>
     )
   }
 
-  if (
-    ALLOWED_CEO_EMAIL &&
-    user.email?.toLowerCase() !== ALLOWED_CEO_EMAIL.toLowerCase()
-  ) {
+  if (ALLOWED_CEO_EMAIL && user.email?.toLowerCase() !== ALLOWED_CEO_EMAIL.toLowerCase()) {
     return (
       <div className="ceo-gate">
         <div className="ceo-card danger">
           <h1>Zugriff verweigert</h1>
           <p className="ceo-muted">
-            Der Account <strong>{user.email}</strong> ist nicht als CEO freigeschaltet
-            (<code>VITE_CEO_EMAIL</code>).
+            Der Account <strong>{user.email}</strong> ist nicht als CEO freigeschaltet (<code>VITE_CEO_EMAIL</code>).
           </p>
           <button type="button" className="ceo-btn" onClick={handleLogout}>
             Abmelden
