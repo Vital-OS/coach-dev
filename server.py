@@ -253,7 +253,9 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
                include_fuel_api: bool = True) -> FastAPI:
     catalog = (catalog_directory or catalog_dist()).resolve()
     coach = (coach_directory or Path(os.environ.get("COACH_UI_DIR", ROOT / "dist-coach"))).resolve()
-    workspace_ui = (workspace_directory or coach_directory or Path(os.environ.get("COACH_WORKSPACE_UI_DIR", ROOT / "dist-workspace"))).resolve()
+    # Workspace Hub/C-Suite UI is dist-workspace — never fall through to dist-coach
+    # (coach_directory is always set by default and would shadow COACH_WORKSPACE_UI_DIR).
+    workspace_ui = (workspace_directory or Path(os.environ.get("COACH_WORKSPACE_UI_DIR", ROOT / "dist-workspace"))).resolve()
     fitness_ui = (fitness_directory or fitness_frontend_dist()).resolve()
     # hub_directory=None → Defaultpfad; explizit fehlender Ordner = Hub aus (Tests).
     hub = (hub_directory if hub_directory is not None else hub_public_dist()).resolve()

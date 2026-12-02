@@ -6,7 +6,7 @@ import { useWorkspaceSummary } from './useWorkspaceSummary.js';
 import WorkspaceOverview from './WorkspaceOverview.jsx';
 import WorkspaceDirectory from './WorkspaceDirectory.jsx';
 import ClientNutritionPlan from './ClientNutritionPlan.jsx';
-import { workspaceForUid } from './workspaceApi.js';
+import { laptopUrl, workspaceForUid } from './workspaceApi.js';
 import './coachDashboard.css';
 import { getAllUserProfiles, updateUserProfile } from '@db';
 import ClientWorkoutsFeed from './ClientWorkoutsFeed';
@@ -190,6 +190,12 @@ export default function ClientsPanel({ unreadCounts = {} }) {
             <p>{workspaceState.status === 'ready' ? `${workspaceState.workspaces.length} ${workspaceState.workspaces.length === 1 ? 'lokaler Workspace' : 'lokale Workspaces'} erreichbar` : workspaceState.status === 'loading' ? 'Lokale Workspaces werden verbunden …' : workspaceState.error}</p>
             <button type="button" onClick={workspaceState.retry} disabled={workspaceState.status === 'loading'} className="min-h-11 shrink-0 text-sm underline">Erneut prüfen</button>
           </div>
+          <nav className="coach-laptop-links flex flex-wrap items-center gap-2 text-sm" aria-label="Laptop Hub und C-Suite">
+            <a className="vos-btn" href={laptopUrl('/coach/')} target="_blank" rel="noopener noreferrer">Hub <ArrowUpRight size={14} /></a>
+            <a className="vos-btn" href={laptopUrl('/schmiede/')} target="_blank" rel="noopener noreferrer">Schmiede <ArrowUpRight size={14} /></a>
+            <a className="vos-btn" href={laptopUrl('/coach/ceo')} target="_blank" rel="noopener noreferrer">CEO <ArrowUpRight size={14} /></a>
+            <a className="vos-btn" href={laptopUrl('/coach/coo/dashboard')} target="_blank" rel="noopener noreferrer">COO <ArrowUpRight size={14} /></a>
+          </nav>
           <div className="coach-client-grid">
             {uids.map((uid) => {
               const profile = profiles[uid];

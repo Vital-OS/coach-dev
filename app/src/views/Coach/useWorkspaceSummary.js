@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { auth } from '../../firebase.js';
-import { fetchWorkspaceSummary, WORKSPACE_API_ORIGIN } from './workspaceApi.js';
+import { fetchWorkspaceSummary, laptopOrigin } from './workspaceApi.js';
 
 export function useWorkspaceSummary() {
   const [revision, setRevision] = useState(0);
   const [state, setState] = useState({ status: 'loading', workspaces: [], error: '' });
   const retry = useCallback(() => setRevision((value) => value + 1), []);
   useEffect(() => {
-    const local = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-    const origin = local ? window.location.origin : WORKSPACE_API_ORIGIN;
+    const origin = laptopOrigin();
     let alive = true;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 8000);

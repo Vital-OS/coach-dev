@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { auth } from '../../firebase.js';
-import { WORKSPACE_API_ORIGIN } from './workspaceApi.js';
+import { laptopOrigin } from './workspaceApi.js';
 import { extractNutritionPreferences } from '../../lib/nutrition/recipeRuns.js';
 
 export function useNutritionPreferences(uid) {
@@ -15,8 +15,7 @@ export function useNutritionPreferences(uid) {
       try {
         const token = await auth.currentUser?.getIdToken();
         if (!token) throw new Error('Coach-Anmeldung erforderlich.');
-        const local = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-        const response = await fetch(`${local ? window.location.origin : WORKSPACE_API_ORIGIN}/api/clients/${encodeURIComponent(uid)}/nutrition-preferences`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store', signal: controller.signal });
+        const response = await fetch(`${laptopOrigin()}/api/clients/${encodeURIComponent(uid)}/nutrition-preferences`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store', signal: controller.signal });
         if (!response.ok) throw new Error(response.status === 404 ? 'Workspace oder Ernährungsregeln noch nicht erreichbar. Zuordnung und Coach-API prüfen.' : 'Ernährungsregeln konnten nicht sicher gelesen werden.');
         if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('Lokale Ernährungsregeln derzeit nicht verfügbar. Verbindung und Coach-Dienst prüfen.');
         const value = await response.json();

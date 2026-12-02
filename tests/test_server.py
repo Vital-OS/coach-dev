@@ -19,9 +19,13 @@ class CoachServerTest(unittest.IsolatedAsyncioTestCase):
         self.root = Path(self.temp.name)
         self.catalog = self.root / "catalog"
         self.coach = self.root / "coach"
+        self.workspace = self.root / "workspace"
         for path, text in [(self.catalog, "catalog"), (self.coach, "coach")]:
             path.mkdir()
             (path / "index.html").write_text(text)
+        self.workspace.mkdir()
+        (self.workspace / "hub.html").write_text("hub")
+        (self.workspace / "index.html").write_text("workspace")
         self.requests = []
 
     @asynccontextmanager
@@ -33,6 +37,7 @@ class CoachServerTest(unittest.IsolatedAsyncioTestCase):
         # Gateway-Tests default ohne lokale Domain-APIs, damit Proxy-Fixtures greifen.
         # Hub aus: Tests erwarten Catalog auf / ohne ~/.local/vital-hub.
         app = create_app(catalog_directory=self.catalog, coach_directory=self.coach,
+                         workspace_directory=self.workspace,
                          hub_directory=self.root / "no-hub",
                          upstream_url=upstream_url, backend_urls=backend_urls,
                          transport=httpx.MockTransport(backend),
@@ -48,7 +53,7 @@ class CoachServerTest(unittest.IsolatedAsyncioTestCase):
         async with self.client() as client:
             self.assertEqual((await client.get("/")).text, "catalog")
             self.assertEqual((await client.get("/catalog-ui/")).text, "catalog")
-            self.assertEqual((await client.get("/coach/")).text, "coach")
+            self.assertEqual((await client.get("/coach/")).text, "hub")
             self.assertEqual((await client.get("/coach", follow_redirects=False)).headers["location"], "/coach/")
             self.assertEqual((await client.head("/")).content, b"")
             self.assertEqual((await client.get("/assets/missing.js")).status_code, 404)
@@ -110,7 +115,7 @@ class CoachServerTest(unittest.IsolatedAsyncioTestCase):
         (self.catalog / "index.html").unlink()
         async with self.client() as client:
             self.assertEqual((await client.get("/")).status_code, 503)
-            self.assertEqual((await client.get("/coach/")).text, "coach")
+            self.assertEqual((await client.get("/coach/")).text, "hub")
 
     async def test_domains_route_to_their_own_backend_and_preserve_suffix(self):
         origins = {"fuel": "http://fuel.test:4000", "relax": "http://relax.test:9123"}

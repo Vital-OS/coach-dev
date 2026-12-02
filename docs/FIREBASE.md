@@ -140,16 +140,28 @@ Hostnamen oder einen Cloud-Backend-Pfad.
 
 ## 6. Aktueller Tailscale/Funnel-Stand
 
-Stand 2026-12-01: Catalog/Fitness-UI und die lokale Fitness-API liegen **nur**
-am Tailnet-Port `:8443` (nicht am öffentlichen Funnel `:443`). Funnel behält
-u. a. Sync-Root, `/website`, `/6pack`.
+Stand 2026-12-02: Catalog/Fitness-UI, Klienten-Workspaces und C-Suite liegen
+**nur** am Tailnet-Port `:8443` (nicht am öffentlichen Funnel `:443`). Funnel
+behält u. a. Sync-Root, `/website`, `/6pack`.
 
 ```text
 https://ideapad.tail7a15d6.ts.net:8443/fitness
   -> http://127.0.0.1:9150/fitness/
 https://ideapad.tail7a15d6.ts.net:8443/catalog-ui
   -> http://127.0.0.1:9150/catalog-ui/
+https://ideapad.tail7a15d6.ts.net:8443/coach/
+  -> Hub / local.html / CEO / COO (dist-workspace)
+https://ideapad.tail7a15d6.ts.net:8443/schmiede/
+  -> Klientenschmiede
+https://ideapad.tail7a15d6.ts.net:8443/api/clients
+  -> Workspace-Metadaten (Bearer)
 ```
+
+**vos-coach.web.app** bleibt das Firebase-Portal (React). Laptop-Flächen werden
+nicht in `dist-coach` gebündelt. Voraussetzungen: Firebase-Login, Tailscale,
+laufende coach-api. Hosting-Redirects: `/hub`, `/schmiede`, `/workspaces`,
+`/catalog-ui` → Tailnet. Portal-Links (Klienten-Tab) öffnen Hub/Schmiede/CEO/COO
+über dieselbe Origin (`laptopOrigin` in `workspaceApi.js`).
 
 Serve-Pfad enthält bereits das API-Prefix `/fitness/`. Base URL daher **ein**
 `fitness`, nicht zwei. Erreichbar nur im Tailnet (Handy mit Tailscale o. Ä.).
@@ -174,6 +186,8 @@ localStorage.setItem(
 ```
 
 Eine reine Server-Bind-Aenderung auf `0.0.0.0` reicht dafuer nicht.
+`server.py` liest Workspace-UI aus `COACH_WORKSPACE_UI_DIR` / `dist-workspace`
+(unabhängig von `dist-coach`). Nach Code-Änderung braucht coach-api einen Reload.
 
 ## 7. Coach-Inbox-Fluss
 
