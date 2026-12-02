@@ -35,7 +35,8 @@ jobs:
       - name: Letzte rote Läufe wiederholen
         env:
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
+          # github.repository bleibt nach dem Umzug auf nimmsel23/coach-dev.
+          REPO: ${{ github.event.repository.full_name }}
           DEFAULT: ${{ github.event.repository.default_branch }}
           MAX_ATTEMPT: "3"
           MAX_AGE_H: "72"
