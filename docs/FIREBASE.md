@@ -159,9 +159,14 @@ https://ideapad.tail7a15d6.ts.net:8443/api/clients
 
 **vos-coach.web.app** bleibt das Firebase-Portal (React). Laptop-Flächen werden
 nicht in `dist-coach` gebündelt. Voraussetzungen: Firebase-Login, Tailscale,
-laufende coach-api. Hosting-Redirects: `/hub`, `/schmiede`, `/workspaces`,
-`/catalog-ui` → Tailnet. Portal-Links (Klienten-Tab) öffnen Hub/Schmiede/CEO/COO
-über dieselbe Origin (`laptopOrigin` in `workspaceApi.js`).
+laufende coach-api. Portal-Links (Klienten-Tab) öffnen Hub/Schmiede/CEO/COO über
+`laptopOrigin` / `laptopUrl` in `workspaceApi.js`.
+
+**Hosting-Redirects auf Tailnet-Hosts funktionieren nicht:** Firebase Hosting
+liefert für Ziele wie `ideapad.tail….ts.net:8443` still den SPA-Rewrite
+(`index.html`) statt 302 — verifiziert 2026-12-02 (`/hub-probe` → example.com
+ging, Tailnet-Ziele nicht). Einstieg deshalb nur über absolute Links im Portal
+oder direkt im Tailnet-Browser.
 
 Serve-Pfad enthält bereits das API-Prefix `/fitness/`. Base URL daher **ein**
 `fitness`, nicht zwei. Erreichbar nur im Tailnet (Handy mit Tailscale o. Ä.).
