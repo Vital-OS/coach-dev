@@ -1,16 +1,18 @@
 # Plan-Quelle und Coach-Einbindung
 
-Stand: 2026-10-30.
+Stand: 2026-12-02.
 
-- `~/plan-dev` besitzt Trainingsplan-/Programmeditor und Planlogik. Änderungen
-  daran werden dort implementiert; Fitness pflegt keinen zweiten Editor.
-- Coach nutzt diesen Code über sein gepinntes Submodul `modules/plan`. Dort
-  werden geprüfte Plan-Commits bewusst übernommen; Rollen und Klientenwahl
-  bleiben Coach-Aufgaben.
+- `~/plan-dev` besitzt Trainingsplan-/Programmeditor, Planlogik und die
+  Produkt-Training-Apps unter `training/6pack/` (6Pack + Skills). Änderungen
+  daran werden dort implementiert; Fitness pflegt keinen zweiten Editor und
+  keine Training-Kopie.
+- Coach nutzt diesen Code über sein gepinntes Submodul `modules/plan` (inkl.
+  `training/` nach Pin-Bump). Geprüfte Plan-Commits bewusst übernehmen; Rollen
+  und Klientenwahl bleiben Coach-Aufgaben. 6Pack/Skills-UI in Coach ist ein
+  Folgeschritt — der Pin liefert zunächst nur den Tree.
 - Fitness ist ein separater Verbraucher. `vite-miniapp-submodules.mjs` sucht
-  derzeit zuerst benachbarte `plan-app`-/`plan-dev`-Checkouts und erst danach den
-  historischen verschachtelten `plan`-Pfad. Im geprüften `fitness-dev/dev` gibt
-  es derzeit keinen Plan-Gitlink und keine `.gitmodules`.
+  benachbarte `plan-app`-/`plan-dev`-Checkouts und löst Training über
+  `plan-*/training/6pack` auf. Kein Fitness-Gitlink für Plan.
 - Ein Coach-Pointer-Bump aktualisiert Fitness, die eigenständige Plan-Website
   und den VitalOS-Shell-Pointer nicht. Für Builds/Übernahmen immer den tatsächlich
   aufgelösten Plan-Checkout und dessen Commit prüfen.
