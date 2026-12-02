@@ -19,6 +19,14 @@ if (!existsSync(coachHtml)) {
 copyFileSync(coachHtml, indexHtml)
 console.log('prepare-coach-dist: coach-shell.html -> index.html; React app bleibt unter coach.html')
 
+// Legacy Fitness-SPA (v2.html) registered ./sw.js with scope "./". Keep a retiring
+// worker at that URL so old installs replace themselves and unregister.
+const retireSw = resolve('website/coach/retire-root-sw.js')
+if (existsSync(retireSw)) {
+  copyFileSync(retireSw, resolve(distDir, 'sw.js'))
+  console.log('prepare-coach-dist: retire-root-sw.js -> sw.js (legacy scope cleanup)')
+}
+
 // C-Suite Git-Brain → Hosting-Pfad /workspaces/<role>/ (dashboard + prompt + skills).
 if (existsSync(workspacesSrc)) {
   mkdirSync(distDir, { recursive: true })
