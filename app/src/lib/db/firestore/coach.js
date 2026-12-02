@@ -405,11 +405,29 @@ export async function saveWorkoutFeedback(clientUid, workoutId, text) {
 }
 
 // ── KI-Insights: Trainingslücken-Check + persistierte Drafts ────────────────
-// Insights benötigen den Coach-Dienst; fehlende Erreichbarkeit ist kein leeres Ergebnis.
+// Hosted Coach (vos-coach.web.app) spricht die Laptop-coach-api über Tailnet
+// (:8443/fitness). Ohne Tailnet/API → klarer Fehler, kein „anderen Coach öffnen“.
+const INSIGHTS_UNAVAILABLE =
+  'KI-Insights sind hier nicht verfügbar. Tailscale (ideapad :8443) und coach-api prüfen.';
+
+async function fetchCoachInsights(path, { method = 'GET', body } = {}) {
+  if (!LOCAL_FITNESS_API_BASE) throw new Error(INSIGHTS_UNAVAILABLE);
+  let res;
+  try {
+    res = await fetch(`${LOCAL_FITNESS_API_BASE}${path}`, {
+      method,
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new Error(INSIGHTS_UNAVAILABLE);
+  }
+  return res;
+}
+
 export async function checkClientGaps(clientUid = null) {
-  if (!LOCAL_FITNESS_API_BASE) throw new Error('KI-Insights sind hier nicht verfügbar. Bitte den lokalen Coach öffnen.');
   const qs = clientUid ? `?uid=${encodeURIComponent(clientUid)}` : '';
-  const res = await fetch(`${LOCAL_FITNESS_API_BASE}/coach/gaps${qs}`);
+  const res = await fetchCoachInsights(`/coach/gaps${qs}`);
   if (!res.ok) throw new Error('Trainingslücken konnten nicht geprüft werden.');
   const data = await res.json();
   if (data?.ok !== true || !Array.isArray(data?.gaps)) throw new Error('Ungültige Antwort bei der Trainingslücken-Prüfung.');
@@ -417,12 +435,11 @@ export async function checkClientGaps(clientUid = null) {
 }
 
 export async function getCoachDrafts({ uid = null, status = null } = {}) {
-  if (!LOCAL_FITNESS_API_BASE) throw new Error('KI-Insights sind hier nicht verfügbar. Bitte den lokalen Coach öffnen.');
   const params = new URLSearchParams();
   if (uid) params.set('uid', uid);
   if (status) params.set('status', status);
   const qs = params.toString();
-  const res = await fetch(`${LOCAL_FITNESS_API_BASE}/coach/drafts${qs ? `?${qs}` : ''}`);
+  const res = await fetchCoachInsights(`/coach/drafts${qs ? `?${qs}` : ''}`);
   if (!res.ok) throw new Error('Entwürfe konnten nicht geladen werden.');
   const data = await res.json();
   if (data?.ok !== true || !Array.isArray(data?.drafts)) throw new Error('Ungültige Antwort beim Laden der Entwürfe.');
@@ -430,11 +447,9 @@ export async function getCoachDrafts({ uid = null, status = null } = {}) {
 }
 
 export async function reviewCoachDraft(draftId, uid, status) {
-  if (!LOCAL_FITNESS_API_BASE) throw new Error('KI-Insights sind hier nicht verfügbar. Bitte den lokalen Coach öffnen.');
-  const res = await fetch(`${LOCAL_FITNESS_API_BASE}/coach/drafts/${encodeURIComponent(draftId)}/review`, {
+  const res = await fetchCoachInsights(`/coach/drafts/${encodeURIComponent(draftId)}/review`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ uid, status }),
+    body: { uid, status },
   });
   if (!res.ok) throw new Error('Entscheidung konnte nicht gespeichert werden.');
   const data = await res.json();
