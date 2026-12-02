@@ -277,7 +277,11 @@ async function handleLedgerAction(event) {
 function exportCsv() {
   const rows = [['Datum', 'Art', 'Beschreibung', 'Gegenpartei', 'Betrag EUR', 'Kategorie', 'Quelle', 'Status', 'Referenz', 'Notiz']]
   for (const row of entries) rows.push([row.entry_date, row.kind, row.title, row.counterparty || '', row.amount, row.category || '', row.payment_source, row.status, row.reference || '', row.note || ''])
-  const csv = rows.map((row) => row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(';')).join('\r\n')
+  const csv = rows.map((row) => row.map((cell) => {
+    let value = String(cell)
+    if (/^[=+@\-\t\r]/.test(value)) value = `'${value}`
+    return `"${value.replaceAll('"', '""')}"`
+  }).join(';')).join('\r\n')
   const url = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }))
   const link = document.createElement('a')
   link.href = url
