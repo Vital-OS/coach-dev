@@ -43,9 +43,10 @@ test('Insights adapters preserve failures and require confirmed results', async 
       });
       await t.test(`${kind}: connection failures reject instead of reporting no gaps or drafts`, async () => {
         failure = new Error('connection unavailable');
-        await assert.rejects(api.checkClientGaps('client-a'), /connection unavailable/);
-        await assert.rejects(api.getCoachDrafts({ uid: 'client-a' }), /connection unavailable/);
-        await assert.rejects(api.reviewCoachDraft('draft-a', 'client-a', 'approved'), /connection unavailable/);
+        const unavailable = kind === 'firestore' ? /nicht verfügbar/ : /connection unavailable/;
+        await assert.rejects(api.checkClientGaps('client-a'), unavailable);
+        await assert.rejects(api.getCoachDrafts({ uid: 'client-a' }), unavailable);
+        await assert.rejects(api.reviewCoachDraft('draft-a', 'client-a', 'approved'), unavailable);
         failure = null;
       });
       await t.test(`${kind}: malformed results and rejected reviews cannot become success`, async () => {

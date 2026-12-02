@@ -140,50 +140,36 @@ Hostnamen oder einen Cloud-Backend-Pfad.
 
 ## 6. Aktueller Tailscale/Funnel-Stand
 
-Der aktuelle Funnel-Status enthaelt fuer Fitness:
+Stand 2026-12-01: Catalog/Fitness-UI und die lokale Fitness-API liegen **nur**
+am Tailnet-Port `:8443` (nicht am öffentlichen Funnel `:443`). Funnel behält
+u. a. Sync-Root, `/website`, `/6pack`.
 
 ```text
-/fitness/ proxy http://127.0.0.1:6100/
-/fitness-api/ proxy http://localhost:9150/
-/fitness-dev/ proxy http://localhost:9100/
-/fitness-catalog/ proxy http://localhost:9150/catalog-ui/
-```
-
-Damit gibt es jetzt einen extern erreichbaren Funnel-Pfad auf den lokalen
-Fitness-Prod-Server:
-
-```text
-https://ideapad.tail7a15d6.ts.net/fitness/
+https://ideapad.tail7a15d6.ts.net:8443/fitness
   -> http://127.0.0.1:9150/fitness/
+https://ideapad.tail7a15d6.ts.net:8443/catalog-ui
+  -> http://127.0.0.1:9150/catalog-ui/
 ```
 
-Funnel-Pfad enthaelt bereits das API-Prefix `/fitness/`. Base URL daher **ein**
-`fitness`, nicht zwei:
-
-```text
-https://ideapad.tail7a15d6.ts.net/fitness
-```
-
-(Historisch, als der Funnel noch auf `:6100/` Root zeigte, war
-`/fitness/fitness` korrekt — Stand 2026-11-09 obsolet.)
+Serve-Pfad enthält bereits das API-Prefix `/fitness/`. Base URL daher **ein**
+`fitness`, nicht zwei. Erreichbar nur im Tailnet (Handy mit Tailscale o. Ä.).
 
 Aktueller Code-Stand:
 
 ```js
 localStorage["fitness-local-api-base"]
   || import.meta.env.VITE_LOCAL_FITNESS_API_BASE
-  || "https://ideapad.tail7a15d6.ts.net/fitness" // Firebase Hosting
+  || "https://ideapad.tail7a15d6.ts.net:8443/fitness" // Tailnet only
   || "http://127.0.0.1:9150/fitness"             // Desktop fallback
 ```
 
-Das funktioniert dadurch auf dem Desktop ohne weitere Einstellung und auf
-Firebase Hosting automatisch ueber den Funnel. Fuer Sonderfaelle kann die Base
-im Browser ueberschrieben werden:
+Desktop ohne Einstellung → localhost; remote im Tailnet → `:8443`. Fuer
+Sonderfaelle kann die Base im Browser ueberschrieben werden:
 
 ```js
 localStorage.setItem(
   "fitness-local-api-base",
-  "https://ideapad.tail7a15d6.ts.net/fitness"
+  "https://ideapad.tail7a15d6.ts.net:8443/fitness"
 )
 ```
 

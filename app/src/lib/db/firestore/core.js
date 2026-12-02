@@ -94,15 +94,29 @@ export function getUid() {
 // Funnel `/fitness` → `:9150/fitness/` (Prefix schon im Serve-Pfad).
 // Früher `:6100` Root → damals brauchte die Base `/fitness/fitness`.
 const DESKTOP_FITNESS_API_BASE = "http://127.0.0.1:9150/fitness";
-const FUNNEL_FITNESS_API_BASE = "https://ideapad.tail7a15d6.ts.net/fitness";
+const FUNNEL_FITNESS_API_BASE = "https://ideapad.tail7a15d6.ts.net:8443/fitness";
 const LOCAL_FITNESS_API_STORAGE_KEY = "fitness-local-api-base";
 
 function cleanApiBase(value) {
   return String(value || "").trim().replace(/\/+$/, "");
 }
 
+function isLoopbackHost(host) {
+  return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+}
+
+function isHostedCoachOrFitness(host) {
+  return (
+    host === "vos-coach.web.app"
+    || host === "vos-coach.firebaseapp.com"
+    || host === "fitness-aos.web.app"
+    || host === "fitness-aos.firebaseapp.com"
+  );
+}
+
 function resolveLocalFitnessApiBase() {
-  if (import.meta.env.MODE === "coach") return "";
+  // vos-coach.web.app / fitness-aos → Laptop-coach-api über Tailnet :8443/fitness
+  // (nicht mehr absichtlich leer im MODE=coach — sonst „lokalen Coach öffnen“).
   if (typeof window !== "undefined") {
     try {
       const stored = cleanApiBase(window.localStorage?.getItem(LOCAL_FITNESS_API_STORAGE_KEY));
@@ -115,17 +129,17 @@ function resolveLocalFitnessApiBase() {
 
   if (typeof window !== "undefined") {
     const host = window.location?.hostname || "";
-    if (host === "fitness-aos.web.app" || host === "fitness-aos.firebaseapp.com") {
-      return FUNNEL_FITNESS_API_BASE;
-    }
+    if (isHostedCoachOrFitness(host)) return FUNNEL_FITNESS_API_BASE;
+    if (isLoopbackHost(host)) return DESKTOP_FITNESS_API_BASE;
   }
 
+  if (import.meta.env.MODE === "coach") return FUNNEL_FITNESS_API_BASE;
   return DESKTOP_FITNESS_API_BASE;
 }
 
 export const LOCAL_FITNESS_API_BASE = resolveLocalFitnessApiBase();
 const LOCAL_FITNESS_NOTIFY = `${LOCAL_FITNESS_API_BASE}/notify`;
 export function pingBridge() {
-  if (import.meta.env.MODE === "coach") return;
+  if (!LOCAL_FITNESS_API_BASE) return;
   fetch(LOCAL_FITNESS_NOTIFY, { method: "POST" }).catch(() => {});
 }
