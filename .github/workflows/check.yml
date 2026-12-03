@@ -82,7 +82,7 @@ jobs:
         run: npm run lint
 
       - name: Format changed JavaScript (Biome)
-        run: npx --yes @biomejs/biome@2.6.6 format --changed --since="${{ github.event.pull_request.base.sha || github.event.before || 'origin/master' }}"
+        run: npx --yes @biomejs/biome@2.6.6 format --changed --no-errors-on-unmatched --since="${{ github.event.pull_request.base.sha || github.event.before || 'origin/master' }}"
 
       - name: Tooling (knip report)
         continue-on-error: true
