@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T04:16:21+00:00",
+  "generated_at": "2026-12-03T15:29:17+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-02T14:13:13Z",
+   "pushed_at": "2026-12-03T15:28:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 13,
+   "dev_behind": 14,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "55131771 2026-12-02T11:20:23Z"
+   "master_head": "ce32c4c1 2026-12-03T16:28:47+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "55131771b601fa050193874d3be01722aa331a3b"
+   "sha": "ce32c4c1f6d84876f976bdadc53e3780cb2c1dd7"
   },
   "commits": [
+   {
+    "sha": "ce32c4c1",
+    "date": "2026-12-03T16:28:47+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(ci): do not let Vercel commit statuses block org-bot merges (#84)"
+   },
    {
     "sha": "55131771",
     "date": "2026-12-02T11:20:23Z",
@@ -142,18 +148,12 @@
     "date": "2026-11-30T00:45:49+01:00",
     "author": "Alpha",
     "subject": "catalog: Inbox-Einträge Schrägbankdrücken KH + Klimmzug an Leiste"
-   },
-   {
-    "sha": "131e58b5",
-    "date": "2026-11-30T00:45:49+01:00",
-    "author": "Alpha",
-    "subject": "cmo: fitness_content-Skill (Content-Drafts, immer pending_approval)"
    }
   ],
   "activity": [
    {
     "day": "2026-11-13",
-    "n": 10
+    "n": 0
    },
    {
     "day": "2026-11-14",
@@ -233,28 +233,38 @@
    },
    {
     "day": "2026-12-03",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "name": "Check (Coach)",
     "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T04:14:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47033711829",
-    "sha": "5513177"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T15:28:51Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47139037522",
+    "sha": "ce32c4c"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-02T14:14:05Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46900230900",
+    "created_at": "2026-12-03T13:52:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47120292916",
+    "sha": "5513177"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "repository_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T13:36:25Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47117461634",
     "sha": "5513177"
    },
    {
@@ -296,26 +306,6 @@
     "created_at": "2026-12-02T11:50:10Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46875109244",
     "sha": "8c362eb"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/backend/functions/fitness/fast-xml-parser-5.12.1",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T11:49:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46875077693",
-    "sha": "0599ea5"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dependabot/npm_and_yarn/backend/functions/fitness/fast-xml-parser-5.12.1",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-02T11:49:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46875076429",
-    "sha": "0599ea5"
    }
   ],
   "issues": [
@@ -323,25 +313,16 @@
     "number": 90,
     "title": "VitalOS Coach: ganzheitliches Profil und nächsten Betreuungsschritt in Praxis integrieren",
     "created_at": "2026-12-02T17:08:55Z",
-    "updated_at": "2026-12-02T17:08:55Z",
+    "updated_at": "2026-12-03T15:28:36Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/90",
     "author": "nimmsel23"
    },
    {
-    "number": 69,
-    "title": "Supabase-Sync: SQLite-Sperre und leere Linear-Liste",
-    "created_at": "2026-12-01T11:51:10Z",
-    "updated_at": "2026-12-01T11:51:10Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/69",
-    "author": "cursor[bot]"
-   },
-   {
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-02T11:21:48Z",
+    "updated_at": "2026-12-03T15:28:24Z",
     "labels": [
      "dashboard"
     ],
@@ -352,7 +333,7 @@
     "number": 64,
     "title": "Coach-App-Hosting auf Vercel prüfen (später, nach app/-Umzug)",
     "created_at": "2026-12-01T11:03:15Z",
-    "updated_at": "2026-12-01T11:03:15Z",
+    "updated_at": "2026-12-03T15:28:34Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/64",
     "author": "nimmsel23"
@@ -361,7 +342,7 @@
     "number": 63,
     "title": "Eigener Root-Ordner für das HTML, das die Coach-API ausliefert (Name: Entscheidung Daniel)",
     "created_at": "2026-12-01T11:02:58Z",
-    "updated_at": "2026-12-01T11:03:35Z",
+    "updated_at": "2026-12-03T15:28:32Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/63",
     "author": "nimmsel23"
@@ -370,7 +351,7 @@
     "number": 62,
     "title": "vitalos/-Submodul aus coach-dev entfernen",
     "created_at": "2026-12-01T11:02:40Z",
-    "updated_at": "2026-12-01T11:02:40Z",
+    "updated_at": "2026-12-03T15:28:30Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/62",
     "author": "nimmsel23"
@@ -379,7 +360,7 @@
     "number": 60,
     "title": "Standard-Branch von dev auf master umstellen (Owner-Schritt)",
     "created_at": "2026-12-01T11:02:00Z",
-    "updated_at": "2026-12-01T11:02:00Z",
+    "updated_at": "2026-12-03T15:28:28Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/60",
     "author": "nimmsel23"
@@ -388,7 +369,7 @@
     "number": 59,
     "title": "dev → master synchronisieren (Voraussetzung für trunk-based)",
     "created_at": "2026-12-01T11:01:48Z",
-    "updated_at": "2026-12-01T11:03:32Z",
+    "updated_at": "2026-12-03T15:28:26Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/59",
     "author": "nimmsel23"
@@ -397,7 +378,7 @@
     "number": 51,
     "title": "Spike: Firebase Auth als Third-Party-Auth an Supabase anbinden (zurueckgestellt)",
     "created_at": "2026-11-29T23:19:58Z",
-    "updated_at": "2026-11-29T23:19:58Z",
+    "updated_at": "2026-12-03T15:28:38Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/51",
     "author": "nimmdaniel"
@@ -406,7 +387,7 @@
     "number": 50,
     "title": "Coach-Zugang: Konto per OTP registrieren und Rolle coach setzen",
     "created_at": "2026-11-29T22:38:46Z",
-    "updated_at": "2026-11-29T22:38:46Z",
+    "updated_at": "2026-12-03T15:28:39Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/50",
     "author": "nimmdaniel"
@@ -415,7 +396,7 @@
     "number": 49,
     "title": "CRM-Schema erweitern: crm_sessions und Vertragsdaten",
     "created_at": "2026-11-29T21:56:56Z",
-    "updated_at": "2026-11-29T21:56:56Z",
+    "updated_at": "2026-12-03T15:28:41Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/49",
     "author": "nimmdaniel"
@@ -424,7 +405,7 @@
     "number": 48,
     "title": "Coach-Backend auf Supabase: dauerhaftes Gehirn statt Laptop-Abhängigkeit",
     "created_at": "2026-11-29T15:17:50Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:28:43Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/48",
     "author": "nimmsel23"
@@ -433,7 +414,7 @@
     "number": 47,
     "title": "Wochenplan: C-Suite erstellt montags einen Wochenplan-Entwurf",
     "created_at": "2026-11-29T15:17:24Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:28:45Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/47",
     "author": "nimmsel23"
@@ -442,7 +423,7 @@
     "number": 46,
     "title": "VitalOS-Überwachungsloop: Datenrückfluss triggert Coach-Entwürfe",
     "created_at": "2026-11-29T15:17:00Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:28:47Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/46",
     "author": "nimmsel23"
@@ -451,7 +432,7 @@
     "number": 45,
     "title": "Geschlossener Kreislauf: ANTWORTEN.md als Auftragsquelle der C-Suite",
     "created_at": "2026-11-29T15:16:31Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:28:49Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/45",
     "author": "nimmsel23"
@@ -460,7 +441,7 @@
     "number": 43,
     "title": "Vorhandene Coach-Flächen zu einem täglichen Arbeitsweg verbinden",
     "created_at": "2026-11-29T12:14:09Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:28:51Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/43",
     "author": "nimmsel23"
@@ -469,7 +450,7 @@
     "number": 42,
     "title": "Firebase-Datenfluss ins lokale Coach-Backend absichern",
     "created_at": "2026-11-29T12:13:57Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:28:53Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/42",
     "author": "nimmsel23"
@@ -478,7 +459,7 @@
     "number": 41,
     "title": "Supabase als zukünftiges Coach-Backend-Ziel planen",
     "created_at": "2026-11-29T12:13:46Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:28:55Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/41",
     "author": "nimmsel23"
@@ -487,7 +468,7 @@
     "number": 40,
     "title": "Durchgängigen Klientenkreislauf definieren und prüfen",
     "created_at": "2026-11-29T12:13:34Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:28:57Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/40",
     "author": "nimmsel23"
@@ -496,7 +477,7 @@
     "number": 39,
     "title": "COO-Fähigkeiten direkt in den Klientenarbeitsplatz integrieren",
     "created_at": "2026-11-29T12:13:21Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:28:58Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/39",
     "author": "nimmsel23"
@@ -505,7 +486,7 @@
     "number": 38,
     "title": "Roadmap: coach-dev zur vollständigen persönlichen Coach-App ausbauen",
     "created_at": "2026-11-29T12:13:10Z",
-    "updated_at": "2026-12-01T13:50:01Z",
+    "updated_at": "2026-12-03T15:29:00Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/38",
     "author": "nimmsel23"
@@ -514,7 +495,7 @@
     "number": 37,
     "title": "Epic: Operative Ebene (Klientenschmiede, C-Suite) auf Supabase pilotieren",
     "created_at": "2026-11-29T08:28:26Z",
-    "updated_at": "2026-11-29T21:06:59Z",
+    "updated_at": "2026-12-03T15:29:02Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/37",
     "author": "nimmdaniel"
@@ -523,7 +504,7 @@
     "number": 36,
     "title": "Supabase: E-Mail-Templates und Branding für OTP-Login (niedrige Priorität)",
     "created_at": "2026-11-29T08:27:22Z",
-    "updated_at": "2026-11-29T21:26:25Z",
+    "updated_at": "2026-12-03T15:29:04Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/36",
     "author": "nimmdaniel"
@@ -532,7 +513,7 @@
     "number": 35,
     "title": "Supabase: Token-Refresh im Mini-Client nachrüsten",
     "created_at": "2026-11-29T08:20:48Z",
-    "updated_at": "2026-11-29T08:20:48Z",
+    "updated_at": "2026-12-03T15:29:05Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/35",
     "author": "nimmdaniel"
@@ -541,7 +522,7 @@
     "number": 33,
     "title": "Klientenschmiede-CRM: Pilot-View auf crm_clients",
     "created_at": "2026-11-29T07:48:34Z",
-    "updated_at": "2026-12-01T16:52:43Z",
+    "updated_at": "2026-12-03T15:29:07Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/33",
     "author": "nimmdaniel"
@@ -550,7 +531,7 @@
     "number": 32,
     "title": "Supabase: Auth-UI in der Coach-Shell verdrahten",
     "created_at": "2026-11-29T07:47:32Z",
-    "updated_at": "2026-11-29T21:23:57Z",
+    "updated_at": "2026-12-03T15:29:09Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/32",
     "author": "nimmdaniel"
@@ -559,7 +540,7 @@
     "number": 29,
     "title": "Ausbaustufe: `gas-coach-summary/` (verwaist)",
     "created_at": "2026-11-20T11:24:12Z",
-    "updated_at": "2026-11-20T11:24:12Z",
+    "updated_at": "2026-12-03T15:29:11Z",
     "labels": [
      "ausbaustufe"
     ],
@@ -570,7 +551,7 @@
     "number": 27,
     "title": "Ausbaustufe: Fitness-SPA (`main.jsx`→`App.jsx`) (Gerüst)",
     "created_at": "2026-11-20T11:24:08Z",
-    "updated_at": "2026-11-20T11:24:08Z",
+    "updated_at": "2026-12-03T15:29:13Z",
     "labels": [
      "ausbaustufe"
     ],
@@ -581,7 +562,7 @@
     "number": 24,
     "title": "Ausbaustufe: Gemini-CI-Reparatur (halb fertig)",
     "created_at": "2026-11-20T11:19:57Z",
-    "updated_at": "2026-11-20T11:24:10Z",
+    "updated_at": "2026-12-03T15:29:15Z",
     "labels": [
      "ausbaustufe"
     ],
@@ -678,18 +659,6 @@
     "url": "https://github.com/Vital-OS/coach-dev/pull/85",
     "author": "nimmsel23",
     "head": "codex/plan-training-pin",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 84,
-    "title": "fix(ci): do not let Vercel commit statuses block org-bot merges",
-    "created_at": "2026-12-01T23:04:59Z",
-    "updated_at": "2026-12-01T23:05:14Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/84",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/ci-fix-coach-dev-vercel-status",
     "base": "master",
     "draft": false
    },
@@ -800,7 +769,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 13 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 14 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
