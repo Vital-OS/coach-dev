@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T15:29:17+00:00",
+  "generated_at": "2026-12-03T20:28:53+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-03T15:28:49Z",
+   "pushed_at": "2026-12-03T20:28:26Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 14,
+   "dev_behind": 15,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "ce32c4c1 2026-12-03T16:28:47+01:00"
+   "master_head": "85923815 2026-12-03T21:28:23+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "ce32c4c1f6d84876f976bdadc53e3780cb2c1dd7"
+   "sha": "85923815bf169c323994770ac944a3eea30fbe8c"
   },
   "commits": [
+   {
+    "sha": "85923815",
+    "date": "2026-12-03T21:28:23+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(ci): Biome-Format-Schritt nicht rot, wenn nur ignorierte Dateien geändert sind (#91)"
+   },
    {
     "sha": "ce32c4c1",
     "date": "2026-12-03T16:28:47+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-11-30T00:45:49+01:00",
     "author": "Alpha",
     "subject": "nutrition: Makromodi, Essrhythmus (OMAD/NOMAD), Wochen-Overrides, Rezept-Katalog-Backup"
-   },
-   {
-    "sha": "c2824052",
-    "date": "2026-11-30T00:45:49+01:00",
-    "author": "Alpha",
-    "subject": "catalog: Inbox-Einträge Schrägbankdrücken KH + Klimmzug an Leiste"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-03",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
@@ -243,19 +243,39 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-03T15:28:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47139037522",
-    "sha": "ce32c4c"
+    "created_at": "2026-12-03T20:28:27Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47196308048",
+    "sha": "8592381"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-03T13:52:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47120292916",
-    "sha": "5513177"
+    "created_at": "2026-12-03T15:36:52Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47140658465",
+    "sha": "ce32c4c"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-biome-no-files-2026-12-03",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T15:36:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47140615652",
+    "sha": "57c8940"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/ci-biome-no-files-2026-12-03",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T15:36:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47140615124",
+    "sha": "57c8940"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -296,16 +316,6 @@
     "created_at": "2026-12-02T11:50:12Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46875113025",
     "sha": "8c362eb"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dependabot/npm_and_yarn/terser-5.51.4",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-02T11:50:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46875109244",
-    "sha": "8c362eb"
    }
   ],
   "issues": [
@@ -322,7 +332,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-03T15:28:24Z",
+    "updated_at": "2026-12-03T15:29:27Z",
     "labels": [
      "dashboard"
     ],
@@ -573,7 +583,7 @@
     "number": 23,
     "title": "Ausbaustufe: Plan-Tab (`views/Plan`, 5 Dateien) (halb fertig)",
     "created_at": "2026-11-20T11:19:56Z",
-    "updated_at": "2026-11-20T11:19:56Z",
+    "updated_at": "2026-12-03T15:29:17Z",
     "labels": [
      "ausbaustufe"
     ],
@@ -597,7 +607,7 @@
     "number": 89,
     "title": "feat(cfo): add private CFO desk site",
     "created_at": "2026-12-02T14:06:10Z",
-    "updated_at": "2026-12-02T14:13:59Z",
+    "updated_at": "2026-12-03T15:29:37Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/89",
     "author": "vitalos-org-bot[bot]",
@@ -609,7 +619,7 @@
     "number": 88,
     "title": "chore(deps): bump terser from 5.51.2 to 5.51.4",
     "created_at": "2026-12-02T11:50:03Z",
-    "updated_at": "2026-12-02T11:51:02Z",
+    "updated_at": "2026-12-03T15:29:38Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -624,7 +634,7 @@
     "number": 87,
     "title": "chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /backend/functions/fitness",
     "created_at": "2026-12-02T11:49:51Z",
-    "updated_at": "2026-12-02T11:50:41Z",
+    "updated_at": "2026-12-03T15:29:40Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -639,7 +649,7 @@
     "number": 86,
     "title": "chore(deps): bump websocket-driver from 0.8.0 to 0.8.3",
     "created_at": "2026-12-02T11:49:44Z",
-    "updated_at": "2026-12-02T11:50:14Z",
+    "updated_at": "2026-12-03T15:30:01Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -654,7 +664,7 @@
     "number": 85,
     "title": "chore(plan): Pin modules/plan auf Training-unter-Plan",
     "created_at": "2026-12-02T01:35:49Z",
-    "updated_at": "2026-12-02T01:36:51Z",
+    "updated_at": "2026-12-03T15:30:03Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/85",
     "author": "nimmsel23",
@@ -666,7 +676,7 @@
     "number": 83,
     "title": "fix(fuel): resolve minimatch 11.0.10 in backend/fuel",
     "created_at": "2026-12-01T22:55:18Z",
-    "updated_at": "2026-12-01T22:55:40Z",
+    "updated_at": "2026-12-03T15:30:08Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/83",
     "author": "nimmsel23",
@@ -678,7 +688,7 @@
     "number": 81,
     "title": "chore(deps): bump minimatch from 11.0.4 to 11.0.10 in /backend/functions/fitness",
     "created_at": "2026-12-01T20:08:00Z",
-    "updated_at": "2026-12-01T20:08:04Z",
+    "updated_at": "2026-12-03T15:30:10Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -693,7 +703,7 @@
     "number": 77,
     "title": "chore(deps): bump glob from 14.0.3 to 14.0.7 in /backend/functions/fitness",
     "created_at": "2026-12-01T12:45:11Z",
-    "updated_at": "2026-12-01T12:45:47Z",
+    "updated_at": "2026-12-03T15:30:12Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -708,7 +718,7 @@
     "number": 76,
     "title": "chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2",
     "created_at": "2026-12-01T12:45:09Z",
-    "updated_at": "2026-12-01T12:45:40Z",
+    "updated_at": "2026-12-03T15:30:13Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -723,7 +733,7 @@
     "number": 75,
     "title": "chore(deps): bump glob from 14.0.5 to 14.0.7 in /backend/functions/journal",
     "created_at": "2026-12-01T12:45:06Z",
-    "updated_at": "2026-12-01T12:45:44Z",
+    "updated_at": "2026-12-03T15:30:16Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -738,7 +748,7 @@
     "number": 65,
     "title": "gas-klienten-wache: Klientenmanagement-Automationen als eigenes Apps Script",
     "created_at": "2026-12-01T11:27:57Z",
-    "updated_at": "2026-12-01T11:27:57Z",
+    "updated_at": "2026-12-03T15:30:18Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/65",
     "author": "nimmsel23",
@@ -750,7 +760,7 @@
     "number": 44,
     "title": "Cutover: dashboard engine in vitalos-org",
     "created_at": "2026-11-29T14:08:47Z",
-    "updated_at": "2026-11-30T02:11:25Z",
+    "updated_at": "2026-12-03T15:30:20Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/44",
     "author": "nimmsel23",
@@ -769,7 +779,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 14 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 15 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
