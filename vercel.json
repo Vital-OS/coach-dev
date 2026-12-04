@@ -19,6 +19,18 @@
     {
       "source": "/coach/hub",
       "destination": "/hub.html"
+    },
+    {
+      "source": "/coach/hub.html",
+      "destination": "/hub.html"
+    },
+    {
+      "source": "/coach/practice.html",
+      "destination": "/practice.html"
+    },
+    {
+      "source": "/coach/assets/:path*",
+      "destination": "/assets/:path*"
     }
   ],
   "headers": [
