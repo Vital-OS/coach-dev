@@ -23,7 +23,7 @@
     "build:ppl-data": "node scripts/build-ppl-data.mjs",
     "build:coaching-notes": "node scripts/build-coaching-notes.mjs",
     "build:firebase": "npm run build:firebase:coach",
-    "build:firebase:coach": "node scripts/prepare-shared-plan.mjs && vite build --config app/vite.config.js --mode coach && node scripts/fix-vite-preload-markers.mjs dist-coach && node scripts/prepare-coach-dist.mjs && node scripts/mini-app-shell/cli.mjs stamp dist-coach --app coach --config app/mini-app.json",
+    "build:firebase:coach": "node scripts/prepare-shared-plan.mjs && vite build --config app/vite.config.js --mode coach && node scripts/fix-vite-preload-markers.mjs dist-coach && node scripts/prepare-coach-dist.mjs && node scripts/mini-app-shell/cli.mjs stamp dist-coach --app coach --config app/mini-app.json && npm run build:workspace:cloud && node scripts/add-workspace-to-coach-dist.mjs",
     "stamp:sw": "node scripts/mini-app-shell/cli.mjs stamp dist-coach --app coach --config app/mini-app.json",
     "preview:firebase": "firebase hosting:channel:deploy preview --only coach --expires 1h",
     "deploy:firebase": "firebase deploy --only hosting:coach",

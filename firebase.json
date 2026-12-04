@@ -1,5 +1,5 @@
 {
-  "_note": "Firestore rules SSOT = ~/vitalos/firestore.rules \u2014 NEVER add a firestore block here or deploy rules from coach-dev. Only vitalos deploys rules.",
+  "_note": "Firestore rules SSOT = ~/vitalos/firestore.rules — NEVER add a firestore block here or deploy rules from coach-dev. Only vitalos deploys rules.",
   "hosting": [
     {
       "target": "coach",
@@ -13,6 +13,22 @@
         {
           "source": "/portal",
           "destination": "/portal.html"
+        },
+        {
+          "source": "/coach/practice",
+          "destination": "/coach/practice.html"
+        },
+        {
+          "source": "/coach/crm",
+          "destination": "/coach/practice.html"
+        },
+        {
+          "source": "/coach/heute",
+          "destination": "/coach/practice.html"
+        },
+        {
+          "source": "/coach/hub",
+          "destination": "/coach/hub.html"
         },
         {
           "source": "**",
@@ -62,6 +78,19 @@
             {
               "key": "Cache-Control",
               "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/coach/**",
+          "headers": [
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "same-origin"
             }
           ]
         }

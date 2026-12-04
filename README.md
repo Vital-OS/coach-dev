@@ -14,7 +14,7 @@ Zuständigkeiten: [docs/OWNERSHIP-MAP.md](./docs/OWNERSHIP-MAP.md).
 | Dispatcher | [`bin/coach`](./bin/coach) | `catalog`, `inbox`, `server`, `release` und weitere Werkzeuge |
 | Plan-Editor | [`modules/plan`](./modules/plan) | Gepinntes Submodul; Coach baut ihn ein, besitzt ihn nicht |
 | Coach-Portal | `app/` | Firebase-Build nach `dist-coach/` |
-| Coach-Arbeitsplatz | `workspace-ui/` | Lokal: `dist-workspace/`; Vercel-Praxis: `dist-workspace-cloud/` |
+| Coach-Arbeitsplatz | `workspace-ui/` | Lokal: `dist-workspace/`; Cloud (Hub + Praxis, Supabase): `dist-workspace-cloud/`, seit 2026-12-04 von `npm run build:firebase:coach` nach `dist-coach/coach/` kopiert und unter `vos-coach.web.app/coach/practice` und `/coach/hub` ausgeliefert (Vercel nicht mehr nötig) |
 | Katalog-UI | `catalog-ui/` | Build nach `dist-catalog/` (`npm run build:catalog-ui`) |
 | Hosting | [`.firebaserc`](./.firebaserc), [`firebase.json`](./firebase.json) | Target `coach`, Site `vos-coach`, Ausgabeverzeichnis `dist-coach` |
 
