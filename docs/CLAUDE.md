@@ -259,7 +259,7 @@ Neue Übung = Issue-Vorlage „Neue Übung“. Bot: `.github/workflows/inbox-bot
 - Inbox-Fixes immer dort machen, nicht in `backend/fitness/catalog/kb/inbox/`
   (normale Kopie in diesem Repo, trotz `.gitmodules`-Eintrag kein echtes Submodul).
 - CI/Deploy baut den Katalog aus `nimmsel23/fitness@main`; Freigaben erscheinen
-  mit dem nächsten Coach-Deploy (Live-Deploy bleibt manuell: Deploy Coach, production=true).
+  mit dem nächsten Coach-Deploy (Live-Deploy läuft seit 2026-12-04 bei jedem Push auf master, Pfadfilter in deploy-coach.yml).
 
 ## Push-Benachrichtigungen (Klienten-Workout → Coach)
 
