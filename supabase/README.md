@@ -10,7 +10,7 @@ klientenseitigen Apps; das Firebase-Portal unter `app/` hat einen eigenen Build.
 - `client_workspaces`: vorhandene Klientenidentität mit stabilem Slug und optionaler Firebase-UID.
 - `client_documents`: Anamnese, KLIENT.md und Coaching-Notizen. Die Praxisansicht liest und bearbeitet diese Daten direkt.
 - `client_plans`: vorhandene Planstände; Anzeige und JSON-Export in der Praxisansicht. Der bestehende Plan-Editor bleibt unter „Lokale Planung“ mit seiner bisherigen Speicherung auf Disk.
-- `csuite_runs`, `workspace_issues`: explizite Runtime-/Issue-Snapshots. Sie führen keine Aufträge in der Cloud aus.
+- `csuite_runs`, `workspace_issues`: explizite Runtime-/Issue-Snapshots. Sie führen keine Aufträge in der Cloud aus. `csuite_runs.preview` bleibt leer (Owner 2026-12-04): Entwürfe können Klienten- und Trainingsdetails enthalten, die Supabase nicht braucht. Trainings- und Ernährungsdaten gehören nach Firestore bzw. bleiben lokal, nie nach Supabase.
 - Prompts, Skills und Wissensquellen bleiben in Git (`workspaces/`). Kein SQL-Dateispiegel.
 - `crm_*`, `coach_clients` und der alte `csuite_workspace_files`-Spiegel sind historische Tabellen; die neue Praxisansicht verwendet sie nicht. Bestehende Datensätze werden nicht gelöscht.
 
