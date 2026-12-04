@@ -22,6 +22,7 @@ on:
       - '.gitmodules'
       - 'modules/plan'
       - 'app/**'
+      - 'workspace-ui/**'
       - 'workspaces/**'
       - 'fitness/catalog/kb/**'
       - 'scripts/**'
