@@ -57,7 +57,17 @@ export function startRun({ fetchImpl = fetch, api = API, workspaceId, engine, me
   })
 }
 
-export async function waitRun(id, { fetchImpl = fetch, api = API, sleep = (ms) => new Promise((done) => setTimeout(done, ms)), onUpdate = () => {}, intervalMs = 3000, timeoutMs = 300000 } = {}) {
+export async function waitRun(
+  id,
+  {
+    fetchImpl = fetch,
+    api = API,
+    sleep = (ms) => new Promise((done) => setTimeout(done, ms)),
+    onUpdate = () => {},
+    intervalMs = 3000,
+    timeoutMs = 300000,
+  } = {},
+) {
   const deadline = Date.now() + timeoutMs
   for (;;) {
     const run = await call(fetchImpl, `${api}/api/csuite/runs/${encodeURIComponent(id)}`)
@@ -82,7 +92,9 @@ export async function mount(root, deps = {}) {
   const status = root.querySelector('[data-csuite-status]')
   const result = root.querySelector('[data-csuite-result]')
   for (const [id, label] of ROLES) role.append(new Option(label, id))
-  const say = (text) => { status.textContent = text }
+  const say = (text) => {
+    status.textContent = text
+  }
   button.disabled = true
   try {
     const engines = await loadEngines(deps)
