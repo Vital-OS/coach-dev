@@ -74,6 +74,46 @@ def guard(request: Request) -> None:
         raise HTTPException(403, "C-Suite-Bridge nur lokal (127.0.0.1).")
 
 
+# Cloud-Oberfläche (Vercel) im Browser des Owners → coach-api über das Tailnet.
+# Das Tailnet ist die Anmeldung (kein Firebase-/Supabase-Token): erlaubt ist nur ein Peer
+# aus dem Tailnet (oder Loopback hinter Tailscale Serve), nie der Funnel, und nur mit der
+# eingetragenen Herkunft. Mehrere Herkünfte per COACH_CSUITE_CLOUD_ORIGINS (Komma).
+CLOUD_ORIGINS = frozenset(
+    item.strip().rstrip("/")
+    for item in os.environ.get("COACH_CSUITE_CLOUD_ORIGINS", "https://vos-coach.vercel.app").split(",")
+    if item.strip()
+)
+CLOUD_MESSAGE_MAX = 8000
+CLOUD_CONTEXT_MAX = 50000
+
+
+def from_cloud(request: Request) -> bool:
+    return (request.headers.get("origin") or "").rstrip("/") in CLOUD_ORIGINS
+
+
+def guard_cloud(request: Request) -> None:
+    """Wie guard(), lässt aber zusätzlich die Cloud-Oberfläche aus dem Tailnet zu."""
+    if not from_cloud(request):
+        return guard(request)
+    from coach_local_plans import _is_tailnet_ip
+
+    if "tailscale-funnel-request" in request.headers:
+        raise HTTPException(403, "Nicht über Funnel verfügbar.")
+    client = request.client.host if request.client else ""
+    if client not in LOCAL_HOSTS and not _is_tailnet_ip(client):
+        raise HTTPException(403, "C-Suite-Bridge nur aus dem Tailnet erreichbar.")
+
+
+def limit_cloud_body(body: "RunBody") -> None:
+    """Die Cloud-Oberfläche liefert nur Auftrag und Rolle; das Git-Brain kommt vom Laptop."""
+    body.systemPrompt = None
+    body.skills = None
+    if len(body.message or "") > CLOUD_MESSAGE_MAX:
+        raise HTTPException(413, "Auftrag ist zu lang.")
+    if len(json.dumps(body.context or {}, ensure_ascii=False)) > CLOUD_CONTEXT_MAX:
+        raise HTTPException(413, "Kontext ist zu groß.")
+
+
 def _read_env_key(name: str) -> str:
     val = (os.environ.get(name) or "").strip()
     if val:
@@ -471,7 +511,7 @@ def create_router(runtime=None) -> APIRouter:
 
     @router.get("/engines")
     async def engines(request: Request):
-        guard(request)
+        guard_cloud(request)
         return {"ok": True, "engines": engine_status()}
 
     @router.post("/run")
