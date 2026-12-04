@@ -40,7 +40,7 @@ Plan ownership and update procedure: [Plan editor integration](COACH-PLAN-WORKFL
 
 - Der feste Kanal `dev` entfällt. Hosting-Deploys laufen nicht auf `pull_request`: der Lauf käme aus dem PR-Code und hätte die Firebase-Secrets. Der Build auf dem PR bleibt `check.yml`.
 - Check läuft auf jedem Pull Request gegen `master` und auf jedem Push auf `master`.
-- Live geht bei jedem Push auf `master` los (Pfadfilter in `deploy-coach.yml`, Owner 2026-12-04). Weiter möglich: `Deploy Coach` mit `production=true` auf `master`, oder `bin/coach-release`.
+- Live geht bei jedem Push auf `master` los (Pfadfilter in `deploy-coach.yml`, Owner 2026-12-04). Dependabot-Bumps lösen keinen Live-Deploy aus (`package.json` steht nicht im Filter, nur Code in `app/`, `workspaces/`, `scripts/`, `firebase.json`). Weiter möglich: `Deploy Coach` mit `production=true` auf `master`, oder `bin/coach-release`.
 - `vos-ship coach --yes` delegates to `bin/coach-release --yes`: deploy the published Coach `master` SHA through Coach CI, wait for success, then verify `release.json` on Hosting. `--dry-run` prints the flow. Local dirty files are never deployed by this command. It does not push source, merge branches, bump VitalOS or deploy rules.
 - `npm run firebase` also builds and deploys the current checkout directly.
 - `~/vitalos/bin/coach-release` is a compatibility entrypoint to Coach's command. Coach is excluded from `vos-release --all`.
