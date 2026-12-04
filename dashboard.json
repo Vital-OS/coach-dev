@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T12:53:56+00:00",
+  "generated_at": "2026-12-04T12:54:50+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-04T12:53:41Z",
+   "pushed_at": "2026-12-04T12:54:06Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 25,
+   "dev_behind": 26,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "6d4e5e66 2026-12-04T13:53:33+01:00"
+   "master_head": "70a8ce83 2026-12-04T13:53:37+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "6d4e5e66bc0b49d42192211b1b8918e2573b069e"
+   "sha": "70a8ce83fbe38733d3b0e97e4e28e3e5df88c1c5"
   },
   "commits": [
+   {
+    "sha": "70a8ce83",
+    "date": "2026-12-04T13:53:37+01:00",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump fast-xml-parser in /backend/functions/fitness (#87)"
+   },
    {
     "sha": "6d4e5e66",
     "date": "2026-12-04T13:53:33+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-01T18:22:06+01:00",
     "author": "Alpha",
     "subject": "docs(ops): Supabase is laptop middle-plane, not CRM-only or app-bucket"
-   },
-   {
-    "sha": "5a82dae3",
-    "date": "2026-12-01T18:02:38+01:00",
-    "author": "Alpha",
-    "subject": "fix(crm): make vos-coach cloud the CRM auth/UI SOT"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-04",
-    "n": 10
+    "n": 11
    }
   ],
   "workflows": [
@@ -243,16 +243,36 @@
     "event": "check_run",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-04T12:53:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47338497894",
+    "created_at": "2026-12-04T12:54:37Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47338641099",
     "sha": "70a8ce8"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "feat/csuite-run-aus-cloud",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T12:54:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47338611515",
+    "sha": "d284819"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "feat/csuite-run-aus-cloud",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T12:54:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47338611296",
+    "sha": "d284819"
    },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T12:53:42Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47338497167",
     "sha": "70a8ce8"
@@ -466,26 +486,6 @@
     "created_at": "2026-12-04T02:53:36Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47255062553",
     "sha": "53aec5b"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "draft/coach-practice-on-firebase",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T02:35:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47252710033",
-    "sha": "6cd66f9"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "draft/coach-practice-on-firebase",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T02:35:01Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47252705652",
-    "sha": "6cd66f9"
    }
   ],
   "issues": [
@@ -565,7 +565,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-04T12:37:46Z",
+    "updated_at": "2026-12-04T12:54:04Z",
     "labels": [
      "dashboard"
     ],
@@ -837,6 +837,18 @@
   ],
   "pulls": [
    {
+    "number": 105,
+    "title": "feat(coach): C-Suite-Lauf aus der Cloud-Oberfläche über das Tailnet starten",
+    "created_at": "2026-12-04T12:54:22Z",
+    "updated_at": "2026-12-04T12:54:38Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/105",
+    "author": "nimmsel23",
+    "head": "feat/csuite-run-aus-cloud",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 103,
     "title": "Draft: THE FIRE Blueprint – client portal and training loop",
     "created_at": "2026-12-04T03:51:51Z",
@@ -879,7 +891,7 @@
     "number": 81,
     "title": "chore(deps): bump minimatch from 11.0.4 to 11.0.10 in /backend/functions/fitness",
     "created_at": "2026-12-01T20:08:00Z",
-    "updated_at": "2026-12-04T12:35:42Z",
+    "updated_at": "2026-12-04T12:54:42Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -925,7 +937,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 25 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 26 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
