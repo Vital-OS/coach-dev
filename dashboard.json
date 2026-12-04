@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T12:35:28+00:00",
+  "generated_at": "2026-12-04T12:36:24+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-04T12:35:22Z",
+   "pushed_at": "2026-12-04T12:35:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,35 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 20,
+   "dev_behind": 23,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "bcc2b23c 2026-12-04T13:35:07+01:00"
+   "master_head": "0bef692c 2026-12-04T13:35:29+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "bcc2b23c0a89fb694897b26cde77047a16398d40"
+   "sha": "0bef692c26ac84da49e68a3c5f5918d5c1c47a6b"
   },
   "commits": [
+   {
+    "sha": "0bef692c",
+    "date": "2026-12-04T13:35:29+01:00",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump websocket-driver in /backend/functions/journal (#92)"
+   },
+   {
+    "sha": "7dc71bc4",
+    "date": "2026-12-04T13:35:18+01:00",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump glob in /backend/functions/fitness (#77)"
+   },
+   {
+    "sha": "953131b3",
+    "date": "2026-12-04T13:35:13+01:00",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump glob in /backend/functions/journal (#75)"
+   },
    {
     "sha": "bcc2b23c",
     "date": "2026-12-04T13:35:07+01:00",
@@ -130,24 +148,6 @@
     "date": "2026-12-01T12:20:18Z",
     "author": "nimmsel23",
     "subject": "Publish-Reihenfolge halten, ohne die SQLite-Sperre (#69) (#74)"
-   },
-   {
-    "sha": "398e0903",
-    "date": "2026-12-01T12:04:30Z",
-    "author": "nimmsel23",
-    "subject": "fix: Supabase-Publish nach dem SQLite-Commit, leere Issue-Liste löschen (#69) (#70)"
-   },
-   {
-    "sha": "88757d66",
-    "date": "2026-12-01T11:45:59Z",
-    "author": "nimmsel23",
-    "subject": "dev → master synchronisieren (#59) (#66)"
-   },
-   {
-    "sha": "3f358d54",
-    "date": "2026-11-30T22:00:47Z",
-    "author": "nimmsel23",
-    "subject": "Trunk: master als Hauptbranch, Promote und Zweit-Bots stilllegen (#55)"
    }
   ],
   "activity": [
@@ -233,19 +233,49 @@
    },
    {
     "day": "2026-12-04",
-    "n": 5
+    "n": 8
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T12:36:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335763542",
+    "sha": "0bef692"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/cfo-site-supabase",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T12:35:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335732547",
+    "sha": "daa7b05"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/cfo-site-supabase",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T12:35:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335729415",
+    "sha": "daa7b05"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-04T12:35:23Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335640803",
-    "sha": "7dc71bc"
+    "created_at": "2026-12-04T12:35:33Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335668900",
+    "sha": "0bef692"
    },
    {
     "name": "Deploy Coach",
@@ -256,16 +286,6 @@
     "created_at": "2026-12-04T12:14:03Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47332336505",
     "sha": "f370d44"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T12:13:04Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47332185481",
-    "sha": "a16b8d5"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -456,16 +476,6 @@
     "created_at": "2026-12-03T22:41:38Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47220026833",
     "sha": "df38dd7"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/plan-training-pin",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T21:23:47Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47206162405",
-    "sha": "5a918ef"
    }
   ],
   "issues": [
@@ -545,7 +555,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-04T12:14:34Z",
+    "updated_at": "2026-12-04T12:35:35Z",
     "labels": [
      "dashboard"
     ],
@@ -829,25 +839,10 @@
     "draft": true
    },
    {
-    "number": 92,
-    "title": "chore(deps): bump websocket-driver from 0.7.5 to 0.8.3 in /backend/functions/journal",
-    "created_at": "2026-12-03T22:41:30Z",
-    "updated_at": "2026-12-03T22:41:44Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/92",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/backend/functions/journal/websocket-driver-0.8.3",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 89,
     "title": "feat(cfo): add private CFO desk site",
     "created_at": "2026-12-02T14:06:10Z",
-    "updated_at": "2026-12-03T15:29:37Z",
+    "updated_at": "2026-12-04T12:36:05Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/89",
     "author": "vitalos-org-bot[bot]",
@@ -859,7 +854,7 @@
     "number": 88,
     "title": "chore(deps): bump terser from 5.51.2 to 5.51.4",
     "created_at": "2026-12-02T11:50:03Z",
-    "updated_at": "2026-12-03T15:29:38Z",
+    "updated_at": "2026-12-04T12:35:49Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -874,7 +869,7 @@
     "number": 87,
     "title": "chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /backend/functions/fitness",
     "created_at": "2026-12-02T11:49:51Z",
-    "updated_at": "2026-12-03T15:29:40Z",
+    "updated_at": "2026-12-04T12:35:53Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -889,7 +884,7 @@
     "number": 86,
     "title": "chore(deps): bump websocket-driver from 0.8.0 to 0.8.3",
     "created_at": "2026-12-02T11:49:44Z",
-    "updated_at": "2026-12-03T15:30:01Z",
+    "updated_at": "2026-12-04T12:35:52Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -916,7 +911,7 @@
     "number": 81,
     "title": "chore(deps): bump minimatch from 11.0.4 to 11.0.10 in /backend/functions/fitness",
     "created_at": "2026-12-01T20:08:00Z",
-    "updated_at": "2026-12-04T05:37:24Z",
+    "updated_at": "2026-12-04T12:35:42Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -962,7 +957,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 20 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 23 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
