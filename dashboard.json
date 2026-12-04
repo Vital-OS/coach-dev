@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T12:37:37+00:00",
+  "generated_at": "2026-12-04T12:53:56+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-04T12:37:28Z",
+   "pushed_at": "2026-12-04T12:53:41Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 24,
+   "dev_behind": 25,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "a4078253 2026-12-04T13:37:10+01:00"
+   "master_head": "6d4e5e66 2026-12-04T13:53:33+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a4078253be55ace4733f3bb08eea2e9fd25a55e3"
+   "sha": "6d4e5e66bc0b49d42192211b1b8918e2573b069e"
   },
   "commits": [
+   {
+    "sha": "6d4e5e66",
+    "date": "2026-12-04T13:53:33+01:00",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump websocket-driver from 0.8.0 to 0.8.3 (#86)"
+   },
    {
     "sha": "a4078253",
     "date": "2026-12-04T13:37:10+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-01T18:02:38+01:00",
     "author": "Alpha",
     "subject": "fix(crm): make vos-coach cloud the CRM auth/UI SOT"
-   },
-   {
-    "sha": "fda28f15",
-    "date": "2026-12-01T13:02:32Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "Move the Coach web app under app/ without changing dist-coach. (#78)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-04",
-    "n": 9
+    "n": 10
    }
   ],
   "workflows": [
@@ -241,18 +241,28 @@
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-04T12:37:37Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335984422",
-    "sha": "a407825"
+    "created_at": "2026-12-04T12:53:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47338497894",
+    "sha": "70a8ce8"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T12:53:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47338497167",
+    "sha": "70a8ce8"
    },
    {
     "name": "Check (Coach)",
     "branch": "dependabot/npm_and_yarn/backend/functions/fitness/fast-xml-parser-5.12.1",
     "event": "pull_request",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T12:37:35Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335980665",
     "sha": "2ba17a3"
@@ -281,8 +291,8 @@
     "name": "Check (Coach)",
     "branch": "dependabot/npm_and_yarn/websocket-driver-0.8.3",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T12:37:16Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335930973",
     "sha": "05e0cb1"
@@ -291,20 +301,10 @@
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T12:37:14Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335926630",
-    "sha": "a407825"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-04T12:37:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335926443",
     "sha": "a407825"
    },
    {
@@ -486,16 +486,6 @@
     "created_at": "2026-12-04T02:35:01Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47252705652",
     "sha": "6cd66f9"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/deploy-coach-on-push",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T01:24:34Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47243235750",
-    "sha": "31c3906"
    }
   ],
   "issues": [
@@ -575,7 +565,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-04T12:36:34Z",
+    "updated_at": "2026-12-04T12:37:46Z",
     "labels": [
      "dashboard"
     ],
@@ -874,36 +864,6 @@
     "draft": false
    },
    {
-    "number": 87,
-    "title": "chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /backend/functions/fitness",
-    "created_at": "2026-12-02T11:49:51Z",
-    "updated_at": "2026-12-04T12:37:32Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/87",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/backend/functions/fitness/fast-xml-parser-5.12.1",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 86,
-    "title": "chore(deps): bump websocket-driver from 0.8.0 to 0.8.3",
-    "created_at": "2026-12-02T11:49:44Z",
-    "updated_at": "2026-12-04T12:37:25Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/86",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/websocket-driver-0.8.3",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 85,
     "title": "chore(plan): Pin modules/plan auf Training-unter-Plan",
     "created_at": "2026-12-02T01:35:49Z",
@@ -965,7 +925,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 24 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 25 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
