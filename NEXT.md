@@ -61,7 +61,7 @@
 - [x] Chat-SubTabs für ungelesene Nachrichten + CF/SW-Push `onClientMessage`.
 - [x] Inbox `github_pr`: Link „Auf GitHub öffnen“ statt Fake-Approve.
 - [x] Übungs-Inbox als GitHub-Issues in `nimmsel23/fitness` (Inbox-Bot: /approve, /reenrich, /unlink …); App listet die Issues (`githubInbox.js`), 2026-11-20.
-- [ ] Coach Sheet (neu: Sheet/Bearbeiten/Rohdaten) live prüfen; Live-Deploy (Deploy Coach, production=true) steht noch aus.
+- [ ] Coach Sheet (neu: Sheet/Bearbeiten/Rohdaten) live prüfen; Live-Deploy läuft seit 2026-12-04 bei jedem Push auf master (Deploy Coach); nach dem nächsten Merge prüfen.
 - [ ] Ausbaustufen-Issues (Label `ausbaustufe`, aus der Dashboard-Tiefenanalyse) sichten: schließen = erledigt/verworfen.
 - [x] `firebase deploy` `functions:fitness:onCoachInbox` + `onClientMessage` (europe-west1, 2026-11-10).
 - [ ] website-Submodule: nur Remote-erreichbare SHAs pinnen (Dependabot); lokal unpushed Landing `71f101a` ggf. im website-Repo pushen oder verwerfen.
