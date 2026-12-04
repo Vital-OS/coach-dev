@@ -313,6 +313,13 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
             app.mount("/api/relax", relax_app, name="relax-api")
             app.mount("/relax-api", relax_app, name="relax-api-compat")
 
+    # Video-Control (6Pack-PWA): optionaler Server-Pfad hinter /videos/api —
+    # Health-Check, lokaler Clip-Cache und ffmpeg-Schnitt am Rechner. Firestore
+    # bleibt der primäre Sync; die PWA fällt ohne diesen Server auf Firebase zurück.
+    # Vor den Catch-all-Statik-Routen registrieren, damit die API nicht überdeckt wird.
+    from video_api import router as video_api_router
+    app.include_router(video_api_router)
+
     @app.middleware("http")
     async def local_plan_cache_control(request: Request, call_next):
         response = await call_next(request)
