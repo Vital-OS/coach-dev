@@ -14,7 +14,7 @@
   "private": true,
   "overrides": {
     "glob": "^14.0.7",
-    "minimatch": "^11.0.4",
+    "minimatch": "^11.0.10",
     "rimraf": "^6.1.4"
   }
 }
