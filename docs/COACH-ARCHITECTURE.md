@@ -119,6 +119,8 @@ Coach-only Werkstatt (kein Klient sieht coach-dev). Nicht Org-/VitalOS-Meta-Roll
 - **Rules:** `firestore.rules.part` (`isCoach` only) — Deploy über VitalOS-Import, nicht aus Coach.
 - **Agent-Bridge:** `POST /api/csuite/run` akzeptiert optional `systemPrompt`/`skills` vom Client; sonst Dateien aus `workspaces/`.
 - **MVP-Grenzen:** Kein automatischer Outbound-Send.
+- **Auftrag aus der Cloud-Oberfläche (2026-12-04):** Der Hub auf Vercel (`vos-coach.vercel.app`) startet einen C-Suite-Lauf im Browser des Owners direkt gegen `coach-api` im Tailnet (`workspace-ui/src/csuite-run.js`, Formular in `hub.html`). Das Tailnet ist die Anmeldung: kein Firebase- oder Supabase-Token. `coach_csuite.guard_cloud` lässt nur Tailnet-Peers (oder Loopback hinter Tailscale Serve) mit der Herkunft aus `COACH_CSUITE_CLOUD_ORIGINS` (Standard `https://vos-coach.vercel.app`) zu und sperrt den Funnel. Freigegeben sind nur `GET /api/csuite/engines`, `GET|POST /api/csuite/runs` und `GET /api/csuite/runs/{id}`. Entscheidung, Dokument, Issue und Stand bleiben lokal. Aus der Cloud werden `systemPrompt` und `skills` verworfen, Auftrag (8000 Zeichen) und Kontext (50000 Zeichen) sind begrenzt. Der Entwurf wird angezeigt, die Freigabe passiert lokal. Supabase erhält dadurch keine Trainingsdaten: Workout- und Ernährungslogs bleiben in Firestore bzw. lokal.
+- **Entwicklung der Oberfläche:** `npm run workspace:dev` (Vite, Port 5904, lokale Variante mit Proxy zur `coach-api`) oder für die Cloud-Variante `npx vite --config workspace-ui/vite.cloud.config.js`. Auf `localhost` und `*.ts.net` blendet der Hub das Cloud-Auftragsfeld aus (dort gibt es die C-Suite-Seiten selbst); es erscheint nur auf der Cloud-Herkunft.
 
 ### Parallelflächen (Stand Audit 2026-11-24)
 
