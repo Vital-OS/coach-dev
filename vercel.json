@@ -41,6 +41,11 @@
       "source": "/crm.html",
       "destination": "/practice.html",
       "permanent": false
+    },
+    {
+      "source": "/:path((?!coach(?:/|$)|assets/|hub\\.html$|practice\\.html$|index\\.html$|crm\\.html$|favicon).+)",
+      "destination": "https://vos-coach.web.app/:path",
+      "permanent": false
     }
   ]
 }
