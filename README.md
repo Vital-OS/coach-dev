@@ -137,8 +137,8 @@ Staging-/Prod-Dienst-Deploy gibt.
 
 CI ([`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)):
 
-- Push auf `dev` (Pfadfilter): Preview-Channel `dev`, 24 Stunden, nur `hosting:coach`.
-- Manuell `workflow_dispatch` mit `production=true`, und nur von `dev`: Live-Deploy.
+- Push auf `master` (Pfadfilter): Live-Deploy nach `hosting:coach` (Owner 2026-12-04). Kein Preview-Channel.
+- Zusätzlich manuell `workflow_dispatch` mit `production=true`, nur von `master`: derselbe Live-Deploy.
 - `bin/coach-release` stößt denselben Production-Lauf für den bereits
   veröffentlichten `origin/dev` an und prüft `release.json` auf
   `https://vos-coach.web.app`.

@@ -3,8 +3,12 @@
 # Trunk (30.11.2026): master ist der Hauptbranch. Der feste Kanal "dev" entfällt.
 # Kein pull_request-Deploy: der Workflow liefe sonst aus dem PR-Merge-Commit und
 # hätte FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS, WEBSITE_DEPLOY_KEY und
-# GH_SUBMODULE_TOKEN. Live nur per workflow_dispatch mit production=true auf master
-# (bin/coach-release). Ein Push auf master deployt nicht.
+# GH_SUBMODULE_TOKEN. Live bei jedem Push auf master (Owner 2026-12-04, ersetzt die
+# Handfreigabe vom 2026-11-30) und weiter per workflow_dispatch mit production=true
+# auf master (bin/coach-release). Die paths-Liste unten begrenzt, was einen Deploy auslöst.
+# Dependabot deployt nicht live (Owner 2026-12-04): package.json steht bewusst nicht in der
+# Liste, Dependency-Bumps ändern nur package.json/package-lock.json/functions/backend/fuel.
+# Ändert sich package.json inhaltlich (Build-Skripte), per workflow_dispatch production=true.
 
 name: Deploy Coach
 
@@ -24,7 +28,6 @@ on:
       - 'workspaces/**'
       - 'fitness/catalog/kb/**'
       - 'scripts/**'
-      - 'package.json'
       - 'firebase.json'
       - '.github/workflows/deploy-coach.yml'
       - '!**/*.md'
@@ -35,20 +38,14 @@ on:
 permissions:
   contents: read
 
+# Ein laufender Live-Deploy wird nie abgebrochen; ein neuer Push wartet.
 concurrency:
-  group: coach-${{ github.event_name == 'workflow_dispatch' && inputs.production && 'production' || 'preview' }}
-  cancel-in-progress: true
+  group: coach-production
+  cancel-in-progress: false
 
 jobs:
-  trunk-push:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Kein fester Preview-Kanal, kein automatisches Live
-        run: echo "Push auf master startet keinen Hosting-Deploy. Der feste Kanal dev entfällt. Live bleibt workflow_dispatch production=true auf master."
-
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.production
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.production)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

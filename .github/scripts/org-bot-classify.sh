@@ -19,7 +19,10 @@
 #                                                für Label merge:B und Protokoll
 #   owner-gate (Label)                        -> nie
 #   Grün = mindestens ein lesbarer, erfolgreicher Check, keiner rot/offen
-#   (fail-closed). Basis mit Branch-Schutz/Rulesets -> Auto-Merge, GitHub
+#   (fail-closed). Commit-Statuses mit Context-Präfix "Vercel" zählen nicht:
+#   das Preview-Projekt vos-coach ist noch kein produktiver Deploy-Pfad
+#   (Owner 2026-12-01). Echte GitHub-Checks bleiben blockierend.
+#   Basis mit Branch-Schutz/Rulesets -> Auto-Merge, GitHub
 #   erzwingt die Pflicht-Checks; sonst direkter Squash.
 #   Jeder Merge mit --match-head-commit <geprüfter Head>: ein neuerer,
 #   ungeprüfter Head wird nie gemergt.
@@ -158,14 +161,25 @@ checks_state() {
     esac
   done <<< "$rows"
 
-  local status_json count commit_state
+  local status_json blocking_json ignored count commit_state
   if ! status_json="$(gh_checks api "repos/${REPO}/commits/${sha}/status")"; then
     echo "Commit-Status nicht lesbar (API-Fehler)." >&2; echo unknown; return 0
   fi
-  count="$(printf '%s' "$status_json" | jq -r '.total_count // 0')"
+  # Vercel-Preview (Context-Präfix "Vercel", Projekt vos-coach) ist noch kein
+  # produktiver Deploy-Pfad. Der Status bleibt auf dem Commit sichtbar, ist
+  # aber kein Merge-Signal: failure und pending blockieren nicht, success
+  # allein reicht nicht. GitHub-Check-Runs oben bleiben unverändert blockierend.
+  # Der kombinierte .state würde sonst jeden roten Vercel-Status zum Gesamtrot
+  # machen, auch wenn der Coach-Check grün ist.
+  blocking_json="$(printf '%s' "$status_json" | jq -c '[.statuses[]? | select(((.context // "") | startswith("Vercel")) | not)]')"
+  ignored="$(printf '%s' "$status_json" | jq -r '[.statuses[]? | select((.context // "") | startswith("Vercel")) | "\(.context)=\(.state)"] | join(", ")')"
+  if [ -n "$ignored" ]; then
+    echo "Vercel-Commit-Status nicht blockierend (kein produktiver Deploy-Pfad): ${ignored}" >&2
+  fi
+  count="$(printf '%s' "$blocking_json" | jq -r 'length')"
   if [ "$count" != "0" ]; then
     seen=1
-    commit_state="$(printf '%s' "$status_json" | jq -r .state)"
+    commit_state="$(printf '%s' "$blocking_json" | jq -r 'if any(.state == "failure" or .state == "error") then "failure" elif any(.state == "pending") then "pending" elif any(.state == "success") then "success" else "pending" end')"
     case "$commit_state" in failure | error) failed=1 ;; pending) pending=1 ;; success) ok=1 ;; esac
   fi
   if [ "$failed" = 1 ]; then echo failure
