@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T12:14:25+00:00",
+  "generated_at": "2026-12-04T12:35:28+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-04T12:14:01Z",
+   "pushed_at": "2026-12-04T12:35:22Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 19,
+   "dev_behind": 20,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "f370d447 2026-12-04T13:13:59+01:00"
+   "master_head": "bcc2b23c 2026-12-04T13:35:07+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "f370d44780b8d4f65f2b1b613174913592345891"
+   "sha": "bcc2b23c0a89fb694897b26cde77047a16398d40"
   },
   "commits": [
+   {
+    "sha": "bcc2b23c",
+    "date": "2026-12-04T13:35:07+01:00",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#76)"
+   },
    {
     "sha": "f370d447",
     "date": "2026-12-04T13:13:59+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-11-30T22:00:47Z",
     "author": "nimmsel23",
     "subject": "Trunk: master als Hauptbranch, Promote und Zweit-Bots stilllegen (#55)"
-   },
-   {
-    "sha": "dd00db93",
-    "date": "2026-11-30T19:02:45+01:00",
-    "author": "nimmsel23",
-    "subject": "feature/supabase nach dev bringen und config.toml anlegen (#54)"
    }
   ],
   "activity": [
@@ -233,28 +233,28 @@
    },
    {
     "day": "2026-12-04",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
    {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-04T12:14:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47332336505",
-    "sha": "f370d44"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
+    "status": "queued",
     "conclusion": null,
+    "created_at": "2026-12-04T12:35:23Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47335640803",
+    "sha": "7dc71bc"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-04T12:14:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47332336365",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47332336505",
     "sha": "f370d44"
    },
    {
@@ -466,26 +466,6 @@
     "created_at": "2026-12-03T21:23:47Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47206162405",
     "sha": "5a918ef"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-biome-no-files-2026-12-03",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T15:36:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47140615652",
-    "sha": "57c8940"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/ci-biome-no-files-2026-12-03",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T15:36:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47140615124",
-    "sha": "57c8940"
    }
   ],
   "issues": [
@@ -565,7 +545,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-04T12:12:11Z",
+    "updated_at": "2026-12-04T12:14:34Z",
     "labels": [
      "dashboard"
     ],
@@ -822,6 +802,17 @@
     ],
     "url": "https://github.com/Vital-OS/coach-dev/issues/23",
     "author": "github-actions[bot]"
+   },
+   {
+    "number": 22,
+    "title": "Ausbaustufe: Anamnese / Fokus (verwaist)",
+    "created_at": "2026-11-20T11:19:55Z",
+    "updated_at": "2026-11-20T11:24:11Z",
+    "labels": [
+     "ausbaustufe"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/22",
+    "author": "github-actions[bot]"
    }
   ],
   "pulls": [
@@ -834,18 +825,6 @@
     "url": "https://github.com/Vital-OS/coach-dev/pull/103",
     "author": "nimmsel23",
     "head": "orch/the-fire-blueprint-roadmap",
-    "base": "master",
-    "draft": true
-   },
-   {
-    "number": 94,
-    "title": "feat(coach): Hub und Praxis unter vos-coach.web.app/coach ausliefern (statt Vercel)",
-    "created_at": "2026-12-04T01:32:22Z",
-    "updated_at": "2026-12-04T02:35:12Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/94",
-    "author": "nimmsel23",
-    "head": "draft/coach-practice-on-firebase",
     "base": "master",
     "draft": true
    },
@@ -949,51 +928,6 @@
     "draft": false
    },
    {
-    "number": 77,
-    "title": "chore(deps): bump glob from 14.0.3 to 14.0.7 in /backend/functions/fitness",
-    "created_at": "2026-12-01T12:45:11Z",
-    "updated_at": "2026-12-04T05:34:01Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/77",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/backend/functions/fitness/glob-14.0.7",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 76,
-    "title": "chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2",
-    "created_at": "2026-12-01T12:45:09Z",
-    "updated_at": "2026-12-04T05:34:09Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/76",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 75,
-    "title": "chore(deps): bump glob from 14.0.5 to 14.0.7 in /backend/functions/journal",
-    "created_at": "2026-12-01T12:45:06Z",
-    "updated_at": "2026-12-04T05:34:17Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/75",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/backend/functions/journal/glob-14.0.7",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 65,
     "title": "gas-klienten-wache: Klientenmanagement-Automationen als eigenes Apps Script",
     "created_at": "2026-12-01T11:27:57Z",
@@ -1028,7 +962,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 19 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 20 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
