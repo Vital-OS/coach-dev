@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T20:28:53+00:00",
+  "generated_at": "2026-12-04T05:32:23+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-03T20:28:26Z",
+   "pushed_at": "2026-12-04T03:51:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-11-13",
-    "n": 0
-   },
-   {
     "day": "2026-11-14",
     "n": 13
    },
@@ -234,28 +230,152 @@
    {
     "day": "2026-12-03",
     "n": 2
+   },
+   {
+    "day": "2026-12-04",
+    "n": 0
    }
   ],
   "workflows": [
    {
-    "name": "Check (Coach)",
+    "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-03T20:28:27Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47196308048",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T05:31:32Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47274500680",
     "sha": "8592381"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "orch/the-fire-blueprint-roadmap",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T03:51:54Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47262318254",
+    "sha": "9b03f98"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "orch/the-fire-blueprint-roadmap",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T03:51:54Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47262318182",
+    "sha": "9b03f98"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-03T15:36:52Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47140658465",
-    "sha": "ce32c4c"
+    "created_at": "2026-12-04T03:32:21Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47259939833",
+    "sha": "8592381"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "draft/redirect-bridge",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T03:32:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47259914936",
+    "sha": "53aec5b"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "draft/redirect-bridge",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T02:53:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47255062553",
+    "sha": "53aec5b"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "draft/coach-practice-on-firebase",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T02:35:03Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47252710033",
+    "sha": "6cd66f9"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "draft/coach-practice-on-firebase",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T02:35:01Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47252705652",
+    "sha": "6cd66f9"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/deploy-coach-on-push",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T01:24:34Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47243235767",
+    "sha": "31c3906"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/deploy-coach-on-push",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T01:24:34Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47243235750",
+    "sha": "31c3906"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/backend/functions/journal/websocket-driver-0.8.3",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T22:41:38Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47220027968",
+    "sha": "df38dd7"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/npm_and_yarn/backend/functions/journal/websocket-driver-0.8.3",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T22:41:38Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47220026833",
+    "sha": "df38dd7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/plan-training-pin",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T21:23:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47206162405",
+    "sha": "5a918ef"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T20:28:27Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47196308048",
+    "sha": "8592381"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -278,16 +398,6 @@
     "sha": "57c8940"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "repository_dispatch",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T13:36:25Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47117461634",
-    "sha": "5513177"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "codex/cfo-site-supabase",
     "event": "pull_request",
@@ -306,19 +416,72 @@
     "created_at": "2026-12-02T14:13:18Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46900081646",
     "sha": "3011fc3"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/terser-5.51.4",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T11:50:12Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/46875113025",
-    "sha": "8c362eb"
    }
   ],
   "issues": [
+   {
+    "number": 102,
+    "title": "THE FIRE: Pilotabnahme und eigenständiges Digitalprodukt",
+    "created_at": "2026-12-04T03:51:21Z",
+    "updated_at": "2026-12-04T03:51:21Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/102",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 101,
+    "title": "THE FIRE: Kauf, manuelle Freigabe und späteres Entitlement",
+    "created_at": "2026-12-04T03:51:18Z",
+    "updated_at": "2026-12-04T03:51:18Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/101",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 100,
+    "title": "THE FIRE: Fortschrittsansicht und Coach-Feedbackloop",
+    "created_at": "2026-12-04T03:51:16Z",
+    "updated_at": "2026-12-04T03:51:16Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/100",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 99,
+    "title": "THE FIRE: Mobile Blueprint-Ansicht und Trainingslogging",
+    "created_at": "2026-12-04T03:51:10Z",
+    "updated_at": "2026-12-04T03:51:10Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/99",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 98,
+    "title": "THE FIRE: Klientenzugang und Berechtigungsgrenze",
+    "created_at": "2026-12-04T03:51:09Z",
+    "updated_at": "2026-12-04T03:51:09Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/98",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 97,
+    "title": "THE FIRE: Blueprint als freigegebenen Plan bereitstellen",
+    "created_at": "2026-12-04T03:51:07Z",
+    "updated_at": "2026-12-04T03:51:07Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/97",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 96,
+    "title": "F06a – COROS-Provider: Machbarkeit, Datenschutz und API-Ownership klären",
+    "created_at": "2026-12-04T03:07:42Z",
+    "updated_at": "2026-12-04T03:08:23Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/96",
+    "author": "nimmsel23"
+   },
    {
     "number": 90,
     "title": "VitalOS Coach: ganzheitliches Profil und nächsten Betreuungsschritt in Praxis integrieren",
@@ -332,7 +495,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-03T15:29:27Z",
+    "updated_at": "2026-12-03T20:29:02Z",
     "labels": [
      "dashboard"
     ],
@@ -478,7 +641,7 @@
     "number": 40,
     "title": "Durchgängigen Klientenkreislauf definieren und prüfen",
     "created_at": "2026-11-29T12:13:34Z",
-    "updated_at": "2026-12-03T15:28:57Z",
+    "updated_at": "2026-12-04T03:51:57Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/40",
     "author": "nimmsel23"
@@ -556,53 +719,72 @@
     ],
     "url": "https://github.com/Vital-OS/coach-dev/issues/29",
     "author": "github-actions[bot]"
-   },
-   {
-    "number": 27,
-    "title": "Ausbaustufe: Fitness-SPA (`main.jsx`→`App.jsx`) (Gerüst)",
-    "created_at": "2026-11-20T11:24:08Z",
-    "updated_at": "2026-12-03T15:29:13Z",
-    "labels": [
-     "ausbaustufe"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/27",
-    "author": "github-actions[bot]"
-   },
-   {
-    "number": 24,
-    "title": "Ausbaustufe: Gemini-CI-Reparatur (halb fertig)",
-    "created_at": "2026-11-20T11:19:57Z",
-    "updated_at": "2026-12-03T15:29:15Z",
-    "labels": [
-     "ausbaustufe"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/24",
-    "author": "github-actions[bot]"
-   },
-   {
-    "number": 23,
-    "title": "Ausbaustufe: Plan-Tab (`views/Plan`, 5 Dateien) (halb fertig)",
-    "created_at": "2026-11-20T11:19:56Z",
-    "updated_at": "2026-12-03T15:29:17Z",
-    "labels": [
-     "ausbaustufe"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/23",
-    "author": "github-actions[bot]"
-   },
-   {
-    "number": 22,
-    "title": "Ausbaustufe: Anamnese / Fokus (verwaist)",
-    "created_at": "2026-11-20T11:19:55Z",
-    "updated_at": "2026-11-20T11:24:11Z",
-    "labels": [
-     "ausbaustufe"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/22",
-    "author": "github-actions[bot]"
    }
   ],
   "pulls": [
+   {
+    "number": 103,
+    "title": "Draft: THE FIRE Blueprint – client portal and training loop",
+    "created_at": "2026-12-04T03:51:51Z",
+    "updated_at": "2026-12-04T03:51:52Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/103",
+    "author": "nimmsel23",
+    "head": "orch/the-fire-blueprint-roadmap",
+    "base": "master",
+    "draft": true
+   },
+   {
+    "number": 95,
+    "title": "feat(coach): Redirect-Brücke Firebase und Vercel (Supabase bei Vercel, Firestore bei Firebase)",
+    "created_at": "2026-12-04T02:50:48Z",
+    "updated_at": "2026-12-04T03:32:21Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/95",
+    "author": "nimmsel23",
+    "head": "draft/redirect-bridge",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 94,
+    "title": "feat(coach): Hub und Praxis unter vos-coach.web.app/coach ausliefern (statt Vercel)",
+    "created_at": "2026-12-04T01:32:22Z",
+    "updated_at": "2026-12-04T02:35:12Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/94",
+    "author": "nimmsel23",
+    "head": "draft/coach-practice-on-firebase",
+    "base": "master",
+    "draft": true
+   },
+   {
+    "number": 93,
+    "title": "ci(coach): Live-Deploy bei jedem Push auf master",
+    "created_at": "2026-12-04T01:24:30Z",
+    "updated_at": "2026-12-04T01:24:37Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/93",
+    "author": "vitalos-org-bot[bot]",
+    "head": "codex/deploy-coach-on-push",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 92,
+    "title": "chore(deps): bump websocket-driver from 0.7.5 to 0.8.3 in /backend/functions/journal",
+    "created_at": "2026-12-03T22:41:30Z",
+    "updated_at": "2026-12-03T22:41:44Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/92",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/backend/functions/journal/websocket-driver-0.8.3",
+    "base": "master",
+    "draft": false
+   },
    {
     "number": 89,
     "title": "feat(cfo): add private CFO desk site",
@@ -664,7 +846,7 @@
     "number": 85,
     "title": "chore(plan): Pin modules/plan auf Training-unter-Plan",
     "created_at": "2026-12-02T01:35:49Z",
-    "updated_at": "2026-12-03T15:30:03Z",
+    "updated_at": "2026-12-03T21:23:56Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/85",
     "author": "nimmsel23",
