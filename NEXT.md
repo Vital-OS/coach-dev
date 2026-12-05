@@ -5,6 +5,7 @@
 - [x] App, Workspace und Cloud-Praxis getrennt gebaut; lokale Routen und Planeditor im Browser geprüft.
 - [x] Supabase-Rechte und Konfliktschutz geprüft.
 - [ ] Mit echtem Coach-Login Notiz speichern, neu laden und in zweitem Tab Konflikt prüfen.
+- [ ] THE FIRE 4x4 (Issue Vitaltrainer#31): `COACH_THE_FIRE_SERVICE_KEY` in `~/.config/coach/backend.env` eintragen, coach-api neu starten, dann `/api/the-fire/blueprints` und ein Panel-Login in der Praxis mit echtem Coach-Konto abnehmen.
 - [ ] Vercel-Preview mit produktivem Auth-Redirect abnehmen.
 
 <details><summary>Bisherige offene Punkte</summary>
