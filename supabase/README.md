@@ -83,3 +83,12 @@ Vitaltrainer Issue #31) — getrennt von der Plan-Generierung:
   (`~/.config/coach/backend.env`); danach coach-api neu starten.
 - Praxis-UI: THE-FIRE-Panel in `workspace-ui` (practice.html) mit derselben
   RPC-Paarung über die Coach-Session; funktioniert auch im Cloud-Build.
+
+## SOT-Verweis (2026-12-05)
+
+Verbindlicher Migrations-Ordner für das Supabase-Projekt `vos` ist
+**`nimmsel23/vos` → `supabase/migrations`** (dort liegt der komplette,
+Ledger-exakte Stand; die GitHub-Integration von Supabase zeigt auf vos).
+Dieser Ordner hier ist die Arbeitskopie der Coaching-Migrationen — neue
+Migrationen gehören nach vos, Versionen (`YYYYMMDDHHMMSS_name.sql`) exakt
+wie im Ledger (`supabase_migrations.schema_migrations`).
