@@ -21,9 +21,9 @@ zusätzlicher Git-Remote verknüpft (gemeinsame Historie/Fork-Basis). Die
 Coach-HTTP-API ist Python/`server.py` `:9150`, nicht Hono/`server.mjs`.
 Vollständige Neufassung dieser Doku steht noch aus.
 
-**Coach-Web-App (2026-12-01):** Die veröffentlichte Oberfläche liegt geschlossen
-unter `app/` (`app/src/`, HTML-Einstiege, `app/vite.config.js`,
-`app/public-coach/`). Build-Ausgabe bleibt `dist-coach/` im Repo-Root.
+**Coach-Web-App (2026-12-01):** Die veröffentlichte Oberfläche liegt in `app/`
+(`app/src/`, `app/vite.config.js`); HTML-Einstiege und `public-coach/` liegen im
+Repo-Root. Build-Ausgabe bleibt `dist-coach/` im Repo-Root.
 Python, das früher in `src/` lag (`relax_api.py`, `coach_workspace_api.py`,
 `fuel_recipe_catalog.py`, `coach_nutrition_preferences.py`), steht im Root;
 die zugehörigen `test_*.py` unter `tests/`.

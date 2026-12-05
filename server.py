@@ -621,12 +621,12 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
 
     # Statische Coach-Dateien unter :9150 — früher lag Website-Kram in public-coach/,
     # damit man ihn lokal ohne Firebase erreicht. Seit dem Submodul gilt:
-    # app/public-coach = APKs/Entwürfe; website/coach = Portal/Icons; website/src =
+    # public-coach = APKs/Entwürfe; website/coach = Portal/Icons; website/src =
     # Vitaltrainer-Seiten (index/vitalos/6pack/…); optional gebautes Dashboard.
     # Root = Vital Centre (ehem. vital-hub :8788 public/); Catalog bleibt /catalog-ui/.
     # Root-Dateien (/vitalos.html) UND Prefix /website/… zeigen auf denselben Stand.
     public_dirs = [
-        ROOT / "app" / "public-coach",
+        ROOT / "public-coach",
         ROOT / "website" / "coach",
         ROOT / "website" / "src",
         ROOT / "website" / "vitalos-dashboard" / "dist",

@@ -21,6 +21,8 @@ on:
       - '.gitmodules'
       - 'modules/plan'
       - 'app/**'
+      - '*.html'
+      - 'public-coach/**'
       - 'workspaces/**'
       - 'website'
       - 'fitness/catalog/kb/**'

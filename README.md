@@ -13,7 +13,7 @@ Zuständigkeiten: [docs/OWNERSHIP-MAP.md](./docs/OWNERSHIP-MAP.md).
 | Katalog-CLI / Inbox | [`fitness/catalog/cli.py`](./fitness/catalog/cli.py) | Typer-CLI (`fitness-catalog`); Inbox-Befehle als Unterkommando `inbox` |
 | Dispatcher | [`bin/coach`](./bin/coach) | `catalog`, `inbox`, `server`, `release` und weitere Werkzeuge |
 | Plan-Editor | [`modules/plan`](./modules/plan) | Gepinntes Submodul; Coach baut ihn ein, besitzt ihn nicht |
-| Coach-UI | `app/` (`app/src/`, `app/coach.html`, `app/coach-shell.html`, `app/local.html`, weitere HTML-Einstiege) | Vite-Build nach `dist-coach/` im Repo-Root |
+| Coach-UI | `app/` (`app/src/`, Vite-Config) + HTML-Einstiege (`coach.html`, `coach-shell.html`, `local.html`, …) und `public-coach/` im Repo-Root | Vite-Build nach `dist-coach/` im Repo-Root |
 | Katalog-UI | `catalog-ui/` | Build nach `dist-catalog/` (`npm run build:catalog-ui`) |
 | Hosting | [`.firebaserc`](./.firebaserc), [`firebase.json`](./firebase.json) | Target `coach`, Site `vos-coach`, Ausgabeverzeichnis `dist-coach` |
 
@@ -35,8 +35,8 @@ Coach-UI auf `/coach/` und Dateien aus dem Submodul `website/` auf `/website/`.
 - **Frontend:** React und Vite 8 (`package.json`, Paketmanager npm, `package-lock.json`).
   Der Dev-Server lauscht auf Port **5902** und proxyt API-Pfade nach
   `http://localhost:9150`. Der Coach-Build enthält zusätzlich die Vue-Shell
-  `app/coach-shell.html` neben den React-Seiten `app/coach.html`, `app/local.html` und
-  `app/clientforge.html`. Config: `app/vite.config.js`.
+  `coach-shell.html` neben den React-Seiten `coach.html`, `local.html` und
+  `clientforge.html` (HTML-Einstiege liegen im Repo-Root). Config: `app/vite.config.js`.
 
 ## Submodule
 

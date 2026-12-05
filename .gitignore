@@ -62,4 +62,5 @@ dist-coach.pre-*/
 /RESULTS.md
 
 # Local build of the Firebase video management UI
-/app/public-coach/videos/
+/public-coach/videos/
+/public-coach/downloads/
