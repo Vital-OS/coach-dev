@@ -199,7 +199,8 @@ async function render() {
       }
       engine.value = defaultEngine || 'vibe'
       if (!engines?.some((item) => item.id === engine.value && item.available)) {
-        engineStatus.textContent = 'Vibe CLI ist nicht angemeldet/verfügbar. Wähle eine installierte CLI; es gibt keinen stillen Fallback.'
+        engineStatus.textContent =
+          'Vibe CLI ist nicht angemeldet/verfügbar. Wähle eine installierte CLI; es gibt keinen stillen Fallback.'
       }
     } catch (error) {
       engine.append(h('option', { value: 'vibe' }, 'Vibe'))
@@ -220,7 +221,9 @@ async function render() {
         .sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')))
       if (coachingNotes[0]?.updated_at) return coachingNotes[0].updated_at
       const notes = await loadLegacyNotes()
-      const latest = [...notes].sort((a, b) => String(b.updated_at || b.date).localeCompare(String(a.updated_at || a.date)))[0]
+      const latest = [...notes].sort((a, b) =>
+        String(b.updated_at || b.date).localeCompare(String(a.updated_at || a.date)),
+      )[0]
       return latest?.updated_at || (latest?.date ? `${latest.date}T00:00:00Z` : undefined)
     }
 
@@ -242,7 +245,9 @@ async function render() {
       const suffix = `copilot/chats${query ? `?query=${encodeURIComponent(query)}` : ''}`
       const result = await localCoachApi(client.slug, suffix)
       selectedChatQuery = query
-      chatChoice.replaceChildren(...(result.chats || []).map((item) => h('option', { value: item.id }, item.label || item.id)))
+      chatChoice.replaceChildren(
+        ...(result.chats || []).map((item) => h('option', { value: item.id }, item.label || item.id)),
+      )
       chatChoice.disabled = !(result.chats || []).length
       if (result.selectedChatId && !query) {
         chatChoice.value = result.selectedChatId
@@ -256,64 +261,94 @@ async function render() {
     }
 
     const migrationStatus = message()
-    const migrateNotesButton = action('Lokale Betreuungsnotizen übernehmen', async () => {
-      const notes = await loadLegacyNotes()
-      const existing = await listDocuments(client.slug)
-      const byPath = new Map(existing.map((document) => [document.path, document]))
-      const imports = []
-      const conflicts = []
-      for (const item of notes) {
-        const date = String(item.date || '')
-        const oldBody = String(item.note || '').trim()
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !oldBody) continue
-        const target = legacyNotePath(date)
-        const wanted = legacyNoteBody(date, oldBody)
-        const present = byPath.get(target)
-        if (!present) imports.push({ date, body: oldBody })
-        else if (present.body !== wanted) conflicts.push(date)
-      }
-      if (!imports.length) {
-        migrationStatus.textContent = conflicts.length
-          ? `${conflicts.length} lokale Notiz(en) haben einen gleich datierten Supabase-Eintrag mit anderem Inhalt; nichts überschrieben.`
-          : 'Keine fehlenden lokalen Notizen gefunden.'
-        return
-      }
-      if (!confirm(`${imports.length} lokale Notiz(en) für ${client.name} nach Supabase übernehmen? Quelldateien bleiben unverändert.`)) return
-      let copied = 0
-      for (const item of imports) {
-        await importLegacyNote(client.slug, item.date, item.body)
-        copied += 1
-      }
-      migrationStatus.textContent = `${copied} Notiz(en) übernommen${conflicts.length ? `; ${conflicts.length} Konflikt(e) übersprungen` : ''}.`
-      await render()
-    }, migrationStatus)
+    const migrateNotesButton = action(
+      'Lokale Betreuungsnotizen übernehmen',
+      async () => {
+        const notes = await loadLegacyNotes()
+        const existing = await listDocuments(client.slug)
+        const byPath = new Map(existing.map((document) => [document.path, document]))
+        const imports = []
+        const conflicts = []
+        for (const item of notes) {
+          const date = String(item.date || '')
+          const oldBody = String(item.note || '').trim()
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !oldBody) continue
+          const target = legacyNotePath(date)
+          const wanted = legacyNoteBody(date, oldBody)
+          const present = byPath.get(target)
+          if (!present) imports.push({ date, body: oldBody })
+          else if (present.body !== wanted) conflicts.push(date)
+        }
+        if (!imports.length) {
+          migrationStatus.textContent = conflicts.length
+            ? `${conflicts.length} lokale Notiz(en) haben einen gleich datierten Supabase-Eintrag mit anderem Inhalt; nichts überschrieben.`
+            : 'Keine fehlenden lokalen Notizen gefunden.'
+          return
+        }
+        if (
+          !confirm(
+            `${imports.length} lokale Notiz(en) für ${client.name} nach Supabase übernehmen? Quelldateien bleiben unverändert.`,
+          )
+        )
+          return
+        let copied = 0
+        for (const item of imports) {
+          await importLegacyNote(client.slug, item.date, item.body)
+          copied += 1
+        }
+        migrationStatus.textContent = `${copied} Notiz(en) übernommen${conflicts.length ? `; ${conflicts.length} Konflikt(e) übersprungen` : ''}.`
+        await render()
+      },
+      migrationStatus,
+    )
 
     app.append(
-      h('section', { class: 'card' },
+      h(
+        'section',
+        { class: 'card' },
         h('h2', {}, 'Gespräch dokumentieren'),
-        h('p', {}, 'Der Chat wird am Coach-Laptop gelesen und an die ausgewählte CLI zur Analyse übergeben. Gespeichert wird nur dein bearbeiteter Notizentwurf. Vibe läuft mit temporärem Sitzungsverlauf; andere CLIs können eigene Verlaufsregeln haben.'),
-        h('label', {}, 'KI-CLI', engine), engineStatus,
+        h(
+          'p',
+          {},
+          'Der Chat wird am Coach-Laptop gelesen und an die ausgewählte CLI zur Analyse übergeben. Gespeichert wird nur dein bearbeiteter Notizentwurf. Vibe läuft mit temporärem Sitzungsverlauf; andere CLIs können eigene Verlaufsregeln haben.',
+        ),
+        h('label', {}, 'KI-CLI', engine),
+        engineStatus,
         h('label', {}, 'Rohnotiz', rawInput),
         h('label', {}, 'Manuelle Chat-Suche', chatQuery),
         action('WACLI-Chat laden & automatisch entwerfen', searchChats, copilotStatus),
         h('label', {}, 'WACLI-Direktchat', chatChoice),
-        action('Ausgewählten Chat entwerfen', async () => {
-          if (!chatChoice.value) throw new Error('Zuerst einen Chat suchen und auswählen.')
-          await prepareDraft(chatChoice.value, selectedChatQuery || undefined)
-        }, copilotStatus),
+        action(
+          'Ausgewählten Chat entwerfen',
+          async () => {
+            if (!chatChoice.value) throw new Error('Zuerst einen Chat suchen und auswählen.')
+            await prepareDraft(chatChoice.value, selectedChatQuery || undefined)
+          },
+          copilotStatus,
+        ),
         action('Nur Rohnotiz entwerfen', () => prepareDraft(), copilotStatus),
         chatStatus,
         h('label', {}, 'Bearbeitbarer Entwurf', draftInput),
-        action('Gesprächsnotiz in Supabase speichern', async () => {
-          if (!draftInput.value.trim()) throw new Error('Erst einen Entwurf erstellen.')
-          await addNote(client.slug, draftInput.value.trim())
-          await render()
-        }, copilotStatus),
+        action(
+          'Gesprächsnotiz in Supabase speichern',
+          async () => {
+            if (!draftInput.value.trim()) throw new Error('Erst einen Entwurf erstellen.')
+            await addNote(client.slug, draftInput.value.trim())
+            await render()
+          },
+          copilotStatus,
+        ),
         copilotStatus,
       ),
-      h('section', { class: 'card' },
+      h(
+        'section',
+        { class: 'card' },
         h('h2', {}, 'Altbestand'),
-        h('p', {}, 'Übernimmt fehlende, datierte Klientennotizen aus dem lokalen Workspace. Gleiche Einträge werden übersprungen; abweichende Einträge werden nie überschrieben.'),
+        h(
+          'p',
+          {},
+          'Übernimmt fehlende, datierte Klientennotizen aus dem lokalen Workspace. Gleiche Einträge werden übersprungen; abweichende Einträge werden nie überschrieben.',
+        ),
         migrateNotesButton,
         migrationStatus,
       ),
