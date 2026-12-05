@@ -18,6 +18,9 @@
 - [ ] 14-Tage-Aktivitätsstatus mit angemeldetem Coach und echten Fitness-Lebenszeichen prüfen; weitere Apps als Quellen anbinden.
 # NEXT (coach-dev)
 
+## Coach API restart output
+- [ ] Nach Merge und Checkout-Update `coach api restart` im User-Terminal ausführen und `ActiveState` plus HTTP `/health` Ausgabe abnehmen. Der Agent-Shell fehlt der Zugriff auf den systemd-User-Bus.
+
 ## Digitale Klientenbetreuung
 - [ ] Copilot lokal mit Coach-Login und anonymem Test-Workspace praktisch abnehmen: exakte Telefonnummer, manuelle Chat-Auswahl, erster 50er- und Folgelauf mit `--after`; keinen echten Chat an eine CLI senden, bevor deren Datenverarbeitung für den Einsatz klar ist.
 - [ ] Gesprächsnotiz und Altbestand-Import mit echtem Coach-Supabase-Login auf Konfliktverhalten und erneutes Laden prüfen.
