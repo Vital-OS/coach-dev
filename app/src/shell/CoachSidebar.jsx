@@ -1,5 +1,15 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, ExternalLink, Inbox, LogOut, MessageSquare, Palette, RefreshCw, Shield } from 'lucide-react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Inbox,
+  LogOut,
+  MessageSquare,
+  Palette,
+  RefreshCw,
+  Shield,
+} from 'lucide-react'
 import { NAV_ITEMS } from './NavigationItems.js'
 import ClientQuickMenu, { placeContextMenu } from './ClientQuickMenu.jsx'
 import InboxQuickMenu from './InboxQuickMenu.jsx'
@@ -41,7 +51,9 @@ export default function CoachSidebar({
   const showMessageSubs = Boolean(onSelectClientChat && messagePreview.length > 0)
 
   return (
-    <aside className={`hidden lg:flex flex-col alpha-glass fixed left-3 top-6 bottom-6 z-50 rounded-[2rem] border border-fit-line/70 shadow-2xl shadow-black/20 transition-all duration-500 ease-in-out ${pinned ? 'w-[280px]' : 'w-24'}`}>
+    <aside
+      className={`hidden lg:flex flex-col alpha-glass fixed left-3 top-6 bottom-6 z-50 rounded-[2rem] border border-fit-line/70 shadow-2xl shadow-black/20 transition-all duration-500 ease-in-out ${pinned ? 'w-[280px]' : 'w-24'}`}
+    >
       <div className={`flex h-full flex-col p-3.5 ${!pinned ? 'items-center' : ''}`}>
         <div className={`relative mb-5 flex w-full items-center gap-3 ${!pinned ? 'justify-center' : ''}`}>
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-fit-accent text-black shadow-xl shadow-fit-accent/30 transition-transform hover:scale-105">
@@ -84,27 +96,36 @@ export default function CoachSidebar({
                     }
                   }}
                   title={
-                    id === 'clients' ? `${label} · Rechtsklick: Klient wählen`
-                      : id === 'exercises' ? `${label} · Rechtsklick: kompakte Liste`
+                    id === 'clients'
+                      ? `${label} · Rechtsklick: Klient wählen`
+                      : id === 'exercises'
+                        ? `${label} · Rechtsklick: kompakte Liste`
                         : label
                   }
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex w-full items-center border transition-all duration-200 ${pinned ? 'gap-4 rounded-2xl px-5 py-3.5' : 'justify-center rounded-2xl p-3.5'} ${isActive ? 'border-fit-accent/25 bg-white/10 font-black text-fit-ink shadow-xl shadow-black/10 backdrop-blur' : 'border-transparent font-bold text-fit-dim hover:border-white/10 hover:bg-white/5'}`}
                 >
                   <Icon size={20} className={isActive ? 'stroke-[3]' : ''} />
-                  {pinned && <span className="flex-1 truncate text-left text-sm animate-in fade-in duration-500">{label}</span>}
+                  {pinned && (
+                    <span className="flex-1 truncate text-left text-sm animate-in fade-in duration-500">{label}</span>
+                  )}
                   {pinned && count > 0 && <span className="vos-tag">{count >= 100 ? '99+' : count}</span>}
                 </button>
 
                 {id === 'exercises' && showInboxSubs && (
-                  <div className={`mt-1 space-y-0.5 ${pinned ? 'ml-4 border-l border-fit-line/30 pl-2' : 'flex flex-col items-center'}`}>
+                  <div
+                    className={`mt-1 space-y-0.5 ${pinned ? 'ml-4 border-l border-fit-line/30 pl-2' : 'flex flex-col items-center'}`}
+                  >
                     {inboxPreview.map((ex) => {
                       const key = ex.file_id || inboxTitle(ex)
                       const title = inboxTitle(ex)
                       const status = inboxStatus(ex)
-                      const isGithub = Boolean(ex.html_url) && (/^github/.test(String(ex.cache_source || '')) || /^(gh|pr)-/.test(String(ex.file_id || '')))
+                      const isGithub =
+                        Boolean(ex.html_url) &&
+                        (/^github/.test(String(ex.cache_source || '')) || /^(gh|pr)-/.test(String(ex.file_id || '')))
                       const TabIcon = isGithub ? ExternalLink : Inbox
-                      const tabActive = exercisesActive && activeInboxId && (activeInboxId === ex.file_id || activeInboxId === key)
+                      const tabActive =
+                        exercisesActive && activeInboxId && (activeInboxId === ex.file_id || activeInboxId === key)
                       return (
                         <button
                           key={key}
@@ -139,33 +160,34 @@ export default function CoachSidebar({
                 )}
 
                 {id === 'clients' && showMessageSubs && (
-                  <div className={`mt-1 space-y-0.5 ${pinned ? 'ml-4 border-l border-fit-line/30 pl-2' : 'flex flex-col items-center'}`}>
-                    {showMessageSubs && messagePreview.map((client) => {
-                      const tabActive = clientsActive && activeClient === client.uid && clientDetail === 'messages'
-                      return (
-                        <button
-                          key={`msg-${client.uid}`}
-                          type="button"
-                          title={`${client.name}: ${client.unread} ungelesen`}
-                          onClick={() => onSelectClientChat(client.uid)}
-                          aria-current={tabActive ? 'page' : undefined}
-                          className={`flex w-full items-center transition-all ${pinned ? 'gap-3 rounded-xl px-3 py-2 text-left' : 'justify-center rounded-xl p-2.5'} ${tabActive ? 'bg-fit-accent/15 font-semibold text-fit-accent' : 'text-fit-dim hover:bg-white/5 hover:text-fit-ink'}`}
-                        >
-                          <MessageSquare size={pinned ? 15 : 16} className={tabActive ? 'text-fit-accent' : ''} />
-                          {pinned && (
-                            <span className="min-w-0 flex-1">
-                              <span className="block truncate text-xs">{client.name}</span>
-                              <span className="block truncate text-[10px] font-medium text-fit-accent">
-                                {client.unread} neu
+                  <div
+                    className={`mt-1 space-y-0.5 ${pinned ? 'ml-4 border-l border-fit-line/30 pl-2' : 'flex flex-col items-center'}`}
+                  >
+                    {showMessageSubs &&
+                      messagePreview.map((client) => {
+                        const tabActive = clientsActive && activeClient === client.uid && clientDetail === 'messages'
+                        return (
+                          <button
+                            key={`msg-${client.uid}`}
+                            type="button"
+                            title={`${client.name}: ${client.unread} ungelesen`}
+                            onClick={() => onSelectClientChat(client.uid)}
+                            aria-current={tabActive ? 'page' : undefined}
+                            className={`flex w-full items-center transition-all ${pinned ? 'gap-3 rounded-xl px-3 py-2 text-left' : 'justify-center rounded-xl p-2.5'} ${tabActive ? 'bg-fit-accent/15 font-semibold text-fit-accent' : 'text-fit-dim hover:bg-white/5 hover:text-fit-ink'}`}
+                          >
+                            <MessageSquare size={pinned ? 15 : 16} className={tabActive ? 'text-fit-accent' : ''} />
+                            {pinned && (
+                              <span className="min-w-0 flex-1">
+                                <span className="block truncate text-xs">{client.name}</span>
+                                <span className="block truncate text-[10px] font-medium text-fit-accent">
+                                  {client.unread} neu
+                                </span>
                               </span>
-                            </span>
-                          )}
-                          {!pinned && client.unread > 0 && (
-                            <span className="sr-only">{client.unread} ungelesen</span>
-                          )}
-                        </button>
-                      )
-                    })}
+                            )}
+                            {!pinned && client.unread > 0 && <span className="sr-only">{client.unread} ungelesen</span>}
+                          </button>
+                        )
+                      })}
                     {pinned && showMessageSubs && messageOverflow > 0 && (
                       <button
                         type="button"
@@ -175,7 +197,6 @@ export default function CoachSidebar({
                         +{messageOverflow} weitere Nachrichten…
                       </button>
                     )}
-
                   </div>
                 )}
               </div>
@@ -196,7 +217,9 @@ export default function CoachSidebar({
           onSelect={onSelectInbox}
         />
 
-        <div className={`mt-auto space-y-2.5 border-t border-fit-line/30 pt-3 ${!pinned ? 'flex w-full flex-col items-center' : ''}`}>
+        <div
+          className={`mt-auto space-y-2.5 border-t border-fit-line/30 pt-3 ${!pinned ? 'flex w-full flex-col items-center' : ''}`}
+        >
           {pinned && user?.email && <div className="truncate px-2 text-[12px] text-fit-dim">{user.email}</div>}
           <div className={`flex gap-1.5 ${!pinned ? 'flex-col' : ''}`}>
             <a

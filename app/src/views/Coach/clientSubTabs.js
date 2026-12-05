@@ -16,7 +16,6 @@ export const CLIENT_MORE_TABS = [
   { id: 'plan', label: 'Rotation', icon: Layers },
 ]
 
-
 export const CLIENT_ALL_TABS = [...CLIENT_PRIMARY_TABS, ...CLIENT_MORE_TABS]
 
 export const CLIENT_MORE_IDS = new Set(CLIENT_MORE_TABS.map((tab) => tab.id))
