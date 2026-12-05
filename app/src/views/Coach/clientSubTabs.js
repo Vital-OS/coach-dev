@@ -5,7 +5,7 @@ export const CLIENT_PRIMARY_TABS = [
   { id: 'workouts', label: 'Verlauf', icon: Dumbbell },
   { id: 'trainingplan', label: 'Plan', icon: Layers },
   { id: 'nutrition', label: 'Ernährung', icon: Utensils },
-  { id: 'messages', label: 'Chat', icon: MessageSquare },
+  { id: 'messages', label: 'Nachrichten', icon: MessageSquare },
 ]
 
 /** Sekundäre Bereiche — „Mehr“ in Panel / Submenu. */

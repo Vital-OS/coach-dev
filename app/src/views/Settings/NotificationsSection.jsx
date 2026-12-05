@@ -261,12 +261,12 @@ export default function NotificationsSection({ user }) {
           </Group>
 
           {isCoach && (
-            <Group icon={Users} title="Coach" hint="Workouts, Chat-Nachrichten und Übungsanfragen">
+            <Group icon={Users} title="Coach" hint="Workouts, Nachrichten und Übungsanfragen">
               <CoachClients settings={settings} update={update} busy={busy} />
               <Row label="Neue Übungsanfragen" hint="Push, sobald eine Anfrage in der Coach-Inbox erscheint">
                 <Switch checked={settings.types?.inboxRequest ?? true} onChange={(v) => update({ types: { ...(settings.types || {}), inboxRequest: v } })} disabled={busy} />
               </Row>
-              <Row label="Klienten-Nachrichten" hint="Push bei neuer Chat-Nachricht eines Klienten">
+              <Row label="Klienten-Nachrichten" hint="Push bei neuer Nachricht eines Klienten">
                 <Switch checked={settings.types?.clientMessage ?? true} onChange={(v) => update({ types: { ...(settings.types || {}), clientMessage: v } })} disabled={busy} />
               </Row>
               <button onClick={() => sendTest('clientWorkout')} disabled={busy} className={smallButton}>

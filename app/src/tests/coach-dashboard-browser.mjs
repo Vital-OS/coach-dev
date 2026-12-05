@@ -85,7 +85,7 @@ try {
   await screenshot('mobile-client-plans');
   await evaluate(`Array.from(document.querySelectorAll('.coach-workspace button')).find(b=>b.textContent==='Cloud Aufbau').click()`);
   await waitFor(`window.location.hash.includes('plan=local-p')`);
-  await evaluate(`Array.from(document.querySelectorAll('.coach-client-nav button')).find(b=>b.textContent.includes('Chat')).click()`);
+  await evaluate(`Array.from(document.querySelectorAll('.coach-client-nav button')).find(b=>b.textContent.includes('Nachrichten')).click()`);
   await waitFor(`document.body.innerText.includes('ClientMessages')`);
   await evaluate(`document.querySelector('[aria-label="Klient wechseln"]').value='bob';document.querySelector('[aria-label="Klient wechseln"]').dispatchEvent(new Event('change',{bubbles:true}))`);
   await waitFor(`document.body.innerText.includes('Diesem Konto ist noch kein lokaler Workspace zugeordnet.')`);
