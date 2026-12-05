@@ -50,9 +50,9 @@ export default defineConfig(async ({ mode }) => {
   const isCoach = mode === 'coach'
 
   return {
-    root: __dirname,
+    root: repoRoot,
     envDir: repoRoot,
-    publicDir: isCoach ? resolve(__dirname, 'public-coach') : resolve(__dirname, 'public'),
+    publicDir: isCoach ? resolve(repoRoot, 'public-coach') : resolve(__dirname, 'public'),
     // Relativ statt absolut — sonst lösen Assets unter einem Funnel-Pfad-
     // Präfix (z.B. /coach-dev/) fälschlich zur Domain-Wurzel auf (404 →
     // Whitescreen). Core4/Door/Game/Fuel haben denselben Fix schon.
@@ -143,15 +143,15 @@ export default defineConfig(async ({ mode }) => {
       rollupOptions: {
         input: isCoach
           ? {
-              shell: resolve(__dirname, 'coach-shell.html'),
-              index: resolve(__dirname, 'index.html'),
-              coach: resolve(__dirname, 'coach.html'),
-              local: resolve(__dirname, 'local.html'),
-              clientforge: resolve(__dirname, 'clientforge.html'),
-              coo: resolve(__dirname, 'coo.html'),
-              hub: resolve(__dirname, 'hub.html'),
-              ceo: resolve(__dirname, 'ceo.html'),
-              crm: resolve(__dirname, 'crm.html'),
+              shell: resolve(repoRoot, 'coach-shell.html'),
+              index: resolve(repoRoot, 'index.html'),
+              coach: resolve(repoRoot, 'coach.html'),
+              local: resolve(repoRoot, 'local.html'),
+              clientforge: resolve(repoRoot, 'clientforge.html'),
+              coo: resolve(repoRoot, 'coo.html'),
+              hub: resolve(repoRoot, 'hub.html'),
+              ceo: resolve(repoRoot, 'ceo.html'),
+              crm: resolve(repoRoot, 'crm.html'),
             }
           : undefined,
         output: {
