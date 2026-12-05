@@ -25,14 +25,7 @@ function dayBlock(h, day, index) {
     list.append(row.element)
     row.element.querySelector('input').focus()
   })
-  const block = h(
-    'fieldset',
-    {},
-    h('legend', {}, `Tag ${index + 1}`),
-    h('label', {}, 'Schwerpunkt', focus),
-    list,
-    add,
-  )
+  const block = h('fieldset', {}, h('legend', {}, `Tag ${index + 1}`), h('label', {}, 'Schwerpunkt', focus), list, add)
   return {
     element: block,
     read: () => ({ focus: focus.value, exercises: rows.map((row) => row.read()) }),
@@ -55,7 +48,11 @@ function blueprintEditor(h, action, message, blueprint, rerender) {
     action(
       'Plan speichern',
       async () => {
-        await saveFireBlueprint(blueprint.recipient, blocks.map((block) => block.read()), enabled.checked)
+        await saveFireBlueprint(
+          blueprint.recipient,
+          blocks.map((block) => block.read()),
+          enabled.checked,
+        )
         status.textContent = 'In Supabase gespeichert.'
         await rerender()
       },

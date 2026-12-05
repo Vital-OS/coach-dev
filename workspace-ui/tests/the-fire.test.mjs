@@ -1,7 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { supabase } from '../src/lib/supabase/client.js'
-import { DEFAULT_FIRE_DAYS, listFireBlueprints, sanitizeFireDays, saveFireBlueprint } from '../src/lib/supabase/the-fire.js'
+import {
+  DEFAULT_FIRE_DAYS,
+  listFireBlueprints,
+  sanitizeFireDays,
+  saveFireBlueprint,
+} from '../src/lib/supabase/the-fire.js'
 
 function stubRpc(calls, result = { data: [], error: null }) {
   const original = supabase.rpc
@@ -62,8 +67,5 @@ test('saveFireBlueprint trimmt den Empfänger und sanitiert die 4x4-Struktur', a
 
 test('sanitizeFireDays lehnt falsche Struktur ab', () => {
   assert.throws(() => sanitizeFireDays(DEFAULT_FIRE_DAYS.slice(0, 3)), /4 Schwerpunkte/)
-  assert.throws(
-    () => sanitizeFireDays([{ focus: '', exercises: [] }, ...DEFAULT_FIRE_DAYS.slice(1)]),
-    /Schwerpunkt/,
-  )
+  assert.throws(() => sanitizeFireDays([{ focus: '', exercises: [] }, ...DEFAULT_FIRE_DAYS.slice(1)]), /Schwerpunkt/)
 })
