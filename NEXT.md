@@ -18,6 +18,12 @@
 - [ ] 14-Tage-Aktivitätsstatus mit angemeldetem Coach und echten Fitness-Lebenszeichen prüfen; weitere Apps als Quellen anbinden.
 # NEXT (coach-dev)
 
+## Digitale Klientenbetreuung
+- [ ] Copilot lokal mit Coach-Login und anonymem Test-Workspace praktisch abnehmen: exakte Telefonnummer, manuelle Chat-Auswahl, erster 50er- und Folgelauf mit `--after`; keinen echten Chat an eine CLI senden, bevor deren Datenverarbeitung für den Einsatz klar ist.
+- [ ] Gesprächsnotiz und Altbestand-Import mit echtem Coach-Supabase-Login auf Konfliktverhalten und erneutes Laden prüfen.
+- [ ] Erst nach lokalem Betrieb eine zentrale Coaching-Queue für mehrere Agents evaluieren; lokale Coach-API und Workspace bleiben bis dahin der Einstieg.
+
+
 ## Ausgelassen seit C-Suite-MVP (2026-11-24) — bewusst / noch offen
 
 ### Plan-UFO (diskutiert, nicht gebaut)
