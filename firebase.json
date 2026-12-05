@@ -15,6 +15,18 @@
           "destination": "/portal.html"
         },
         {
+          "source": "/api/**",
+          "run": { "serviceId": "coach-api", "region": "europe-west4" }
+        },
+        {
+          "source": "/fuel-api/**",
+          "run": { "serviceId": "coach-api", "region": "europe-west4" }
+        },
+        {
+          "source": "/fitness-api/**",
+          "run": { "serviceId": "coach-api", "region": "europe-west4" }
+        },
+        {
           "source": "**",
           "destination": "/index.html"
         }
