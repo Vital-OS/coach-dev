@@ -453,6 +453,8 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     app.include_router(create_org_router())
     from coach_csuite import create_router as create_csuite_router
     app.include_router(create_csuite_router())
+    from coach_the_fire import create_router as create_the_fire_router
+    app.include_router(create_the_fire_router())
 
     from coach_legacy_clients import (
         include_legacy_clients, legacy_ui, schmiede_dir, konsole_dir, spa_document,
