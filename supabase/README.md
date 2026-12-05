@@ -64,3 +64,31 @@ zurückgerollte SQL-Transaktion prüfte anonyme Sperren, Coach-Lesen/-Schreiben
 und gesperrte lokale Konfigurationsspalten. Keine Testnotiz blieb bestehen.
 Ein echter Browser-Login und die endgültige Vercel-Redirect-Domain sind eine
 separate Live-Abnahme; durch Builds allein werden sie nicht bestätigt.
+
+## THE FIRE 4x4 (2026-12-05)
+
+Gesonderter Produktzugang nur für THE FIRE 4x4 (`public.the_fire_blueprints`,
+Vitaltrainer Issue #31) — getrennt von der Plan-Generierung:
+
+- Migration `20261205143000_the_fire_4x4_coach_backdoor.sql` (angewandt im
+  Projekt `vos`): dedizierte RPCs `the_fire_4x4_list_blueprints()` und
+  `the_fire_4x4_set_blueprint(recipient, days, enabled)`; nur Coach-Konten
+  (`profiles.role = 'coach'`) oder `service_role`. `days = null` heißt nur
+  Freigabe/Entzug. `anon`/`authenticated` erhalten weiterhin keine
+  Tabellen-Schreibrechte; Klienten lesen weiter über die Blueprint-Policies.
+- Lokale Anbindung: `coach_the_fire.py` (server.py-Routen
+  `GET /api/the-fire/blueprints`, `POST /api/the-fire/blueprint`, nur Loopback)
+  — für C-Suites und lokale Tools. Braucht `COACH_THE_FIRE_SERVICE_KEY`
+  (Service-Key des Projekts `vos`) in der Coach-Umgebung
+  (`~/.config/coach/backend.env`); danach coach-api neu starten.
+- Praxis-UI: THE-FIRE-Panel in `workspace-ui` (practice.html) mit derselben
+  RPC-Paarung über die Coach-Session; funktioniert auch im Cloud-Build.
+
+## SOT-Verweis (2026-12-05)
+
+Verbindlicher Migrations-Ordner für das Supabase-Projekt `vos` ist
+**`nimmsel23/vos` → `supabase/migrations`** (dort liegt der komplette,
+Ledger-exakte Stand; die GitHub-Integration von Supabase zeigt auf vos).
+Dieser Ordner hier ist die Arbeitskopie der Coaching-Migrationen — neue
+Migrationen gehören nach vos, Versionen (`YYYYMMDDHHMMSS_name.sql`) exakt
+wie im Ledger (`supabase_migrations.schema_migrations`).

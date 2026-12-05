@@ -458,6 +458,9 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     from coach_advent import create_router as create_advent_router
     app.include_router(create_advent_router())
 
+    from coach_the_fire import create_router as create_the_fire_router
+    app.include_router(create_the_fire_router())
+
     from coach_legacy_clients import (
         include_legacy_clients, legacy_ui, schmiede_dir, konsole_dir, spa_document,
     )
