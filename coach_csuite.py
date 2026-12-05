@@ -32,11 +32,30 @@ DEFAULT_TIMEOUT = int(os.environ.get("COACH_CSUITE_TIMEOUT", "120"))
 GH_REPO = os.environ.get("COACH_CSUITE_GH_REPO", "nimmsel23/coach-dev")
 
 ENGINES_CLI = {
+    "vibe": "vibe",
     "claude": "claude",
+    "kimi": "kimi",
     "agy": "agy",
     "cursor-agent": "cursor-agent",
     "codex": "codex",
 }
+
+
+def cli_path(engine: str) -> str | None:
+    binary = ENGINES_CLI.get(engine, engine)
+    # `vibe` is also the name of an unrelated whisper.cpp command in /usr/bin.
+    # Prefer the user-installed Mistral Vibe CLI when both are on PATH.
+    fallbacks = {
+        "vibe": Path.home() / ".local/bin/vibe",
+        "kimi": Path.home() / ".kimi-code/bin/kimi",
+    }
+    candidate = fallbacks.get(engine)
+    if candidate and candidate.is_file():
+        return str(candidate)
+    found = shutil.which(binary)
+    if found:
+        return found
+    return None
 
 
 class RunBody(BaseModel):
@@ -272,7 +291,10 @@ def run_stub(skill: dict[str, Any] | None, body: RunBody) -> str:
     )
 
 
-def _run_cmd(cmd: list[str], *, timeout: int, cwd: Path | None = None, env: dict | None = None) -> str:
+def _run_cmd(
+    cmd: list[str], *, timeout: int, cwd: Path | None = None,
+    env: dict | None = None, input_text: str | None = None,
+) -> str:
     try:
         proc = subprocess.run(
             cmd,
@@ -281,6 +303,7 @@ def _run_cmd(cmd: list[str], *, timeout: int, cwd: Path | None = None, env: dict
             timeout=timeout,
             cwd=str(cwd or ROOT),
             env=env,
+            input=input_text,
         )
     except subprocess.TimeoutExpired as exc:
         raise HTTPException(504, f"Engine-Timeout nach {timeout}s") from exc
@@ -296,7 +319,7 @@ def _run_cmd(cmd: list[str], *, timeout: int, cwd: Path | None = None, env: dict
 
 
 def run_claude(system: str, user: str) -> str:
-    bin_path = shutil.which("claude")
+    bin_path = cli_path("claude")
     if not bin_path:
         raise HTTPException(503, "claude CLI nicht gefunden")
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
@@ -341,38 +364,82 @@ def run_claude(system: str, user: str) -> str:
         Path(sys_path).unlink(missing_ok=True)
 
 
+def run_vibe(system: str, user: str) -> str:
+    """Run Vibe as a one-shot text model with all agent tools disabled."""
+    bin_path = cli_path("vibe")
+    if not bin_path:
+        raise HTTPException(503, "vibe CLI nicht gefunden")
+    with tempfile.TemporaryDirectory(prefix="coach-vibe-") as temp_dir:
+        root = Path(temp_dir)
+        system_path = root / "system.md"
+        prompt_path = root / "prompt.md"
+        system_path.write_text(system, encoding="utf-8")
+        prompt_path.write_text(user, encoding="utf-8")
+        # Vibe writes session journals by default. Isolate its entire state in
+        # this temporary directory while reusing the owner's provider config.
+        vibe_home = root / "vibe-home"
+        vibe_home.mkdir(mode=0o700)
+        config = Path.home() / ".vibe/config.toml"
+        if config.is_file():
+            shutil.copyfile(config, vibe_home / "config.toml")
+            (vibe_home / "config.toml").chmod(0o600)
+        return _run_cmd(
+            [bin_path, "--prompt-file", str(prompt_path), "--system-prompt-file", str(system_path),
+             "--output", "text", "--max-turns", "1", "--enabled-tools", "", "--trust"],
+            timeout=DEFAULT_TIMEOUT,
+            cwd=root,
+            env={**os.environ, "VIBE_HOME": str(vibe_home)},
+        )
+
+
+def run_kimi(system: str, user: str) -> str:
+    """Run Kimi in non-interactive plan mode so the note task cannot edit files."""
+    bin_path = cli_path("kimi")
+    if not bin_path:
+        raise HTTPException(503, "kimi CLI nicht gefunden")
+    prompt = f"{system.strip()}\n\n---\n\n{user}"
+    return _run_cmd(
+        [bin_path, "--plan", "--prompt", prompt, "--output-format", "text"],
+        timeout=DEFAULT_TIMEOUT,
+        cwd=Path(tempfile.gettempdir()),
+    )
+
+
 def run_agy(system: str, user: str) -> str:
-    bin_path = shutil.which("agy")
+    bin_path = cli_path("agy")
     if not bin_path:
         raise HTTPException(503, "agy CLI nicht gefunden")
     prompt = f"{system.strip()}\n\n---\n\n{user}"
-    return _run_cmd(
-        [bin_path, "-p", "--output-format", "text", "--mode", "plan", prompt],
-        timeout=DEFAULT_TIMEOUT,
-    )
+    with tempfile.TemporaryDirectory(prefix="coach-agy-") as temp_dir:
+        return _run_cmd(
+            [bin_path, "-p", "--output-format", "text", "--mode", "plan", prompt],
+            timeout=DEFAULT_TIMEOUT, cwd=Path(temp_dir),
+        )
 
 
 def run_cursor_agent(system: str, user: str) -> str:
-    bin_path = shutil.which("cursor-agent") or shutil.which("agent")
+    bin_path = cli_path("cursor-agent") or shutil.which("agent")
     if not bin_path:
         raise HTTPException(503, "cursor-agent nicht gefunden")
     prompt = f"{system.strip()}\n\n---\n\n{user}"
-    return _run_cmd(
-        [bin_path, "-p", "--mode", "ask", "--output-format", "text", prompt],
-        timeout=DEFAULT_TIMEOUT,
-    )
+    with tempfile.TemporaryDirectory(prefix="coach-cursor-") as temp_dir:
+        return _run_cmd(
+            [bin_path, "-p", "--mode", "ask", "--output-format", "text", prompt],
+            timeout=DEFAULT_TIMEOUT, cwd=Path(temp_dir),
+        )
 
 
 def run_codex(system: str, user: str) -> str:
-    bin_path = shutil.which("codex")
+    bin_path = cli_path("codex")
     if not bin_path:
         raise HTTPException(503, "codex CLI nicht gefunden")
     prompt = f"{system.strip()}\n\n---\n\n{user}"
-    # Non-interactive exec if available; fall back to print-style.
-    return _run_cmd(
-        [bin_path, "exec", "--sandbox", "read-only", "--skip-git-repo-check", prompt],
-        timeout=DEFAULT_TIMEOUT,
-    )
+    with tempfile.TemporaryDirectory(prefix="coach-codex-") as temp_dir:
+        return _run_cmd(
+            [bin_path, "exec", "--ephemeral", "--sandbox", "read-only", "--skip-git-repo-check",
+             "--cd", temp_dir, "-"],
+            timeout=DEFAULT_TIMEOUT, cwd=Path(temp_dir), input_text=prompt,
+        )
 
 
 def run_gemini(system: str, user: str) -> str:
@@ -475,6 +542,10 @@ def run_engine(engine: str, system: str, user: str, skill: dict[str, Any] | None
         return run_stub(skill, body), "stub"
     if engine == "claude":
         return run_claude(system, user), "claude"
+    if engine == "vibe":
+        return run_vibe(system, user), "vibe"
+    if engine == "kimi":
+        return run_kimi(system, user), "kimi"
     if engine == "agy":
         return run_agy(system, user), "agy"
     if engine in {"cursor-agent", "cursor", "agent"}:
