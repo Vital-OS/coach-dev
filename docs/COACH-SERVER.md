@@ -120,31 +120,6 @@ werden aus klienten-python importiert, ohne weiteren Dienst auf 5200.
 Lokaler Zugriff und gültiger vorhandener Klient bleiben Voraussetzung.
 Details: [LOCAL-PLANNING.md](LOCAL-PLANNING.md).
 
-`coach_legacy_clients.py` bindet die ausgewählten Handler aus
-`klienten-python/klienten_manager/main.py` in `server.py` ein und schützt
-clientbezogene Routen mit lokaler Herkunft und gültiger Workspace-ID. Die
-Klientenanlage bleibt bei `klienten-python`; `coach_klienten.py` ist nur eine
-historische alternative App-Komposition, kein zusätzlicher Laufzeitdienst.
-
-### Gesprächsnotizen und WACLI-Copilot
-
-`/coach/practice` bleibt der Coach-Einstieg für Supabase-Notizen. Lokal ergänzt
-`coach_client_copilot.py` die Client-ID-Routen:
-
-| Route | Zweck |
-| --- | --- |
-| `GET /api/client/<id>/copilot/engines` | verfügbare lokale CLI-Engines; Vibe ist Standard |
-| `GET /api/client/<id>/copilot/chats` | WACLI-Direktchats lesend suchen, exakte Telefonnummer bevorzugen |
-| `POST /api/client/<id>/copilot/draft` | Nachrichten seit der letzten Notiz und Rohnotiz lokal analysieren; liefert nur einen bearbeitbaren Entwurf |
-
-Alle Routen sind loopback-only. WACLI läuft mit `--read-only`; die Coach-API
-persistiert keinen Chatdump. Vibe läuft mit temporärem `VIBE_HOME`, damit auch
-sein lokales Sitzungsprotokoll nach dem Lauf entfernt wird. Andere ausgewählte
-CLIs können eigene Verlaufsregeln haben. Die Praxisansicht speichert nur den
-bearbeiteten Entwurf über die angemeldete Coach-Supabase-Session. Der
-Altbestand-Import verwendet stabile Pfade und überschreibt abweichende
-Supabase-Dokumente nicht.
-
 ## Org-Dashboard-API (`/api/org`, seit 2026-11-13)
 
 Modul `coach_org.py` (eingebunden in `server.py` neben `coach_local_traction`). Liefert dem Org-Dashboard
