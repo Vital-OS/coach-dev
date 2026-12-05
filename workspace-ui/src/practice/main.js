@@ -10,6 +10,7 @@ import {
   legacyNotePath,
   saveDocument,
 } from '../lib/supabase/practice.js'
+import { firePanel } from './the-fire.js'
 
 const app = document.getElementById('app')
 let generation = 0
@@ -130,6 +131,12 @@ async function render() {
     clients.map((row) => h('a', { href: `#/${encodeURIComponent(row.slug)}` }, row.name)),
   )
   app.append(list)
+  try {
+    app.append(await firePanel(h, action, message, render))
+  } catch (error) {
+    app.append(h('p', { role: 'alert' }, `THE FIRE 4×4 nicht verfügbar: ${error.message}`))
+  }
+  if (run !== generation) return
   if (!clients.length) {
     app.append(h('p', {}, 'Noch keine Klienten-Workspaces vorhanden.'))
     return
