@@ -460,6 +460,8 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         include_legacy_clients, legacy_ui, schmiede_dir, konsole_dir, spa_document,
     )
     include_legacy_clients(app)
+    from coach_client_copilot import router as client_copilot_router
+    app.include_router(client_copilot_router)
     from coach_yuhonas import create_router as create_yuhonas_router
     app.include_router(create_yuhonas_router())
 
