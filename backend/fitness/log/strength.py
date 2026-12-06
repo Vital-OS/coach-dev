@@ -107,35 +107,12 @@ def post_session(uid: str, day: str, session_id: str | None, payload: dict) -> d
 # ── Übungs-Auflösung ────────────────────────────────────────────────────────────
 
 def resolve_exercise(query: str) -> dict:
-    """Freitext → {id, name, primaryMuscles, secondaryMuscles, stabilizers}.
+    from fitness.log.exercises import logged_exercise
 
-    Nutzt denselben Fuzzy-Resolver wie `fitness search`/das Frontend
-    (getExercise). Bei low-confidence-Match wird gewarnt, aber trotzdem
-    geloggt (Session-Log darf nicht am Katalog scheitern) — wie addEx() im
-    Frontend Inbox-Fallback (isNew, id = inbox_<slug>) für unbekannte
-    Übungen nutzt.
-    """
-    from fitness.catalog.core.resolver import build_exercise_index, resolve_query
-
-    records = build_exercise_index()
-    result = resolve_query(query, records)
-    if not result.matched:
-        logger.warning(f"'{query}' nicht im Katalog gefunden — logge als freie Übung ohne Muskel-Daten")
-        slug = query.strip().lower().replace(" ", "_")
-        return {"id": f"inbox_{slug}", "name": query.strip(),
-                "primaryMuscles": [], "secondaryMuscles": [], "stabilizers": []}
-
-    if result.confidence != "high":
-        logger.warning(f"'{query}' → '{result.display_name}' (confidence={result.confidence}, source={result.source})")
-
-    record = next((r for r in records if r.exercise_id == result.canonical_id), None)
-    return {
-        "id": result.canonical_id,
-        "name": result.display_name or query.strip(),
-        "primaryMuscles": (record.primary_muscles if record else None) or [],
-        "secondaryMuscles": (record.secondary_muscles if record else None) or [],
-        "stabilizers": (record.stabilizers if record else None) or [],
-    }
+    try:
+        return logged_exercise(query)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
 
 
 # ── Merge-Logik (kein Overwrite) ────────────────────────────────────────────────
