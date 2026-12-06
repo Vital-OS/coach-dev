@@ -11,7 +11,7 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILES = ['Config.js', 'Lib.js', 'Qr.js', 'Basis.js', 'Stripe.js', 'Gutschein.js', 'Setup.js'];
 
 function umgebung({ props = {}, sessions = [], konto = 'nimmdaniel@gmail.com', stripeStatus = 200, zufall } = {}) {
-  const st = { props: { ...props }, mails: [], sheets: [], fetches: [], sessions, pdfs: [] };
+  const st = { props: { ...props }, mails: [], sheets: [], fetches: [], sessions, pdfs: [], spur: [] };
   const sheetData = []; // Zeilen inkl. Kopf
   const sheet = {
     getLastRow: () => sheetData.length,
@@ -27,10 +27,11 @@ function umgebung({ props = {}, sessions = [], konto = 'nimmdaniel@gmail.com', s
     Date, Math, JSON, Object, Array, Error, parseInt, Number, String, RegExp, encodeURIComponent,
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k in st.props ? st.props[k] : null), setProperty: (k, v) => { st.props[k] = v; } }) },
     Session: { getEffectiveUser: () => ({ getEmail: () => konto }) },
-    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
+    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() { st.spur.push('release'); } }) },
     SpreadsheetApp: {
       openById: () => ({ getSheets: () => [sheet], getUrl: () => 'u', getId: () => 'sid' }),
       create: () => ({ getSheets: () => [sheet], getUrl: () => 'u', getId: () => 'sid-neu' }),
+      flush: () => { st.spur.push('flush'); },
     },
     UrlFetchApp: {
       fetch: (url, opt) => {
@@ -191,6 +192,38 @@ test('Stripe-Fehler: klare Meldung ohne Key; Anfrage mit Bearer-Header, nur lese
   assert.equal(f.opt.method, 'get');
   assert.equal(f.opt.headers.Authorization, 'Bearer rk_test_geheim');
   assert.match(f.url, /^https:\/\/api\.stripe\.com\/v1\/checkout\/sessions\?payment_link=plink_1Ugs8LQbZKk8eFMu44Y9igdS&status=complete/);
+});
+
+test('nach dem Lock: Session steht schon im Log → keine zweite Mail; Flush liegt vor der Lock-Freigabe', () => {
+  const { ctx, st } = umgebung({ props: { ...BASIS, MODE: 'LIVE' }, sessions: [s('cs_1')] });
+  const origLesen = ctx.logLesen_;
+  let lesungen = 0;
+  ctx.logLesen_ = (sheet) => {
+    const log = origLesen(sheet);
+    lesungen += 1;
+    // Erster Lesezugriff (vor der Auswahl) ist leer. Der Prüfgang nach dem Lock sieht die Session.
+    if (lesungen >= 2) log.live.cs_1 = true;
+    return log;
+  };
+  ctx.runGutscheine();
+  assert.ok(lesungen >= 2);
+  assert.equal(st.mails.length, 0);
+  assert.equal(st.sheetData.filter((z) => z[1] === 'cs_1').length, 0);
+  const frei = st.spur.lastIndexOf('release');
+  assert.ok(frei > 0);
+  assert.ok(st.spur.slice(0, frei).includes('flush'));
+  assert.equal(st.spur.indexOf('release'), frei);
+});
+
+test('LIVE-Schreibvorgang: Flush der Log-Zeile, bevor das Lock frei wird', () => {
+  const { ctx, st } = umgebung({ props: { ...BASIS, MODE: 'LIVE' }, sessions: [s('cs_1')] });
+  ctx.runGutscheine();
+  const frei = st.spur.lastIndexOf('release');
+  const flushes = st.spur.map((e, i) => (e === 'flush' ? i : -1)).filter((i) => i >= 0 && i < frei);
+  assert.ok(flushes.length >= 2); // RESERVIERT und LIVE, plus der Flush in finally
+  assert.equal(st.sheetData[1][4], 'LIVE');
+  assert.equal(st.spur[frei], 'release');
+  assert.ok(st.spur.slice(frei + 1).every((e) => e !== 'flush'));
 });
 
 test('testGutschein: nur an Daniel, unabhängig von MODE, ohne Log und ohne Stripe', () => {
