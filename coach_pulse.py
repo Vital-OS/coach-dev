@@ -11,8 +11,9 @@ nach Firestore geschrieben und nichts neu geholt):
 - letzte Entscheide aus ANTWORTEN.md (Parsing ohne coach_org-Import, kein FastAPI nötig)
 
 Ergebnis als JSON auf stdout oder per `--write` nach
-`~/workspace/team/owner/COACH-PULSE.json` — von dort kann vos (#173) es als
-Zentrale-Quelle lesen. Anonyme Ausgabe mit `--anonymize` (K-01/T-01…, keine Namen).
+`~/vos/org/COACH-PULSE.json` (vos-Repo, `VOS_DIR`/`COACH_VOS_DIR`) — von dort
+liest vos (#173) die Zentrale-Quelle. Anonyme Ausgabe mit `--anonymize`
+(K-01/T-01…, keine Namen).
 
 CLI:
     python3 coach_pulse.py                  # JSON auf stdout
@@ -50,11 +51,22 @@ def clients_root() -> Path:
     return Path.home() / ".local" / "Klienten"
 
 
-def workspace_root() -> Path:
-    configured = os.environ.get("COACH_WORKSPACE_DIR")
+def vos_repo_root() -> Path:
+    configured = os.environ.get("VOS_DIR") or os.environ.get("COACH_VOS_DIR")
     if configured:
         return Path(configured).expanduser().resolve()
-    return (Path.home() / "workspace").resolve()
+    return (Path.home() / "vos").resolve()
+
+
+def pulse_publish_path() -> Path:
+    return vos_repo_root() / "org" / "COACH-PULSE.json"
+
+
+def _default_antworten_path() -> Path:
+    configured = os.environ.get("COACH_ANTWORTEN_FILE")
+    if configured:
+        return Path(configured).expanduser().resolve()
+    return vos_repo_root() / "org" / "ANTWORTEN.md"
 
 
 def _read_profiles(root: Path) -> list[dict[str, Any]]:
@@ -209,7 +221,7 @@ _ENTRY = re.compile(r"^- (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) · (Entscheid|Zeile)(?:
 
 def decisions_state(path: Path | None = None, limit: int = 5) -> dict[str, Any]:
     """Letzte Zeilen aus ANTWORTEN.md — bewusst ohne coach_org-Import (kein FastAPI nötig)."""
-    path = path or (workspace_root() / "team" / "owner" / "ANTWORTEN.md")
+    path = path or _default_antworten_path()
     if not path.is_file():
         return {"available": False, "recent": []}
     rows = []
@@ -242,7 +254,7 @@ def _commit_and_push(path: Path, message: str) -> bool:
 
     True = gepusht oder nichts zu pushen; False = Fehler (Aufrufer meldet Exit 1).
     """
-    repo = workspace_root()
+    repo = vos_repo_root()
     try:
         rel = str(path.relative_to(repo))
     except ValueError:
@@ -263,12 +275,16 @@ def _commit_and_push(path: Path, message: str) -> bool:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--anonymize", action="store_true", help="K-/T-IDs statt Namen und Slugs")
-    parser.add_argument("--write", action="store_true", help="Nach ~/workspace/team/owner/COACH-PULSE.json schreiben, committen und pushen")
+    parser.add_argument(
+        "--write",
+        action="store_true",
+        help="Nach org/COACH-PULSE.json im vos-Repo schreiben, committen und pushen",
+    )
     args = parser.parse_args(argv)
     pulse = build(anonymize=args.anonymize)
     text = json.dumps(pulse, ensure_ascii=False, indent=2)
     if args.write:
-        path = workspace_root() / "team" / "owner" / "COACH-PULSE.json"
+        path = pulse_publish_path()
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text + "\n", encoding="utf-8")
         if not _commit_and_push(path, "coach-pulse: Rhythmus, Queue, Entscheide"):
