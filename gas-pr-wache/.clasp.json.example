@@ -1,0 +1,18 @@
+{
+  "scriptId": "",
+  "rootDir": "",
+  "scriptExtensions": [".js", ".gs"],
+  "htmlExtensions": [".html"],
+  "jsonExtensions": [".json"],
+  "filePushOrder": [
+    "Config.js",
+    "Lib.js",
+    "Basis.js",
+    "Quellen.js",
+    "Linear.js",
+    "Konsistenz.js",
+    "Fire.js",
+    "Setup.js"
+  ],
+  "skipSubdirectories": true
+}
