@@ -70,7 +70,8 @@ separate Live-Abnahme; durch Builds allein werden sie nicht bestätigt.
 Gesonderter Produktzugang nur für THE FIRE 4x4 (`public.the_fire_blueprints`,
 Vitaltrainer Issue #31) — getrennt von der Plan-Generierung:
 
-- Migration `20261205143000_the_fire_4x4_coach_backdoor.sql` (angewandt im
+- Migrationen `20261205141111_the_fire_4x4_coach_backdoor.sql` und
+  `20261205141136_the_fire_4x4_list_coach_guard.sql` (angewandt im
   Projekt `vos`): dedizierte RPCs `the_fire_4x4_list_blueprints()` und
   `the_fire_4x4_set_blueprint(recipient, days, enabled)`; nur Coach-Konten
   (`profiles.role = 'coach'`) oder `service_role`. `days = null` heißt nur
@@ -84,11 +85,10 @@ Vitaltrainer Issue #31) — getrennt von der Plan-Generierung:
 - Praxis-UI: THE-FIRE-Panel in `workspace-ui` (practice.html) mit derselben
   RPC-Paarung über die Coach-Session; funktioniert auch im Cloud-Build.
 
-## SOT-Verweis (2026-12-05)
+## Migrationen (Projekt vos)
 
-Verbindlicher Migrations-Ordner für das Supabase-Projekt `vos` ist
-**`nimmsel23/vos` → `supabase/migrations`** (dort liegt der komplette,
-Ledger-exakte Stand; die GitHub-Integration von Supabase zeigt auf vos).
-Dieser Ordner hier ist die Arbeitskopie der Coaching-Migrationen — neue
-Migrationen gehören nach vos, Versionen (`YYYYMMDDHHMMSS_name.sql`) exakt
-wie im Ledger (`supabase_migrations.schema_migrations`).
+Jede Migration am Projekt vos wird mit exakt der Remote-Version als Datei in
+`coach-dev/supabase/migrations` committet; nie nur per MCP/Dashboard.
+Dateiname: `<version>_<name>.sql` mit der Version aus
+`supabase_migrations.schema_migrations`. Keine lokale Datei ohne dieses
+Remote-Gegenstück.

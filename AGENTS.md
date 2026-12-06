@@ -35,6 +35,9 @@ under `resources/public/`. One root npm lockfile; one existing Coach API.
 See `docs/COACH-WORKSPACE-LAYOUT.md` and `supabase/README.md`. Supabase practice
 edits are cloud-owned; do not restore blind disk-to-cloud mirror commands.
 
+Jede Migration am Projekt vos wird mit exakt der Remote-Version als Datei in
+`coach-dev/supabase/migrations` committet; nie nur per MCP/Dashboard.
+
 Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
 `server.py` on port 9150 (`coach-api.service`) — one process for catalog/
 inbox/`fitness.api`, Fuel, Relax, and Coach UI. `coach-backends.json` is `{}`
