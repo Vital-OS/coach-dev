@@ -49,8 +49,8 @@ Script-ID: `1DnDGa8ABxMNd9TlAnC8iipt7GmTSON8guUfw-9e11zQ_66c14I8dUUVD`
    npx @google/clasp create --type standalone --title "Klienten-Wache"
    # oder bei bestehendem Projekt: .clasp.json.example nach .clasp.json kopieren und scriptId eintragen
    git checkout appsscript.json   # falls clasp create das Manifest überschrieben hat
-   npx @google/clasp push
    ```
+   Nach dem Merge auf `master` schiebt [der automatische Clasp-Push](../docs/clasp-auto-push.md) den Code; `clasp push` von Hand entfällt.
 2. Script Properties setzen (Apps Script → Projekteinstellungen → Script Properties):
 
    | Property | Pflicht | Wert |

@@ -51,8 +51,9 @@ Wichtig: Das Projekt muss unter dem Google-Konto **`nimmdaniel@gmail.com`** ange
 cd ~/dev/coach-dev/gas-gutschein
 npx @google/clasp login                # mit nimmdaniel@gmail.com
 npx @google/clasp create --type standalone --title "Gutschein-Generator" --rootDir .
-npx @google/clasp push                 # .claspignore hält README und Tests draußen
 ```
+
+Nach dem Merge auf `master` schiebt [der automatische Clasp-Push](../docs/clasp-auto-push.md) den Code; `clasp push` von Hand entfällt. `.claspignore` hält README und Tests draußen. Die Script-ID aus `clasp create` kommt in `clasp-deploy.json` (steht noch leer).
 
 `clasp create` schreibt `.clasp.json` (Vorlage: `.clasp.json.example`).
 
