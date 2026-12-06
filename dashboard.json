@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T16:07:53+00:00",
+  "generated_at": "2026-12-06T16:51:47+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-06T16:07:31Z",
+   "pushed_at": "2026-12-06T16:51:25Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 64,
+   "dev_behind": 65,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "465001e8 2026-12-06T17:07:29+01:00"
+   "master_head": "e5343e14 2026-12-06T17:51:23+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "465001e8024dff400bc1ebb4624481c730174ebd"
+   "sha": "e5343e14f8bf1c517a2fccdf81f0a0d38a01b343"
   },
   "commits": [
+   {
+    "sha": "e5343e14",
+    "date": "2026-12-06T17:51:23+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(gas-klienten-wache): Log-Briefing — Substanz des Coach-Summary-Bots übernehmen"
+   },
    {
     "sha": "465001e8",
     "date": "2026-12-06T17:07:29+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-05T17:02:37+01:00",
     "author": "nimmsel23",
     "subject": "Merge pull request #122 from Vital-OS/vibe/plan-pin"
-   },
-   {
-    "sha": "467ec8cc",
-    "date": "2026-12-05T16:59:37+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(dependabot): monatlich, Sammel-PR, keine Major-Vorschläge, Cooldown 14 Tage (#121)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-06",
-    "n": 12
+    "n": 13
    }
   ],
   "workflows": [
@@ -243,19 +243,59 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T16:07:32Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671095721",
-    "sha": "465001e"
+    "created_at": "2026-12-06T16:51:27Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47675571810",
+    "sha": "e5343e1"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-06T16:06:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670962066",
-    "sha": "d21f23c"
+    "conclusion": "success",
+    "created_at": "2026-12-06T16:14:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671777510",
+    "sha": "465001e"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-06a3755e15",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T16:08:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671184169",
+    "sha": "8f020bf"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/pip/minor-and-patch-5d9eb5a94a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T16:08:25Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671182957",
+    "sha": "cd4144f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-06a3755e15",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-06T16:08:24Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671181800",
+    "sha": "8f020bf"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/minor-and-patch-5d9eb5a94a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-06T16:08:24Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671181367",
+    "sha": "cd4144f"
    },
    {
     "name": "Check (Coach)",
@@ -345,26 +385,6 @@
     "conclusion": "startup_failure",
     "created_at": "2026-12-06T15:21:14Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47666392447",
-    "sha": "c062741"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/ci-fix-coach-dev-supabase-migrations",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T15:20:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47666272203",
-    "sha": "6cc1d07"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/ci-fix-coach-dev-fuel-websocket-driver",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T15:18:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47666152368",
     "sha": "c062741"
    }
   ],
@@ -503,7 +523,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-06T16:05:14Z",
+    "updated_at": "2026-12-06T16:08:03Z",
     "labels": [
      "dashboard"
     ],
@@ -735,6 +755,36 @@
   ],
   "pulls": [
    {
+    "number": 138,
+    "title": "deps: bump the minor-and-patch group with 8 updates",
+    "created_at": "2026-12-06T16:08:20Z",
+    "updated_at": "2026-12-06T16:08:21Z",
+    "labels": [
+     "dependencies",
+     "python"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/138",
+    "author": "dependabot[bot]",
+    "head": "dependabot/pip/minor-and-patch-5d9eb5a94a",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 137,
+    "title": "deps: bump the minor-and-patch group across 2 directories with 13 updates",
+    "created_at": "2026-12-06T16:08:20Z",
+    "updated_at": "2026-12-06T16:08:21Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/137",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/minor-and-patch-06a3755e15",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 136,
     "title": "ci: bump the actions group with 4 updates",
     "created_at": "2026-12-06T16:05:13Z",
@@ -805,7 +855,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 64 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 65 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
