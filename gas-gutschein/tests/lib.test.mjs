@@ -12,7 +12,7 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = vm.createContext({});
 for (const f of ['Config.js', 'Lib.js', 'Qr.js']) vm.runInContext(readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 const g = ctx;
-const vorlage = readFileSync(path.join(dir, 'Gutschein.html'), 'utf8');
+const vorlage = readFileSync(path.join(dir, 'Vorlage.html'), 'utf8');
 const sysBytes = () => [...randomBytes(32)];
 const QR = g.QR_PNG_BASE64;
 
