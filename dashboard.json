@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T23:19:00+00:00",
+  "generated_at": "2026-12-06T23:20:24+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-06T23:18:19Z",
+   "pushed_at": "2026-12-06T23:20:05Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 78,
+   "dev_behind": 79,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "a0989449 2026-12-06T23:18:08Z"
+   "master_head": "5b7d3de8 2026-12-07T00:20:02+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a09894499ef6f339390fb4e8d3aca1d0fe111d67"
+   "sha": "5b7d3de8081e85e277d96f8b50986c6f89803daa"
   },
   "commits": [
+   {
+    "sha": "5b7d3de8",
+    "date": "2026-12-07T00:20:02+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(gas): Live-Script-IDs von Buchungs-/CEO-/PR-Wache dokumentieren"
+   },
    {
     "sha": "a0989449",
     "date": "2026-12-06T23:18:08Z",
@@ -142,12 +148,6 @@
     "date": "2026-12-06T15:21:08Z",
     "author": "nimmsel23",
     "subject": "fix(fuel): websocket-driver auf 0.8.3 heben (#133)"
-   },
-   {
-    "sha": "74773e21",
-    "date": "2026-12-06T16:16:27+01:00",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump terser from 5.51.2 to 5.51.4 (#88)"
    }
   ],
   "activity": [
@@ -241,11 +241,21 @@
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_suite",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-06T23:20:16Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47715593900",
+    "sha": "5b7d3de"
+   },
+   {
+    "name": "Clasp push",
+    "branch": "master",
+    "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T23:18:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47715427007",
-    "sha": "a098944"
+    "created_at": "2026-12-06T23:20:07Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47715575215",
+    "sha": "5b7d3de"
    },
    {
     "name": "Check (Coach)",
@@ -253,9 +263,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T23:18:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47715391657",
-    "sha": "a098944"
+    "created_at": "2026-12-06T23:20:07Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47715575193",
+    "sha": "5b7d3de"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -266,16 +276,6 @@
     "created_at": "2026-12-06T22:32:01Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47710671049",
     "sha": "f3d64ae"
-   },
-   {
-    "name": "Clasp push",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T22:31:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47710666459",
-    "sha": "5b09d5f"
    },
    {
     "name": "Check (Coach)",
@@ -366,16 +366,6 @@
     "created_at": "2026-12-06T21:07:02Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47701850729",
     "sha": "d89f153"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/clasp-auto-push",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T20:59:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47700995337",
-    "sha": "2c3d526"
    }
   ],
   "issues": [
@@ -513,7 +503,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-06T23:18:16Z",
+    "updated_at": "2026-12-06T23:19:06Z",
     "labels": [
      "dashboard"
     ],
@@ -857,7 +847,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 78 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 79 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
