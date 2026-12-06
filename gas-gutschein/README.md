@@ -84,7 +84,7 @@ Am Payment Link sind zwei optionale Textfelder mit den Schlüsseln `fuer` und `v
 node --test 'gas-gutschein/tests/*.test.mjs'
 ```
 
-Prüft Zeichensatz, Länge und Verteilung der Nummern, Kollisions-Neuwurf, Platzhalter-Füllung (leere Zeilen weg, Escaping), Dedupe, Datum/Sommerzeit und den ganzen Ablauf in TEST und LIVE gegen nachgebaute Google-Dienste (keine echten Mails, kein Stripe).
+Prüft Zeichensatz, Länge und Verteilung der Nummern, Kollisions-Neuwurf, Platzhalter-Füllung (leere Zeilen weg, Escaping), Dedupe, Datum/Sommerzeit und den ganzen Ablauf in TEST und LIVE gegen nachgebaute Google-Dienste (keine echten Mails, kein Stripe). Der Ablauf prüft jede Session nach dem Lock noch einmal gegen das Log und ruft `SpreadsheetApp.flush()` auf, bevor das Lock frei wird.
 
 ## Grenzen
 

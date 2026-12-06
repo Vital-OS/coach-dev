@@ -13,7 +13,12 @@ function runGutscheine() {
   try {
     gutscheinLauf_(Math.floor(Date.now() / 1000));
   } finally {
-    lock.releaseLock();
+    // Sheet-Writes müssen sichtbar sein, bevor der nächste Trigger das Lock bekommt.
+    try {
+      SpreadsheetApp.flush();
+    } finally {
+      lock.releaseLock();
+    }
   }
 }
 
@@ -44,7 +49,27 @@ function gutscheinLauf_(jetztSek) {
   if (fehler.length) throw new Error(fehler.length + ' Gutschein(e) fehlgeschlagen: ' + fehler.join(' | '));
 }
 
+/** LIVE ist erledigt, sobald die Session live im Log steht. TEST zusätzlich, wenn sie schon als TEST geloggt ist. */
+function sessionSchonImLog_(log, modus, sessionId) {
+  if (log.live[sessionId]) return true;
+  return modus !== 'LIVE' && !!log.test[sessionId];
+}
+
+/** Sheet ist die Quelle nach dem Lock; der Speicherstand aus dem Laufanfang kann veraltet sein. */
+function logMitSheetAbgleichen_(log, frisch) {
+  var k;
+  for (k in frisch.nummern) log.nummern[k] = true;
+  for (k in frisch.live) log.live[k] = true;
+  for (k in frisch.test) log.test[k] = true;
+  for (k in frisch.reserviert) log.reserviert[k] = frisch.reserviert[k];
+}
+
 function gutscheinVerarbeiten_(g, modus, daniel, sheet, log) {
+  logMitSheetAbgleichen_(log, logLesen_(sheet));
+  if (sessionSchonImLog_(log, modus, g.sessionId)) {
+    console.log('Session ' + g.sessionId + ' steht nach dem Lock schon im Log, überspringe.');
+    return;
+  }
   if (g.waehrung !== GUTSCHEIN.WAEHRUNG || g.betragCent !== GUTSCHEIN.BETRAG_CENT) {
     console.log('Hinweis: ' + g.sessionId + ' hat Betrag ' + g.betragCent + ' ' + g.waehrung + ' (erwartet ' + GUTSCHEIN.BETRAG_CENT + ' ' + GUTSCHEIN.WAEHRUNG + ', z. B. Gutscheincode). Gutschein wird trotzdem erstellt.');
   }
@@ -63,6 +88,8 @@ function gutscheinVerarbeiten_(g, modus, daniel, sheet, log) {
       logAnhaengen_(sheet, nummer, g, datumKurz_(datumTeile), 'RESERVIERT');
       zeile = sheet.getLastRow();
       log.nummern[nummer] = true;
+      log.reserviert[g.sessionId] = { nummer: nummer, zeile: zeile };
+      SpreadsheetApp.flush();
     }
   } else {
     nummer = neueNummer_(GUTSCHEIN.NUMMER_PRAEFIX, GUTSCHEIN.NUMMER_ZEICHEN, log.nummern, zufallsBytes_);
@@ -73,11 +100,13 @@ function gutscheinVerarbeiten_(g, modus, daniel, sheet, log) {
   if (modus === 'LIVE') {
     logStatusSetzen_(sheet, zeile, 'LIVE');
     log.live[g.sessionId] = true;
+    delete log.reserviert[g.sessionId];
   } else {
     logAnhaengen_(sheet, nummer, g, datumKurz_(datumTeile), 'TEST');
     log.nummern[nummer] = true;
     log.test[g.sessionId] = true;
   }
+  SpreadsheetApp.flush();
   console.log('[' + modus + '] Gutschein ' + nummer + ' → ' + empf.to + (empf.cc ? ' (Kopie ' + empf.cc + ')' : ''));
 }
 
