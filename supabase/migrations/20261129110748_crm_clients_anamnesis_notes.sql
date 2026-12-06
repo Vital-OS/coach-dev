@@ -1,7 +1,4 @@
--- Migration 0003: Klientenschmiede-CRM (produktiv angewendet 2026-11-29)
--- Operative Klientenakten ohne Klienten-Login; Zugriff nur fuer Rolle 'coach'.
-
--- Stammakte: ein Klient = eine Zeile
+-- Stammakte: ein Klient = eine Zeile (ohne Login)
 create table public.crm_clients (
   id uuid primary key default gen_random_uuid(),
   status text not null default 'lead'

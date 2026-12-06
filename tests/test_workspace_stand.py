@@ -173,7 +173,7 @@ class WorkspaceStandTests(unittest.TestCase):
         config = (ROOT / 'workspace-ui/src/lib/supabase/config.js').read_text(encoding='utf-8')
         stand_js = (ROOT / 'workspaces/_shared/stand.js').read_text(encoding='utf-8')
         runtime_js = (ROOT / 'workspaces/_shared/runtime.js').read_text(encoding='utf-8')
-        sql = (ROOT / 'supabase/migrations/0005_csuite_runs_and_workspace_issues.sql').read_text(encoding='utf-8')
+        sql = (ROOT / 'supabase/migrations/20261130230444_csuite_runs_and_workspace_issues.sql').read_text(encoding='utf-8')
         key = 'sb_publishable_SF1nvfQ0BUHeEQURw3Fb8Q_6Y78lNVr'
         self.assertIn(key, config)
         self.assertIn(key, stand_js)
