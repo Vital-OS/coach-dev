@@ -16,10 +16,15 @@ function normBuchung_(s) {
     .replace(/ß/g, 'ss');
 }
 
-/** Ganzes Wort, damit „firebase“ kein „fire“ und „restart“ kein „start“ ist. */
-function wort_(text, wort) {
-  var re = new RegExp('(^|[^a-z0-9])' + wort + '([^a-z0-9]|$)');
-  return re.test(text);
+/**
+ * Ganzes Wort oder ganze Wortgruppe.
+ * „firebase“ ist kein „fire“, „restart“ kein „start“,
+ * „the Firestore“ kein „the fire“, „Abbuchung“ keine „buchung“,
+ * „neuer Klientenordner“ kein „neuer klient“.
+ */
+function phrase_(text, phrase) {
+  var p = normBuchung_(phrase).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp('(^|[^a-z0-9])' + p + '([^a-z0-9]|$)').test(text);
 }
 
 function textVonIssue_(issue) {
@@ -49,14 +54,14 @@ function istFeuerBuchung_(issue, regeln) {
   }
   var stark = r.stark || [];
   for (var s = 0; s < stark.length; s++) {
-    if (text.indexOf(normBuchung_(stark[s])) !== -1) {
+    if (phrase_(text, stark[s])) {
       return { treffer: true, grund: 'Stichwort „' + stark[s] + '“' };
     }
   }
   var schwach = r.schwach || [];
   var schwachTreffer = [];
   for (var w = 0; w < schwach.length; w++) {
-    if (wort_(text, normBuchung_(schwach[w]))) schwachTreffer.push(schwach[w]);
+    if (phrase_(text, schwach[w])) schwachTreffer.push(schwach[w]);
   }
   if (schwachTreffer.length >= 2) {
     return { treffer: true, grund: 'Begriffe ' + schwachTreffer.join(' + ') };
@@ -115,18 +120,26 @@ function startDatum_(titel, beschreibung, heute) {
   while ((m = reAnker.exec(text))) anker.push(m.index + m[1].length);
   if (!anker.length) return '';
 
-  var best = '';
-  var bestDist = 81;
+  // Datum nach dem Anker gewinnt. Ein Datum davor (z. B. „12.01.2026 Start“)
+  // nur, wenn danach keins steht. Sonst schlägt ein kurzes Datum direkt
+  // vor „Start“ das eigentliche Startdatum.
+  var nach = '';
+  var nachDist = 81;
+  var vor = '';
+  var vorDist = -41;
   for (var i = 0; i < daten.length; i++) {
     for (var a = 0; a < anker.length; a++) {
       var dist = daten[i].index - anker[a];
-      if (dist >= -10 && dist < bestDist) {
-        bestDist = dist;
-        best = daten[i].text;
+      if (dist >= 0 && dist < nachDist) {
+        nachDist = dist;
+        nach = daten[i].text;
+      } else if (dist < 0 && dist >= -40 && dist > vorDist) {
+        vorDist = dist;
+        vor = daten[i].text;
       }
     }
   }
-  return best;
+  return nach || vor;
 }
 
 function mailtextBuchung_(issue, datum) {

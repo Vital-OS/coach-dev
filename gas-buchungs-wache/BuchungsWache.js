@@ -41,6 +41,8 @@ function testBuchungsWache() {
     { title: 'Neuer Klient', description: 'gebucht, Beginn 6. März 2026' },
     { title: 'Intake', description: 'ohne Stichwort', labels: { nodes: [{ name: 'Buchung' }] } },
     { title: 'Firestore rules deploy', description: 'Start des Watchers nach Deploy' },
+    { title: 'the Firestore Index', description: 'kein Produkt' },
+    { title: 'neuer Klientenordner', description: 'Vorlage kopieren' },
     { title: 'Firebase hosting', description: 'restart nach dem Release' },
     { title: 'CFO Monatsabschluss', description: 'Zahlen liegen im Sheet' },
     { title: 'Enrichment-Watcher', description: 'Start des Daemons' }

@@ -28,16 +28,18 @@ Steht oben in `Config.js` im Block `BUCHUNG` und lässt sich dort anpassen.
 
 Ein Issue ist eine Buchung, wenn **eines** gilt:
 
-- der Titel oder die Beschreibung enthält ein **starkes** Stichwort:
-  `the fire`, `4x4`, `buchung`, `gebucht`,   `neuer klient`, `neue klientin`,
-  `neuen klienten`, `neuem klienten`, `neue klienten` (Groß/Klein und Umlaute egal), oder
+- der Titel oder die Beschreibung enthält ein **starkes** Stichwort als ganzes Wort
+  oder ganze Wortgruppe: `the fire`, `4x4`, `buchung`, `gebucht`, `neuer klient`,
+  `neue klientin`, `neuen klienten`, `neuem klienten`, `neue klienten`
+  (Groß/Klein und Umlaute egal), oder
 - **zwei schwache** Begriffe zusammen vorkommen: `fire` und `start`
   (gemeint ist ein THE-FIRE-Start, der nicht „THE FIRE“ ausgeschrieben ist), oder
 - ein Label heißt `Buchung` (Name in `BUCHUNG.label`, leer = aus).
 
 Bewusst **kein** Treffer:
 
-- `fire` allein, also auch Firebase, Firestore, Firefox
+- `fire` allein, also auch Firebase, Firestore, Firefox. „the Firestore“ ist nicht „the fire“
+- `buchung` in „Abbuchung“, `neuer klient` in „neuer Klientenordner“
 - `start` allein, also „Start des Deploys“, „restart“
 - Erzeuger ist egal. Mara Holm und Ilse Kern legen Buchungen typischerweise an,
   filtern aber nicht — sonst ginge eine Buchung von jemand anderem verloren.
@@ -56,6 +58,10 @@ Startdatum in der Mail nur, wenn eine Datumsangabe neben `Start`, `Beginn`,
 Der erste Lauf ohne Cursor setzt `BUCHUNG_CURSOR` auf jetzt und meldet nichts
 Altes nach (`BUCHUNG.erstlaufStunden`, Default 0). Fällt Linear oder der Versand
 aus, bleibt der Cursor vor dem offenen Issue stehen; der nächste Lauf holt es nach.
+Linear liefert die neuesten Issues zuerst. Der Lauf liest alle Seiten, bevor er
+mailt und den Cursor auf das neueste gesehene Issue setzt. Wird `maxSeiten`
+(Default 40, also 2000 Issues) überschritten, bricht er ab: Cursor bleibt,
+keine Mail.
 
 ## Einrichten (einmalig, nach Daniels Ja)
 

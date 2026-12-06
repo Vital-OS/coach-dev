@@ -49,7 +49,12 @@ var BUCHUNG = {
 
   // testBuchungsWache schaut, wenn noch kein Cursor steht, so viele Stunden
   // zurück. Verschickt nichts und schreibt den Cursor nicht.
-  testStunden: 24
+  testStunden: 24,
+
+  // Linear liefert neueste Issues zuerst. Wir lesen alle Seiten, bevor eine
+  // Mail rausgeht und bevor der Cursor rückt. Reicht das nicht, bricht der
+  // Lauf ab: Cursor bleibt, nichts wird gemeldet (lieber nachholen als Lücken).
+  maxSeiten: 40
 };
 
 function cfg_(key, fallback) {

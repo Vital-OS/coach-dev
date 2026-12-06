@@ -55,6 +55,10 @@ test('technische ELD-Issues treffen nicht', () => {
     issue('Firefox startet nicht', 'nur lokal'),
     issue('Startup-Probe failed', ''),
     issue('on fire', 'Incident, kein Produkt'),
+    issue('the Firestore rules', 'Index für Sessions'),
+    issue('Deploy', 'the Firebase hosting target prüfen'),
+    issue('Abbuchung Steuer', 'Beleg liegt im Ordner'),
+    issue('neuer Klientenordner', 'Vorlage aus Vitaltrainer kopieren'),
   ];
   for (const fall of faelle) {
     const u = g.istFeuerBuchung_(fall);
@@ -75,6 +79,9 @@ test('Startdatum nur neben Start, Beginn oder ab', () => {
   assert.equal(g.startDatum_('4x4', 'Start am 3. April', heute), '03.04.2026');
   assert.equal(g.startDatum_('Buchung', 'Geburtstag 01.02.1990, sonst nichts', heute), '');
   assert.equal(g.startDatum_('Firestore', 'Start des Deploys, kein Datum', heute), '');
+  assert.equal(g.startDatum_('Buchung', '3.4.2026 Start: 12.01.2026', heute), '12.01.2026');
+  assert.equal(g.startDatum_('Buchung', '12.01.2026 Start', heute), '12.01.2026');
+  assert.equal(g.startDatum_('Buchung', '01.02.2026 liegt vor dem Start: 6. März 2026', heute), '06.03.2026');
 });
 
 test('Mailtext nennt Kennung, Titel, Link, Start und den Ordner-Hinweis', () => {

@@ -20,26 +20,35 @@ function linearQuery_(query, variables) {
 
 /**
  * Issues im Team, die nach `seitIso` angelegt wurden, älteste zuerst.
- * Höchstens ein paar Seiten — ein Stundenlauf erzeugt keine Massen.
+ * Linear sortiert absteigend (neueste zuerst). Wir lesen jede Seite.
+ * Ist der Stapel größer als BUCHUNG.maxSeiten, werfen wir — der Aufrufer
+ * hat dann noch nichts verschickt und den Cursor nicht bewegt.
  */
 function linearNeueIssues_(seitIso) {
   var nodes = [];
   var after = null;
+  var maxSeiten = BUCHUNG.maxSeiten || 40;
   var query = 'query($team:ID!,$seit:DateTimeOrDuration!,$after:String){' +
     'issues(first:50,after:$after,orderBy:createdAt,filter:{team:{id:{eq:$team}},createdAt:{gt:$seit}}){' +
     'nodes{identifier title description url createdAt labels{nodes{name}}}' +
     'pageInfo{hasNextPage endCursor}}}';
-  for (var page = 0; page < 4; page++) {
+  for (var page = 0; page < maxSeiten; page++) {
     var data = linearQuery_(query, { team: teamId_(), seit: seitIso, after: after });
     var issues = data.issues;
     for (var i = 0; i < issues.nodes.length; i++) nodes.push(issues.nodes[i]);
-    if (!issues.pageInfo.hasNextPage) break;
+    if (!issues.pageInfo.hasNextPage) {
+      nodes.sort(function (a, b) {
+        if (a.createdAt < b.createdAt) return -1;
+        if (a.createdAt > b.createdAt) return 1;
+        return 0;
+      });
+      return nodes;
+    }
     after = issues.pageInfo.endCursor;
   }
-  nodes.sort(function (a, b) {
-    if (a.createdAt < b.createdAt) return -1;
-    if (a.createdAt > b.createdAt) return 1;
-    return 0;
-  });
-  return nodes;
+  throw new Error(
+    'Linear-Rückschau unvollständig: mehr als ' + (maxSeiten * 50) +
+    ' Issues seit dem Cursor. Cursor bleibt stehen, keine Mail. ' +
+    'BUCHUNG_CURSOR enger setzen oder maxSeiten in Config.js erhöhen.'
+  );
 }
