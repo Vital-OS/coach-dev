@@ -1,4 +1,3 @@
--- Migration 0001: profiles + coach_clients mit RLS (produktiv angewendet 2026-11-28)
 -- 1:1 Profile zu auth.users; role schuetzt Coach-Rechte
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
@@ -92,6 +91,8 @@ create trigger coach_clients_immutable_parties
 alter table public.profiles enable row level security;
 alter table public.coach_clients enable row level security;
 
+-- profiles: eigenes Profil lesen/aendern; Coaches lesen Profile aktiver Klienten;
+-- Rolle kann per API nicht geaendert werden (my_role prueft gegen den alten Stand)
 create policy profiles_insert_own on public.profiles
   for insert with check (auth.uid() = id and role = 'user');
 
@@ -105,6 +106,8 @@ create policy profiles_update_own on public.profiles
   for update using (auth.uid() = id)
   with check (auth.uid() = id and role = public.my_role());
 
+-- coach_clients: beide Parteien lesen ihre Beziehung; nur Coaches legen sie an;
+-- Status-Updates fuer beide Seiten (Klient akzeptiert/beendet, Coach verwaltet)
 create policy coach_clients_select_own on public.coach_clients
   for select using (auth.uid() = coach_id or auth.uid() = client_id);
 

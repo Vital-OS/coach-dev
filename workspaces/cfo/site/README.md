@@ -17,4 +17,4 @@ The Supabase URL and publishable key are public client settings. Row-level secur
 
 `cfo_entries` stores manually recorded income, expenses and open items. Stripe and PayPal values can be attributed to an entry, but are not automatically imported. The UI does not send reminders, initiate payments or provide tax advice.
 
-Schema source: `supabase/migrations/20261202143000_cfo_entries.sql`.
+Schema source: `supabase/migrations/20261202140122_cfo_entries.sql`.
