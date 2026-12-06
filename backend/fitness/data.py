@@ -274,8 +274,8 @@ def load_client_registry() -> dict[str, dict]:
             continue
         uids = list(data.get("firebase_uids") or [])
         primary = data.get("firebase_uid") or data.get("uid")
-        if primary and primary not in uids:
-            uids.insert(0, primary)
+        if primary:
+            uids = [primary, *(uid for uid in uids if uid != primary)]
         if not uids:
             continue
         name = data.get("name") or slug_to_name(data.get("id", slug_dir.name))
