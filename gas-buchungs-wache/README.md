@@ -11,6 +11,8 @@ Linear wird nur gelesen. Nichts wird nach Linear oder in ein Repo geschrieben.
 **Noch nicht live.** Dieses Verzeichnis ist nur der Quelltext. Anlegen, pushen
 und den Trigger setzt Daniel selbst, nach dem Review.
 
+> **Live seit 2026-12-07** (Account nimmsel23@gmail.com): https://script.google.com/d/1NlqKzgeTq3o0I7MmFDZ4pjKE4WsM8OcNjOPqoD4lgbHzBdjPP9XE0zxA/edit — Script-ID `1NlqKzgeTq3o0I7MmFDZ4pjKE4WsM8OcNjOPqoD4lgbHzBdjPP9XE0zxA`
+
 ## Harte Regeln
 
 - Einziger Empfänger ist Daniel (`DANIEL_EMAIL`). Dieselbe Adresse wie bei der Klienten-Wache.
