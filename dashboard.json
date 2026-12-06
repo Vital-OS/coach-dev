@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T16:04:12+00:00",
+  "generated_at": "2026-12-06T16:05:05+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-06T16:04:02Z",
+   "pushed_at": "2026-12-06T16:04:25Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 62,
+   "dev_behind": 63,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "3a56a2ef 2026-12-06T17:03:46+01:00"
+   "master_head": "d21f23c9 2026-12-06T17:03:57+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3a56a2ef9b025aa6fcab858ba02bfacd65616876"
+   "sha": "d21f23c922f00b1a6c0499626415cbb92e17f3e6"
   },
   "commits": [
+   {
+    "sha": "d21f23c9",
+    "date": "2026-12-06T17:03:57+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(dependabot): schedule.time im Format HH:MM"
+   },
    {
     "sha": "3a56a2ef",
     "date": "2026-12-06T17:03:46+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-05T16:59:02+01:00",
     "author": "nimmsel23",
     "subject": "chore(submodules): modules/plan auf master 83d54616 (Wrapper-Shell + Supabase-Look, plan-dev#77)"
-   },
-   {
-    "sha": "9d7a85e1",
-    "date": "2026-12-05T16:52:24+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(plan): Ownership für Training unter Plan; Legacy v1/v2.html entfernen (#85)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-06",
-    "n": 10
+    "n": 11
    }
   ],
   "workflows": [
@@ -241,31 +241,21 @@
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T16:04:08Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670739323",
-    "sha": "d21f23c"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T16:04:04Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670732940",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-06T16:04:54Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670819810",
     "sha": "d21f23c"
    },
    {
     "name": "Check (Coach)",
     "branch": "mara/klienten-wache-gas",
     "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T16:01:34Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670474787",
-    "sha": "a26e522"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T16:04:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670756732",
+    "sha": "ac16bd6"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -273,9 +263,19 @@
     "event": "pull_request_target",
     "status": "completed",
     "conclusion": "startup_failure",
-    "created_at": "2026-12-06T16:01:33Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670472716",
-    "sha": "a26e522"
+    "created_at": "2026-12-06T16:04:16Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670753601",
+    "sha": "ac16bd6"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T16:04:04Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670732940",
+    "sha": "d21f23c"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -503,7 +503,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-06T15:32:53Z",
+    "updated_at": "2026-12-06T16:04:23Z",
     "labels": [
      "dashboard"
     ],
@@ -777,7 +777,7 @@
     "number": 65,
     "title": "gas-klienten-wache: Klientenmanagement-Automationen als eigenes Apps Script",
     "created_at": "2026-12-01T11:27:57Z",
-    "updated_at": "2026-12-06T16:01:44Z",
+    "updated_at": "2026-12-06T16:04:27Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/65",
     "author": "nimmsel23",
@@ -802,7 +802,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 62 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 63 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
