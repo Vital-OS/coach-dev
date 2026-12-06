@@ -38,6 +38,10 @@ kann der alte Bot stillgelegt werden; `FIRESTORE_PROJECT` (Default
 
 ## Einrichten (einmalig, nach Daniels Ja)
 
+Live-Projekt (seit 2026-12-06, Account nimmsel23@gmail.com):
+https://script.google.com/d/1DnDGa8ABxMNd9TlAnC8iipt7GmTSON8guUfw-9e11zQ_66c14I8dUUVD/edit
+Script-ID: `1DnDGa8ABxMNd9TlAnC8iipt7GmTSON8guUfw-9e11zQ_66c14I8dUUVD`
+
 1. Im Google-Konto, in dem die Klientenmails und der Trainingskalender liegen:
    ```bash
    cd gas-klienten-wache

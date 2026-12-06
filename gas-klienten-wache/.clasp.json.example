@@ -1,9 +1,18 @@
 {
-  "scriptId": "HIER_DIE_SCRIPT_ID_EINTRAGEN",
+  "scriptId": "1DnDGa8ABxMNd9TlAnC8iipt7GmTSON8guUfw-9e11zQ_66c14I8dUUVD",
   "rootDir": "",
-  "scriptExtensions": [".js", ".gs"],
-  "htmlExtensions": [".html"],
-  "jsonExtensions": [".json"],
-  "filePushOrder": ["Config.js"],
+  "scriptExtensions": [
+    ".js",
+    ".gs"
+  ],
+  "htmlExtensions": [
+    ".html"
+  ],
+  "jsonExtensions": [
+    ".json"
+  ],
+  "filePushOrder": [
+    "Config.js"
+  ],
   "skipSubdirectories": true
 }
