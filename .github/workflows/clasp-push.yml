@@ -1,0 +1,73 @@
+# Code der gas-* Apps-Script-Ordner nach master schieben.
+# Nur clasp push. Kein deploy, keine Script Properties, keine Trigger,
+# kein DRY_RUN/MODE, kein clasp create.
+# Es gibt kein älteres Actions-Secret: der lokale Hook .githooks/pre-push
+# nutzt das ~/.clasprc.json des Laptops (nur dev, nur gas-coach-summary,
+# plus clasp deploy). Diese Action ist der Weg auf master.
+
+name: Clasp push
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "gas-*/**"
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "gas-* Ordner (z. B. gas-buero) oder all"
+        required: true
+        default: all
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Geänderte gas-Ordner
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          FOLDER_INPUT: ${{ inputs.folder }}
+          BEFORE_SHA: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: python3 .github/scripts/clasp_plan.py
+
+  push:
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: clasp-push-${{ matrix.folder }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: clasp push
+        env:
+          FOLDER: ${{ matrix.folder }}
+          CLASPRC_NIMMSEL23: ${{ secrets.CLASPRC_NIMMSEL23 }}
+          CLASPRC_NIMMDANIEL: ${{ secrets.CLASPRC_NIMMDANIEL }}
+        run: python3 .github/scripts/clasp_push_folder.py

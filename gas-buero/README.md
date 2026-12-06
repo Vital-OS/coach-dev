@@ -44,8 +44,9 @@ Alles Einstellbare (Suchen, Tage, Grenze, Leistungen, Labels) steht oben in `Con
 cd ~/dev/coach-dev/gas-buero
 npx @google/clasp login                # einmalig, mit dem Google-Konto, dem „Büro Vitaltraining“ gehört
 npx @google/clasp create --type standalone --title "Büro-Automatik" --rootDir .
-npx @google/clasp push                 # .claspignore hält README und Tests draußen
 ```
+
+Nach dem Merge auf `master` schiebt [der automatische Clasp-Push](../docs/clasp-auto-push.md) den Code; `clasp push` von Hand entfällt. `.claspignore` hält README und Tests draußen.
 
 `clasp create` schreibt `.clasp.json` mit der Script-ID (kein Geheimnis, darf committet werden; Vorlage: `.clasp.json.example`).
 
