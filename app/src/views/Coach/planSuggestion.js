@@ -24,7 +24,11 @@ export function sanitizeTrainingHistory(feed = [], now = Date.now()) {
   const allowed = new Map();
   const sessions = (Array.isArray(feed) ? feed : [])
     .filter((entry) => entry?.type === 'workout' && Array.isArray(entry.exercises))
-    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+    .sort((a, b) => {
+      const aDate = Date.parse(a.date || '');
+      const bDate = Date.parse(b.date || '');
+      return (Number.isFinite(bDate) ? bDate : -1) - (Number.isFinite(aDate) ? aDate : -1);
+    })
     .slice(0, MAX_SESSIONS)
     .map((entry) => {
       const dateMs = Date.parse(entry.date || '');
@@ -56,7 +60,7 @@ function buildPrompt(history, exercises, focus) {
     'Erstelle einen überprüfbaren Trainingsprogramm-Entwurf für einen Coach. Antworte ausschließlich als JSON.',
     'Verwende ausschließlich Übungen aus exerciseCatalog und gib deren id unverändert als exerciseId zurück. Keine neuen Übungen, IDs, Gewichte oder Klientendaten erfinden.',
     'Die Session-Historie enthält nur Trainingseinheiten dieses ausgewählten Klienten. Nutze sie, um bekannte Bewegungen, Belastungen und Trainingsrhythmus zu berücksichtigen. Keine Namen, UIDs oder exakten Daten in die Antwort übernehmen.',
-    'Lege 1 bis 6 Einheiten und je 2 bis 10 Übungen an. Die Wochenstruktur bleibt ohne Wochentage (weekdays=[]), wenn die Historie keinen festen Tag belegt. Pro Übung: section aus warmup, activation, primer, main, accessory, finisher; sets 1 bis 6; reps als klare Wiederholungszahl oder Bereich; rir 0 bis 5; restSeconds 0 bis 600; notes kurz und sachlich. Keine Zielgewichte setzen.',
+    'Lege 1 bis 6 Einheiten und je 2 bis 10 Übungen an. Die Wochenstruktur bleibt ohne Wochentage (weekdays=[]), wenn die Historie keinen festen Tag belegt. Pro Übung: section aus warmup, activation, primer, main, accessory, finisher; sets 1 bis 6; reps als klare Wiederholungszahl oder Bereich; bei Zeitübungen reps als Dauer in Sekunden; rir 0 bis 5; restSeconds 0 bis 600; notes kurz und sachlich. Keine Zielgewichte setzen.',
     'Erzeuge einen Makrozyklus von 4 bis 12 Wochen mit Mikrozyklus-Phasen. Die Summe der Phase-Wochen muss durationWeeks exakt ergeben. Erlaubte Phasenarten: base, build, peak, deload, test. Phasen enthalten name, kind, weeks und note.',
     'JSON-Form: {"name":"...","goal":"...","description":"...","durationWeeks":8,"microcycles":[{"name":"Basis","kind":"base","weeks":4,"note":"..."}],"workouts":[{"label":"Einheit A","exercises":[{"exerciseId":"...","section":"main","sets":3,"reps":"6-8","rir":2,"restSeconds":120,"notes":"..."}]}]}.',
     `Trainingsfokus des Coaches: ${focus || 'Allgemeine Kraft und langfristige Belastbarkeit; offene Annahmen im goal-Feld kennzeichnen.'}`,
