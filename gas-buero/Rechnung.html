@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rechnung <?= r.nummer ?></title>
+<style>
+  body { font-family: "Times New Roman", Times, serif; color: #1a1a1a; font-size: 11.5pt; line-height: 1.35; margin: 0; }
+  table { border-collapse: collapse; width: 100%; }
+  .kopf td { vertical-align: top; }
+  h1 { font-size: 16pt; margin: 0 0 4px; }
+  .titel { font-size: 20pt; font-weight: bold; letter-spacing: .04em; }
+  .linie { border-bottom: 2px solid #1a1a1a; padding-bottom: 10px; }
+  .klein { font-size: 9.5pt; color: #555; }
+  .pos th { font-size: 9pt; text-transform: uppercase; text-align: left; border-bottom: 1.5px solid #1a1a1a; padding: 5px 6px; }
+  .pos td { border-bottom: 1px solid #ccc; padding: 5px 6px; }
+  .num { text-align: right; white-space: nowrap; }
+  .leer { color: #8a1a1a; font-style: italic; }
+  h2 { font-size: 9.5pt; text-transform: uppercase; color: #555; margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<table class="kopf linie">
+  <tr>
+    <td>
+      <h1><?= abs.name ?></h1>
+      <? if (abs.strasse) { ?><?= abs.strasse ?><? } else { ?><span class="leer">Straße fehlt</span><? } ?><br>
+      <? if (abs.plzOrt) { ?><?= abs.plzOrt ?><? } else { ?><span class="leer">PLZ Ort fehlt</span><? } ?><br>
+      <? if (abs.telefon) { ?>Telefon: <?= abs.telefon ?><br><? } ?>
+      <? if (abs.email) { ?>E-Mail: <?= abs.email ?><br><? } ?>
+      <span class="klein">Gewerbe: <?= gewerbe ?></span>
+    </td>
+    <td class="num">
+      <div class="titel">Rechnung</div>
+      Nr. <b><?= r.nummer ?></b><br>
+      Ausstellungsdatum: <?= fmt.datum(r.datum) ?><br>
+      Leistungszeitraum: <?= fmt.datum(r.datum) ?>
+    </td>
+  </tr>
+</table>
+
+<div style="margin-top:16px; margin-bottom:12px">
+  <h2>Rechnungsempfänger</h2>
+  <? if (r.klient) { ?><?= r.klient ?><? } else { ?><span class="leer">Name fehlt</span><? } ?><br>
+  <? if (r.adresse) { ?><?= r.adresse ?><? } else { ?><span class="leer">Adresse fehlt</span><? } ?>
+</div>
+
+<table class="pos">
+  <tr><th style="width:3em">Pos.</th><th>Bezeichnung</th><th class="num">Menge</th><th class="num">Einzelpreis</th><th class="num">Betrag</th></tr>
+  <tr><td>1</td><td><?= r.leistung ?></td><td class="num">1</td><td class="num"><?= fmt.euro(r.betrag) ?></td><td class="num"><?= fmt.euro(r.betrag) ?></td></tr>
+  <tr><td></td><td><b>Rechnungsbetrag</b></td><td></td><td></td><td class="num"><b><?= fmt.euro(r.betrag) ?></b></td></tr>
+</table>
+<p><?= ku ?></p>
+
+<table style="margin-top:14px; border-top:1px solid #ccc">
+  <tr>
+    <td style="vertical-align:top; padding-top:10px">
+      <h2>Zahlung</h2>
+      <? if (String(r.status).toLowerCase() === 'bezahlt') { ?>
+        Betrag dankend erhalten<? if (r.bezahltAm) { ?> am <?= fmt.datum(r.bezahltAm) ?><? } ?>.<br>
+      <? } else { ?>
+        Zahlbar per Überweisung bis <?= fmt.datum(r.faellig) ?>.<br>
+      <? } ?>
+      <span class="klein">Pakete (THE FIRE 4x4, 10er-Block): zahlbar im Voraus vor Beginn. Einzelstunden: zahlbar innerhalb von 7 Tagen.</span><br>
+      Zahlungsempfänger: <?= abs.kontoinhaber || abs.name ?><br>
+      IBAN: <? if (abs.iban) { ?><?= abs.iban ?><? } else { ?><span class="leer">IBAN fehlt</span><? } ?><br>
+      <? if (abs.bic) { ?>BIC: <?= abs.bic ?><br><? } ?>
+      Verwendungszweck: Rechnung <?= r.nummer ?>
+    </td>
+    <td style="width:140px; text-align:center; vertical-align:top; padding-top:10px">
+      <? if (qr) { ?><img src="<?!= qr ?>" width="120" height="120" alt="EPC-QR-Code"><br><span class="klein">Mit der Banking-App scannen</span><? } ?>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
