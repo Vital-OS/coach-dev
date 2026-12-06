@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T15:14:56+00:00",
+  "generated_at": "2026-12-06T15:16:48+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-06T15:14:33Z",
+   "pushed_at": "2026-12-06T15:16:30Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 58,
+   "dev_behind": 59,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "e5a47df0 2026-12-06T16:14:24+01:00"
+   "master_head": "74773e21 2026-12-06T16:16:27+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e5a47df0a31586b6ecd359230a04e1a4a2f74cc6"
+   "sha": "74773e21f10ae724c56fb89db781291d9f9ae4f4"
   },
   "commits": [
+   {
+    "sha": "74773e21",
+    "date": "2026-12-06T16:16:27+01:00",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump terser from 5.51.2 to 5.51.4 (#88)"
+   },
    {
     "sha": "e5a47df0",
     "date": "2026-12-06T16:14:24+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-05T16:33:35+01:00",
     "author": "nimmsel23",
     "subject": "Merge pull request #117 from Vital-OS/vibe/client-conversation-copilot"
-   },
-   {
-    "sha": "9ed31eb2",
-    "date": "2026-12-05T16:14:46+01:00",
-    "author": "nimmsel23",
-    "subject": "style(coach): format local practice copilot"
    }
   ],
   "activity": [
@@ -233,26 +233,36 @@
    },
    {
     "day": "2026-12-06",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Check (Coach)",
     "branch": "master",
-    "event": "check_run",
+    "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T15:14:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47665711093",
+    "created_at": "2026-12-06T15:16:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47665900942",
+    "sha": "74773e2"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-06T15:15:16Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47665772924",
     "sha": "e5a47df"
    },
    {
     "name": "Check (Coach)",
     "branch": "dependabot/npm_and_yarn/terser-5.51.4",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-06T15:14:39Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47665709728",
     "sha": "ee0e1d6"
@@ -266,16 +276,6 @@
     "created_at": "2026-12-06T15:14:37Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47665706041",
     "sha": "ee0e1d6"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T15:14:28Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47665692747",
-    "sha": "e5a47df"
    },
    {
     "name": "Check (Coach)",
@@ -543,7 +543,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-06T15:08:33Z",
+    "updated_at": "2026-12-06T15:15:04Z",
     "labels": [
      "dashboard"
     ],
@@ -802,21 +802,6 @@
     "draft": true
    },
    {
-    "number": 88,
-    "title": "chore(deps): bump terser from 5.51.2 to 5.51.4",
-    "created_at": "2026-12-02T11:50:03Z",
-    "updated_at": "2026-12-06T15:14:35Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/88",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/terser-5.51.4",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 65,
     "title": "gas-klienten-wache: Klientenmanagement-Automationen als eigenes Apps Script",
     "created_at": "2026-12-01T11:27:57Z",
@@ -851,7 +836,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 58 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 59 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
