@@ -1,0 +1,23 @@
+{
+  "scriptId": "HIER-DIE-SCRIPT-ID-AUS-clasp-create",
+  "rootDir": "",
+  "scriptExtensions": [
+    ".js",
+    ".gs"
+  ],
+  "htmlExtensions": [
+    ".html"
+  ],
+  "jsonExtensions": [
+    ".json"
+  ],
+  "filePushOrder": [
+    "Config.js",
+    "Heuristik.js",
+    "Linear.js",
+    "Notify.js",
+    "BuchungsWache.js",
+    "Triggers.js"
+  ],
+  "skipSubdirectories": true
+}
