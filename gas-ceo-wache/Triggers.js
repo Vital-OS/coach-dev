@@ -43,9 +43,14 @@ function einrichtungPruefen() {
     'Mittwoch/Freitag (PayPal)': ['PAYPAL_CLIENT_ID', 'PAYPAL_CLIENT_SECRET'],
     'Freitag (Rechnungsliste, optional)': ['RECHNUNGSLISTE_SHEET_ID'],
   };
+  // Fine-grained Tokens gelten nur für einen Owner. Vital-OS ist Standard in GITHUB_OWNERS.
+  if (githubOwners_().indexOf('Vital-OS') !== -1) {
+    quellen['GitHub Vital-OS (optional)'] = ['GITHUB_TOKEN_VITAL_OS'];
+  }
   Object.keys(quellen).forEach(function (name) {
     var fehlt = quellen[name].filter(function (k) { return !prop_(k); });
-    console.log(name + ': ' + (fehlt.length ? 'FEHLT ' + fehlt.join(', ') : 'ok'));
+    var status = !fehlt.length ? 'ok' : (/optional/.test(name) ? 'nicht eingerichtet ' : 'FEHLT ') + fehlt.join(', ');
+    console.log(name + ': ' + status);
   });
   console.log('GitHub-Owner: ' + githubOwners_().join(', ') + (prop_('GITHUB_TOKEN') ? '' : ' (ohne Token nur öffentliche Repos)'));
   console.log('Modus: ' + (istTestlauf_() ? 'TESTLAUF (DRY_RUN nicht „false“)' : 'SCHARF'));

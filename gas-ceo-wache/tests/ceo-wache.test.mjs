@@ -15,8 +15,13 @@ function umgebung({ props = {}, jetzt = '2026-12-07T06:05:00Z', antworten = () =
   const store = { ...props }
   const mails = []
   const anfragen = []
+  const logs = []
   const ctx = {
-    console: { log() {}, warn() {}, error() {} },
+    console: {
+      log() { logs.push(Array.prototype.join.call(arguments, ' ')) },
+      warn() {},
+      error() {},
+    },
     PropertiesService: {
       getScriptProperties: () => ({
         getProperty: (k) => (k in store ? store[k] : null),
@@ -68,7 +73,7 @@ function umgebung({ props = {}, jetzt = '2026-12-07T06:05:00Z', antworten = () =
   }
   vm.createContext(ctx)
   for (const f of ['Config.js', ...dateien.filter((n) => n !== 'Config.js')]) vm.runInContext(readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f })
-  return { ctx, store, mails, anfragen }
+  return { ctx, store, mails, anfragen, logs }
 }
 
 test('alle Skriptdateien sind gültiges JavaScript', () => {
@@ -355,6 +360,20 @@ test('Trigger: sechs Trigger in Europe/Vienna zu den richtigen Zeiten, Entfernen
   assert.equal(e.ctx.ScriptApp.__t.length, 6)
   e.ctx.triggerEntfernen()
   assert.equal(e.ctx.ScriptApp.__t.length, 0)
+})
+
+test('einrichtungPruefen: GITHUB_TOKEN_VITAL_OS fehlt nur, wenn Vital-OS in GITHUB_OWNERS steht', () => {
+  const fehlt = umgebung({ props: { DANIEL_EMAIL: 'd@example.org', GITHUB_TOKEN: 'ghp_x', GITHUB_OWNERS: 'nimmsel23,Vital-OS' } })
+  fehlt.ctx.einrichtungPruefen()
+  assert.match(fehlt.logs.join('\n'), /GitHub Vital-OS \(optional\): nicht eingerichtet GITHUB_TOKEN_VITAL_OS/)
+
+  const da = umgebung({ props: { DANIEL_EMAIL: 'd@example.org', GITHUB_TOKEN_VITAL_OS: 'ghp_y', GITHUB_OWNERS: 'nimmsel23,Vital-OS' } })
+  da.ctx.einrichtungPruefen()
+  assert.match(da.logs.join('\n'), /GitHub Vital-OS \(optional\): ok/)
+
+  const ohne = umgebung({ props: { DANIEL_EMAIL: 'd@example.org', GITHUB_OWNERS: 'nimmsel23' } })
+  ohne.ctx.einrichtungPruefen()
+  assert.equal(ohne.logs.some((l) => /GITHUB_TOKEN_VITAL_OS/.test(l)), false)
 })
 
 test('testlaufAlle weigert sich bei DRY_RUN=false', () => {
