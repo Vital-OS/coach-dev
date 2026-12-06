@@ -9,6 +9,7 @@ import typer
 from loguru import logger
 
 from fitness.sync import logsetup
+from fitness.core.identity import resolve_uid
 from fitness.core.clients import load_clients
 from fitness.sync.lock import AlreadyRunning
 from fitness.sync.lock import single_instance
@@ -21,18 +22,6 @@ push_app = typer.Typer(no_args_is_help=True, help="Lokale Daten nach Firestore s
 sync_app.add_typer(push_app, name="push")
 
 DEFAULT_ROOT = Path(os.environ.get("FITNESS_DATA_ROOT", Path.home() / ".aos" / "fitness"))
-
-
-def resolve_uid(explicit: str | None) -> str:
-    """--uid > FITNESS_UID > ~/.aos/users/.active-uid. Kein stiller Hardcode-Fallback."""
-    candidates = [explicit, os.environ.get("FITNESS_UID")]
-    uid_file = Path.home() / ".aos" / "users" / ".active-uid"
-    if uid_file.exists():
-        candidates.append(uid_file.read_text().strip())
-    for c in candidates:
-        if c and c.strip() and c.strip() != "default":
-            return c.strip()
-    raise typer.BadParameter("keine UID: --uid angeben oder FITNESS_UID setzen")
 
 
 @pull_app.command("sessions")

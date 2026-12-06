@@ -24,84 +24,30 @@ Beispiele:
 """
 from __future__ import annotations
 
-import json
-import os
-import sys
-import urllib.error
-import urllib.request
 from datetime import date
-from pathlib import Path
+from click import ClickException
+
+from fitness.core.identity import resolve_uid
+from fitness.log.transport import request_session
 
 import typer
 from loguru import logger
 from rich.console import Console
 from rich.prompt import Confirm, IntPrompt, Prompt
 
-logger.remove()
-logger.add(sys.stderr, format="<level>{level: <7}</level> {message}", level="INFO")
-
 console = Console()
-
-# Default: Python-Prod-Backend :9150 (fitness-api.service, im Normalfall aktiv).
-# Der Node-Dev-Server :9100 läuft nur manuell — FITNESS_API=http://127.0.0.1:9100
-# setzen wenn bewusst dorthin geloggt werden soll. Beide schreiben dieselbe
-# ~/.aos/fitness/-Session-JSON (SOT).
-API = os.environ.get("FITNESS_API", "http://127.0.0.1:9150")
-USERS_DIR = Path.home() / ".aos" / "fitness" / "users"
-
-
-# ── HTTP / uid Helpers (identisch zu activity.py) ──────────────────────────────
-
-def detect_uid() -> str:
-    env = os.environ.get("FITNESS_UID")
-    if env:
-        return env
-    if not USERS_DIR.exists():
-        raise typer.BadParameter(f"{USERS_DIR} fehlt — keine uid-Dirs vorhanden")
-    candidates = []
-    for d in USERS_DIR.iterdir():
-        if not d.is_dir() or d.name in ("default", "kb"):
-            continue
-        sess = d / "sessions"
-        n = len(list(sess.glob("*.json"))) if sess.exists() else 0
-        candidates.append((d.name, n))
-    if not candidates:
-        raise typer.BadParameter("Keine uid in ~/.aos/fitness/users/ gefunden")
-    candidates.sort(key=lambda x: -x[1])
-    return candidates[0][0]
 
 
 def get_session(uid: str, day: str, session_id: str | None) -> dict | None:
-    url = f"{API}/session?date={day}"
-    if session_id:
-        url += f"&id={session_id}"
-    req = urllib.request.Request(url, headers={"X-User-UID": uid})
-    try:
-        with urllib.request.urlopen(req, timeout=5) as r:
-            body = json.loads(r.read())
-            # Node (server.mjs) liefert {ok, data}, Python (fitness/api) liefert
-            # {ok, session, date} — beide Backends sind gültige Ziele (FITNESS_API),
-            # Shape-Unterschied hier abfangen statt einem Backend Vorrang zu geben.
-            return body.get("data") if "data" in body else body.get("session")
-    except urllib.error.URLError as e:
-        logger.error(f"Server nicht erreichbar ({API}): {e}")
-        raise typer.Exit(1)
+    body = request_session(uid, day, session_id)
+    key = "data" if "data" in body else "session"
+    if key not in body or (body[key] is not None and not isinstance(body[key], dict)):
+        raise ClickException("Ungültige Session-Antwort. Speichern abgebrochen.")
+    return body[key]
 
 
 def post_session(uid: str, day: str, session_id: str | None, payload: dict) -> dict:
-    url = f"{API}/session?date={day}"
-    if session_id:
-        url += f"&id={session_id}"
-    req = urllib.request.Request(
-        url, method="POST", data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json", "X-User-UID": uid},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=5) as r:
-            return json.loads(r.read())
-    except urllib.error.URLError as e:
-        logger.error(f"Server nicht erreichbar ({API}): {e}")
-        raise typer.Exit(1)
+    return request_session(uid, day, session_id, payload)
 
 
 # ── Übungs-Auflösung ────────────────────────────────────────────────────────────
@@ -192,7 +138,7 @@ def add_exercise(
     sets_array = [{"reps": reps_series[i], "weight": weight_series[i]} for i in range(sets)]
 
     ex = resolve_exercise(exercise)
-    uid = uid_override or detect_uid()
+    uid = resolve_uid(uid_override)
     target_day = day or date.today().isoformat()
 
     console.print(f"[dim]→ {target_day}  uid={uid}[/dim]")
@@ -229,7 +175,7 @@ def run_wizard(*, day: str | None = None, uid_override: str | None = None) -> No
     Baut jeden Schritt intern auf denselben Merge-/Auflösungs-Helpern wie
     add_exercise() auf (kein eigener POST-Pfad).
     """
-    uid = uid_override or detect_uid()
+    uid = resolve_uid(uid_override)
     target_day = day or date.today().isoformat()
     console.print(f"[bold cyan]Kraft-Session[/bold cyan]  [dim]{target_day}  uid={uid}[/dim]")
 
