@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T20:40:36+00:00",
+  "generated_at": "2026-12-06T20:53:04+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-06T20:40:17Z",
+   "pushed_at": "2026-12-06T20:52:46Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 69,
+   "dev_behind": 70,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "59837d23 2026-12-06T20:40:15Z"
+   "master_head": "3805e5a9 2026-12-06T20:52:44Z"
   },
   "work": {
    "branch": "master",
-   "sha": "59837d23eb0c3b18366db2bbb70ea04b9c1961cb"
+   "sha": "3805e5a9e9a7949665aa63cf25a2f78507da3b7a"
   },
   "commits": [
+   {
+    "sha": "3805e5a9",
+    "date": "2026-12-06T20:52:44Z",
+    "author": "nimmsel23",
+    "subject": "fix(gas-gutschein): Log flushen, bevor das Script-Lock frei wird (#144)"
+   },
    {
     "sha": "59837d23",
     "date": "2026-12-06T20:40:15Z",
@@ -142,12 +148,6 @@
     "date": "2026-12-05T17:13:20+01:00",
     "author": "nimmsel23",
     "subject": "fix(dependabot): YAML-Anker aufgelöst (Dependabot unterstützt keine Aliase) (#125)"
-   },
-   {
-    "sha": "476e081c",
-    "date": "2026-12-05T17:12:07+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge pull request #124 from Vital-OS/vibe/coach-api-restart-output"
    }
   ],
   "activity": [
@@ -233,10 +233,70 @@
    },
    {
     "day": "2026-12-06",
-    "n": 17
+    "n": 18
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/gas-gutschein-flush",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-06T20:52:50Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47700361827",
+    "sha": "3466bfb"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T20:52:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47700357892",
+    "sha": "3805e5a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T20:52:34Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47700335097",
+    "sha": "59837d2"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/gas-gutschein-flush",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T20:44:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47699470884",
+    "sha": "3466bfb"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/gas-ceo-wache",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T20:42:29Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47699300652",
+    "sha": "906c4b5"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/gas-ceo-wache",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-06T20:42:27Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47699298171",
+    "sha": "906c4b5"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/gas-gutschein",
@@ -246,46 +306,6 @@
     "created_at": "2026-12-06T20:40:21Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47699080308",
     "sha": "c7b6c56"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T20:40:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47699074950",
-    "sha": "59837d2"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T20:40:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47699046258",
-    "sha": "b5c2ba8"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/gas-ceo-wache",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T20:31:44Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47698190052",
-    "sha": "675946c"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/gas-ceo-wache",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T20:31:44Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47698190030",
-    "sha": "675946c"
    },
    {
     "name": "Check (Coach)",
@@ -356,56 +376,6 @@
     "created_at": "2026-12-06T16:08:26Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671184169",
     "sha": "8f020bf"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dependabot/pip/minor-and-patch-5d9eb5a94a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T16:08:25Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671182957",
-    "sha": "cd4144f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-06a3755e15",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T16:08:24Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671181800",
-    "sha": "8f020bf"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/pip/minor-and-patch-5d9eb5a94a",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T16:08:24Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47671181367",
-    "sha": "cd4144f"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dependabot/github_actions/actions-9ef003be19",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T16:05:20Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670871509",
-    "sha": "1d0d9f2"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/github_actions/actions-9ef003be19",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T16:05:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47670866189",
-    "sha": "1d0d9f2"
    }
   ],
   "issues": [
@@ -543,7 +513,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-06T18:10:48Z",
+    "updated_at": "2026-12-06T20:40:42Z",
     "labels": [
      "dashboard"
     ],
@@ -778,7 +748,7 @@
     "number": 143,
     "title": "gas-ceo-wache: fünf CEO-Bot-Routinen als Apps-Script-Automation (ohne Grok-Guthaben)",
     "created_at": "2026-12-06T20:31:41Z",
-    "updated_at": "2026-12-06T20:32:20Z",
+    "updated_at": "2026-12-06T20:42:25Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/143",
     "author": "vitalos-org-bot[bot]",
@@ -899,7 +869,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 69 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 70 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
