@@ -9,6 +9,8 @@ Gleiches Muster wie [`gas-buero/`](../gas-buero/README.md) und [`gas-klienten-wa
 | **Konsistenz-Check** | mittwochs ~09:00 | `runKonsistenzCheck` |
 | **THE-FIRE-Entwürfe** | freitags ~09:00 | `runFireEntwuerfe` |
 
+> **Live seit 2026-12-07** (Account nimmsel23@gmail.com): https://script.google.com/d/1yhK5O25QcuIvA5HsQmuHlyJaxiKE_kZvZfUhshAHqhz6fM3GdgULfYgm/edit — Script-ID `1yhK5O25QcuIvA5HsQmuHlyJaxiKE_kZvZfUhshAHqhz6fM3GdgULfYgm`
+
 ## Harte Regeln
 
 - **Einziger Empfänger ist Daniel** (`DANIEL_EMAIL`). Kein Versand an jemand anderen, keine Entwürfe im Postfach.
