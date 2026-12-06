@@ -59,7 +59,8 @@ function konsistenzKern_(testlauf, datum) {
 
 function geminiKonsistenz_(quellen) {
   var bloecke = quellen.slice(0, 12).map(function (q) {
-    return '### ' + q.id + (q.hit ? ' [HIT/THE FIRE]' : '') + '\n' + String(q.text || '').slice(0, PRW.PROMPT_MAX);
+    var text = quelleFuerPrompt_(q.text).slice(0, PRW.PROMPT_MAX);
+    return '### ' + quelleFuerPrompt_(q.id) + (q.hit ? ' [HIT/THE FIRE]' : '') + '\n' + text;
   }).join('\n\n');
   var prompt = [
     'Du prüfst die öffentlichen Auftritte von vitalos.at (Vitaltrainer: Entspannung, Qigong, Yoga und Outdoor gehören dorthin und sind KEIN Befund) gegen das private Repo.',

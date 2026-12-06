@@ -412,7 +412,9 @@ function quelleFuerPrompt_(text) {
     .replace(/\bDaniel\b/g, '[Name]')
     .replace(/\bNimmrichter\b/g, '[Name]')
     .replace(/\b(Wien|Vienna|Österreich|Oesterreich|Austria|Graz|Linz|Salzburg|Innsbruck|Klagenfurt)\b/g, '')
-    .replace(/(?:€|EUR|Euro)\s*\d[\d.\s]*(?:,\d{2})?|\d[\d.]*(?:,\d{2})?\s*(?:€|EUR|Euro)/gi, PRW.PREIS_PLATZHALTER);
+    .replace(/(?:€|EUR|Euro)\s*\d[\d.\s]*(?:,\d{2})?|\d[\d.]*(?:,\d{2})?\s*(?:€|EUR|Euro)/gi, PRW.PREIS_PLATZHALTER)
+    .replace(/(?:\+|00)[\d\s/().-]{6,}\d/g, '[Telefon]')
+    .replace(/\b0\d{2,4}(?:[\s/.-]?\d{2,}){1,4}\b/g, '[Telefon]');
 }
 
 function firePakete_(videos, max) {

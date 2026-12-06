@@ -12,6 +12,7 @@ var OPTIONALE_PROPERTIES = [
 ];
 
 function triggerEinrichten() {
+  if (!danielEmail_()) throw new Error('Script Property DANIEL_EMAIL fehlt. Ohne sie werden keine Trigger angelegt.');
   triggerEntfernen();
   ScriptApp.newTrigger('runKonsistenzCheck').timeBased().onWeekDay(ScriptApp.WeekDay.WEDNESDAY).atHour(9).inTimezone('Europe/Vienna').create();
   ScriptApp.newTrigger('runFireEntwuerfe').timeBased().onWeekDay(ScriptApp.WeekDay.FRIDAY).atHour(9).inTimezone('Europe/Vienna').create();

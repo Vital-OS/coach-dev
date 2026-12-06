@@ -33,15 +33,16 @@ function extraNamen_() {
 }
 
 /**
- * Scharfer Lauf und Testlauf-Trigger höchstens einmal pro Kalendertag.
- * testlaufAlle übergibt manuell und setzt keinen Stempel.
- * Der Stempel ist keine Mail und kein Linear-Schreiben.
+ * Scharfer Lauf höchstens einmal pro Kalendertag.
+ * Im Testlauf (DRY_RUN nicht „false“) und bei testlaufAlle wird kein Stempel gesetzt,
+ * damit ein späterer scharfer Lauf am selben Tag nicht ausfällt.
  */
 function tagesSperre_(name, datum, manuell) {
   if (manuell) return false;
   var heute = wienDatum_(datum);
   var key = 'LAUF_' + name;
   if (prop_(key) === heute) return true;
+  if (istTestlauf_()) return false;
   PropertiesService.getScriptProperties().setProperty(key, heute);
   return false;
 }

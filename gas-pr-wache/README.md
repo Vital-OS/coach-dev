@@ -17,7 +17,7 @@ Gleiches Muster wie [`gas-buero/`](../gas-buero/README.md) und [`gas-klienten-wa
 - Schlüssel nur in den Script Properties. Im Code stehen nur die Namen der Properties.
 - Ohne `GEMINI_API_KEY` schreibt das Skript ins Log `nicht eingerichtet` und schickt nichts.
 - `DRY_RUN` ist der Standard. Solange der Wert nicht `false` ist, gibt es keine Mail und kein Schreiben nach Linear, nur Logs.
-- Jede der beiden Funktionen läuft höchstens einmal pro Kalendertag (Stempel `LAUF_…`, auch im Testlauf des Triggers). `testlaufAlle` setzt den Stempel nicht.
+- Jede der beiden Funktionen läuft im scharfen Betrieb höchstens einmal pro Kalendertag (Stempel `LAUF_…`). Ein Testlauf setzt den Stempel nicht, sonst würde der scharfe Lauf am selben Tag ausfallen. `testlaufAlle` setzt ihn ebenfalls nicht.
 - Eine Fehlermail geht höchstens einmal pro Funktion in 3 Tagen, und auch die nur an Daniel.
 
 Wenn die Grok-Routinen wieder Guthaben haben: dort abschalten, sonst läuft beides doppelt.
@@ -31,7 +31,7 @@ Liest, mit kleinem Seiten-Deckel:
 - Google-Unternehmensprofil nur, wenn `GBP_TEXT_URL` oder `GBP_TEXT` gesetzt ist
 - das private Repo `nimmsel23/Vitaltrainer` (nur lesen, `GITHUB_TOKEN`): `business/angebot/`, `business/produkt/`, `business/marketing/`, `AGENTS.md`
 
-Gemini vergleicht das mit dem Preisblatt. Zusätzlich prüft das Skript fest:
+Gemini vergleicht das mit dem Preisblatt. Seiten- und Repo-Text gehen vorher durch dieselbe Bereinigung wie die Freitags-Entwürfe (Namen, E-Mails, Telefonnummern, Orte, Euro-Beträge). Die festen Prüfungen sehen den Originaltext. Zusätzlich prüft das Skript fest:
 
 - Preisblatt vom 28.11.2026: PT 120 €, 10er-Block 1.080 €, THE FIRE Basis 430 €. Ein öffentlicher Preis ist immer eine Entscheidung für Daniel, auch wenn er zum Blatt passt. Im Repo ist ein passender Preis kein Befund, ein anderer schon.
 - Kontakt ist `daniel@vitalos.at`.

@@ -13,7 +13,7 @@ const AGENTS_TEXT = 'Kontakt daniel@vitalos.at\n';
 const VIDEO_XML = '<feed><entry><yt:videoId>v1</yt:videoId><title>Krafttraining Einheit</title><media:description>Kurze Einheit.</media:description></entry></feed>';
 const IMPRESSUM = '<p>Gewerbe: Trainingskonzepte. Beispielstraße 1, 1010 Wien. Kleinunternehmer. daniel@vitalos.at</p>';
 const START_SCHMUTZIG = '<a href="/impressum">Impressum</a><a href="/angebot">Angebot</a><a href="https://other.example/x">extern</a>'
-  + '<p>Yoga, Qigong, Entspannung und Outdoor.</p><p>Ernährungsberater info@vitalos.at Einzelstunde 90 €</p>';
+  + '<p>Yoga, Qigong, Entspannung und Outdoor.</p><p>Ernährungsberater info@vitalos.at Einzelstunde 90 € +43 660 1234567</p>';
 const START_SAUBER = '<a href="/impressum">Impressum</a><a href="/angebot">Angebot</a><p>Krafttraining und Yoga.</p>';
 const ANGEBOT = '<p>Yoga am Morgen.</p>';
 
@@ -38,6 +38,7 @@ function umgebung(opts = {}) {
   const mails = [];
   const mutationen = [];
   const fetches = [];
+  const prompts = [];
   const bridge = {};
   let fireRunde = 0;
   const store = {
@@ -98,6 +99,7 @@ function umgebung(opts = {}) {
       const payload = opt && opt.payload ? String(opt.payload) : '';
       fetches.push(u);
       if (u.includes('generativelanguage.googleapis.com')) {
+        prompts.push(payload);
         if (opts.gemini === 'wurf') return antwort(500, 'nope');
         if (payload.includes('"varianten"') || payload.includes('varianten')) {
           fireRunde += 1;
@@ -171,7 +173,7 @@ function umgebung(opts = {}) {
   bridge.fireTitel_ = ctx.fireTitel_;
   bridge.isoKwAusDatum_ = ctx.isoKwAusDatum_;
   bridge.youtubeRssLesen_ = ctx.youtubeRssLesen_;
-  return { ctx, schreib, logs, mails, mutationen, fetches, store };
+  return { ctx, schreib, logs, mails, mutationen, fetches, prompts, store };
 }
 
 function nurLesen(schreib) {
@@ -207,14 +209,36 @@ test('ohne Gemini-Key: nicht eingerichtet, keine Mail', () => {
   assert.equal(fetches.length, 0);
 });
 
-test('jede Funktion läuft höchstens einmal am Tag', () => {
-  const { ctx, logs, fetches } = umgebung();
-  ctx.runKonsistenzCheck();
-  const n = fetches.length;
-  assert.ok(n > 0);
-  ctx.runKonsistenzCheck();
-  assert.equal(fetches.length, n);
-  assert.ok(logs.some((l) => l.includes('heute schon gelaufen')));
+test('DRY_RUN setzt keinen Tagesstempel, der scharfe Lauf danach läuft noch', () => {
+  const env = umgebung();
+  env.ctx.runKonsistenzCheck();
+  env.ctx.runFireEntwuerfe();
+  assert.equal(env.schreib.some((s) => s.startsWith('prop:LAUF_')), false);
+  const nachTest = env.fetches.length;
+  assert.ok(nachTest > 0);
+  env.ctx.runKonsistenzCheck();
+  assert.ok(env.fetches.length > nachTest);
+  env.store.DRY_RUN = 'false';
+  const vorScharf = env.fetches.length;
+  env.ctx.runKonsistenzCheck();
+  assert.ok(env.fetches.length > vorScharf);
+  assert.ok(env.schreib.includes('prop:LAUF_runKonsistenzCheck'));
+  const n = env.fetches.length;
+  env.ctx.runKonsistenzCheck();
+  assert.equal(env.fetches.length, n);
+  assert.ok(env.logs.some((l) => l.includes('heute schon gelaufen')));
+});
+
+test('Gemini bekommt keinen Seiten-Rohtext mit Mail, Telefon oder Betrag', () => {
+  const env = umgebung({ props: { DRY_RUN: 'false' } });
+  env.ctx.runKonsistenzCheck();
+  const konsistenz = env.prompts.filter((p) => p.includes('befunde') && !p.includes('"varianten"'));
+  assert.ok(konsistenz.length >= 1);
+  const text = konsistenz.join('\n');
+  assert.equal(text.includes('info@vitalos.at'), false);
+  assert.equal(text.includes('+43 660 1234567'), false);
+  assert.equal(text.includes('90 €'), false);
+  assert.match(text, /\[Kontakt\]/);
 });
 
 test('scharfer Konsistenz-Lauf mailt nur Daniel und merkt sich die Befunde', () => {
@@ -349,4 +373,7 @@ test('Einrichtung und Trigger legen nichts an, solange man sie nicht ausführt',
   assert.deepEqual(nurLesen(env.schreib), []);
   env.ctx.triggerEinrichten();
   assert.deepEqual(env.schreib.filter((s) => s.startsWith('trigger:')), ['trigger:runKonsistenzCheck', 'trigger:runFireEntwuerfe']);
+  const ohne = umgebung({ props: { DANIEL_EMAIL: '' } });
+  assert.throws(() => ohne.ctx.triggerEinrichten(), /DANIEL_EMAIL/);
+  assert.equal(ohne.schreib.some((s) => s.startsWith('trigger:')), false);
 });

@@ -183,9 +183,10 @@ test('kaputte Varianten werden verworfen und nachgezogen', () => {
 });
 
 test('Prompt-Quelle ohne Namen, Ort und Betrag', () => {
-  const roh = g.quelleFuerPrompt_('Daniel Nimmrichter, Wien, daniel@vitalos.at, 430 €');
-  assert.equal(/Daniel|Nimmrichter|Wien|@|€/.test(roh), false);
+  const roh = g.quelleFuerPrompt_('Daniel Nimmrichter, Wien, daniel@vitalos.at, 430 €, +43 660 1234567 und 0664/1234567');
+  assert.equal(/Daniel|Nimmrichter|Wien|@|€|\+43|0664/.test(roh), false);
   assert.match(roh, /\[Preis nur nach Freigabe\]/);
+  assert.match(roh, /\[Telefon\]/);
 });
 
 test('Pakete, Issue-Text und Entscheidung', () => {
