@@ -247,14 +247,24 @@ function gewerbeHinweisDatumText_(r) {
   return '';
 }
 
-/** Früheste bezahlte Rechnung (nach Datum, sonst nach Nummer). */
+/** Zeitpunkt der Rechnung, sonst der Zahlung. null, wenn beides fehlt. */
+function zeitBezahlte_(r) {
+  if (r && istDatum_(r.datum)) return r.datum.getTime();
+  if (r && istDatum_(r.bezahltAm)) return r.bezahltAm.getTime();
+  return null;
+}
+
+/** Früheste bezahlte Rechnung. Ohne Datum ans Ende, dort nach Nummer. */
 function ersteBezahlteAusRows_(rows) {
   var bezahlt = (rows || []).filter(function (r) {
     return String(r.status || '').toLowerCase() === 'bezahlt' && r.nummer;
   });
   bezahlt.sort(function (a, b) {
-    var da = istDatum_(a.datum) ? a.datum.getTime() : (istDatum_(a.bezahltAm) ? a.bezahltAm.getTime() : 0);
-    var db = istDatum_(b.datum) ? b.datum.getTime() : (istDatum_(b.bezahltAm) ? b.bezahltAm.getTime() : 0);
+    var da = zeitBezahlte_(a);
+    var db = zeitBezahlte_(b);
+    if (da === null && db === null) return String(a.nummer).localeCompare(String(b.nummer));
+    if (da === null) return 1;
+    if (db === null) return -1;
     if (da !== db) return da - db;
     return String(a.nummer).localeCompare(String(b.nummer));
   });

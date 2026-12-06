@@ -126,6 +126,21 @@ test('Gewerbe-Hinweis: Text und erste bezahlte Rechnung', () => {
   assert.equal(g.ersteBezahlteAusRows_([{ nummer: '2026-001', status: 'offen' }]), null);
 });
 
+test('Erste bezahlte Rechnung ohne Datum zählt nicht als früheste', () => {
+  const rows = [
+    { nummer: '2026-001', status: 'bezahlt' },
+    { nummer: '2026-004', status: 'bezahlt', datum: 'kein Datum' },
+    { nummer: '2026-003', status: 'bezahlt', datum: new Date(2026, 11, 6) },
+    { nummer: '2026-002', status: 'bezahlt', bezahltAm: new Date(2026, 11, 1) },
+  ];
+  assert.equal(g.ersteBezahlteAusRows_(rows).nummer, '2026-002');
+  const nurOhne = [
+    { nummer: '2026-010', status: 'bezahlt' },
+    { nummer: '2026-002', status: 'bezahlt' },
+  ];
+  assert.equal(g.ersteBezahlteAusRows_(nurOhne).nummer, '2026-002');
+});
+
 test('Ausgabenliste: Spalten, Zeile, keine Duplikate', () => {
   assert.deepEqual(Array.from(g.AUSGABEN_SPALTEN), ['Datum', 'Absender', 'Dateiname', 'Link', 'Betrag', 'Kategorie', 'Notiz']);
   assert.equal(g.ausgabenlisteName_(2026), 'Ausgabenliste 2026');
