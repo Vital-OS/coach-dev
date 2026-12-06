@@ -16,6 +16,7 @@ IMAGE_ROUTE_PREFIX = "/api/catalog/images/"      # Route, die der API-Router ber
 IMAGE_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".gif", ".webp"})
 _DEFAULT_DIRS = (
     Path.home() / ".local" / "fitness" / "free-exercise-db",
+    Path.home() / "dev" / "fitness" / "vendor" / "free-exercise-db",
     Path.home() / "fitness" / "free-exercise-db",      # Altpfad (existiert aktuell nicht mehr)
 )
 
