@@ -15,6 +15,18 @@ app = typer.Typer(help="Klienten-Workouts loggen (~/Klienten/<id>/)")
 console = Console()
 
 
+def _equipment_kinds(value: str) -> set[str]:
+    patterns = {
+        "kettlebell": r"\bkettlebells?\b|\bkettles?\b",
+        "dumbbell": r"\bdumbbells?\b|\bkurzhanteln?\b|\bkh\b",
+        "barbell": r"\bbarbells?\b|\blanghanteln?\b",
+        "cable": r"\bcables?\b|\bkabel\b",
+        "machine": r"\bmachines?\b|\bmaschine\b",
+    }
+    lowered = value.casefold()
+    return {kind for kind, pattern in patterns.items() if re.search(pattern, lowered)}
+
+
 def _resolve_exercises(exercises: list[dict]) -> list[dict]:
     """Resolve name-only JSON entries before saving a client workout.
 
@@ -40,6 +52,20 @@ def _resolve_exercises(exercises: list[dict]) -> list[dict]:
             if singular != name:
                 match = run_resolve_query(singular, records)
         if match.matched and match.canonical_id:
+            requested_equipment = _equipment_kinds(name)
+            matched_equipment = _equipment_kinds(match.display_name or "")
+            # A fuzzy result must not silently change a stated implement, and
+            # an implement-specific catalog entry must not be chosen when the
+            # caller gave only a generic movement name.
+            if (requested_equipment and requested_equipment != matched_equipment) or (
+                matched_equipment and not requested_equipment
+            ):
+                console.print(
+                    f"  [yellow]Gerätevariante unklar: '{name}' → "
+                    f"'{match.display_name}'; kein automatischer Katalog-Match[/yellow]"
+                )
+                match = None
+        if match and match.matched and match.canonical_id:
             exercise_id = match.canonical_id
             record = next((r for r in records if r.exercise_id == exercise_id), None)
             exercise.update({
