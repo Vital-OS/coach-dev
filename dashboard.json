@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T21:31:02+00:00",
+  "generated_at": "2026-12-06T21:32:04+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-06T21:30:54Z",
+   "pushed_at": "2026-12-06T21:31:16Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 71,
+   "dev_behind": 73,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "cae0a86b 2026-12-06T21:30:37Z"
+   "master_head": "1e676941 2026-12-06T21:30:53Z"
   },
   "work": {
    "branch": "master",
-   "sha": "cae0a86b7723db1424f74a95ecfdac476bcb677a"
+   "sha": "1e676941997cc0621ef44076ced4123b095a793f"
   },
   "commits": [
+   {
+    "sha": "1e676941",
+    "date": "2026-12-06T21:30:53Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "gas-ceo-wache: fünf CEO-Bot-Routinen als Apps-Script-Automation (ohne Grok-Guthaben) (#143)"
+   },
+   {
+    "sha": "864e7a77",
+    "date": "2026-12-06T21:30:45Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "gas-pr-wache: Nila-West-Routinen (Konsistenz-Check, THE-FIRE-Entwürfe) als Apps Script (#145)"
+   },
    {
     "sha": "cae0a86b",
     "date": "2026-12-06T21:30:37Z",
@@ -136,18 +148,6 @@
     "date": "2026-12-06T04:00:36Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "Coach: Übersicht mobil ohne Quer-Überlauf, kompaktere Abstände (#128)"
-   },
-   {
-    "sha": "20dfb451",
-    "date": "2026-12-06T04:00:25Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(coach): add client plan smart suggestion (#129)"
-   },
-   {
-    "sha": "5ed2c571",
-    "date": "2026-12-05T17:13:25+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(the-fire): gesonderter THE FIRE 4x4 Coach-Zugang über Supabase-RPCs (Vitaltrainer #31) (#116)"
    }
   ],
   "activity": [
@@ -233,10 +233,20 @@
    },
    {
     "day": "2026-12-06",
-    "n": 19
+    "n": 21
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-06T21:31:51Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704462695",
+    "sha": "1e67694"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/gas-ceo-wache",
@@ -251,8 +261,8 @@
     "name": "Clasp push",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-06T21:30:56Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704364790",
     "sha": "1e67694"
@@ -261,8 +271,8 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-06T21:30:56Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704364693",
     "sha": "1e67694"
@@ -286,16 +296,6 @@
     "created_at": "2026-12-06T21:30:43Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704339465",
     "sha": "2c3d526"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T21:30:24Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704303118",
-    "sha": "3805e5a"
    },
    {
     "name": "Check (Coach)",
@@ -533,7 +533,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-06T20:53:11Z",
+    "updated_at": "2026-12-06T21:31:14Z",
     "labels": [
      "dashboard"
     ],
@@ -877,7 +877,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 71 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 73 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
