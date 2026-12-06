@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T21:32:04+00:00",
+  "generated_at": "2026-12-06T22:20:32+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-06T21:31:16Z",
+   "pushed_at": "2026-12-06T22:20:07Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 73,
+   "dev_behind": 74,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "1e676941 2026-12-06T21:30:53Z"
+   "master_head": "abb19f5c 2026-12-06T22:20:05Z"
   },
   "work": {
    "branch": "master",
-   "sha": "1e676941997cc0621ef44076ced4123b095a793f"
+   "sha": "abb19f5c77af9b000abf32646b27d8a62a1beece"
   },
   "commits": [
+   {
+    "sha": "abb19f5c",
+    "date": "2026-12-06T22:20:05Z",
+    "author": "nimmsel23",
+    "subject": "fix(gas-gutschein): keine Gültigkeit als Standard, fester Käufer-Mailtext (#148)"
+   },
    {
     "sha": "1e676941",
     "date": "2026-12-06T21:30:53Z",
@@ -142,12 +148,6 @@
     "date": "2026-12-06T04:00:45Z",
     "author": "nimmsel23",
     "subject": "fix(fitness-log): keep missing set data explicit (#127)"
-   },
-   {
-    "sha": "a355362c",
-    "date": "2026-12-06T04:00:36Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "Coach: Übersicht mobil ohne Quer-Überlauf, kompaktere Abstände (#128)"
    }
   ],
   "activity": [
@@ -233,19 +233,79 @@
    },
    {
     "day": "2026-12-06",
-    "n": 21
+    "n": 22
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/gas-gutschein-texte",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-06T22:20:11Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47709454185",
+    "sha": "16ce460"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T22:20:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47709448395",
+    "sha": "abb19f5"
+   },
+   {
+    "name": "Clasp push",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T22:20:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47709448373",
+    "sha": "abb19f5"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-06T21:31:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704462695",
+    "conclusion": "success",
+    "created_at": "2026-12-06T22:19:52Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47709416572",
     "sha": "1e67694"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/gas-gutschein-texte",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T22:14:16Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47708844035",
+    "sha": "16ce460"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "buero-gewerbe-ausgaben",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T22:09:06Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47708292293",
+    "sha": "f0cf78b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "buero-gewerbe-ausgaben",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-06T22:09:06Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47708292217",
+    "sha": "f0cf78b"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -256,26 +316,6 @@
     "created_at": "2026-12-06T21:30:59Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704370594",
     "sha": "906c4b5"
-   },
-   {
-    "name": "Clasp push",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T21:30:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704364790",
-    "sha": "1e67694"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T21:30:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704364693",
-    "sha": "1e67694"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -366,36 +406,6 @@
     "created_at": "2026-12-06T20:30:26Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47698044420",
     "sha": "c7b6c56"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T19:13:36Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47690118558",
-    "sha": "b5c2ba8"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "cursor/gas-buchungs-wache-e7c8",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T18:47:24Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47687401838",
-    "sha": "2c80211"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "cursor/gas-buchungs-wache-e7c8",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T18:47:21Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47687397047",
-    "sha": "2c80211"
    }
   ],
   "issues": [
@@ -533,7 +543,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-06T21:31:14Z",
+    "updated_at": "2026-12-06T21:32:13Z",
     "labels": [
      "dashboard"
     ],
@@ -765,6 +775,18 @@
   ],
   "pulls": [
    {
+    "number": 147,
+    "title": "gas-buero: einmaliger Gewerbe-Hinweis und Ausgabenliste",
+    "created_at": "2026-12-06T22:09:03Z",
+    "updated_at": "2026-12-06T22:09:22Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/147",
+    "author": "nimmsel23",
+    "head": "buero-gewerbe-ausgaben",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 140,
     "title": "Buchungs-Wache: THE-FIRE-Buchungen per Mail, ohne Grok-Bot",
     "created_at": "2026-12-06T18:34:58Z",
@@ -877,7 +899,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 73 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 74 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
