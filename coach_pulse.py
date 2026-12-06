@@ -11,7 +11,7 @@ nach Firestore geschrieben und nichts neu geholt):
 - letzte Entscheide aus ANTWORTEN.md (Parsing ohne coach_org-Import, kein FastAPI nötig)
 
 Ergebnis als JSON auf stdout oder per `--write` nach
-`~/vos/org/COACH-PULSE.json` (vos-Repo, `VOS_DIR`/`COACH_VOS_DIR`) — von dort
+`~/.vos/org/COACH-PULSE.json` (vos-Repo, `VOS_DIR`/`COACH_VOS_DIR`) — von dort
 liest vos (#173) die Zentrale-Quelle. Anonyme Ausgabe mit `--anonymize`
 (K-01/T-01…, keine Namen).
 
@@ -52,10 +52,11 @@ def clients_root() -> Path:
 
 
 def vos_repo_root() -> Path:
+    """Vos-Arbeitsbaum (Default ``~/.vos``, Override ``VOS_DIR`` / ``COACH_VOS_DIR``)."""
     configured = os.environ.get("VOS_DIR") or os.environ.get("COACH_VOS_DIR")
     if configured:
         return Path(configured).expanduser().resolve()
-    return (Path.home() / "vos").resolve()
+    return (Path.home() / ".vos").resolve()
 
 
 def pulse_publish_path() -> Path:
