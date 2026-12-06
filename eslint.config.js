@@ -4,7 +4,9 @@ import reactPlugin from 'eslint-plugin-react';
 
 export default [
   // Build-Ausgaben sind minifiziert und nicht lintbar.
-  { ignores: ['**/dist/**', '**/dist-*/**', '**/.firebase/**'] },
+  // gas-* sind Apps-Script-Projekte (globale Namen, kein Modul). Wie die
+  // übrigen gas-Ordner bleiben sie außerhalb von ESLint.
+  { ignores: ['**/dist/**', '**/dist-*/**', '**/.firebase/**', 'gas-*/**'] },
   js.configs.recommended,
   {
     files: ['app/src/**/*.{js,jsx,mjs}', 'workspace-ui/src/**/*.{js,jsx,mjs}'],
