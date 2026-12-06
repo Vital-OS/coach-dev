@@ -467,11 +467,11 @@ Fuel/Relax und weitere Apps sind noch keine Aktivitätsquellen.
 ## Offene Coaching-Übersicht und lokale Workspaces (2026-11-24)
 
 Der leere Hash öffnet jetzt `clients`: eine breite, durchsuchbare Klientenübersicht
-mit Aktivitätsfilter, ungelesenen Nachrichten und direkten Console-/Plan-/Chat-Aktionen.
+mit Aktivitätsfilter, ungelesenen Nachrichten und direkten Console-/Plan-/Nachrichten-Aktionen.
 Die Seite scrollt als Ganzes; feste Panel-Höhe und verschachtelte Listen-/Detail-Scroller
 entfallen. Beim ausgewählten Klienten sind alle sieben Bereiche direkt als Navigation
 sichtbar; das redundante Klienten-Untermenü in der Desktop-Sidebar entfällt.
-Bestehende Workout-/Chat-/Plan-Deep-Links und Datumsmarkierungen bleiben erhalten.
+Bestehende Workout-/Nachrichten-/Plan-Deep-Links und Datumsmarkierungen bleiben erhalten.
 Firebase-Hosting öffnet die React-App direkt statt in einer zweiten Shell mit iframe;
 der lokale ClientForge-Einstieg bleibt erhalten.
 

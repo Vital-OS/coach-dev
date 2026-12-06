@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { supabase } from '../src/lib/supabase/client.js'
-import { saveDocument, addNote } from '../src/lib/supabase/practice.js'
+import { saveDocument, addNote, importLegacyNote } from '../src/lib/supabase/practice.js'
 
 // Model PostgREST's conditional update: a stale editor gets zero rows.
 test('document updates keep the original version and reject stale edits', async () => {
@@ -41,4 +41,35 @@ test('document updates keep the original version and reject stale edits', async 
 })
 test('blank notes cannot become cloud records', () => {
   assert.throws(() => addNote('fixture', '  '), /leer/)
+})
+
+test('legacy coaching notes use a stable path and preserve the dated source text', async () => {
+  const original = supabase.from
+  let inserted
+  const chain = {
+    insert(value) {
+      inserted = value
+      return this
+    },
+    select() {
+      return this
+    },
+    async single() {
+      return { data: inserted, error: null }
+    },
+  }
+  supabase.from = (table) => {
+    assert.equal(table, 'client_documents')
+    return chain
+  }
+  try {
+    await importLegacyNote('fixture', '2026-12-05', 'Vereinbarung: nächster Check-in')
+    assert.equal(inserted.slug, 'fixture')
+    assert.equal(inserted.kind, 'coaching_note')
+    assert.equal(inserted.path, 'coaching-notes/legacy/2026-12-05.md')
+    assert.equal(inserted.body, '## Gesprächsnotiz — 2026-12-05\n\nVereinbarung: nächster Check-in\n')
+    assert.throws(() => importLegacyNote('fixture', 'invalid-date', 'Text'), /Datum/)
+  } finally {
+    supabase.from = original
+  }
 })

@@ -82,7 +82,14 @@ jobs:
         run: npm run lint
 
       - name: Format changed JavaScript (Biome)
-        run: npx --yes @biomejs/biome@2.6.6 format --changed --since="${{ github.event.pull_request.base.sha || github.event.before || 'origin/master' }}"
+        env:
+          BIOME_SINCE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/master' }}
+        run: |
+          if git diff --name-only --diff-filter=ACMRT "$BIOME_SINCE"... | grep -qE '\.(js|mjs|cjs|ts|tsx|jsx)$'; then
+            npx --yes @biomejs/biome@2.6.6 format --changed --no-errors-on-unmatched --since="$BIOME_SINCE"
+          else
+            echo "Keine JS/TS-Aenderungen gegenueber $BIOME_SINCE - Biome-Schritt uebersprungen."
+          fi
 
       - name: Tooling (knip report)
         continue-on-error: true

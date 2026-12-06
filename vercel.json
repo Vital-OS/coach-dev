@@ -1,5 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "dependabot/*": false,
+      "dependabot/**": false,
+      "codex/*": false,
+      "vibe/*": false,
+      "claude/*": false,
+      "research/*": false,
+      "orch/*": false,
+      "ci-test/*": false
+    }
+  },
   "framework": null,
   "buildCommand": "npm run build:workspace:cloud",
   "outputDirectory": "dist-workspace-cloud",
@@ -19,6 +31,18 @@
     {
       "source": "/coach/hub",
       "destination": "/hub.html"
+    },
+    {
+      "source": "/coach/hub.html",
+      "destination": "/hub.html"
+    },
+    {
+      "source": "/coach/practice.html",
+      "destination": "/practice.html"
+    },
+    {
+      "source": "/coach/assets/:path*",
+      "destination": "/assets/:path*"
     }
   ],
   "headers": [
@@ -40,6 +64,11 @@
     {
       "source": "/crm.html",
       "destination": "/practice.html",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!coach(?:/|$)|assets/|hub\\.html$|practice\\.html$|index\\.html$|crm\\.html$|favicon).+)",
+      "destination": "https://vos-coach.web.app/:path",
       "permanent": false
     }
   ]
