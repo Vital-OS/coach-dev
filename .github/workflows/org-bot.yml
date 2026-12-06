@@ -56,7 +56,7 @@ jobs:
     if: github.event_name == 'push' && vars.ORG_BOT_APP_ID != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: app
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
@@ -111,7 +111,7 @@ jobs:
       checks: read
       statuses: read
     steps:
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: app
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
@@ -119,7 +119,7 @@ jobs:
           owner: ${{ github.event.repository.owner.login }}
           repositories: ${{ github.event.repository.name }}
       - name: Klassifikation aus dem Default-Branch
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.event.repository.full_name }}
           ref: ${{ github.event.repository.default_branch }}
