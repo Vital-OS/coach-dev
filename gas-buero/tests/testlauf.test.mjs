@@ -157,3 +157,64 @@ test('Gewerbe-Hinweis im scharfen Lauf nur einmal, Property wird gesetzt', () =>
   ctx.gewerbeHinweisPruefen_(liste, false);
   assert.equal(gesendet.length, 2, 'AUS unterbindet den Versand');
 });
+
+test('Vorhandener Gmail-Beleg bekommt eine Zeile, Label erst danach, kein Duplikat', () => {
+  const { ctx, schreib } = umgebung();
+  const iter = (arr) => { let i = 0; return { hasNext: () => i < arr.length, next: () => arr[i++] }; };
+  const d = new Date(2026, 10, 30);
+  const von = 'Shop GmbH';
+  const name = ctx.dateinameSicher_(ctx.ymd_(d) + '_' + von + '_rechnung.pdf');
+  const vorhandeneDatei = {
+    getName: () => name,
+    getUrl: () => 'https://drive.google.com/file/d/schon-da/view',
+  };
+  const reihenfolge = [];
+  const zeilen = [Array.from(ctx.AUSGABEN_SPALTEN)];
+  const sheet = {
+    appendRow: (werte) => {
+      reihenfolge.push('appendRow');
+      schreib.push('appendRow');
+      zeilen.push(werte.slice());
+      return sheet;
+    },
+    setFrozenRows: () => schreib.push('setFrozenRows'),
+    getDataRange: () => ({ getValues: () => zeilen }),
+  };
+  const listeDatei = { getName: () => 'Ausgabenliste 2026' };
+  const jahrOrdner = {
+    getFilesByName: (n) => iter(n === name ? [vorhandeneDatei] : n === 'Ausgabenliste 2026' ? [listeDatei] : []),
+    createFile: () => { schreib.push('createFile'); throw new Error('Datei existiert schon'); },
+  };
+  ctx.jahresordner_ = (art, jahr) => {
+    if (art === ctx.BUERO.ORDNER_EINGANG && Number(jahr) === 2026) return jahrOrdner;
+    throw new Error('unerwarteter Ordner ' + art + ' ' + jahr);
+  };
+  ctx.SpreadsheetApp.open = () => ({ getSheets: () => [sheet] });
+  const label = { getName: () => ctx.BUERO.LABEL_BELEG };
+  ctx.GmailApp.getUserLabelByName = (n) => (n === ctx.BUERO.LABEL_BELEG ? label : null);
+  const msg = {
+    getDate: () => d,
+    getFrom: () => von + ' <shop@example.com>',
+    getAttachments: () => [{ getName: () => 'rechnung.pdf', getContentType: () => 'application/pdf', copyBlob: () => ({}) }],
+  };
+  const thread = {
+    getLabels: () => [],
+    getMessages: () => [msg],
+    addLabel: () => { reihenfolge.push('addLabel'); schreib.push('addLabel'); },
+  };
+  ctx.GmailApp.search = (q) => (q === ctx.BUERO.BELEGE_QUERY ? [thread] : []);
+  const log = { testlauf: false, info: () => {}, punkt: () => {} };
+
+  ctx.belegeAusGmail_(d, log);
+  assert.equal(zeilen.length, 2);
+  assert.equal(zeilen[1][2], name);
+  assert.equal(zeilen[1][3], 'https://drive.google.com/file/d/schon-da/view');
+  assert.deepEqual(Array.from(zeilen[1]).slice(4), ['', '', '']);
+  assert.equal(schreib.includes('createFile'), false);
+  assert.ok(reihenfolge.indexOf('appendRow') >= 0);
+  assert.ok(reihenfolge.indexOf('addLabel') > reihenfolge.indexOf('appendRow'));
+
+  ctx.belegeAusGmail_(d, log);
+  assert.equal(zeilen.length, 2, 'gleiche Datei-ID darf keine zweite Zeile erzeugen');
+  assert.equal(reihenfolge.filter((s) => s === 'addLabel').length, 2);
+});

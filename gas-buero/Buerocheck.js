@@ -102,19 +102,20 @@ function belegeAusGmail_(heute, log) {
         var name = dateinameSicher_(ymd_(d) + '_' + von + '_' + a.getName());
         if (!log.testlauf) {
           ziel = jahresordner_(BUERO.ORDNER_EINGANG, d.getFullYear(), true);
-          if (ziel.getFilesByName(name).hasNext()) return;
-          var datei = ziel.createFile(a.copyBlob()).setName(name);
+          var schon = ziel.getFilesByName(name);
+          var datei = schon.hasNext() ? schon.next() : ziel.createFile(a.copyBlob()).setName(name);
           ausgabeZeileAnlegen_(d.getFullYear(), {
             datum: d,
             absender: von,
             dateiname: name,
-            link: datei.getUrl(),
+            link: typeof datei.getUrl === 'function' ? datei.getUrl() : '',
           }, false, log);
         }
         anzahl++;
         log.info('Beleg: ' + name);
       });
     });
+    // Label erst nach der Ausgabenliste, sonst kommt ein schon abgelegter Beleg nie in die Liste.
     if (!log.testlauf) thread.addLabel(label);
   });
   if (anzahl) log.punkt(anzahl + ' Beleg(e) aus Gmail in ' + BUERO.ORDNER_EINGANG + ' abgelegt.');
