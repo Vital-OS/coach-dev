@@ -1,0 +1,6 @@
+# pnpm 11 liest Overrides nicht mehr aus package.json.
+# faye-websocket@0.11.4 (über @firebase/database@1.1.5 ← firebase-admin@13)
+# erlaubt websocket-driver >=0.5.1; das Lockfile blieb auf 0.7.5.
+# Fix der Advisory ist 0.8.3. Kein Major-Bump von firebase-admin.
+overrides:
+  websocket-driver: ^0.8.3
