@@ -4,6 +4,7 @@
  */
 const TRIGGER_ = [
   { fn: 'runAntwortWache', art: 'minuten', wert: 30 },
+  { fn: 'runLogBriefing', art: 'taeglich', stunde: 7 },
   { fn: 'runNachfassWecker', art: 'taeglich', stunde: 18 },
   { fn: 'runTerminVorbereitung', art: 'taeglich', stunde: 19 },
   { fn: 'runWochenendAbschluss', art: 'woche', tag: ScriptApp.WeekDay.SATURDAY, stunde: 10 },

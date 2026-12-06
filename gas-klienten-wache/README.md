@@ -27,8 +27,14 @@ Supabase-Akten im Projekt `vos` (`crm.html` im Coach-Hub).
 | `runTerminVorbereitung` | täglich ~19:00 | Kalender morgen (Stichworte Training/Session/Einheit/THE FIRE/Coaching) + Supabase-Akte | Karte je Termin: wer, Ort, letzte Session, THE-FIRE-Woche, was fehlt |
 | `runWochenendAbschluss` | Samstag ~10:00 | Supabase: aktive Klienten mit THE-FIRE-Start | Frage „Solo-Einheiten gemacht?“, ab Woche 4 Fortsetzungstext |
 | `runDienstagsLieferung` | Dienstag ~09:00 | Supabase-Akten, Kalender 7 Tage, Linear Team ELD | Lücken in Akten, THE-FIRE-Stand, Termine, liegengebliebene Issues |
+| `runLogBriefing` | täglich ~07:00 | Firestore (fitness-aos): Sessions + Mood gestern, Namen aus `profile` | Wer trainiert hat, Mood-Auffälligkeiten, wer pausiert |
 
 Jede Meldung wird nur einmal geschickt (Gedächtnis in den Script Properties).
+
+Das Log-Briefing übernimmt den Substanz-Kern des alten Coach-Summary-Bots
+(Trainings-Logs, Mood — bewusst ohne Gemini, rein faktisch). Wenn es läuft,
+kann der alte Bot stillgelegt werden; `FIRESTORE_PROJECT` (Default
+`fitness-aos`) steckt in den Script Properties.
 
 ## Einrichten (einmalig, nach Daniels Ja)
 
