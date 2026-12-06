@@ -1,0 +1,74 @@
+/**
+ * Trigger einmalig per Hand anlegen: im Editor `triggerEinrichten` ausführen.
+ * Entfernen: `triggerEntfernen`. Zeiten gelten in Europe/Vienna (Google löst „nearMinute“ auf ±15 Minuten genau aus).
+ */
+var TRIGGER_ = [
+  { fn: 'runJournalCheck', art: 'taeglich', stunde: 19, minute: 30 },
+  { fn: 'runJournalImpuls', art: 'taeglich', stunde: 7, minute: 30 },
+  { fn: 'runMontagWochenkurs', art: 'woche', tag: 'MONDAY', stunde: 7, minute: 5 },
+  { fn: 'runMittwochPipeline', art: 'woche', tag: 'WEDNESDAY', stunde: 9, minute: 0 },
+  { fn: 'runDonnerstagKursCheck', art: 'woche', tag: 'THURSDAY', stunde: 16, minute: 0 },
+  { fn: 'runFreitagWochenbilanz', art: 'woche', tag: 'FRIDAY', stunde: 7, minute: 5 },
+];
+
+function triggerEinrichten() {
+  danielEmail_(); // bricht ab, wenn DANIEL_EMAIL fehlt
+  triggerEntfernen();
+  TRIGGER_.forEach(function (t) {
+    var b = ScriptApp.newTrigger(t.fn).timeBased().inTimezone(CEO_WACHE.ZEITZONE);
+    if (t.art === 'taeglich') b = b.everyDays(1);
+    else b = b.onWeekDay(ScriptApp.WeekDay[t.tag]);
+    b.atHour(t.stunde).nearMinute(t.minute).create();
+  });
+  console.log('Trigger angelegt: ' + TRIGGER_.map(function (t) { return t.fn; }).join(', '));
+  console.log('Modus: ' + (istTestlauf_() ? 'TESTLAUF (DRY_RUN nicht „false“): es wird nichts verschickt oder geschrieben.' : 'SCHARF'));
+}
+
+function triggerEntfernen() {
+  var namen = TRIGGER_.map(function (t) { return t.fn; });
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (namen.indexOf(t.getHandlerFunction()) !== -1) ScriptApp.deleteTrigger(t);
+  });
+}
+
+/** Prüft, welche Properties gesetzt sind. Liest nichts aus fremden Diensten, schreibt nichts. */
+function einrichtungPruefen() {
+  var quellen = {
+    'Empfänger (Pflicht)': ['DANIEL_EMAIL'],
+    'Journal-Check': ['BUFFER_API_KEY', 'LINEAR_API_KEY'],
+    'Montag/Donnerstag/Freitag (GitHub)': ['GITHUB_TOKEN'],
+    'Montag/Mittwoch/Freitag (Linear)': ['LINEAR_API_KEY'],
+    'Mittwoch/Freitag (Calendly)': ['CALENDLY_TOKEN'],
+    'Mittwoch/Freitag (Stripe)': ['STRIPE_API_KEY'],
+    'Mittwoch/Freitag (PayPal)': ['PAYPAL_CLIENT_ID', 'PAYPAL_CLIENT_SECRET'],
+    'Freitag (Rechnungsliste, optional)': ['RECHNUNGSLISTE_SHEET_ID'],
+  };
+  Object.keys(quellen).forEach(function (name) {
+    var fehlt = quellen[name].filter(function (k) { return !prop_(k); });
+    console.log(name + ': ' + (fehlt.length ? 'FEHLT ' + fehlt.join(', ') : 'ok'));
+  });
+  console.log('GitHub-Owner: ' + githubOwners_().join(', ') + (prop_('GITHUB_TOKEN') ? '' : ' (ohne Token nur öffentliche Repos)'));
+  console.log('Modus: ' + (istTestlauf_() ? 'TESTLAUF (DRY_RUN nicht „false“)' : 'SCHARF'));
+  console.log('Trigger: ' + (ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); }).join(', ') || 'keine'));
+}
+
+/** Schickt Daniel eine Testmail, auch im Testlauf. Der einzige Versand, der nicht von DRY_RUN abhängt. */
+function testMailAnDaniel() {
+  MailApp.sendEmail({
+    to: danielEmail_(),
+    subject: '[CEO-Wache] Test',
+    body: 'Wenn Du das liest, funktioniert der Versand an Dich.',
+    name: 'CEO-Wache',
+    noReply: false,
+  });
+}
+
+/**
+ * Probelauf aller fünf Routinen. Im Testlauf (Standard) steht jede Mail nur im Log.
+ * Mit DRY_RUN=false würde das echte Mails verschicken, darum ist der Schutz hier doppelt.
+ */
+function testlaufAlle() {
+  if (!istTestlauf_()) throw new Error('testlaufAlle läuft nur mit DRY_RUN ungleich „false“. Erst DRY_RUN löschen oder auf true setzen.');
+  [runJournalCheck, runJournalImpuls, runMontagWochenkurs, runMittwochPipeline, runDonnerstagKursCheck, runFreitagWochenbilanz]
+    .forEach(function (f) { f(); });
+}
