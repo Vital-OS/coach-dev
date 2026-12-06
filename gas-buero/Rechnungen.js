@@ -89,6 +89,56 @@ function laufZahlungen_(testlauf, manuell) {
   });
 
   log.melden();
+  gewerbeHinweisPruefen_(liste, testlauf);
+}
+
+/**
+ * Einmaliger Hinweis „Gewerbe jetzt anmelden“, sobald irgendeine Rechnung
+ * (alle Jahre, automatisch oder von Hand) den Status bezahlt hat.
+ * Im Testlauf nur Log; GEWERBE_HINWEIS_GESENDET wird dann nicht gesetzt.
+ */
+function gewerbeHinweisPruefen_(aktuell, testlauf) {
+  var props = {
+    aus: prop_('GEWERBE_HINWEIS_AUS'),
+    gesendet: prop_('GEWERBE_HINWEIS_GESENDET'),
+  };
+  if (!gewerbeHinweisSollSenden_(props, true)) return;
+  var rows = (aktuell && aktuell.rows) ? aktuell.rows.slice() : [];
+  var gesehen = {};
+  rows.forEach(function (r) { if (r.nummer) gesehen[r.nummer] = true; });
+  rechnungslisteJahre_().forEach(function (jahr) {
+    rechnungsliste_(jahr, false).rows.forEach(function (r) {
+      var k = r.nummer || ('z' + jahr + '-' + r.zeile);
+      if (gesehen[k]) return;
+      gesehen[k] = true;
+      rows.push(r);
+    });
+  });
+  var erste = ersteBezahlteAusRows_(rows);
+  if (!gewerbeHinweisSollSenden_(props, !!erste)) return;
+  var text = gewerbeHinweisText_(erste.nummer, gewerbeHinweisDatumText_(erste));
+  senden_(text, 'Büro: Gewerbe jetzt anmelden', testlauf);
+  if (!testlauf) PropertiesService.getScriptProperties().setProperty('GEWERBE_HINWEIS_GESENDET', 'true');
+  else console.log('[Testlauf] Gewerbe-Hinweis nicht als gesendet markiert.');
+}
+
+/** Jahre, für die eine Rechnungsliste existieren kann (aktuelles und voriges Jahr plus vorhandene Ordner). */
+function rechnungslisteJahre_() {
+  var set = {};
+  var jetzt = new Date().getFullYear();
+  set[jetzt] = true;
+  set[jetzt - 1] = true;
+  try {
+    var basis = unterordner_(buchhaltung_(), BUERO.ORDNER_AUSGANG, false);
+    if (basis && typeof basis.getFolders === 'function') {
+      var it = basis.getFolders();
+      while (it.hasNext()) {
+        var n = it.next().getName();
+        if (/^\d{4}$/.test(n)) set[Number(n)] = true;
+      }
+    }
+  } catch (e) { /* Ordner fehlt noch */ }
+  return Object.keys(set).map(Number).sort();
 }
 
 /** Erzeugt PDF, Listenzeile und – wenn eine E-Mail bekannt ist – einen Gmail-Entwurf. */
