@@ -18,7 +18,7 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from fitness.core.identity import resolve_uid
+from fitness.core.identity import account_label, client_account, resolve_uid
 from fitness.log.transport import request_session
 
 import typer
@@ -62,6 +62,7 @@ def log(
     intensity: int = typer.Option(None, "--intensity", "-i", min=1, max=10),
     day: str = typer.Option(None, "--date", help="YYYY-MM-DD (Default heute)"),
     uid_override: str = typer.Option(None, "--uid"),
+    client: str = typer.Option(None, "--client", help="Klienten-ID"),
     dry_run: bool = typer.Option(False, "--dry-run"),
 ):
     """Eine Cardio/Activity-Session loggen."""
@@ -105,10 +106,10 @@ def log(
         "notes": notes,
     }
 
-    uid = resolve_uid(uid_override)
+    uid = client_account(uid_override, client)
     target_day = day or date.today().isoformat()
 
-    console.print(f"[dim]→ {target_day}  uid={uid}[/dim]")
+    console.print(f"[dim]→ {target_day}  {account_label(uid)}[/dim]")
     console.print_json(data=activity_obj)
 
     if dry_run:
@@ -159,9 +160,10 @@ def whoami():
 def recent(
     days: int = typer.Option(14, "--days", "-d"),
     uid_override: str = typer.Option(None, "--uid"),
+    client: str = typer.Option(None, "--client", help="Klienten-ID"),
 ):
     """Letzte N Tage als Tabelle (Activities + Strength gemischt)."""
-    uid = resolve_uid(uid_override)
+    uid = client_account(uid_override, client)
     sess = USERS_DIR / uid / "sessions"
     cutoff = (date.today() - timedelta(days=days)).isoformat()
     rows = []
@@ -206,7 +208,7 @@ def recent(
         table.add_column(col)
     for r in rows:
         table.add_row(*(str(r[c]) for c in ("date", "kind", "variant", "min", "rpe", "muscles", "exercises", "notes")))
-    console.print(f"[bold]{len(rows)} Sessions · letzten {days} Tage · uid={uid}[/bold]")
+    console.print(f"[bold]{len(rows)} Sessions · letzten {days} Tage · {account_label(uid)}[/bold]")
     console.print(table)
 
 
@@ -214,9 +216,10 @@ def recent(
 def stats(
     days: int = typer.Option(30, "--days", "-d"),
     uid_override: str = typer.Option(None, "--uid"),
+    client: str = typer.Option(None, "--client", help="Klienten-ID"),
 ):
     """Activity-Aggregat pro Typ (Anzahl, Minuten, Stil-Aufteilung)."""
-    uid = resolve_uid(uid_override)
+    uid = client_account(uid_override, client)
     sess = USERS_DIR / uid / "sessions"
     cutoff = (date.today() - timedelta(days=days)).isoformat()
     rows = []
@@ -249,7 +252,7 @@ def stats(
         total = sum(mins)
         avg = round(total / len(mins), 1) if mins else 0
         table.add_row(typ, variant, str(len(mins)), str(total), str(avg))
-    console.print(f"[bold]Activity-Aggregat · letzten {days} Tage · uid={uid}[/bold]")
+    console.print(f"[bold]Activity-Aggregat · letzten {days} Tage · {account_label(uid)}[/bold]")
     console.print(table)
 
 
