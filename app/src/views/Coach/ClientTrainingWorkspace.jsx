@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, BookOpen, Check, ChevronRight, Plus, RefreshCw } from 'lucide-react';
-import { createRoutine, getClientRoutinesProgress, getUid, getMacrocycle, listPlanVersions } from '@db';
+import { ArrowLeft, BookOpen, Check, ChevronRight, Plus, RefreshCw, Sparkles } from 'lucide-react';
+import { createRoutine, getClientJournalFeed, getClientRoutinesProgress, getUid, getMacrocycle, listPlanVersions } from '@db';
 const PlanDeliveryOverview = lazy(() => import('@plan/views/Plan/components/PlanDeliveryOverview.jsx'));
 const PlanFeedback = lazy(() => import('@plan/views/Plan/components/PlanFeedback.jsx'));
 const PlanDocument = lazy(() => import('@plan/views/Plan/PlanDocument.jsx'));
@@ -8,6 +8,7 @@ const ProgramEditor = lazy(() => import('@plan/views/Plan/ProgramEditor.jsx'));
 const TrainingPlans = lazy(() => import('@plan/views/Plan/TrainingPlans.jsx'));
 import ClientWorkoutResults from './ClientWorkoutResults.jsx';
 import { clientView } from '@plan/views/Plan/lib/planVersions.js';
+import { generateClientPlanSuggestion } from './planSuggestion.js';
 const CoachRoutineEditor = lazy(() => import('./CoachRoutineEditor.jsx'));
 import {
   assignCoachProgram,
@@ -37,6 +38,9 @@ export default function ClientTrainingWorkspace({ clientUid, initialPlanId, onCl
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiError, setAiError] = useState('');
+  const [trainingFocus, setTrainingFocus] = useState('');
   const selectedClient = useRef(clientUid);
   const planRequest = useRef(0);
   selectedClient.current = clientUid;
@@ -76,6 +80,7 @@ export default function ClientTrainingWorkspace({ clientUid, initialPlanId, onCl
     setPlans([]);
     setWorkouts([]);
     setNotice('');
+    setAiError(''); setTrainingFocus(''); setAiBusy(false);
     load();
   }, [clientUid, load, initialScreen]);
 
@@ -91,6 +96,23 @@ export default function ClientTrainingWorkspace({ clientUid, initialPlanId, onCl
       setScreen('editor');
       setComposing(true);
     } catch (err) { setError(err.message); }
+  }
+
+  async function createSmartSuggestion() {
+    const selected = clientUid;
+    if (!selected || aiBusy) return;
+    setAiBusy(true); setAiError(''); setError(''); setNotice('');
+    try {
+      const feed = await getClientJournalFeed(selected, 100);
+      const suggestion = await generateClientPlanSuggestion(feed, trainingFocus);
+      if (selectedClient.current !== selected) return;
+      setProgram({ ...suggestion, draftKey: crypto.randomUUID() });
+      setScreen('editor'); setComposing(true);
+    } catch (err) {
+      if (selectedClient.current === selected) setAiError(err.message || 'KI-Vorschlag konnte nicht erstellt werden.');
+    } finally {
+      if (selectedClient.current === selected) setAiBusy(false);
+    }
   }
 
   async function saveProgram() {
@@ -163,7 +185,7 @@ export default function ClientTrainingWorkspace({ clientUid, initialPlanId, onCl
     {planView.headVersion !== latestPlan?.headVersion && <p role="status" className="rounded-xl border border-fit-line p-3 text-sm text-fit-muted">Frühere Planversion · Rückmeldungen gehören zu diesem damaligen Stand.</p>}
     <Suspense fallback={<p role="status">Plan lädt…</p>}><PlanDocument plan={planView} />{planView.headVersion > 0 && <PlanFeedback key={`${clientUid}:${planView.id}:${planView.headVersion}`} clientUid={clientUid} plan={planView} coach />}</Suspense></div>;
 
-  if (composing && program) return <Suspense fallback={<p role="status">Editor lädt…</p>}><ProgramEditor key={`${coachUid}:${program.id}`} coachUid={coachUid} program={program} templates={templates} onClose={() => setComposing(false)} onSave={(value) => saveCoachProgram(coachUid, value)} onSaved={async (saved) => { setProgram(saved); setComposing(false); setNotice('Entwurf gespeichert. Prüfe ihn und veröffentliche eine Version.'); await load(); }} /></Suspense>;
+  if (composing && program) return <Suspense fallback={<p role="status">Editor lädt…</p>}><ProgramEditor key={`${coachUid}:${program.id || program.draftKey}`} coachUid={coachUid} program={program} templates={templates} onClose={() => setComposing(false)} onSave={(value) => saveCoachProgram(coachUid, value)} onSaved={async (saved) => { setProgram(saved); setComposing(false); setNotice('Entwurf gespeichert. Prüfe ihn und veröffentliche eine Version.'); await load(); }} /></Suspense>;
   if (screen === 'individual') return <Suspense fallback={<p role="status">Pläne laden…</p>}><div className="space-y-4"><button className="min-h-[44px] text-sm text-fit-muted" onClick={() => { setScreen('client'); load(); }}>← Zur Klientenübersicht</button><h2 className="text-xl font-semibold">Individuelle Klientenpläne</h2><TrainingPlans clientUid={clientUid} templates={[]} workouts={workouts} onChanged={load} /></div></Suspense>;
 
   if (templateEditor) return <Suspense fallback={<p role="status">Vorlage lädt…</p>}><CoachRoutineEditor
@@ -192,6 +214,13 @@ export default function ClientTrainingWorkspace({ clientUid, initialPlanId, onCl
       {notice && <div role="status" className="rounded-xl border border-green-500/30 p-3 text-sm text-green-500">{notice}</div>}
 
       {screen === 'client' && <>
+        <section className="space-y-3 rounded-2xl border border-fit-accent/30 bg-fit-accent/5 p-4">
+          <div><h3 className="flex items-center gap-2 font-semibold text-fit-accent"><Sparkles size={16} />KI-Smart-Vorschlag</h3><p className="mt-1 text-xs text-fit-muted">Erstellt einen bearbeitbaren Programmentwurf aus den letzten protokollierten Trainingseinheiten dieses Klienten.</p></div>
+          <label className="block text-sm">Trainingsfokus<input className={`${field} mt-1 min-h-[44px]`} maxLength={240} value={trainingFocus} onChange={(event) => setTrainingFocus(event.target.value)} placeholder="z. B. Kraftaufbau, zwei Einheiten pro Woche" /></label>
+          <button type="button" disabled={busy || aiBusy} onClick={createSmartSuggestion} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-fit-accent px-4 py-3 text-sm font-semibold text-fit-bg disabled:opacity-50"><Sparkles size={15} />{aiBusy ? 'Vorschlag wird erstellt…' : 'Smart-Vorschlag erstellen'}</button>
+          <p className="text-xs leading-relaxed text-fit-muted">Beim Klick gehen die letzten 12 Trainingseinheiten (Übungen, Sätze, Wiederholungen und Gewichte), relative Wochenabstände und dein Trainingsfokus an Gemini. Kein Klientenname und keine UID. Bitte keine Namen oder sensiblen Angaben in den Trainingsfokus schreiben. Der Entwurf wird erst nach deinem Klick auf „Entwurf sichern“ gespeichert und weder veröffentlicht noch zugewiesen.</p>
+          {aiError && <p role="alert" className="text-sm text-fit-red">{aiError}</p>}
+        </section>
         <button disabled={busy} onClick={() => setScreen('individual')} className="min-h-[64px] w-full rounded-2xl border border-fit-accent/30 bg-fit-accent/5 p-4 text-left disabled:opacity-50"><span className="block font-semibold text-fit-accent">ClientForge · Individuellen Plan gestalten</span><span className="mt-1 block text-xs text-fit-muted">Trainingstage und Übungen direkt für diesen Klienten bearbeiten</span></button>
         <section className="space-y-3">
           <div className="flex items-center justify-between">
