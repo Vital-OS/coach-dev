@@ -146,17 +146,17 @@ class CommitAndPushTest(unittest.TestCase):
         return calls, fake_run
 
     def _target(self, tmp):
-        ws = Path(tmp)
-        target = ws / "team" / "owner" / "COACH-PULSE.json"
+        vos = Path(tmp)
+        target = vos / "org" / "COACH-PULSE.json"
         target.parent.mkdir(parents=True)
         target.write_text("{}", encoding="utf-8")
-        return ws, target
+        return vos, target
 
     def test_pushes_synchronously(self):
         with tempfile.TemporaryDirectory() as tmp:
             ws, target = self._target(tmp)
             calls, fake = self._git([0, 1, 0, 0, 0])  # diff rc 1 = es gibt Änderungen
-            with patch.object(cp, "workspace_root", return_value=ws), \
+            with patch.object(cp, "vos_repo_root", return_value=ws), \
                  patch.object(cp.subprocess, "run", side_effect=fake), \
                  patch("threading.Thread") as thread_cls:
                 ok = cp._commit_and_push(target, "msg")
@@ -169,7 +169,7 @@ class CommitAndPushTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ws, target = self._target(tmp)
             calls, fake = self._git([0, 1, 0, 0, 1])  # push schlägt fehl
-            with patch.object(cp, "workspace_root", return_value=ws), \
+            with patch.object(cp, "vos_repo_root", return_value=ws), \
                  patch.object(cp.subprocess, "run", side_effect=fake):
                 self.assertFalse(cp._commit_and_push(target, "msg"))
 
@@ -177,10 +177,28 @@ class CommitAndPushTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ws, target = self._target(tmp)
             calls, fake = self._git([0, 0])  # diff rc 0 = nichts gestagt
-            with patch.object(cp, "workspace_root", return_value=ws), \
+            with patch.object(cp, "vos_repo_root", return_value=ws), \
                  patch.object(cp.subprocess, "run", side_effect=fake):
                 self.assertTrue(cp._commit_and_push(target, "msg"))
             self.assertEqual(len(calls), 2)  # add + diff, kein commit/pull/push
+
+
+class PulsePathsTest(unittest.TestCase):
+    def test_pulse_publish_path_under_vos_org(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            vos = Path(tmp)
+            with patch.object(cp, "vos_repo_root", return_value=vos):
+                self.assertEqual(cp.pulse_publish_path(), vos / "org" / "COACH-PULSE.json")
+
+    def test_default_antworten_path_under_vos_org(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            vos = Path(tmp)
+            with patch.object(cp, "vos_repo_root", return_value=vos):
+                antworten = vos / "org" / "ANTWORTEN.md"
+                antworten.parent.mkdir(parents=True)
+                antworten.write_text("- 2026-11-28 09:12 · Zeile: test\n", encoding="utf-8")
+                state = cp.decisions_state()
+                self.assertTrue(state["available"])
 
 
 if __name__ == "__main__":
