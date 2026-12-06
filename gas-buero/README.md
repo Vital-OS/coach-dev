@@ -13,6 +13,8 @@ Gleiches Muster wie [`gas-coach-summary/`](../gas-coach-summary/README.md): `cla
 Gemeldet wird nur, wenn etwas anliegt (Telegram, sonst E-Mail an dich selbst).
 Keine Klientendaten im Repo: Namen, Beträge und PDFs liegen nur in Drive/Gmail.
 
+> **Live seit 2026-12-06** (Account nimmsel23@gmail.com): https://script.google.com/d/1CCkg4JL-bTZzHSiryn8NqjHRcIgvW9x50jsNV4hHhIRNVC0tRBQvXN6S/edit — Script-ID `1CCkg4JL-bTZzHSiryn8NqjHRcIgvW9x50jsNV4hHhIRNVC0tRBQvXN6S`
+
 ## Was die Abläufe tun
 
 **A · Zahlungen & Rechnungen**
