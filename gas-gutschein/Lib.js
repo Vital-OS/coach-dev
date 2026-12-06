@@ -133,7 +133,7 @@ function htmlEsc_(s) {
 }
 
 /**
- * Füllt Gutschein.html. Leere optionale Felder (Für, Von, Gültig bis) fallen
+ * Füllt Vorlage.html. Leere optionale Felder (Für, Von, Gültig bis) fallen
  * komplett weg; Nummer und Datum sind Pflicht. Nichts wird erfunden.
  * werte: { fuer, von, nummer, datum, gueltig_bis, qr_png }
  */

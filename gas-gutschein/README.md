@@ -16,7 +16,7 @@ Eigenes Apps-Script-Projekt neben `gas-klienten-wache/` und `gas-buero/`. Bewuss
 ## Ablauf
 
 1. Liest die abgeschlossenen Checkout Sessions des Gutschein-Payment-Links (`plink_1Ugs8LQbZKk8eFMu44Y9igdS`, `https://buy.stripe.com/bJe6oJ6SjaTXc3sfgOg7e01`) der letzten 14 Tage. Nur `payment_status = paid`.
-2. Für jeden noch nicht erledigten Kauf: **Gutschein-Nummer** vergeben, `Gutschein.html` füllen (Für, Von aus den Zusatzfeldern am Link; Nummer; Ausstellungsdatum in Wiener Zeit; keine Gültigkeit, solange `GUELTIG_TAGE` leer oder 0 ist), per Apps Script zu PDF machen, Mail verschicken.
+2. Für jeden noch nicht erledigten Kauf: **Gutschein-Nummer** vergeben, `Vorlage.html` füllen (Für, Von aus den Zusatzfeldern am Link; Nummer; Ausstellungsdatum in Wiener Zeit; keine Gültigkeit, solange `GUELTIG_TAGE` leer oder 0 ist), per Apps Script zu PDF machen, Mail verschicken.
 3. Eintrag im Log-Sheet.
 
 ### Gutschein-Nummern: nicht fortlaufend
@@ -109,7 +109,7 @@ Prüft Zeichensatz, Länge und Verteilung der Nummern, Kollisions-Neuwurf, Platz
 
 ## Grenzen
 
-- **PDF-Erzeugung:** Apps Script rendert HTML mit einem einfachen Konverter (keine eigenen Schriften, kein Flexbox, kein SVG). Die Vorlage `Gutschein.html` ist deshalb tabellenbasiert, mit Standardschrift (Arial) und einem PNG-QR-Code (derselbe Inhalt wie `gutschein/qr-calendly.svg`). Das Aussehen ist daher nicht identisch mit der Druckvorlage (Oswald/Inter). Seitengröße und Ränder bestimmt Google; wie das PDF wirklich aussieht, zeigt erst `testGutschein`.
+- **PDF-Erzeugung:** Apps Script rendert HTML mit einem einfachen Konverter (keine eigenen Schriften, kein Flexbox, kein SVG). Die Vorlage `Vorlage.html` ist deshalb tabellenbasiert, mit Standardschrift (Arial) und einem PNG-QR-Code (derselbe Inhalt wie `gutschein/qr-calendly.svg`). Das Aussehen ist daher nicht identisch mit der Druckvorlage (Oswald/Inter). Seitengröße und Ränder bestimmt Google; wie das PDF wirklich aussieht, zeigt erst `testGutschein`.
 - Erstattungen/Stornos in Stripe werden nicht erkannt. Ein erstatteter Kauf hat schon einen Gutschein bekommen.
 - Wird ein Gutscheincode (Rabatt) benutzt, wird der Gutschein trotzdem erstellt; der abweichende Betrag steht im Log.
 - Mail-Limit von Apps Script (ca. 100 Mails/Tag bei Gmail-Konten) reicht für den Verkauf.
@@ -125,5 +125,5 @@ Prüft Zeichensatz, Länge und Verteilung der Nummern, Kollisions-Neuwurf, Platz
 | `Stripe.js` | Checkout Sessions lesen |
 | `Gutschein.js` | Ablauf, PDF, Versand (`runGutscheine`) |
 | `Setup.js` | `triggerEinrichten`, `triggerEntfernen`, `einrichtungPruefen`, `testGutschein` |
-| `Gutschein.html` | Vorlage (Platzhalter `{{FUER}} {{VON}} {{NUMMER}} {{DATUM}} {{GUELTIG_BIS}}`) |
+| `Vorlage.html` | Vorlage (Platzhalter `{{FUER}} {{VON}} {{NUMMER}} {{DATUM}} {{GUELTIG_BIS}}`) |
 | `Qr.js` | QR-Code (PNG, base64), Inhalt unverändert: Calendly-Erstgespräch |

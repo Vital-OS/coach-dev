@@ -111,7 +111,7 @@ function gutscheinVerarbeiten_(g, modus, daniel, sheet, log) {
 }
 
 function gutscheinPdf_(werte, nummer) {
-  var vorlage = HtmlService.createTemplateFromFile('Gutschein').getRawContent();
+  var vorlage = HtmlService.createTemplateFromFile('Vorlage').getRawContent();
   var html = vorlageFuellen_(vorlage, Object.assign({ qr_png: QR_PNG_BASE64 }, werte));
   return Utilities.newBlob(html, 'text/html', 'Gutschein ' + nummer + '.html')
     .getAs('application/pdf')
