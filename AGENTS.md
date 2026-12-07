@@ -35,8 +35,14 @@ under `resources/public/`. One root npm lockfile; one existing Coach API.
 See `docs/COACH-WORKSPACE-LAYOUT.md` and `supabase/README.md`. Supabase practice
 edits are cloud-owned; do not restore blind disk-to-cloud mirror commands.
 
-Jede Migration am Projekt vos wird mit exakt der Remote-Version als Datei in
-`coach-dev/supabase/migrations` committet; nie nur per MCP/Dashboard.
+## Supabase (Projekt vos)
+
+Schema-Änderungen an der Supabase-DB nur als Datei in
+`supabase/migrations/<version>_<name>.sql` per PR, mit exakt der
+Remote-Version. Wer eine Migration direkt auf Remote anwendet (MCP
+`apply_migration` o. ä.), muss im selben Zug die Datei mit identischer
+Version committen, sonst wird Supabase Preview auf `master` rot. Nie nur
+per MCP oder Dashboard.
 
 Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
 `server.py` on port 9150 (`coach-api.service`) — one process for catalog/
