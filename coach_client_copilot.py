@@ -258,3 +258,120 @@ def draft(client_id: str, body: DraftBody, request: Request):
         "lastMessageAt": messages[-1]["when"] if messages else None,
         "rawChatStored": False,
     }, headers={"Cache-Control": "no-store"})
+
+
+# Seitenchat der Zentrale. local_only lehnt fremde POST-Herkünfte ab; diese eine
+# Route lässt die öffentliche Zentrale zu, aber nur vom Laptop selbst.
+PAGE_CHAT_PATH = "/api/copilot/chat"
+PAGE_ORIGINS = frozenset({
+    "https://vos-zentrale.web.app",
+    "https://vos-zentrale.firebaseapp.com",
+})
+PAGE_IDS = frozenset({"lagebrief", "leitstand", "tisch"})
+PAGE_CHAT_SYSTEM = """Du bist Daniels Copilot neben Lagebrief, Leitstand und Tisch.
+Antworte kurz auf Deutsch. Nutze nur den Seitenauszug und den bisherigen Chat.
+Erfinde keine Zahlen, Namen oder Beschlüsse. Fehlt etwas im Auszug, sag das in einem Satz.
+Gib nur die Antwort aus, ohne Vorrede."""
+
+
+class ChatTurn(BaseModel):
+    role: str = Field(max_length=16)
+    text: str = Field(default="", max_length=2000)
+
+
+class ChatBody(BaseModel):
+    page: str = Field(max_length=20)
+    question: str = Field(min_length=1, max_length=2000)
+    context: str = Field(default="", max_length=6000)
+    history: list[ChatTurn] = Field(default_factory=list, max_length=8)
+    # shortcut: only vibe, add the engine list when a second CLI is needed in this panel.
+    engine: str = DEFAULT_ENGINE
+
+
+def _loopback_page(request: Request) -> bool:
+    client = request.client.host if request.client else ""
+    host = (request.url.hostname or "").lower()
+    if client == "testclient" and host == "testserver":
+        return True
+    return client in {"127.0.0.1", "::1", "localhost"} and host in {"127.0.0.1", "localhost", "::1"}
+
+
+def _page_origin_ok(origin: str) -> bool:
+    origin = origin.rstrip("/")
+    if not origin:
+        return True
+    if origin in PAGE_ORIGINS:
+        return True
+    return origin.startswith("http://127.0.0.1") or origin.startswith("http://localhost")
+
+
+def guard_page_chat(request: Request) -> None:
+    if "tailscale-funnel-request" in request.headers:
+        raise HTTPException(403, "Nicht über Funnel.")
+    if not _loopback_page(request):
+        raise HTTPException(403, "Copilot-Sidechat nur auf diesem Laptop.")
+    if not _page_origin_ok(request.headers.get("origin") or ""):
+        raise HTTPException(403, "Diese Herkunft darf den Copilot nicht aufrufen.")
+
+
+def _chat_prompt(body: ChatBody) -> str:
+    turns = [
+        {"role": turn.role, "text": turn.text.strip()}
+        for turn in body.history
+        if turn.role in {"user", "assistant"} and turn.text.strip()
+    ]
+    return json.dumps({
+        "page": body.page,
+        "excerpt": body.context.strip(),
+        "history": turns[-8:],
+        "question": body.question.strip(),
+    }, ensure_ascii=False)
+
+
+@router.post(PAGE_CHAT_PATH)
+def page_chat(body: ChatBody, request: Request):
+    from coach_csuite import RunBody, cli_path, run_engine
+
+    guard_page_chat(request)
+    if body.page not in PAGE_IDS:
+        raise HTTPException(422, "Unbekannte Seite.")
+    engine = (body.engine or DEFAULT_ENGINE).strip().lower()
+    if engine != DEFAULT_ENGINE:
+        raise HTTPException(422, "Dieser Sidechat läuft mit Vibe.")
+    if not cli_path(engine):
+        raise HTTPException(503, "vibe CLI ist auf diesem Rechner nicht verfügbar.")
+    try:
+        output, used = run_engine(engine, PAGE_CHAT_SYSTEM, _chat_prompt(body), None, RunBody(engine=engine))
+    except HTTPException as error:
+        logging.warning("Page copilot failed using %s (HTTP %s)", engine, error.status_code)
+        raise HTTPException(error.status_code, "Antwort mit vibe fehlgeschlagen. Prüfe die CLI-Anmeldung und versuche es erneut.") from error
+    except Exception as error:
+        logging.exception("Page copilot failed using %s", engine)
+        raise HTTPException(502, "Antwort mit vibe fehlgeschlagen.") from error
+    answer = output.strip()
+    if not answer:
+        raise HTTPException(502, "Copilot lieferte keine Antwort.")
+    return JSONResponse({"answer": answer, "engine": used}, headers={"Cache-Control": "no-store"})
+
+
+class PrivateNetworkHeader:
+    """Chrome blockt öffentliche Seiten zu 127.0.0.1 ohne dieses eine Header."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") != "http" or scope.get("path") != PAGE_CHAT_PATH:
+            await self.app(scope, receive, send)
+            return
+        headers = {key.decode().lower(): value.decode() for key, value in scope.get("headers") or []}
+        allow = _page_origin_ok(headers.get("origin", ""))
+
+        async def send_wrap(message):
+            if allow and message["type"] == "http.response.start":
+                patched = list(message.get("headers") or [])
+                patched.append((b"access-control-allow-private-network", b"true"))
+                message = {**message, "headers": patched}
+            await send(message)
+
+        await self.app(scope, receive, send_wrap)
