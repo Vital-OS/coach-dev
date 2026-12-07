@@ -26,8 +26,16 @@ class Decision(BaseModel):
     preview: str | None = None
 
 
+class _InFlight:
+    """Queue slot reserved while Supabase publish runs outside the write lock."""
+
+    def done(self):
+        return False
+
+
 class Runtime:
-    def __init__(self, path=None, runner=None, operations=None):
+    def __init__(self, path=None, runner=None, operations=None, publisher=None):
+        self.publisher = publisher
         self.path = Path(path or os.environ.get('COACH_CSUITE_DB', Path.home() / '.local/state/coach/csuite.sqlite3'))
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.operations = operations
@@ -35,13 +43,18 @@ class Runtime:
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='csuite')
         self.futures = {}
         self.lock = threading.Lock()
-        with self.db() as db:
-            db.execute('CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
-            # A terminated process cannot safely resume an engine invocation.
-            for (raw,) in db.execute('SELECT data FROM runs').fetchall():
-                item = json.loads(raw)
-                if item['status'] in ('queued', 'running'):
-                    self._change(db, item, status='failed', error='Server wurde unterbrochen. Auftrag erneut starten.')
+        # Orders publishes without holding the SQLite write lock during HTTP.
+        # A later revision cannot commit until the previous snapshot has been sent.
+        self.publish_lock = threading.Lock()
+        self._pending = {}
+        with self.publish_lock:
+            with self.db() as db:
+                db.execute('CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
+                # A terminated process cannot safely resume an engine invocation.
+                for (raw,) in db.execute('SELECT data FROM runs').fetchall():
+                    item = json.loads(raw)
+                    if item['status'] in ('queued', 'running'):
+                        self._change(db, item, status='failed', error='Server wurde unterbrochen. Auftrag erneut starten.')
         self.path.chmod(0o600)
 
     def coo(self):
@@ -51,11 +64,24 @@ class Runtime:
         return self.operations
 
     @contextmanager
-    def db(self):
+    def db(self, publish_after=None):
         conn = sqlite3.connect(self.path, timeout=10)
+        key = id(conn)
+        self._pending[key] = []
         try:
-            with conn:
-                yield conn
+            try:
+                with conn:
+                    yield conn
+            except BaseException:
+                self._pending.pop(key, [])
+                raise
+            else:
+                queued = self._pending.pop(key, [])
+                if publish_after is not None:
+                    publish_after.extend(queued)
+                else:
+                    for snapshot in queued:
+                        self._publish_snapshot(snapshot)
         finally:
             conn.close()
 
@@ -65,7 +91,29 @@ class Runtime:
         item['updatedAt'] = now()
         item['events'].append({'status': item['status'], 'at': item['updatedAt']})
         db.execute('INSERT OR REPLACE INTO runs VALUES (?, ?)', (item['id'], json.dumps(item, ensure_ascii=False)))
+        # Network I/O waits until the write transaction commits.
+        pending = self._pending.get(id(db))
+        snapshot = self._snapshot(item)
+        if pending is None:
+            self._publish_snapshot(snapshot)
+        else:
+            pending.append(snapshot)
         return item
+
+    def _snapshot(self, item):
+        return {
+            'id': item.get('id'), 'workspaceId': item.get('workspaceId'), 'status': item.get('status'),
+            'title': item.get('title'), 'revision': item.get('revision'), 'preview': item.get('preview'),
+            'updatedAt': item.get('updatedAt'),
+        }
+
+    def _publish_snapshot(self, snapshot):
+        if not self.publisher:
+            return
+        try:
+            self.publisher(snapshot)
+        except Exception:
+            return
 
     def get(self, run_id, db=None):
         if db is None:
@@ -116,29 +164,47 @@ class Runtime:
                     requiresApproval=True, status='queued', createdAt=now(), revision=0,
                     events=[], context=body.context, message=body.message,
                     brain={'systemPrompt': system, 'skill': skill, 'sha256': hashlib.sha256((system + json.dumps(skill, sort_keys=True)).encode()).hexdigest()}, source='runtime')
+        publish_after = []
+        with self.publish_lock:
+            with self.lock:
+                if sum(not f.done() for f in self.futures.values()) >= 8:
+                    raise HTTPException(429, 'Die Warteschlange ist voll. Bitte später erneut versuchen.')
+                with self.db(publish_after=publish_after) as db:
+                    self._change(db, item)
+                # Keep the queue slot while Supabase runs outside this lock.
+                self.futures[item['id']] = _InFlight()
+            for snapshot in publish_after:
+                self._publish_snapshot(snapshot)
+        try:
+            future = self.pool.submit(self._execute, item['id'], body, system, user, skill)
+        except BaseException:
+            with self.lock:
+                placeholder = self.futures.get(item['id'])
+                if isinstance(placeholder, _InFlight):
+                    self.futures.pop(item['id'], None)
+            raise
         with self.lock:
-            if sum(not f.done() for f in self.futures.values()) >= 8:
-                raise HTTPException(429, 'Die Warteschlange ist voll. Bitte später erneut versuchen.')
-            with self.db() as db:
-                self._change(db, item)
-            self.futures[item['id']] = self.pool.submit(self._execute, item['id'], body, system, user, skill)
-            self.futures = {key: f for key, f in self.futures.items() if not f.done() or key == item['id']}
+            self.futures[item['id']] = future
+            self.futures = {key: value for key, value in self.futures.items() if not value.done() or key == item['id']}
         return item
 
     def _execute(self, run_id, body, system, user, skill):
         from coach_csuite import run_engine
         try:
-            with self.db() as db:
-                self._change(db, self.get(run_id, db), status='running')
+            with self.publish_lock:
+                with self.db() as db:
+                    self._change(db, self.get(run_id, db), status='running')
             text, engine = (self.runner or run_engine)(body.engine, system, user, skill, body)
             if not text.strip():
                 raise ValueError('Engine lieferte keinen Entwurf')
-            with self.db() as db:
-                self._change(db, self.get(run_id, db), status='pending_approval', preview=text, generatedPreview=text, engine=engine)
+            with self.publish_lock:
+                with self.db() as db:
+                    self._change(db, self.get(run_id, db), status='pending_approval', preview=text, generatedPreview=text, engine=engine)
         except Exception as exc:
             detail = str(exc.detail) if isinstance(exc, HTTPException) else str(exc)
-            with self.db() as db:
-                self._change(db, self.get(run_id, db), status='failed', error=detail[:2000])
+            with self.publish_lock:
+                with self.db() as db:
+                    self._change(db, self.get(run_id, db), status='failed', error=detail[:2000])
 
     def wait(self, run_id):
         future = self.futures.get(run_id)
@@ -148,6 +214,10 @@ class Runtime:
 
     def decide(self, run_id, body):
         allowed = {'pending_approval': {'approved', 'rejected'}, 'approved': {'completed', 'rejected'}}
+        with self.publish_lock:
+            return self._decide_locked(run_id, body, allowed)
+
+    def _decide_locked(self, run_id, body, allowed):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             item = self.get(run_id, db)
@@ -175,7 +245,7 @@ class Runtime:
 
 
 def install_routes(router, runtime, guard):
-    from coach_csuite import RunBody
+    from coach_csuite import RunBody, from_cloud, guard_cloud, limit_cloud_body
 
     @router.get('/coo/calendar')
     def coo_calendar(request: Request, refresh: bool = False):
@@ -205,19 +275,36 @@ def install_routes(router, runtime, guard):
         except (OSError, ValueError, ImportError) as error:
             raise HTTPException(503, 'fitness-log ist derzeit nicht verfügbar. Lokale Datenablage prüfen.') from error
 
+    @router.get('/stand')
+    def stand(request: Request, workspaceId: str = 'coo'):
+        guard(request)
+        from coach_workspace_stand import ROLES, configured_client, maybe_sync_linear, stand_payload
+        if workspaceId not in ROLES:
+            raise HTTPException(422, 'Unbekannte Arbeitsfläche.')
+        client = configured_client()
+        if client is not None:
+            maybe_sync_linear(client)
+        return stand_payload(workspaceId, runtime.list(workspaceId), client)
+
     @router.get('/runs')
     def runs(request: Request, workspaceId: str = 'coo'):
-        guard(request)
+        guard_cloud(request)
+        from coach_workspace_stand import configured_client, maybe_sync_linear
+        client = configured_client()
+        if client is not None:
+            maybe_sync_linear(client)
         return {'ok': True, 'runs': runtime.list(workspaceId)}
 
     @router.post('/runs', status_code=202)
     def start(request: Request, body: RunBody):
-        guard(request)
+        guard_cloud(request)
+        if from_cloud(request):
+            limit_cloud_body(body)
         return runtime.create(body)
 
     @router.get('/runs/{run_id}')
     def get(request: Request, run_id: str):
-        guard(request)
+        guard_cloud(request)
         return runtime.get(run_id)
 
     @router.post('/runs/{run_id}/decision')

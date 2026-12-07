@@ -4,6 +4,10 @@ Sechs Rollen mit einem gemeinsamen lokalen Auftragsablauf: COO, CMO, CSO,
 CPO, CTO und CFO. Einstieg: `http://127.0.0.1:9150/coach/ceo`, direkt z. B.
 `http://127.0.0.1:9150/coach/coo`.
 
+Die Zuordnung zum gleichnamigen Desk im vos-Repo liegt in Supabase-Projekt `vos`,
+Tabelle `public.desk_workspace_links` (Migration `supabase/migrations/20261130173009_desk_workspace_links.sql`).
+CEO, CRO und Senior-CEO bleiben ohne Arbeitsfläche, bis hier ein Ordner existiert.
+
 ## Was tatsächlich funktioniert
 
 1. Rolle/Skill wählen und einen eigenen Auftrag mit Kontext eingeben.
@@ -18,6 +22,13 @@ Aufträge, Fehler, ursprünglicher KI-Text, korrigierter Freigabetext, Statusver
 und Dokumente liegen in `~/.local/state/coach/csuite.sqlite3` (Dateimodus 0600).
 `COACH_CSUITE_DB` überschreibt den Speicherort. Der Browser hält nur Modellwahl
 und Konsolenverlauf. Er ist nicht die Quelle für Aufträge oder Freigaben.
+Die Fläche liest denselben Stand auch aus Supabase (`csuite_runs`, `crm_clients`,
+`workspace_issues`), wenn die Coach-Anmeldung liegt. Dafür schreibt die Runtime
+einen schlanken Auftrag (Titel, Status, Revision, Entwurf) nach, sobald
+`SUPABASE_SECRET_KEY` gesetzt ist. Prompts und Klientenkontext bleiben lokal.
+Linear-Issues kommen als Snapshot in `workspace_issues`; ein `LINEAR_API_KEY`
+aktualisiert ihn höchstens alle 15 Minuten. Ohne Schlüssel bleibt der letzte
+Snapshot stehen.
 Unterbrochene Aufträge werden beim Serverstart als fehlgeschlagen markiert;
 KI-Aufrufe werden nicht unbemerkt wiederholt. Abgelehnte Einträge bleiben stehen.
 Revisionen schützen vor dem Überschreiben gleichzeitiger Entscheidungen.

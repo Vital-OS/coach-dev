@@ -6,7 +6,7 @@ Plan besitzt den Plan-/Programmeditor, Workout-Vorlagen, Versionen und Zuweisung
 
 ## Einbindung
 
-`modules/plan/` ist ein Git-Submodul von `nimmsel23/plan-dev`, auf einen konkreten Commit
+`modules/plan/` ist ein Git-Submodul von `Vital-OS/plan-dev`, auf einen konkreten Commit
 gepinnt. Vite löst `@plan` ausschließlich dorthin auf, Tailwind scannt dessen
 Quellen. Es gibt keinen stillen Fallback auf `../plan-dev`. Der Build generiert
 die Katalogdaten aus der Plan-eigenen Quelle. CI initialisiert gezielt dieses

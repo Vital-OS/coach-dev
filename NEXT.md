@@ -1,3 +1,15 @@
+# Aktuell: Coach-Workspace trennen
+
+- [x] Biome/ESLint für App und Workspace sowie Ruff für Python eingerichtet; Prüfungen und CI ergänzt.
+
+- [x] App, Workspace und Cloud-Praxis getrennt gebaut; lokale Routen und Planeditor im Browser geprüft.
+- [x] Supabase-Rechte und Konfliktschutz geprüft.
+- [ ] Mit echtem Coach-Login Notiz speichern, neu laden und in zweitem Tab Konflikt prüfen.
+- [ ] THE FIRE 4x4 (Issue Vitaltrainer#31): `COACH_THE_FIRE_SERVICE_KEY` in `~/.config/coach/backend.env` eintragen, coach-api neu starten, dann `/api/the-fire/blueprints` und ein Panel-Login in der Praxis mit echtem Coach-Konto abnehmen.
+- [ ] Vercel-Preview mit produktivem Auth-Redirect abnehmen.
+
+<details><summary>Bisherige offene Punkte</summary>
+
 - [ ] Nach Owner-Reload von `coach-api.service` den ClientForge-Button „Push Firestore“ für Matthias-Mayer erneut prüfen; fehlende POST-Route in `server.py` ist korrigiert (405).
 - [ ] Erweiterte CLI-Profile und globalen Rezeptkatalog in der Web-Oberfläche fertig integrieren; explizite Klienten-Zustellung separat umsetzen und abnehmen. CLI/SQLite sind abgeschlossen; Provider-Verfügbarkeit bleibt extern zu prüfen.
 - [ ] Nach autorisiertem Coach-API-Reload FUEL.md-Regeln im echten Coach-Login prüfen. Vollständigen Paleo-Wochenlauf erst bei geklärtem HTTP 402 erneut testen; vier echte Gerichte liegen geprüft vor, drei Slots waren Providerfehler.
@@ -6,6 +18,15 @@
 - [ ] Nach autorisiertem Coach-API-Reload die neue Workspace-Übersicht aus Firebase über Tailscale mit echtem Coach-Login abnehmen; UID-Zuordnungen und Versandversion prüfen.
 - [ ] 14-Tage-Aktivitätsstatus mit angemeldetem Coach und echten Fitness-Lebenszeichen prüfen; weitere Apps als Quellen anbinden.
 # NEXT (coach-dev)
+
+## Coach API restart output
+- [ ] Nach Merge und Checkout-Update `coach api restart` im User-Terminal ausführen und `ActiveState` plus HTTP `/health` Ausgabe abnehmen. Der Agent-Shell fehlt der Zugriff auf den systemd-User-Bus.
+
+## Digitale Klientenbetreuung
+- [ ] Copilot lokal mit Coach-Login und anonymem Test-Workspace praktisch abnehmen: exakte Telefonnummer, manuelle Chat-Auswahl, erster 50er- und Folgelauf mit `--after`; keinen echten Chat an eine CLI senden, bevor deren Datenverarbeitung für den Einsatz klar ist.
+- [ ] Gesprächsnotiz und Altbestand-Import mit echtem Coach-Supabase-Login auf Konfliktverhalten und erneutes Laden prüfen.
+- [ ] Erst nach lokalem Betrieb eine zentrale Coaching-Queue für mehrere Agents evaluieren; lokale Coach-API und Workspace bleiben bis dahin der Einstieg.
+
 
 ## Ausgelassen seit C-Suite-MVP (2026-11-24) — bewusst / noch offen
 
@@ -50,7 +71,7 @@
 - [x] Chat-SubTabs für ungelesene Nachrichten + CF/SW-Push `onClientMessage`.
 - [x] Inbox `github_pr`: Link „Auf GitHub öffnen“ statt Fake-Approve.
 - [x] Übungs-Inbox als GitHub-Issues in `nimmsel23/fitness` (Inbox-Bot: /approve, /reenrich, /unlink …); App listet die Issues (`githubInbox.js`), 2026-11-20.
-- [ ] Coach Sheet (neu: Sheet/Bearbeiten/Rohdaten) live prüfen; Live-Deploy (Deploy Coach, production=true) steht noch aus.
+- [ ] Coach Sheet (neu: Sheet/Bearbeiten/Rohdaten) live prüfen; Live-Deploy läuft seit 2026-12-04 bei jedem Push auf master (Deploy Coach); nach dem nächsten Merge prüfen.
 - [ ] Ausbaustufen-Issues (Label `ausbaustufe`, aus der Dashboard-Tiefenanalyse) sichten: schließen = erledigt/verworfen.
 - [x] `firebase deploy` `functions:fitness:onCoachInbox` + `onClientMessage` (europe-west1, 2026-11-10).
 - [ ] website-Submodule: nur Remote-erreichbare SHAs pinnen (Dependabot); lokal unpushed Landing `71f101a` ggf. im website-Repo pushen oder verwerfen.
@@ -110,3 +131,5 @@
 *   **`ensureSeedQueue()` bei Firebase-Fallback:** Die `boot()`-Funktion in den Dashboards ruft `ensureSeedQueue()` auch dann auf, wenn der Firebase-Adapter in den `mock`-Modus fällt. Dies könnte dazu führen, dass Mock-Daten in `localStorage` geschrieben werden, die potenziell echte (aber temporär nicht erreichbare) Firestore-Daten überschreiben, wenn die Verbindung später wiederhergestellt wird.
 *   **"Ausführen" von Freigaben nur clientseitig:** Die "Freigeben & Ausführen"-Logik wurde auf clientseitiges Kopieren und `mailto`-Links beschränkt. Ein echtes "Ausführen" (z.B. Versand einer E-Mail über einen Backend-Dienst) ist weiterhin nicht implementiert, was eine Kernfunktion eines "Agenten" unvollständig lässt.
 - [ ] `tests/test_coach_cli.py` schlägt fehl (erwartet `backend.notifier.cli`, schon vor dem client.env-Commit 3a629e21) — reparieren oder Test anpassen.
+
+</details>

@@ -1,6 +1,9 @@
+> Aktueller Aufbau (2026-12-01): [Coach-Workspace](COACH-WORKSPACE-LAYOUT.md).
+> Frühere Beschreibungen gemeinsamer Hosting-Einträge unten sind historisch.
+
 # Coach and its client Shell
 
-Coach is the standalone coach-facing product, developed on `coach-dev/dev`. The historical `vitalos/` gitlink remains available as optional integration context; Coach neither builds nor ships that checkout. Its local changes are preserved. VitalOS no longer contains a direct Coach submodule, workspace package, or Coach deployment job.
+Coach is the standalone coach-facing product. Trunk und Default-Branch: `master`. The historical `vitalos/` gitlink remains available as optional integration context; Coach neither builds nor ships that checkout. Its local changes are preserved. VitalOS no longer contains a direct Coach submodule, workspace package, or Coach deployment job.
 
 ```text
 coach-dev/                  Coach product (dev)
@@ -21,15 +24,24 @@ General VitalOS changes start on its `master` branch. Merge them into `coach` de
 
 To update the Shell pin, commit changes on `vitalos/coach`, publish that branch when authorized, then commit the `vitalos` gitlink in Coach. `git submodule update --remote vitalos` follows remote `coach`; normal checkout uses the recorded commit.
 
-The deployed entrypoint is the Vue shell (`/` → `coach-shell.html` → `src/vue-shell/main.js`), adapted from the Coach wrapper in `~/workspace/VitalOS/app`. On hosted origins it embeds the authenticated React Coach app from `/coach.html`; on loopback origins it opens `/local.html`, the local client and planning workspace. The local header links back to Cloud Coach, and each selected client's planning view links to its existing local client record. Both pages ship in `dist-coach` through one Coach build and Firebase Hosting target; Workbench source itself is not imported by CI or runtime. See [Coach Vue Workbench](COACH-VUE-WORKBENCH.md). The Plan editor remains owned by the pinned `modules/plan` submodule; client delivery uses its established Firebase contract.
+The deployed entrypoint is the Vue shell (`/` → `coach-shell.html` → `app/src/vue-shell/main.js`), adapted from the Coach wrapper in `~/workspace/VitalOS/app`. **`app/` is only the former `src/` tree for Firebase Hosting** (HTML entries, `app/src/`, Vite/Tailwind/PostCSS, `app/public` and `app/public-coach`) — a hosting separation, not a bucket for Schmiede, Konsole, Hub, or laptop workflows. The build still writes `dist-coach/` at the repo root. On hosted origins it embeds the authenticated React Coach app from `/coach.html`; on loopback origins it opens `/local.html`, the local client and planning workspace. The local header links back to Cloud Coach, and each selected client's planning view links to its existing local client record. Both pages ship in `dist-coach` through one Coach build and Firebase Hosting target; Workbench source itself is not imported by CI or runtime. See [Coach Vue Workbench](COACH-VUE-WORKBENCH.md). The Plan editor remains owned by the pinned `modules/plan` submodule; client delivery uses its established Firebase contract.
+
+### Data planes (Owner 2026-12-01)
+
+Klientendaten wurden bewusst von User-/Produktdaten getrennt, damit sie nicht
+gemeinsam bei Google landen. Der Laptop war dieses Zwischenstück. **Supabase
+`vos` übernimmt diese Rolle** (Ops-/Klientenebene). Firebase bleibt Produkt/User.
+`crm_*` / `crm.html` ist nur die erste Ops-Fläche darauf — nicht „CRM-only“ als
+Endziel und nicht der Ort, um Hub/Schmiede/Konsole in `app/` zusammenzuschütten.
 
 Plan ownership and update procedure: [Plan editor integration](COACH-PLAN-WORKFLOW.md).
 
 ## Coach releases
 
-- Pushes on `dev` build the Coach preview (24-hour `dev` channel).
-- Manually run Coach's `Deploy Coach` workflow on `dev` with `production=true` to publish `https://vos-coach.web.app`.
-- `vos-ship coach --yes` delegates to `bin/coach-release --yes`: deploy the published Coach `dev` SHA through Coach CI, wait for success, then verify `release.json` on Hosting. `--dry-run` prints the flow. Local dirty files are never deployed by this command. It does not push source, merge branches, bump VitalOS or deploy rules.
+- Der feste Kanal `dev` entfällt. Hosting-Deploys laufen nicht auf `pull_request`: der Lauf käme aus dem PR-Code und hätte die Firebase-Secrets. Der Build auf dem PR bleibt `check.yml`.
+- Check läuft auf jedem Pull Request gegen `master` und auf jedem Push auf `master`.
+- Live geht bei jedem Push auf `master` los (Pfadfilter in `deploy-coach.yml`, Owner 2026-12-04). Dependabot-Bumps lösen keinen Live-Deploy aus (`package.json` steht nicht im Filter, nur Code in `app/`, `workspaces/`, `scripts/`, `firebase.json`). Weiter möglich: `Deploy Coach` mit `production=true` auf `master`, oder `bin/coach-release`.
+- `vos-ship coach --yes` delegates to `bin/coach-release --yes`: deploy the published Coach `master` SHA through Coach CI, wait for success, then verify `release.json` on Hosting. `--dry-run` prints the flow. Local dirty files are never deployed by this command. It does not push source, merge branches, bump VitalOS or deploy rules.
 - `npm run firebase` also builds and deploys the current checkout directly.
 - `~/vitalos/bin/coach-release` is a compatibility entrypoint to Coach's command. Coach is excluded from `vos-release --all`.
 - Firestore rules remain owned by VitalOS. Coach only deploys `hosting:coach`.
@@ -39,7 +51,7 @@ No VitalOS-pointer update is required for Coach Hosting. Publish the pinned Plan
 
 ## Local commands and inherited tooling audit (2026-10-20)
 
-`npm run dev` and `npm run ui:dev` run Vite in Coach mode and open `/coach.html`; they do not launch or reuse the Fitness Node API. `npm start` runs the Python Coach server on loopback port 9150; Catalog UI is at `/` and `dist-coach` at `/coach/`. See [COACH-SERVER.md](COACH-SERVER.md). The Vite API proxy points to the shared Coach backend on `9150`. Fitness, Fuel and Relax use explicit domain namespaces there.
+`npm run dev` and `npm run ui:dev` run Vite in Coach mode (`--config app/vite.config.js`, port 5902) and open `/coach.html`; they do not launch or reuse the Fitness Node API. `npm start` runs the Python Coach server on loopback port 9150; Catalog UI is at `/` and `dist-coach` at `/coach/`. See [COACH-SERVER.md](COACH-SERVER.md). The Vite API proxy points to the shared Coach backend on `9150`. Fitness, Fuel and Relax use explicit domain namespaces there.
 
 `npm run deploy` builds and deploys Coach Hosting, as does `npm run firebase`. Local systemd staging/prod deployment is not implemented for Coach. `deploy.sh`, `deploy:local`, `deploy:prod`, and the inherited `fitness*ctl` executables return an error before accessing Fitness directories or services. Manage real Fitness services from the Fitness repository.
 
@@ -107,6 +119,10 @@ Coach-only Werkstatt (kein Klient sieht coach-dev). Nicht Org-/VitalOS-Meta-Roll
 - **Rules:** `firestore.rules.part` (`isCoach` only) — Deploy über VitalOS-Import, nicht aus Coach.
 - **Agent-Bridge:** `POST /api/csuite/run` akzeptiert optional `systemPrompt`/`skills` vom Client; sonst Dateien aus `workspaces/`.
 - **MVP-Grenzen:** Kein automatischer Outbound-Send.
+- **Auftrag aus der Cloud-Oberfläche (2026-12-04):** Der Hub auf Vercel (`vos-coach.vercel.app`) startet einen C-Suite-Lauf im Browser des Owners direkt gegen `coach-api` im Tailnet (`workspace-ui/src/csuite-run.js`, Formular in `hub.html`). Das Tailnet ist die Anmeldung: kein Firebase- oder Supabase-Token. `coach_csuite.guard_cloud` lässt nur Tailnet-Peers (oder Loopback hinter Tailscale Serve) mit der Herkunft aus `COACH_CSUITE_CLOUD_ORIGINS` (Standard `https://vos-coach.vercel.app`) zu und sperrt den Funnel. Freigegeben sind nur `GET /api/csuite/engines`, `GET|POST /api/csuite/runs` und `GET /api/csuite/runs/{id}`. Entscheidung, Dokument, Issue und Stand bleiben lokal. Aus der Cloud werden `systemPrompt` und `skills` verworfen, Auftrag (8000 Zeichen) und Kontext (50000 Zeichen) sind begrenzt. Der Entwurf wird angezeigt, die Freigabe passiert lokal. Supabase erhält dadurch keine Trainingsdaten: Workout- und Ernährungslogs bleiben in Firestore bzw. lokal.
+- **Vercel-Einstellungen `vos-coach` (Owner 2026-12-04):** Schutz nur für Vorschauen (`ssoProtection: preview`), die Produktion ist ohne Vercel-Login erreichbar; sie enthält nur Hub und Praxis, Daten schützen Supabase-Login und RLS. Ignored Build Step: gebaut wird nur, wenn sich `workspace-ui/`, `vercel.json` oder `scripts/prepare-workspace-cloud.mjs` seit dem zuletzt erfolgreich gebauten Stand ändern (`VERCEL_GIT_PREVIOUS_SHA`); Dependabot-, Python- und Doku-Merges werden übersprungen. Fehlt die Variable oder der Vergleich schlägt fehl, wird gebaut. Offen: ob übersprungene Builds nicht auf das Tageslimit (100/Tag, Hobby) zählen. Git-Deployments für `vos-coach` und `coach-dev` (beide Root `.`, dieselbe Root-`vercel.json`; `app/` hat keine) laufen nur auf `master`: `git.deploymentEnabled` setzt `master` auf true und `**` auf false. Ein Treffer mit true gewinnt, die Produktion auf `master` bleibt damit aktiv. Vercel liest `vercel.json` vom gepushten Branch; langlebige Branches wie `dashboard` lösen weiter aus, bis dieser Stand dort liegt.
+- **Tailnet-Login für die Firebase-App (2026-12-04, standardmäßig aus):** `coach_tailnet_login.py` übersetzt das Tailnet-Login in ein Firebase-Login. `POST /api/tailnet-login/token` liefert mit `auth.create_custom_token(OWNER_UID)` ein Custom Token, die App meldet sich mit `signInWithCustomToken` an (Knopf „Mit Tailnet anmelden“ im Coach-Zugang, `app/src/views/Coach/tailnetLogin.js`, `signInTailnet` in `firestore/core.js`). Der Knopf erscheint nur, wenn `GET /api/tailnet-login/status` bestätigt; Google/E-Mail bleiben unverändert. Gleiche UID = gleiche Daten und Coach-Rolle (Rules und `require_coach` prüfen UID/Rolle, nicht E-Mail). **Schalter:** `COACH_TAILNET_LOGIN=<tailnet-login>` (Komma-Liste) in `~/.config/coach/backend.env`; ohne Wert antworten beide Routen 404. Optional `COACH_TAILNET_LOGIN_ORIGINS` (Standard `https://vos-coach.web.app`). **Neustart nötig** (`systemctl --user restart coach-api`, Owner), der Pfad `/api/tailnet-login` muss unter `:8443` per Tailscale Serve erreichbar sein. **Prüfungen:** kein Funnel-Header, `Tailscale-User-Login` in der Liste, Absender-IP im Tailnet (uvicorn übernimmt sie hinter Serve aus `X-Forwarded-For`), Host `*.ts.net`, `Origin` vorhanden und exakt erlaubt; höchstens 6 Tokens pro Minute; Antwort `no-store`; Log nennt weder Token noch Login. Das Custom Token wird lokal mit dem Dienstkonto `~/.env/firebase-fitness.json` signiert (kein „Service Account Token Creator“/signBlob nötig) und gilt 1 h; die daraus entstehende Firebase-Sitzung hält danach wie bei Google (Sperren: `auth.revoke_refresh_tokens(OWNER_UID)`). **Grenzen:** (1) Das Tailnet ist der einzige Faktor: jedes Gerät im Tailnet mit dem Owner-Login (entsperrtes Handy, kompromittierter Knoten) bekommt volle Owner-Rechte in der App. Getaggte Knoten tragen keinen Login und werden abgelehnt. (2) Die Identitäts-Header sind für Prozesse auf dem Laptop fälschbar (direkt an `127.0.0.1:9150`, ebenso `X-Forwarded-For`); ein LocalAPI-`whois` hilft dagegen nicht, weil die gefälschte IP auf ein Owner-Gerät zeigen kann. Ein solcher Prozess läuft unter dem Benutzer des Dienstes und könnte das Dienstkonto ohnehin lesen, bekommt hier also nicht mehr Macht. (3) Webseiten im Browser des Owners scheitern an der Origin-Prüfung (der globale Wildcard-CORS ändert daran nichts, die Prüfung ist serverseitig). (4) Wer die Ablage des Dienstkontos oder `coach-api` kontrolliert, kontrolliert ohnehin alles. Die Profil-Metadaten (`fitness/<uid>/profile/metadata`) überschreiben E-Mail/Name nicht mehr mit leeren Werten, weil Custom-Token-Sitzungen beides nicht haben. Tests: `tests/test_tailnet_login.py`, `app/src/views/Coach/tailnetLogin.test.mjs`.
+- **Entwicklung der Oberfläche:** `npm run workspace:dev` (Vite, Port 5904, lokale Variante mit Proxy zur `coach-api`) oder für die Cloud-Variante `npx vite --config workspace-ui/vite.cloud.config.js`. Auf `localhost` und `*.ts.net` blendet der Hub das Cloud-Auftragsfeld aus (dort gibt es die C-Suite-Seiten selbst); es erscheint nur auf der Cloud-Herkunft.
 
 ### Parallelflächen (Stand Audit 2026-11-24)
 
@@ -168,7 +184,7 @@ Coach owns `firestore.rules.part` for `coachConversations`; Plan owns `planRespo
 ## Functional checks before Hosting builds (2026-11-12)
 
 `npm run test:coach:functional` runs the offline Firestore adapter tests,
-Insights adapter contract tests and `src/views/Coach/*.test.mjs` (client console
+Insights adapter contract tests and `app/src/views/Coach/*.test.mjs` (client console
 aggregation, routing, feed highlights and 6Pack progress). Both `Check (Coach)`
 and `Deploy Coach` run it as a required step before generating KB data/building.
 A failed test stops the workflow before publication.

@@ -1,6 +1,6 @@
 # Coach repository
 
-**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine: Check → automerge-pr → automerge → Deploy (CI.md §1).
+**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: PR gegen `master`, Check auf dem PR und auf `master`, Org-Bot mergt bei Grün. Kein Promote `dev` → `master`.
 
 Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ warten).
 
@@ -8,20 +8,80 @@ Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ wa
 keine globalen Sammellisten. `RESULTS.md` bleibt lokal und ignoriert; niemals
 tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 
-Coach is the standalone coach-facing product on `dev`. The `vitalos/` submodule is a local checkout used only as historical context and, where needed, for Git merges. It is not a Coach build or Hosting dependency. Do not directly edit files inside this checkout; make changes in their owning source repository and bring them in through the intended Git merge. See `docs/COACH-ARCHITECTURE.md` for checkout and release instructions. Do not add Coach beneath VitalOS or restore the former `vitalos/coach-app` release path.
+`coach-dev` ist der Coach-Workspace. Trunk und Default-Branch: `master`. `dev` bleibt Altast, kein Arbeitsziel. The `vitalos/` submodule is a local checkout used only as historical context and, where needed, for Git merges. It is not a Coach build or Hosting dependency. Do not directly edit files inside this checkout; make changes in their owning source repository and bring them in through the intended Git merge. See `docs/COACH-ARCHITECTURE.md` for checkout and release instructions. Do not add Coach beneath VitalOS or restore the former `vitalos/coach-app` release path.
 
-Make source-code changes in the owning repository on `dev`, and always commit scoped finished changes. Every `*-app` checkout is for intended Git merges/integration only and must not be edited directly.
+### Oberflächen — nicht vermischen (Owner 2026-12-01)
 
-Use npm (package-lock.json). Commit scoped completed changes; push completed work to `dev` (CI promotes it; never force-push). Do not update the historical VitalOS gitlink as a prerequisite for Coach releases. Preserve unrelated changes.
+- **`coach-dev`** = Coach-Workspace (alles).
+- **`app/` = vos-coach.web.app** = mobiles Firebase-Portal darin (ex-`src/`). Nicht der ganze Workspace.
+- **Hub** = mögliche Laptop-Startseite. Nicht das mobile Portal.
+- Als Coach: **keine mythischen Akten** — Notizen/Daten und Pläne in lokalen Klienten-Workspaces → **Supabase** (nicht Google).
+- **App-/User-Daten** der klientenseitigen Apps (Firebase-Hosting) dürfen in **Firestore** liegen.
+- `crm.html` ersetzt nur ungenutzte Espo/Konsole-UI.
+- **Klientenschmiede** = ClientForge auf diesen Workspaces. Konsole/Espo egal.
+- **Vue-Shell** = Rahmen-Altlast, kein Architektur-Zentrum.
+
+Make source-code changes in the owning repository on `codex/`, `vibe/`, `claude/`, `research/` or `orch/`, and always commit scoped finished changes. Every `*-app` checkout is for intended Git merges/integration only and must not be edited directly.
+
+Use npm (package-lock.json). Commit scoped completed changes and open a PR against `master` (the Org-Bot merges when checks are green; never force-push, never push `master` directly). Do not update the historical VitalOS gitlink as a prerequisite for Coach releases. Preserve unrelated changes.
 
 Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` and `bin/coach-release`. Rules are owned by VitalOS. Coach owns `firestore.rules.part`; VitalOS imports a committed copy through `scripts/import-coach-rules.mjs` and composes/deploys the shared ruleset. Do not deploy Firestore rules from Coach.
 
+The Firebase portal lives under `app/` and builds to `dist-coach/`.
+Workspace surfaces (Hub, local planning, practice, C-Suite entries) live under
+`workspace-ui/` and build separately to `dist-workspace/`. Do not copy prompts,
+knowledge or local configuration into a public build. Historical downloads live
+under `resources/public/`. One root npm lockfile; one existing Coach API.
+See `docs/COACH-WORKSPACE-LAYOUT.md` and `supabase/README.md`. Supabase practice
+edits are cloud-owned; do not restore blind disk-to-cloud mirror commands.
+
+Jede Migration am Projekt vos wird mit exakt der Remote-Version als Datei in
+`coach-dev/supabase/migrations` committet; nie nur per MCP/Dashboard.
+
 Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
 `server.py` on port 9150 (`coach-api.service`) — one process for catalog/
-inbox/`fitness.api`, embedded Relax, and Coach UI. Proxied domains only via
-`coach-backends.json` (today: Fuel → VitalOS `:8000`). Never configure a domain
-upstream to loop back to Coach. Do not treat `~/dev/backend` / former
-`fitness-backend` / Node `:9100` as this API’s home. Freedom: [FREEDOM.md](FREEDOM.md). Focus: [FOCUS.md](FOCUS.md).
+inbox/`fitness.api`, Fuel, Relax, and Coach UI. `coach-backends.json` is `{}`
+(no proxied domains). Never configure a domain upstream to loop back to Coach.
+Do not treat `~/dev/backend` / former `fitness-backend` / Node `:9100` as this
+API’s home. Freedom: [FREEDOM.md](FREEDOM.md). Focus: [FOCUS.md](FOCUS.md).
+
+## Automatik: Entscheide, Puls, Trigger (Owner 2026-11-29)
+
+Der tägliche Kreis lebt in drei Repo-Modulen — Doku:
+[docs/COACH-AUTOMATIK.md](docs/COACH-AUTOMATIK.md) (Issues #45, #46).
+Vor Änderungen daran diese Doku lesen.
+
+1. `coach_decisions.py` routet Entscheide aus
+   `~/workspace/team/owner/ANTWORTEN.md` in C-Suite-Runs.
+2. `coach_pulse.py` misst Rhythmus/Queue/Entscheide und schreibt
+   `COACH-PULSE.json` (K/T-anonymisiert) nach `~/workspace/team/owner/`.
+   Zusätzlich liest vos **live** von coach-api: `/api/org/coaching`
+   (`coach_coaching.py`, Klarnamen, nur localhost/Tailnet-Guard) und
+   `/api/org/state` (`coach_org.py`, anonymisiert K/T über
+   `vos/coaching/report.py`) — das vos-Coaching-Board holt die Lage
+   seit vos-Commit `ef73f3d` dort direkt statt aus dem Snapshot.
+3. `coach_triggers.py` erzeugt aus „fällig“/„überfällig“
+   `draft_checkin_reminder`-Entwürfe (7-Tage-Cooldown, nur `rolle == "client"`).
+
+Leitplanken, die jeder Agent einhalten muss:
+
+- **Nichts geht automatisch raus.** Jede Route und jeder Trigger endet in
+  `pending_approval`. Kein automatischer Versand an Klienten, keine Ausnahme.
+- **Anonymität nach außen.** Vos-gerichtete Ausgaben sind entweder
+  anonymisiert (`COACH-PULSE.json --anonymize`, `/api/org/state`) oder
+  strikt lokal (`/api/org/coaching` mit Klarnamen nur hinter dem
+  Localhost-/Tailnet-Guard in `coach_org.py`, niemals über Proxy/Funnel).
+- **Schwellen bleiben synchron** an allen drei Stellen — `coach_pulse.py`,
+  `coach_coaching.py` (Live-Lage) und Praxisboard in vos
+  (`coaching/report.py`): ≤ 7 Tage im Rhythmus, 8–14 fällig, ≥ 15 überfällig.
+  Bei Änderung einer Seite die anderen im selben Commit-Zug anpassen.
+- **Regeln als einfache Konstanten** oben in den Dateien halten — der Owner
+  editiert sie ohne Programmierkenntnisse.
+- **Tests vor Commit:** `python3 -m unittest tests.test_coach_decisions
+  tests.test_coach_pulse tests.test_coach_triggers -v`.
+- Timer-Reihenfolge beachten: erst `coach-pulse.timer` (06:45), dann
+  `coach-triggers.timer` (06:55), dazu `coach-decisions.timer`
+  (06:15/12:15/18:15).
 
 ## `website/` alias (Owner 2026-11-09)
 

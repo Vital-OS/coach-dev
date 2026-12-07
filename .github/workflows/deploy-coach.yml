@@ -1,5 +1,14 @@
-# Coach owns its preview and production Hosting releases.
+# Coach owns its production Hosting releases.
 # Firestore rules remain owned by VitalOS.
+# Trunk (30.11.2026): master ist der Hauptbranch. Der feste Kanal "dev" entfällt.
+# Kein pull_request-Deploy: der Workflow liefe sonst aus dem PR-Merge-Commit und
+# hätte FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS, WEBSITE_DEPLOY_KEY und
+# GH_SUBMODULE_TOKEN. Live bei jedem Push auf master (Owner 2026-12-04, ersetzt die
+# Handfreigabe vom 2026-11-30) und weiter per workflow_dispatch mit production=true
+# auf master (bin/coach-release). Die paths-Liste unten begrenzt, was einen Deploy auslöst.
+# Dependabot deployt nicht live (Owner 2026-12-04): package.json steht bewusst nicht in der
+# Liste, Dependency-Bumps ändern nur package.json/package-lock.json/functions/backend/fuel.
+# Ändert sich package.json inhaltlich (Build-Skripte), per workflow_dispatch production=true.
 
 name: Deploy Coach
 
@@ -7,45 +16,36 @@ on:
   workflow_dispatch:
     inputs:
       production:
-        description: Deploy to the live Coach site
+        description: Live ausliefern (nur master). Ohne Haken kein Hosting-Deploy.
         type: boolean
         default: false
   push:
-    branches: [dev]
+    branches: [master]
     paths:
       - '.gitmodules'
       - 'modules/plan'
-      - 'src/**'
-      - 'ceo.html'
+      - 'app/**'
       - 'workspaces/**'
-      - 'coach.html'
-      - 'coach-shell.html'
-      - 'local.html'
-      - 'clientforge.html'
-      - 'public-coach/**'
-      - 'website'
       - 'fitness/catalog/kb/**'
       - 'scripts/**'
-      - 'vite.config.js'
-      - 'src/vue-shell/**'
-      - 'tailwind.config.cjs'
-      - 'postcss.config.cjs'
-      - 'package.json'
-      - 'mini-app.json'
       - 'firebase.json'
-      - 'firebase.config.js'
       - '.github/workflows/deploy-coach.yml'
       - '!**/*.md'
       - '!**/*.txt'
       - '!**/*.bak*'
       - '!docs/**'
 
+permissions:
+  contents: read
+
+# Ein laufender Live-Deploy wird nie abgebrochen; ein neuer Push wartet.
 concurrency:
-  group: coach-${{ github.event_name == 'workflow_dispatch' && inputs.production && 'production' || 'preview' }}
-  cancel-in-progress: true
+  group: coach-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.production)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -58,16 +58,6 @@ jobs:
 
       # plan-dev hält nur noch das Plan-Eigene; Gemeinsames kommt per Overlay aus fitness-dev
       # (modules/plan/vite-fitness-overlay.mjs). Stand: modules/plan/fitness.ref (Branch oder SHA).
-      # website/ (daniel-vitaltrainer-firebase, privat): Coach-Dateien und 6pack.html
-      # Zugriff per read-only SSH-Deploy-Key (WEBSITE_DEPLOY_KEY), GitHub App-/PAT-los.
-      - name: website auschecken
-        uses: actions/checkout@v4
-        with:
-          repository: nimmsel23/daniel-vitaltrainer-firebase
-          ref: main
-          path: website
-          ssh-key: ${{ secrets.WEBSITE_DEPLOY_KEY }}
-
       - name: fitness-dev-Stand lesen
         id: fitref
         run: echo "ref=$(tr -d '[:space:]' < modules/plan/fitness.ref)" >> "$GITHUB_OUTPUT"
@@ -75,7 +65,7 @@ jobs:
       - name: fitness-dev auschecken
         uses: actions/checkout@v4
         with:
-          repository: nimmsel23/fitness-dev
+          repository: Vital-OS/fitness-dev
           ref: ${{ steps.fitref.outputs.ref }}
           path: .fitness-dev
           token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
@@ -112,7 +102,7 @@ jobs:
       # actions/checkout verweigert Pfade außerhalb des Workspace, daher direkter Klon.
       - name: sixpack-dev auschecken (KB-Daten)
         run: |
-          git clone --depth 1 --branch master https://github.com/nimmsel23/6pack-dev.git ../6pack-dev
+          git clone --depth 1 --branch master https://github.com/Vital-OS/6pack-dev.git ../6pack-dev
 
       - name: Install
         run: |
@@ -137,22 +127,17 @@ jobs:
 
       - name: Deploy hosting:coach
         env:
-          PRODUCTION: ${{ github.event_name == 'workflow_dispatch' && inputs.production }}
           SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS }}
         run: |
           if [ -z "$SERVICE_ACCOUNT" ]; then
             echo "::error::Secret FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS fehlt."
             exit 1
           fi
-          if [ "$PRODUCTION" = true ] && [ "$GITHUB_REF" != refs/heads/dev ]; then
-            echo "::error::Production releases must use the Coach dev branch."
+          if [ "$GITHUB_REF" != refs/heads/master ]; then
+            echo "::error::Production releases must use the Coach master branch."
             exit 1
           fi
           trap 'rm -f "$RUNNER_TEMP/sa.json"' EXIT
           printf '%s' "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          if [ "$PRODUCTION" = true ]; then
-            npx --yes firebase-tools@13 deploy --only hosting:coach --project fitness-aos --non-interactive
-          else
-            npx --yes firebase-tools@13 hosting:channel:deploy dev --only coach --expires 24h --project fitness-aos --non-interactive
-          fi
+          npx --yes firebase-tools@13 deploy --only hosting:coach --project fitness-aos --non-interactive

@@ -1,0 +1,9 @@
+[Unit]
+Description=Coach: ANTWORTEN.md in C-Suite-Aufträge übersetzen (Issue #45)
+# Läuft nach dem Org-Dashboard-Antworten; erzeugt ausschließlich Entwürfe
+# in der HITL-Queue — keine Außenwirkung ohne Daniels Freigabe.
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/dev/coach-dev
+ExecStart=/usr/bin/python3 %h/dev/coach-dev/coach_decisions.py

@@ -11,6 +11,7 @@ Coach is the trainer-facing VitalOS workspace for coaching, training plans, Fitn
 - [Coach architecture](COACH-ARCHITECTURE.html)
 - [Backend overview](BACKEND.html)
 - [Coach server](COACH-SERVER.html)
+- [Automatik: Entscheide, Puls und Trigger](COACH-AUTOMATIK.html)
 - [Deployment](DEPLOY.html)
 - [Plan ownership](PLAN-OWNERSHIP.html)
 

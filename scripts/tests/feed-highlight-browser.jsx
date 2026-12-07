@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import ClientWorkoutsFeed from '../../src/views/Coach/ClientWorkoutsFeed.jsx'
-import ClientConsoleView from '../../src/views/Coach/ClientConsoleView.jsx'
-import { buildClientConsole } from '../../src/views/Coach/clientConsoleStats.js'
-import '../../src/styles.css'
+import ClientWorkoutsFeed from '../../app/src/views/Coach/ClientWorkoutsFeed.jsx'
+import ClientConsoleView from '../../app/src/views/Coach/ClientConsoleView.jsx'
+import { buildClientConsole } from '../../app/src/views/Coach/clientConsoleStats.js'
+import '../../app/src/styles.css'
 
 const consoleModel = buildClientConsole([
   {

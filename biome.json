@@ -8,6 +8,10 @@
   "files": {
     "ignoreUnknown": true,
     "includes": [
+      "app/src/**/*.{js,jsx,mjs,cjs,ts,tsx}",
+      "workspace-ui/**/*.{js,jsx,mjs,cjs,ts,tsx}",
+      "app/*.js",
+      "app/*.cjs",
       "scripts/**/*.mjs",
       "scripts/**/*.js",
       "scripts/**/*.cjs",
@@ -16,7 +20,8 @@
       "!**/dist/**",
       "!**/dist-*/**",
       "!**/*.generated.js",
-      "!**/.cache/**"
+      "!**/.cache/**",
+      "!gas-*/**"
     ]
   },
   "formatter": {
@@ -26,22 +31,7 @@
     "lineWidth": 120
   },
   "linter": {
-    "enabled": true,
-    "rules": {
-      "preset": "recommended",
-      "complexity": {
-        "noForEach": "off"
-      },
-      "style": {
-        "noParameterAssign": "off",
-        "useConst": "warn",
-        "useNodejsImportProtocol": "off"
-      },
-      "suspicious": {
-        "noConsole": "off",
-        "noDocumentCookie": "off"
-      }
-    }
+    "enabled": false
   },
   "javascript": {
     "formatter": {

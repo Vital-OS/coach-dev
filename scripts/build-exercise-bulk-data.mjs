@@ -7,7 +7,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
-import { isNonExercise } from '../src/lib/db/shared/nonExercises.js'
+import { isNonExercise } from '../app/src/lib/db/shared/nonExercises.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
@@ -23,10 +23,10 @@ if (!KB_DIR) {
 }
 const EXERCISES_DIR = join(KB_DIR, 'exercises')
 const YUHONAS_JSON = join(KB_DIR, 'vendor/free-exercise-db/dist/exercises.json')
-const OUT_FILE = join(REPO_ROOT, 'src/lib/db/firestore/exerciseBulkData.generated.js')
+const OUT_FILE = join(REPO_ROOT, 'app/src/lib/db/firestore/exerciseBulkData.generated.js')
 
 const NON_EXERCISES_FILE = join(KB_DIR, 'registry/non_exercises.yml')
-const NON_EXERCISES_OUT = join(REPO_ROOT, 'src/lib/db/shared/nonExercises.generated.js')
+const NON_EXERCISES_OUT = join(REPO_ROOT, 'app/src/lib/db/shared/nonExercises.generated.js')
 
 function loadYaml(path) {
   return yaml.load(readFileSync(path, 'utf-8'))

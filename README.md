@@ -13,7 +13,8 @@ Zuständigkeiten: [docs/OWNERSHIP-MAP.md](./docs/OWNERSHIP-MAP.md).
 | Katalog-CLI / Inbox | [`fitness/catalog/cli.py`](./fitness/catalog/cli.py) | Typer-CLI (`fitness-catalog`); Inbox-Befehle als Unterkommando `inbox` |
 | Dispatcher | [`bin/coach`](./bin/coach) | `catalog`, `inbox`, `server`, `release` und weitere Werkzeuge |
 | Plan-Editor | [`modules/plan`](./modules/plan) | Gepinntes Submodul; Coach baut ihn ein, besitzt ihn nicht |
-| Coach-UI | `src/`, `coach.html`, `coach-shell.html`, `local.html` | Vite-Build nach `dist-coach/` |
+| Coach-Portal | `app/` | Firebase-Build nach `dist-coach/` |
+| Coach-Arbeitsplatz | `workspace-ui/` | Lokal: `dist-workspace/`; Vercel-Praxis: `dist-workspace-cloud/` |
 | Katalog-UI | `catalog-ui/` | Build nach `dist-catalog/` (`npm run build:catalog-ui`) |
 | Hosting | [`.firebaserc`](./.firebaserc), [`firebase.json`](./firebase.json) | Target `coach`, Site `vos-coach`, Ausgabeverzeichnis `dist-coach` |
 
@@ -35,8 +36,9 @@ Coach-UI auf `/coach/` und Dateien aus dem Submodul `website/` auf `/website/`.
 - **Frontend:** React und Vite 8 (`package.json`, Paketmanager npm, `package-lock.json`).
   Der Dev-Server lauscht auf Port **5902** und proxyt API-Pfade nach
   `http://localhost:9150`. Der Coach-Build enthält zusätzlich die Vue-Shell
-  `coach-shell.html` neben den React-Seiten `coach.html`, `local.html` und
-  `clientforge.html`.
+  `app/coach-shell.html` und `app/coach.html`. Config: `app/vite.config.js`.
+  Hub, Praxis, lokale Planung und C-Suite liegen in `workspace-ui/`.
+  Details: [Workspace-Aufbau](docs/COACH-WORKSPACE-LAYOUT.md).
 
 ## Submodule
 
@@ -45,14 +47,14 @@ Aus [`.gitmodules`](./.gitmodules):
 | Pfad | Remote | Branch im Eintrag |
 | --- | --- | --- |
 | `fitness/catalog/kb` | `git@github.com:nimmsel23/fitness.git` | `main` |
-| `modules/plan` | `https://github.com/nimmsel23/plan-dev.git` | `dev` |
-| `vitalos` | `git@github.com:nimmsel23/vitalos.git` | `coach` |
+| `modules/plan` | `https://github.com/Vital-OS/plan-dev.git` | `master` |
+| `vitalos` | `git@github.com:Vital-OS/vitalos.git` | `master` |
 | `website` | `git@github.com:nimmsel23/daniel-vitaltrainer-firebase.git` | `main` |
 
 `fitness/catalog/kb` ist die YAML-Wissensbasis. Der Katalog-Python-Code liegt
 im umgebenden Paket `fitness/catalog/` in diesem Repo. `modules/plan` ist der
 Plan-Editor; Vite löst `@plan` dorthin auf. Der Gitlink pinnt einen Commit,
-der Branch-Eintrag `dev` benennt nur die Quelllinie. `website` ist das
+der Branch-Eintrag `master` benennt nur die Quelllinie. `website` ist das
 Vitaltrainer-Portal. `vitalos` ist ein optionales, historisches Checkout; der
 Deploy-Workflow [`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
 initialisiert es nicht.
@@ -76,13 +78,12 @@ Upstream-Port.
 `COACH_FITNESS_BACKEND_ROOT=~/dev/coach-dev` (Repo-Root mit Ordner `backend/`).
 Fehlt die Datei, startet Coach ohne diesen Mount. Die Unit setzt die Variable.
 
-**Fuel-Proxy.** [`coach-backends.json`](./coach-backends.json) enthält als
-einzigen Eintrag `fuel` → `http://127.0.0.1:8000/api/fuel`. Daraus werden
-`/api/fuel` und `/fuel-api` weitergereicht. Ein Upstream auf den eigenen
-Coach-Port wird abgelehnt. Weitere Proxys stehen in derselben Datei bzw. über
+**Fuel in-process.** `attach_fuel_api()` mountet `/api/fuel` und `/fuel-api`
+aus `backend/fuel`. [`coach-backends.json`](./coach-backends.json) ist `{}` —
+kein Fuel-Proxy mehr. Optionale Proxys nur über diese Datei bzw.
 `COACH_<NAME>_API_URL`; siehe [coach-backends.README.md](./coach-backends.README.md).
 
-**Relax**, wenn vorhanden: `src/relax_api.py` lädt eine fremde FastAPI-`app`
+**Relax**, wenn vorhanden: `relax_api.py` im Repo-Root lädt eine fremde FastAPI-`app`
 (`COACH_RELAX_API_FILE`, Code-Default `~/dev/relax-dev/server.py`) und mountet
 sie unter `/api/relax` und `/relax-api`. Fehlt die Datei, entfallen die Routen.
 
@@ -125,7 +126,7 @@ Firebase-Projekt `fitness-aos`, nur Hosting-Target `coach` (Site `vos-coach`,
 `firebase.json` und werden von hier nicht ausgerollt.
 
 ```sh
-npm run build:firebase:coach   # vite build --mode coach → dist-coach/
+npm run build:firebase:coach   # vite --config app/vite.config.js --mode coach → dist-coach/
 npm run firebase               # dieser Build plus firebase deploy --only hosting:coach
 ```
 
@@ -136,8 +137,8 @@ Staging-/Prod-Dienst-Deploy gibt.
 
 CI ([`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)):
 
-- Push auf `dev` (Pfadfilter): Preview-Channel `dev`, 24 Stunden, nur `hosting:coach`.
-- Manuell `workflow_dispatch` mit `production=true`, und nur von `dev`: Live-Deploy.
+- Push auf `master` (Pfadfilter): Live-Deploy nach `hosting:coach` (Owner 2026-12-04). Kein Preview-Channel.
+- Zusätzlich manuell `workflow_dispatch` mit `production=true`, nur von `master`: derselbe Live-Deploy.
 - `bin/coach-release` stößt denselben Production-Lauf für den bereits
   veröffentlichten `origin/dev` an und prüft `release.json` auf
   `https://vos-coach.web.app`.
@@ -149,6 +150,22 @@ CI ([`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
 | [docs/OWNERSHIP-MAP.md](./docs/OWNERSHIP-MAP.md) | Wer welche Quelle besitzt |
 | [docs/COACH-SERVER.md](./docs/COACH-SERVER.md) | Prozess, Routen, Umgebungsvariablen |
 | [docs/COACH-ARCHITECTURE.md](./docs/COACH-ARCHITECTURE.md) | Shell, Releases, Submodule |
+| [docs/COACH-AUTOMATIK.md](./docs/COACH-AUTOMATIK.md) | Entscheide, Puls und Trigger (Issues #45, #46) |
 | [docs/COACH-PLAN-WORKFLOW.md](./docs/COACH-PLAN-WORKFLOW.md) | Plan-Editor und Pointer |
 | [docs/COACH-CLI.md](./docs/COACH-CLI.md) | `bin/coach` |
 | [AGENTS.md](./AGENTS.md) | Arbeitsregeln für dieses Repo |
+
+## Code-Prüfungen
+
+- `npm run tooling:check`: ESLint, Biome und Ruff zusammen; Knip bleibt ein separater Bericht (`npm run tooling:knip`).
+- `npm run lint`: ESLint für `app/src/` und `workspace-ui/`.
+- `npm run format:check`: Biome-Formatprüfung geänderter JS-/JSX-/TS-Dateien gegenüber `origin/master`.
+- `npm run format`: dieselben Dateien mit Biome formatieren. Vorher `git fetch origin` für eine aktuelle Vergleichsbasis.
+- `npm run lint:python`: Ruff 0.17.6 isoliert über `uvx`; keine globale Python-Installation nötig.
+
+Biome formatiert, ESLint prüft JavaScript-Fehler, Ruff prüft Python-Syntax und
+undefinierte Namen (`E9`, `F63`, `F7`, `F82`). Bestehender Python-Code wird
+nicht automatisch umformatiert. Submodule, fremde Checkouts und lokale
+Worktrees bleiben außerhalb des Ruff-Scopes. CI verwendet für Biome den
+PR-Basiscommit bzw. den vorherigen Trunk-Commit und prüft Python mit derselben
+festgelegten Ruff-Version und Konfiguration.

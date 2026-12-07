@@ -6,19 +6,19 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 const dir = await mkdtemp(join(tmpdir(), 'source-fusion-ui-'))
 await build({
-  entryPoints: ['src/views/Inbox/source-fusion.browser.jsx'],
+  entryPoints: ['app/src/views/Inbox/source-fusion.browser.jsx'],
   outfile: join(dir, 'fixture.js'),
   bundle: true,
   format: 'esm',
   jsx: 'automatic',
   loader: { '.css': 'empty' },
-  alias: { '@db': resolve('src/views/Coach/insights.browser-db.js') },
+  alias: { '@db': resolve('app/src/views/Coach/insights.browser-db.js') },
   define: { 'process.env.NODE_ENV': '"production"' },
 })
 const html = await readFile('dist-coach/coach.html', 'utf8')
 let css = ''
 for (const match of html.matchAll(/href="([^"]+\.css)"/g)) css += await readFile(join('dist-coach', match[1]), 'utf8')
-css += await readFile('src/components/exercise-inspector.css', 'utf8')
+css += await readFile('app/src/components/exercise-inspector.css', 'utf8')
 const js = await readFile(join(dir, 'fixture.js'))
 createServer((req, res) => {
   if (req.url === '/fixture.js') {
