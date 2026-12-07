@@ -24,7 +24,7 @@ Deshalb zwei neue Secrets, eines pro Google-Konto:
 
 | Konto | Ordner | Secret |
 | --- | --- | --- |
-| nimmsel23@gmail.com | `gas-buero`, `gas-klienten-wache`, `gas-coach-summary` | `CLASPRC_NIMMSEL23` |
+| nimmsel23@gmail.com | `gas-buero`, `gas-klienten-wache`, `gas-coach-summary`, `gas-cto-wache` | `CLASPRC_NIMMSEL23` |
 | nimmdaniel@gmail.com | `gas-gutschein`, später `gas-ceo-wache`, `gas-pr-wache` | `CLASPRC_NIMMDANIEL` |
 
 `gas-coach-summary` nennt im Repo kein Google-Konto. Der Hook hat das Konto
@@ -97,8 +97,9 @@ Schon eingetragen, aus `.clasp.json` bzw. `.clasp.json.example`:
 | `gas-klienten-wache` | nimmsel23 | `1DnDGa8ABxMNd9TlAnC8iipt7GmTSON8guUfw-9e11zQ_66c14I8dUUVD` |
 | `gas-coach-summary` | nimmsel23 (siehe oben) | `1gl4FJNlOQbfndUB2CaYr-96UbeJrMiJqZ8BrNIk2ZBytwKoe84aCNorG` |
 | `gas-gutschein` | nimmdaniel | noch leer, Projekt einmal anlegen, ID per PR eintragen |
+| `gas-cto-wache` | nimmsel23 | Platzhalter `HIER_DIE_SCRIPT_ID_EINTRAGEN`, nach dem Anlegen des Projekts per PR eintragen |
 
-Neue Ordner (`gas-ceo-wache`, `gas-pr-wache`, …) brauchen dieselbe Datei.
+Neue Ordner (`gas-ceo-wache`, `gas-pr-wache`, `gas-cto-wache`, …) brauchen dieselbe Datei.
 Ohne sie gilt der Ordner als nicht eingerichtet.
 
 ## Danach
