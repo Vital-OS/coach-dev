@@ -6,7 +6,7 @@ import {
   supersededSourceRefs,
   isSupersededSource,
   sourceIds,
-} from '../../src/lib/db/shared/catalogSources.js'
+} from '../../app/src/lib/db/shared/catalogSources.js'
 
 test('approval under a raw import ID replaces stale bulk data in search', () => {
   const raw = { exercise_id: 'yuhonas_bench_dips', display_name: 'Bench Dips', source: 'yuhonas' }

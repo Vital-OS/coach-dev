@@ -2,7 +2,7 @@
 
 **SOT:** `~/dev/coach-dev/server.py` (`coach-api.service`) owns the shared Coach
 HTTP entrypoint at `http://127.0.0.1:9150`. One listening process: Fitness/
-Catalog/`fitness.api`, embedded Fuel/Relax, Coach domains, Catalog UI
+Catalog/`fitness.api`, Fuel und Relax **in-process**, Coach domains, Catalog UI
 (`/` / `/catalog-ui/`), Katalog-UI unter `/fitness/` (Coach-Dist; Legacy-SPA nur mit `COACH_FITNESS_FRONTEND_DIR`), Firebase Coach UI
 (`/coach/`).
 
@@ -20,28 +20,36 @@ second catalog implementation. Gemeinsamer Backend-Code liegt bereits unter
 | `/fitness/inbox/*`, `/session`, `/exercises`, … | **local** — `fitness.api` in-process | Former fitness-python-backend; service rename only. No `:8100` hop. |
 | `/fitness-api/*` | **local** — `~/dev/coach-dev/backend/` | Sessions/UI FastAPI under `/fitness-api` (Coach mounted); not the inbox API |
 | `/api/relax/*`, `/relax-api/*` | **local** — `relax-dev/server.py` embedded | Same process; no Relax worker required |
-| `/api/fuel/*`, `/fuel-api/*` | **local** — `backend/fuel/api/integration.py` | `attach_fuel_api()` mountet beide Prefixes; `coach-backends.json` ist leer. |
+| `/api/fuel/*`, `/fuel-api/*` | **local** — `attach_fuel_api()` (`backend/fuel`) | In-process seit Cutover; `coach-backends.json` ist `{}`. VitalOS `:8000` nur optionaler Fallback, kein Default. |
 
 Catalog/Inbox/Enrichment on the laptop live here (`:9150`). Firebase Coach UI
 talks via `coachCommands`/`coachInbox`; `coach-sync.service` executes the same
 `fitness.api` inbox modules. `/fitness/` serves the Catalog UI from Coach-Dist (`dist-catalog` / `COACH_CATALOG_DIR`); set `COACH_FITNESS_FRONTEND_DIR` only for the legacy Fitness SPA. The coach-work API is this process.
 
-`/health` and `/_coach/health` report Coach liveness (`fitness_api: local`,
-`relax_api: local`, configured backends). `/_coach/backends` probes workers;
-local fitness/relax are marked ready without HTTP hop. An unavailable domain
+`/health` and `/_coach/health` report Coach liveness (`fitness_api` / `fuel_api` /
+`relax_api`: `local`, `backends: {}`). `/_coach/backends` probes **proxied**
+workers only. Local keepers are ready without HTTP hop. An unavailable domain
 returns 502 without taking down other domains or static UI.
 
 ### Was nicht mehr proxied wird
 
 - Fitness/`fitness.api` / Inbox → früher tot nach `:8100` (`fitness-preview`) —
   **entfernt**; Router hängen in `attach_fitness_api()`.
+- Fuel → früher VitalOS `:8000` via `coach-backends.json` — **entfernt**;
+  Router hängen in `attach_fuel_api()`.
 - Relax → früher eigener Worker — **embedded**.
 - Node-Hono `:9100` / `~/dev/fitness-backend` → **kein** Coach-Upstream und kein
   Edit-SOT für diese API.
 
+### Proxy-Registry
+
+`coach-backends.json` ist absichtlich leer (`{}`). Nur wenn ein Domain-Worker
+bewusst wieder ausgelagert wird, kommt ein Eintrag hinzu — nie auf Coachs
+eigenes `:9150` zeigen.
+
 ### Verbleibende Quellabhängigkeit
 
-- **Relax** läuft in-process, aber `src/relax_api.py` lädt weiterhin
+- **Relax** läuft in-process, aber `relax_api.py` lädt weiterhin
   `~/dev/relax-dev/server.py` (oder `COACH_RELAX_API_FILE`). Physischer
   Source-Umzug und Laufzeit-Cutover sind getrennte Abnahmen.
 
@@ -65,17 +73,18 @@ bin/coach-server restart
 ```
 
 The installer links the project-owned units into the user systemd directory and
-enables `coach-api.service`. Relax is loaded from `~/dev/relax-dev/server.py`
-into the Coach process. Fuel stays on VitalOS `:8000`. `fitness-api.service` is
-a compatibility alias for `coach-api.service` on `:9150`. Stopping/restarting
-Coach also takes its Relax routes offline. The unit defaults to loopback, sets
-`PYTHONPATH` for the coach-dev tree, and optionally reads
-`~/.config/coach/backend.env`. **No unit restart without explicit freigabe.**
+enables `coach-api.service`. Fitness (`attach_fitness_api`), Fuel
+(`attach_fuel_api`) und Relax (`~/dev/relax-dev/server.py`) laufen im selben
+Prozess. `fitness-api.service` is a compatibility alias for `coach-api.service`
+on `:9150`. Stopping/restarting Coach also takes those domain routes offline.
+The unit defaults to loopback, sets `PYTHONPATH` for the coach-dev tree, and
+optionally reads `~/.config/coach/backend.env`. **No unit restart without
+explicit freigabe.**
 
 ## Add a domain or change workers
 
 `coach-backends.json` is the domain→origin registry for **proxied** domains only
-(today: `fuel`). Local keepers (fitness API, relax) are not listed there.
+(Stand: leer). Local keepers (fitness, fuel, relax) are not listed there.
 Adding an entry adds `/api/<domain>/*` and `/<domain>-api/*` without changing
 server routing code. Start/manage the corresponding worker separately, then
 restart Coach (with freigabe).
@@ -117,6 +126,31 @@ Daten wie die kompatible `/api/coach/local/clients/<id>/plans`-API. Legacy-APIs
 werden aus klienten-python importiert, ohne weiteren Dienst auf 5200.
 Lokaler Zugriff und gültiger vorhandener Klient bleiben Voraussetzung.
 Details: [LOCAL-PLANNING.md](LOCAL-PLANNING.md).
+
+`coach_legacy_clients.py` bindet die ausgewählten Handler aus
+`klienten-python/klienten_manager/main.py` in `server.py` ein und schützt
+clientbezogene Routen mit lokaler Herkunft und gültiger Workspace-ID. Die
+Klientenanlage bleibt bei `klienten-python`; `coach_klienten.py` ist nur eine
+historische alternative App-Komposition, kein zusätzlicher Laufzeitdienst.
+
+### Gesprächsnotizen und WACLI-Copilot
+
+`/coach/practice` bleibt der Coach-Einstieg für Supabase-Notizen. Lokal ergänzt
+`coach_client_copilot.py` die Client-ID-Routen:
+
+| Route | Zweck |
+| --- | --- |
+| `GET /api/client/<id>/copilot/engines` | verfügbare lokale CLI-Engines; Vibe ist Standard |
+| `GET /api/client/<id>/copilot/chats` | WACLI-Direktchats lesend suchen, exakte Telefonnummer bevorzugen |
+| `POST /api/client/<id>/copilot/draft` | Nachrichten seit der letzten Notiz und Rohnotiz lokal analysieren; liefert nur einen bearbeitbaren Entwurf |
+
+Alle Routen sind loopback-only. WACLI läuft mit `--read-only`; die Coach-API
+persistiert keinen Chatdump. Vibe läuft mit temporärem `VIBE_HOME`, damit auch
+sein lokales Sitzungsprotokoll nach dem Lauf entfernt wird. Andere ausgewählte
+CLIs können eigene Verlaufsregeln haben. Die Praxisansicht speichert nur den
+bearbeiteten Entwurf über die angemeldete Coach-Supabase-Session. Der
+Altbestand-Import verwendet stabile Pfade und überschreibt abweichende
+Supabase-Dokumente nicht.
 
 ## Org-Dashboard-API (`/api/org`, seit 2026-11-13)
 

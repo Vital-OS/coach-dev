@@ -1,128 +1,99 @@
-# Supabase (Projekt `vos`)
+# Coach-Praxis in Supabase
 
-Operatives Backend der Coach-Ebene in `coach-dev`: Konsole, Klientenschmiede
-und C-Suite-Boards. Auth + Postgres (RLS).
+Supabase enthält die privaten Arbeitsdaten der Coach-Praxis. Die Oberfläche
+unter `workspace-ui/` greift direkt mit einer angemeldeten Coach-Session darauf
+zu. Der Laptop muss dafür nicht laufen. Firebase bleibt der Zugang zu den
+klientenseitigen Apps; das Firebase-Portal unter `app/` hat einen eigenen Build.
 
-**Cloud-SOT (CRM):** Daten + Login = Supabase `vos`. UI = Firebase Hosting
-`https://vos-coach.web.app/crm.html` (Alias `/coach/crm`). Laptop/`coach-api`
-ist optionaler Lokalspiegel, **nicht** Source of Truth und nicht Auth-Ziel.
+## Daten und Zuständigkeit
 
-**Abgrenzung:** Die Produkt-Apps (`vitalos`, 6Pack, Fitness usw.) bleiben
-vorerst bei Firebase. Supabase ist hier ein Pilot fuer die operative Ebene und
-kein Ersatz fuer das Firebase-Backend der Apps.
+- `client_workspaces`: vorhandene Klientenidentität mit stabilem Slug und optionaler Firebase-UID.
+- `client_documents`: Anamnese, KLIENT.md und Coaching-Notizen. Die Praxisansicht liest und bearbeitet diese Daten direkt.
+- `client_plans`: vorhandene Planstände; Anzeige und JSON-Export in der Praxisansicht. Der bestehende Plan-Editor bleibt unter „Lokale Planung“ mit seiner bisherigen Speicherung auf Disk.
+- `csuite_runs`, `workspace_issues`: explizite Runtime-/Issue-Snapshots. Sie führen keine Aufträge in der Cloud aus. `csuite_runs.preview` bleibt leer (Owner 2026-12-04): Entwürfe können Klienten- und Trainingsdetails enthalten, die Supabase nicht braucht. Trainings- und Ernährungsdaten gehören nach Firestore bzw. bleiben lokal, nie nach Supabase.
+- Prompts, Skills und Wissensquellen bleiben in Git (`workspaces/`). Kein SQL-Dateispiegel.
+- `crm_*`, `coach_clients` und der alte `csuite_workspace_files`-Spiegel sind historische Tabellen; die neue Praxisansicht verwendet sie nicht. Bestehende Datensätze werden nicht gelöscht.
 
-## Projekt
+Die vorherigen `coach-supabase-sync-*`-Befehle sind deaktiviert: Ein Upload vom
+Laptop darf keine inzwischen bearbeitete Cloud-Notiz überschreiben. Es gibt
+keinen automatischen Zwei-Wege-Sync und keine automatische Firestore-Freigabe.
+Lokale Dateien bleiben erhalten. Lokale Planung und Cloud-Praxis sind derzeit
+explizit getrennte Speicherwege, kein behaupteter vollständiger Cloud-Umzug.
 
-| Feld | Wert |
-|---|---|
-| Projektreferenz | `flujtgatnpqhfgxfdzxx` |
-| API-URL | `https://flujtgatnpqhfgxfdzxx.supabase.co` |
-| Region | `eu-west-1` |
-| Postgres | 17 |
+## Zugriff
 
-Der verwendete Key ist ein **Publishable Key** (`sb_publishable_...`). Er ist
-oeffentlich sicher: Zugriff regeln ausschliesslich die RLS-Policies. Er darf
-committet werden und steht in `src/lib/supabase/config.js`. Service-Role-Keys
-gehoeren niemals ins Repo.
+Projekt `vos`, Ref `flujtgatnpqhfgxfdzxx`, Region `eu-west-1`.
+Die bestehende `profiles.role = 'coach'` ist die Berechtigung zur gemeinsamen
+Praxis. Das ist eine gemeinsame Coach-Praxis, kein mandantenfähiges SaaS.
+Klienten erhalten über diese Oberfläche keinen Zugriff.
 
-## Datenmodell (Migrationen 0001-0005)
+Die offizielle `@supabase/supabase-js`-Bibliothek verwaltet Anmeldung,
+Token-Erneuerung und PKCE-Callbacks. Neue Konten werden durch die Oberfläche
+nicht automatisch angelegt; Coach-Rollen werden administrativ vergeben.
 
-Portal-Brücke (optional, fuer spaeteren Klienten-Login):
+RLS und explizite Spaltenrechte schützen die Praxisdaten. Browser dürfen keine
+lokale Konfiguration (`client_env`, `profile`) lesen, keine Tabellen leeren und
+keine Klienten-Zuordnungen verändern. Notizen können angelegt und ihre Inhalte
+bearbeitet werden. Updates filtern auf den gelesenen `updated_at`-Stand; bei
+einer zwischenzeitlichen Änderung bleibt der Entwurf erhalten und die
+Oberfläche meldet den Konflikt. Es gibt kein blindes Upsert.
 
-- `public.profiles` — 1:1 zu `auth.users`, `role` in `user|coach`.
-  Profil wird per Trigger bei Registrierung angelegt.
-- `public.coach_clients` — Coach-Klient-Zuordnung mit Status
-  `pending -> active -> ended`. Parteien nicht aenderbar (Trigger).
-- Schema `private` — interne Hilfsfunktionen (`my_role`, `is_coach_of`),
-  per PostgREST nicht erreichbar, nur serverseitig in Policies nutzbar.
+## Entwicklung und Bereitstellung
 
-Klientenschmiede-CRM (Migration 0003, Klienten sind Akten ohne Login):
-
-- `public.crm_clients` — Stammakte; `status` in
-  `lead|active|paused|archived`; optional `fire_enrollment_id` auf
-  `the_fire_enrollments`.
-- `public.crm_anamnesis` — Gesundheitsdaten, 1:1 zur Akte und bewusst getrennt
-  (Art. 9 DSGVO); frei erweiterbar ueber `data jsonb`.
-- `public.crm_notes` — Verlauf; `kind` in `note|session|milestone|contract`.
-
-RLS-Kurzfassung: Profile und Beziehungen wie in 0001/0002 (jeder liest/aendert
-nur das Eigene, Rolle per API nicht aenderbar, Coach liest aktive Klienten).
-Alle `crm_*`-Tabellen sind nur fuer die Rolle `coach` les- und schreibbar;
-auswertende Notebooks und Boards ueber die Service Role umgehen RLS.
-
-## Verwendung
-
-```js
-import { signInWithEmail, verifyEmailCode, getCurrentUser, db } from "../../src/lib/supabase/client.js";
-
-await signInWithEmail("coach@example.com");   // sendet 6-stelligen Code
-await verifyEmailCode("coach@example.com", "123456");
-
-if (getCurrentUser()) {
-  // liefert Zeilen nur, wenn profiles.role = 'coach'
-  const clients = await db.select("crm_clients", "?select=*&status=eq.active");
-}
+```sh
+npm ci --ignore-scripts
+npm run workspace:dev
+npm run test:workspace
+npm run build:workspace:cloud
 ```
 
-Typen: `src/lib/supabase/database.types.d.ts` (`CrmClient`, `CrmAnamnesis`,
-`CrmNote`, `Profile`, `CoachClient`).
+Vercel baut vom Repo-Root mit `vercel.json` nach `dist-workspace-cloud/`. Dieser Cloud-Build benötigt keine Plan-/Fitness-Checkouts.
+Die spätere Vercel-Domain muss in Supabase Auth als erlaubter Redirect auf
+`/practice.html` eingetragen werden. Keine Laptop-API wird nach Vercel umgeleitet.
+Lokale Planung benötigt weiterhin Coach :9150; die Praxisansicht nicht.
 
-## Arbeitsstand (Migration 0005)
+Optionale öffentliche Konfiguration: `VITE_SUPABASE_URL` und
+`VITE_SUPABASE_PUBLISHABLE_KEY`. Niemals einen Secret-/Service-Role-Key
+als VITE-Variable verwenden. Die vorhandenen öffentlichen Projektwerte sind
+als Standard hinterlegt. Auth bleibt originbezogen.
 
-`public.csuite_runs` haelt den schlanken Auftrag einer Arbeitsflaeche: Rolle,
-Status, Titel, Revision, Entwurf, Zeit. Kein Prompt und kein Klientenkontext.
-`public.workspace_issues` haelt den Linear-Snapshot. Die Rolle wird aus dem
-Issue-Text gelesen (`COO`, `CMO`, `CSO`, `CPO`, `CTO`, `CFO`), nicht aus einem
-Label. Beide Tabellen liest nur ein angemeldeter Coach. Schreiben tut die
-Runtime mit `SUPABASE_SECRET_KEY` bzw. `LINEAR_API_KEY`.
+## Verifikation 2026-12-01
 
-Die sechs Dashboards zeigen diesen Stand auch dann, wenn der lokale
-`/api/csuite`-Aufruf fehlschlaegt. Freigeben bleibt an die laufende Runtime
-gebunden. CEO, CRO und Senior-CEO haben keine Zeile in diesen Tabellen.
+Die Zugriffsmigration wurde im bestehenden Projekt angewandt. Eine vollständig
+zurückgerollte SQL-Transaktion prüfte anonyme Sperren, Coach-Lesen/-Schreiben
+und gesperrte lokale Konfigurationsspalten. Keine Testnotiz blieb bestehen.
+Ein echter Browser-Login und die endgültige Vercel-Redirect-Domain sind eine
+separate Live-Abnahme; durch Builds allein werden sie nicht bestätigt.
 
-## Desk-Verknuepfung (Migration 0004)
+## THE FIRE 4x4 (2026-12-05)
 
-`public.desk_workspace_links` verbindet jeden vos-Desk mit der C-Suite-Arbeitsflaeche
-unter `workspaces/<rolle>`. Verknuepft sind COO, CMO, CSO, CPO, CTO und CFO.
-CEO, CRO und Senior-CEO haben einen vos-Desk und noch keinen Ordner in `workspaces/`.
-Die Tabelle speichert Pfade, keine Fuehrungsboard-Inhalte. `anon` hat keine Rechte.
-Ein angemeldeter Coach liest die Zuordnung ueber `listDeskLinks()` in
-`src/lib/supabase/deskLinks.js`.
+Gesonderter Produktzugang nur für THE FIRE 4x4 (`public.the_fire_blueprints`,
+Vitaltrainer Issue #31) — getrennt von der Plan-Generierung:
 
-## GitHub-Anbindung
+- Migrationen `20261205141111_the_fire_4x4_coach_backdoor.sql` und
+  `20261205141136_the_fire_4x4_list_coach_guard.sql` (angewandt im
+  Projekt `vos`): dedizierte RPCs `the_fire_4x4_list_blueprints()` und
+  `the_fire_4x4_set_blueprint(recipient, days, enabled)`; nur Coach-Konten
+  (`profiles.role = 'coach'`) oder `service_role`. `days = null` heißt nur
+  Freigabe/Entzug. `anon`/`authenticated` erhalten weiterhin keine
+  Tabellen-Schreibrechte; Klienten lesen weiter über die Blueprint-Policies.
+- Lokale Anbindung: `coach_the_fire.py` (server.py-Routen
+  `GET /api/the-fire/blueprints`, `POST /api/the-fire/blueprint`, nur Loopback)
+  — für C-Suites und lokale Tools. Braucht `COACH_THE_FIRE_SERVICE_KEY`
+  (Service-Key des Projekts `vos`) in der Coach-Umgebung
+  (`~/.config/coach/backend.env`); danach coach-api neu starten.
+- Praxis-UI: THE-FIRE-Panel in `workspace-ui` (practice.html) mit derselben
+  RPC-Paarung über die Coach-Session; funktioniert auch im Cloud-Build.
 
-Die Integration im Projekt `vos` liest `supabase/` aus dem Branch `dev`
-(Arbeitsverzeichnis `.`). `config.toml` setzt nur die lokale Kennung und
-Postgres 17. Auth, API und Storage bleiben die Einstellungen des Projekts.
+## Migrationen (Projekt vos)
 
-Die produktiv angewendeten Migrationen tragen Zeitstempel
-(`20261128180640` und folgende). Die Dateien hier heissen `0001` bis `0005`.
-Ein Preview-Branch baut das Schema aus diesen Dateien. „Deploy to production“
-scheitert, solange die Versionsnamen in `schema_migrations` nicht zu den
-Dateinamen passen. Die Tabellen sind bereits angelegt; diese Dateien nicht
-erneut gegen die Produktion laufen lassen.
+Jede Migration am Projekt vos wird mit exakt der Remote-Version als Datei in
+`coach-dev/supabase/migrations` committet; nie nur per MCP/Dashboard.
+Dateiname: `<version>_<name>.sql` mit der Version aus
+`supabase_migrations.schema_migrations`. Keine lokale Datei ohne dieses
+Remote-Gegenstück.
 
-## Bekannte Grenzen (v1)
 
-- Kein automatischer Token-Refresh; nach Ablauf neu per OTP einloggen.
-- OTP-Codes laufen ueber die Standard-Mailtemplates des Projekts
-  (Supabase Dashboard -> Authentication -> Email Templates anpassen).
-  Absender default: `noreply@mail.app.supabase.io` (Spam-Ordner pruefen).
-  Erste Registrierung mit Confirm-email schickt oft einen **Confirm-Link**
-  (`mail_type=confirmation`), danach Magic-Link inkl. `{{ .Token }}`.
-  **Site URL** im Dashboard: `https://vos-coach.web.app/crm.html`.
-  **Redirect Allow-List:** dieselbe URL plus `https://vos-coach.web.app/coach/crm`
-  (optional lokal `http://127.0.0.1:9150/coach/crm.html` nur fuer Dev).
-  `email_redirect_to` im Client ist fest `CRM_PUBLIC_URL` (vos-coach), nie 127.0.0.1.
-- `the_fire_enrollments` ist bewusst ohne Policies (service-only Tabelle,
-  Zugriff nur mit Service Role).
-- Ohne Coach-Rolle liefern die `crm_*`-Tabellen ueber die API keine Zeilen.
+## CRM auf diesem Branch
 
-## Naechste Schritte
-
-1. ~~Coach-Rolle setzen~~ — `nimmdaniel@gmail.com` / `profiles.role=coach` (2026-12-01).
-2. Supabase Auth URL Configuration: Site URL + Allow-List auf `https://vos-coach.web.app/crm.html` (siehe oben).
-3. CRM live: `https://vos-coach.web.app/crm.html` (nach `firebase deploy --only hosting:coach`). Lokal nur Spiegel unter `/coach/crm.html`.
-4. Nach der Session: `/coach/heute` legt `kind=session` in dieselbe Akte; Linear nur ueber den Folge-Link.
-5. Lokalen Klientenbestand nur auf ausdrückliche Anweisung importieren (`~/.local/Klienten` sonst unangetastet).
-6. `SUPABASE_SECRET_KEY` optional fuer `csuite_runs`; `LINEAR_API_KEY` fuer `workspace_issues`.
+Cloud-UI dieses Branches bleibt `crm.html` (`https://vos-coach.web.app/crm.html`, Alias `/coach/crm` und `/coach/heute`). Daten und Login liegen in Supabase `vos`. Die Praxisansicht unter `workspace-ui/practice.html` ist zusätzlich aus `master` da. Auth Site URL und Redirect-Allow-List im Supabase-Dashboard zeigen auf die CRM-URL, nicht auf `127.0.0.1`.

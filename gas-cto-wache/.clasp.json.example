@@ -1,0 +1,19 @@
+{
+  "scriptId": "HIER_DIE_SCRIPT_ID_EINTRAGEN",
+  "rootDir": "",
+  "scriptExtensions": [".js", ".gs"],
+  "htmlExtensions": [".html"],
+  "jsonExtensions": [".json"],
+  "filePushOrder": [
+    "Config.js",
+    "Lib.js",
+    "Http.js",
+    "Notify.js",
+    "Github.js",
+    "Linear.js",
+    "Wochenliste.js",
+    "Signale.js",
+    "Setup.js"
+  ],
+  "skipSubdirectories": true
+}

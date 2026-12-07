@@ -1,5 +1,6 @@
-/** Workspace stand: job, CRM file, Linear issue. Reads Supabase with the coach session.
- * The publishable key matches src/lib/supabase/config.js. It is public; RLS decides access.
+import { supabase } from './supabase.js'
+/** Workspace stand: job, practice data, Linear issue. Reads Supabase with the coach session.
+ * The publishable key matches workspace-ui/src/lib/supabase/config.js. It is public; RLS decides access.
  * This file is served from /workspaces and cannot import /src. */
 const supabaseConfig = {
   url: 'https://flujtgatnpqhfgxfdzxx.supabase.co',
@@ -7,17 +8,10 @@ const supabaseConfig = {
 }
 
 const ROLES = ['coo', 'cmo', 'cso', 'cpo', 'cto', 'cfo']
-const SESSION_KEY = 'vos.supabase.session'
-
-function session() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')
-    if (!raw?.access_token) return null
-    if (raw.expires_at && raw.expires_at * 1000 < Date.now()) return null
-    return raw
-  } catch {
-    return null
-  }
+async function session() {
+  const { data: { session }, error } = await supabase.auth.getSession()
+  if (error) throw error
+  return session
 }
 
 async function rest(path, token) {
@@ -50,7 +44,7 @@ export function jobFromRow(row) {
 }
 
 export async function readSupabaseRuns(role) {
-  const current = session()
+  const current = await session()
   if (!current || !ROLES.includes(role)) return null
   const rows = await rest(
     `csuite_runs?role=eq.${role}&select=id,role,status,title,revision,preview,updated_at&order=updated_at.desc`,
@@ -60,15 +54,15 @@ export async function readSupabaseRuns(role) {
 }
 
 export async function loadStand(role) {
-  const current = session()
+  const current = await session()
   const stand = { role, source: 'none', signedIn: Boolean(current), runs: [], issues: [], clients: [] }
   if (current) {
     const [runs, issues, clients, notes] = await Promise.all([
       rest(`csuite_runs?role=eq.${role}&select=id,role,status,title,revision,preview,updated_at&order=updated_at.desc`, current.access_token),
       rest(`workspace_issues?role=eq.${role}&select=identifier,title,url,state,updated_at&order=updated_at.desc`, current.access_token),
-      rest('crm_clients?select=id,full_name,status&order=updated_at.desc&limit=12', current.access_token),
+      rest('client_workspaces?select=slug,name,status&order=updated_at.desc&limit=12', current.access_token),
       role === 'coo'
-        ? rest('crm_notes?kind=eq.session&select=body,occurred_at,client_id&order=occurred_at.desc&limit=1', current.access_token)
+        ? rest('client_documents?kind=eq.coaching_note&select=body,updated_at,slug&order=updated_at.desc&limit=1', current.access_token)
         : Promise.resolve([]),
     ])
     stand.runs = runs.map(jobFromRow)
@@ -76,7 +70,7 @@ export async function loadStand(role) {
     stand.clients = clients
     const latest = notes[0]
     stand.session = latest
-      ? { body: latest.body, name: clients.find((row) => row.id === latest.client_id)?.full_name || '' }
+      ? { body: latest.body, name: clients.find((row) => row.slug === latest.slug)?.name || '' }
       : null
     stand.source = 'supabase'
   }
@@ -110,16 +104,16 @@ function render(root, stand) {
   root.append(title)
   const source = document.createElement('p')
   const sourceLabel = stand.source === 'coach'
-    ? 'Aufträge aus der laufenden Coach-Runtime. Akte und Issues aus Supabase.'
+    ? 'Aufträge aus der laufenden Coach-Runtime. Praxis und Issues aus Supabase.'
     : stand.signedIn
-      ? 'Auftrag, Akte und Issue aus Supabase. Die Runtime auf dem Laptop ist nicht verbunden.'
-      : 'Supabase-Anmeldung fehlt. Dieselbe Anmeldung wie bei den Klientenakten.'
+      ? 'Auftrag, Praxis und Issue aus Supabase. Die Runtime auf dem Laptop ist nicht verbunden.'
+      : 'Supabase-Anmeldung fehlt. Dieselbe Anmeldung wie bei den Praxis.'
   text(source, sourceLabel)
   root.append(source)
   if (!stand.signedIn) {
     const link = document.createElement('a')
-    link.href = '/coach/crm.html'
-    text(link, 'Klientenakten öffnen')
+    link.href = '/coach/practice.html'
+    text(link, 'Praxis öffnen')
     root.append(link)
     return
   }
@@ -128,8 +122,8 @@ function render(root, stand) {
   root.append(jobs)
   const files = document.createElement('p')
   text(files, stand.clients.length
-    ? `Akten: ${stand.clients.map((row) => `${row.full_name || 'Ohne Namen'} (${row.status || 'offen'})`).join(' · ')}`
-    : 'Keine Akten in Supabase.')
+    ? `Klienten: ${stand.clients.map((row) => `${row.name || 'Ohne Namen'} (${row.status || 'offen'})`).join(' · ')}`
+    : 'Keine Klienten in Supabase.')
   root.append(files)
   if (stand.session?.body) {
     const spoken = document.createElement('p')
