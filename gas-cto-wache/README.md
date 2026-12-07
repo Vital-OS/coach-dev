@@ -61,7 +61,7 @@ Betreff: `[CTO] Technik-Entscheidungen der Woche`. Höchstens etwa 15 Punkte, Da
 
 Suche über `GmailApp` im Postfach des Skripts. `SIGNAL_QUERY` ersetzt die vorgebaute Suche. Ohne `after:` oder `newer_than:` in der Property hängt das Skript `after:` an den Tag vor dem letzten Lauf. Danach zählt der genaue Zeitstempel der Mail.
 
-Der letzte scharfe Lauf steht in `SIGNALE_ZULETZT`, aber nur wenn das Zeitfenster vollständig gelesen wurde. Die Suche blättert seitenweise. Zieht vorher die Seitengrenze, bleibt der Stempel stehen, sonst fiele eine ältere echte Störung weg. Fehlt die Property, blickt der erste Lauf 36 Stunden zurück, nicht ins ganze Postfach. `Run failed` wird schon in der Suche auf `main`/`master` eingegrenzt, Vercel auf Produktion ohne Preview.
+Der letzte vollständig gelesene Zeitpunkt steht in `SIGNALE_ZULETZT`. Fehlt er, blickt der erste Lauf 36 Stunden zurück. Die Suche blättert und richtet sich nach der neuesten Mail eines Threads, nicht nach einer älteren Mail im selben Thread. Zieht die Seitengrenze vorher, merkt sich `SIGNALE_CURSOR`, wie weit der Lauf gekommen ist. Der nächste Lauf liest älter weiter und danach das, was seitdem neu war. `Run failed` ist in der Suche auf `main`/`master` eingegrenzt, Vercel auf Produktion ohne Preview.
 
 Weg gefiltert: Erfolgsmails, Preview-Deployments, Pull-Request-Branches, CI auf anderen Branches als `master` oder `main`. Je Repo oder Projekt bleibt eine Zeile (die neueste). Security-Alerts ohne Branch im Betreff zählen, weil sie am Repo hängen und nicht an einem PR.
 
@@ -95,7 +95,8 @@ Script Properties, nur die Namen hier:
 | `LINEAR_OWNER_LABEL` | nein | Standard `Owner-Entscheidung` |
 | `SIGNAL_QUERY` | nein | ersetzt die Gmail-Suche. Leer = vorgebaute Suche |
 | `CEO_POSTFACH` | nein | Standard `nimmsel23+ceo@gmail.com` |
-| `SIGNALE_ZULETZT` | nein | setzt das Skript selbst, nicht von Hand eintragen |
+| `SIGNALE_ZULETZT` | nein | setzt das Skript selbst: letzter vollständig gelesener Zeitpunkt |
+| `SIGNALE_CURSOR`, `SIGNALE_ZIEL` | nein | setzt das Skript selbst, wenn ein Lauf das Fenster nicht zu Ende liest |
 
 Ablauf:
 

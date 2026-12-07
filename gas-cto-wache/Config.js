@@ -47,6 +47,10 @@ function setProp_(name, wert) {
   PropertiesService.getScriptProperties().setProperty(name, String(wert));
 }
 
+function delProp_(name) {
+  PropertiesService.getScriptProperties().deleteProperty(name);
+}
+
 /** Testlauf ist Standard. Nur die Property DRY_RUN=false schaltet scharf. */
 function istTestlauf_() {
   var v = PropertiesService.getScriptProperties().getProperty('DRY_RUN');

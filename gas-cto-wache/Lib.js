@@ -35,6 +35,12 @@ function gmailAfterTag_(seit) {
   return Utilities.formatDate(d, CTO_WACHE.ZEITZONE, 'yyyy/MM/dd');
 }
 
+/** before: ist der folgende Tag, damit der Cursor-Tag noch in der Suche liegt. */
+function gmailBeforeTag_(cursorIso) {
+  var d = new Date(new Date(cursorIso).getTime() + 86400000);
+  return Utilities.formatDate(d, CTO_WACHE.ZEITZONE, 'yyyy/MM/dd');
+}
+
 function vorTagen_(tage, ref) {
   return new Date((ref || new Date()).getTime() - tage * 86400000);
 }
