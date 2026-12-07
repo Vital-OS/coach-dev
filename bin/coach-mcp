@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""stdio MCP. Vibe, Claude and Grok call the local coach-api through it."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from coach_mcp import main
+
+raise SystemExit(main())
