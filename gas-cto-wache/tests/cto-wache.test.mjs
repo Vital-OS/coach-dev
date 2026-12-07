@@ -494,6 +494,62 @@ test('Signal-Suche blättert und lässt den Stempel stehen, wenn das Fenster nic
   assert.ok(weiter.store.SIGNALE_ZULETZT)
 })
 
+test('Alte Mail im selben Thread beendet die Suche nicht', () => {
+  const env = umgebung({
+    props: { DANIEL_EMAIL: 'daniel@example.org', DRY_RUN: 'false' },
+    threads: [
+      {
+        id: 'alt',
+        messages: [
+          { von: 'notifications@github.com', an: 'nimmsel23@gmail.com', betreff: '[nimmsel23/vos] Run failed: Check (codex/alt)', text: '', datum: '2026-12-01T10:00:00Z' },
+          { von: 'notifications@github.com', an: 'nimmsel23@gmail.com', betreff: '[nimmsel23/vos] Run failed: Check (codex/alt)', text: '', datum: '2026-12-07T10:00:00Z' },
+        ],
+      },
+      {
+        id: 'spaet',
+        messages: [
+          { von: 'notifications@github.com', an: 'nimmsel23@gmail.com', betreff: '[nimmsel23/vos] Run failed: Check (main)', text: 'Branch: main', datum: '2026-12-07T08:00:00Z' },
+        ],
+      },
+    ],
+  })
+  env.ctx.CTO_WACHE.MAX_THREADS = 1
+  env.ctx.CTO_WACHE.MAX_SUCHSEITEN = 4
+  env.ctx.tagesSignaleLauf_()
+  assert.equal(env.mails.length, 1)
+  assert.match(env.mails[0].body, /#all\/spaet/)
+  assert.ok(env.store.SIGNALE_ZULETZT)
+  assert.equal(env.store.SIGNALE_CURSOR, undefined)
+})
+
+test('Abgeschnittener Lauf liest beim nächsten Mal älter weiter und nicht noch einmal von vorn', () => {
+  const threads = [
+    { id: 'neu', messages: [{ von: 'notifications@github.com', an: 'nimmsel23@gmail.com', betreff: '[nimmsel23/vos] Run failed: Check (main)', text: 'Branch: main', datum: '2026-12-07T10:00:00Z' }] },
+    { id: 'alt', messages: [{ von: 'notifications@github.com', an: 'nimmsel23@gmail.com', betreff: '[Vital-OS/coach-dev] Run failed: Check (master)', text: 'Branch: master', datum: '2026-12-07T06:00:00Z' }] },
+  ]
+  const env = umgebung({
+    props: { DANIEL_EMAIL: 'daniel@example.org', DRY_RUN: 'false' },
+    threads,
+  })
+  env.ctx.CTO_WACHE.MAX_THREADS = 1
+  env.ctx.CTO_WACHE.MAX_SUCHSEITEN = 1
+  env.ctx.tagesSignaleLauf_()
+  assert.equal(env.mails.length, 1)
+  assert.match(env.mails[0].body, /#all\/neu/)
+  assert.ok(!/spaet|#all\/alt/.test(env.mails[0].body))
+  assert.equal(env.store.SIGNALE_ZULETZT, undefined)
+  assert.ok(env.store.SIGNALE_CURSOR)
+  assert.ok(env.store.SIGNALE_ZIEL)
+
+  env.ctx.CTO_WACHE.MAX_SUCHSEITEN = 4
+  env.ctx.tagesSignaleLauf_()
+  assert.equal(env.mails.length, 2)
+  assert.match(env.mails[1].body, /#all\/alt/)
+  assert.ok(!/#all\/neu/.test(env.mails[1].body))
+  assert.ok(env.store.SIGNALE_ZULETZT)
+  assert.equal(env.store.SIGNALE_CURSOR, undefined)
+})
+
 test('Commits ohne Markdown verdrängen keine Entscheidungsdatei', () => {
   const liste = []
   for (let i = 0; i < 40; i++) {
