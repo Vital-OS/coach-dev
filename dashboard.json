@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T00:28:56+00:00",
+  "generated_at": "2026-12-07T00:54:23+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-07T00:28:14Z",
+   "pushed_at": "2026-12-07T00:53:56Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 82,
+   "dev_behind": 83,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "e43ea7fc 2026-12-07T01:28:11+01:00"
+   "master_head": "4b48f16c 2026-12-07T01:53:53+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e43ea7fcd5d3a37c4a0d2c10c4d4774846532eed"
+   "sha": "4b48f16c114f29314b0bddc2e24b121fe81e8f3b"
   },
   "commits": [
+   {
+    "sha": "4b48f16c",
+    "date": "2026-12-07T01:53:53+01:00",
+    "author": "nimmsel23",
+    "subject": "coach_pulse: --write legt den Puls in Firestore ab"
+   },
    {
     "sha": "e43ea7fc",
     "date": "2026-12-07T01:28:11+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-06T17:07:29+01:00",
     "author": "nimmsel23",
     "subject": "gas-klienten-wache: Klientenmanagement-Automationen als eigenes Apps Script (#65)"
-   },
-   {
-    "sha": "d21f23c9",
-    "date": "2026-12-06T17:03:57+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(dependabot): schedule.time im Format HH:MM"
    }
   ],
   "activity": [
@@ -233,18 +233,28 @@
    },
    {
     "day": "2026-12-07",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
    {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T00:53:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47725426570",
+    "sha": "4b48f16"
+   },
+   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-07T00:28:25Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47722619252",
+    "conclusion": "success",
+    "created_at": "2026-12-07T00:37:28Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47723626382",
     "sha": "e43ea7f"
    },
    {
@@ -255,16 +265,6 @@
     "conclusion": "success",
     "created_at": "2026-12-07T00:28:16Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47722601400",
-    "sha": "e43ea7f"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-07T00:28:16Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47722601384",
     "sha": "e43ea7f"
    },
    {
@@ -355,16 +355,6 @@
     "conclusion": "startup_failure",
     "created_at": "2026-12-06T22:20:11Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47709454185",
-    "sha": "16ce460"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/gas-gutschein-texte",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T22:14:16Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47708844035",
     "sha": "16ce460"
    }
   ],
@@ -503,7 +493,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-07T00:27:58Z",
+    "updated_at": "2026-12-07T00:29:05Z",
     "labels": [
      "dashboard"
     ],
@@ -859,7 +849,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 82 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 83 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
