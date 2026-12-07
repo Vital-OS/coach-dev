@@ -14,7 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from coach_local_plans import clients_root, local_only, plans_module
+from coach_local_plans import _is_tailnet_ip, clients_root, local_only, plans_module
 
 CLI_ENGINES = (
     ("vibe", "Vibe"),
@@ -261,7 +261,7 @@ def draft(client_id: str, body: DraftBody, request: Request):
 
 
 # Seitenchat der Zentrale. local_only lehnt fremde POST-Herkünfte ab; diese eine
-# Route lässt die öffentliche Zentrale zu, aber nur vom Laptop selbst.
+# Route lässt die öffentliche Zentrale vom Laptop und aus dem Tailnet zu.
 PAGE_CHAT_PATH = "/api/copilot/chat"
 PAGE_ORIGINS = frozenset({
     "https://vos-zentrale.web.app",
@@ -288,12 +288,30 @@ class ChatBody(BaseModel):
     engine: str = DEFAULT_ENGINE
 
 
+def _page_host(request: Request) -> str:
+    return (request.url.hostname or "").lower()
+
+
 def _loopback_page(request: Request) -> bool:
     client = request.client.host if request.client else ""
-    host = (request.url.hostname or "").lower()
+    host = _page_host(request)
     if client == "testclient" and host == "testserver":
         return True
     return client in {"127.0.0.1", "::1", "localhost"} and host in {"127.0.0.1", "localhost", "::1"}
+
+
+def _owner_logins() -> set[str]:
+    raw = os.environ.get("COACH_ORG_TAILNET_LOGINS", "nimmsel23@gmail.com,nimmdaniel@gmail.com")
+    return {item.strip().lower() for item in raw.split(",") if item.strip()}
+
+
+def _tailnet_page(request: Request) -> bool:
+    """Tailscale Serve auf :8443. Der Funnel setzt dasselbe Login nicht ohne Funnel-Header."""
+    login = request.headers.get("tailscale-user-login", "").strip().lower()
+    client = request.client.host if request.client else ""
+    if not login or login not in _owner_logins() or not _page_host(request).endswith(".ts.net"):
+        return False
+    return client == "testclient" or _is_tailnet_ip(client)
 
 
 def _page_origin_ok(origin: str) -> bool:
@@ -308,8 +326,11 @@ def _page_origin_ok(origin: str) -> bool:
 def guard_page_chat(request: Request) -> None:
     if "tailscale-funnel-request" in request.headers:
         raise HTTPException(403, "Nicht über Funnel.")
-    if not _loopback_page(request):
-        raise HTTPException(403, "Copilot-Sidechat nur auf diesem Laptop.")
+    loopback = _loopback_page(request)
+    if loopback and any(name in request.headers for name in ("x-forwarded-for", "x-forwarded-host", "forwarded")):
+        raise HTTPException(403, "Nicht über Proxy.")
+    if not loopback and not _tailnet_page(request):
+        raise HTTPException(403, "Copilot-Sidechat nur im Tailnet dieses Laptops.")
     if not _page_origin_ok(request.headers.get("origin") or ""):
         raise HTTPException(403, "Diese Herkunft darf den Copilot nicht aufrufen.")
 
