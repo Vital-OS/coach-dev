@@ -4,6 +4,7 @@
 
 - [x] App, Workspace und Cloud-Praxis getrennt gebaut; lokale Routen und Planeditor im Browser geprüft.
 - [x] Supabase-Rechte und Konfliktschutz geprüft.
+- [ ] Nach `systemctl --user restart coach-api` den Seitenchat aus der Zentrale prüfen. Der laufende Dienst kennt `/api/copilot/chat` noch nicht.
 - [ ] Mit echtem Coach-Login Notiz speichern, neu laden und in zweitem Tab Konflikt prüfen.
 - [ ] Vercel-Preview mit produktivem Auth-Redirect abnehmen.
 
