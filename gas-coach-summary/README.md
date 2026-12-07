@@ -12,10 +12,7 @@ Nach Scope-Änderungen (`appsscript.json`) fragt Google beim nächsten manuellen
 
 ## 🚀 Deployment (via Clasp)
 
-Das Projekt ist mit `clasp` verbunden. Wenn du Änderungen an der `Code.js` machst:
-```bash
-npx @google/clasp push
-```
+Das Projekt ist mit `clasp` verbunden. Änderungen auf `master` schiebt [der automatische Clasp-Push](../docs/clasp-auto-push.md); `clasp push` von Hand entfällt.
 
 ## ⚙️ Einrichtung (Script Properties)
 

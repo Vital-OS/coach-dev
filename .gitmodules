@@ -1,11 +1,11 @@
 [submodule "vitalos"]
 	path = vitalos
-	url = git@github.com:nimmsel23/vitalos.git
+	url = git@github.com:Vital-OS/vitalos.git
 	branch = master
 [submodule "plan"]
 	path = modules/plan
-	url = https://github.com/nimmsel23/plan-dev.git
-	branch = dev
+	url = https://github.com/Vital-OS/plan-dev.git
+	branch = master
 [submodule "website"]
 	path = website
 	url = git@github.com:nimmsel23/daniel-vitaltrainer-firebase.git

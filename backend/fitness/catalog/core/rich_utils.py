@@ -11,7 +11,7 @@ from rich.table import Table
 from rich.theme import Theme
 
 if TYPE_CHECKING:
-    from fitness.catalog.core.audit import AuditBundle, AuditReport, ExerciseAuditResult, DemandAuditResult
+    from fitness.catalog.core.audit import AuditBundle, AuditReport, ExerciseAuditResult, DemandAuditResult, SourceConsistencyResult
     from fitness.catalog.bootstrap import BootstrapEvent
     from fitness.catalog.core.doctor import DoctorReport
 

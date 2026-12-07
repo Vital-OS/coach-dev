@@ -1,4 +1,6 @@
-/** Local Coach job runtime. No fabricated results and no browser-only approvals. */
+/** Local Coach job runtime. No fabricated results and no browser-only approvals.
+ * When the laptop queue is down, the last published Supabase stand is shown. */
+import { mountWorkspaceStand, readSupabaseRuns } from './stand.js'
 export async function api(path, body) {
   let res
   try {
@@ -29,9 +31,16 @@ export function createJobAdapter(roleId, opts) {
     opts.onConnection?.(next)
   }
   async function refresh() {
-    const data = await api(`/runs?workspaceId=${encodeURIComponent(roleId)}`)
-    items = data.runs
-    connection('coach')
+    try {
+      const data = await api(`/runs?workspaceId=${encodeURIComponent(roleId)}`)
+      items = data.runs
+      connection('coach')
+    } catch (error) {
+      const remote = await readSupabaseRuns(roleId).catch(() => null)
+      if (!remote) throw error
+      items = remote
+      connection('offline')
+    }
     const next = JSON.stringify(items)
     if (next !== signature) { signature = next; opts.onQueue?.(items) }
     return items
@@ -39,6 +48,7 @@ export function createJobAdapter(roleId, opts) {
   return {
     get mode() { return mode },
     async connect() {
+      mountWorkspaceStand(roleId)
       // Keep reconnecting after startup failure, without overlapping requests.
       let polling = false
       const timer = setInterval(async () => {

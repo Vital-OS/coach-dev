@@ -1,0 +1,6 @@
+# Local name for the CLI. The hosted project ref stays in the dashboard.
+# No [remotes] block: this file must not overwrite production Auth settings.
+project_id = "vos"
+
+[db]
+major_version = 17

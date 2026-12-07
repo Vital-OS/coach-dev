@@ -1,0 +1,9 @@
+[Unit]
+Description=coach-dev Wochenplan-Entwurf (montags, Issue #47)
+
+[Timer]
+OnCalendar=Mon *-*-* 07:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

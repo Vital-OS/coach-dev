@@ -14,7 +14,7 @@ import * as yaml from 'js-yaml'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
 const NOTES_DIR = join(REPO_ROOT, 'fitness/catalog/kb/coaching_notes')
-const OUT_FILE = join(REPO_ROOT, 'src/lib/coachNotesData.generated.js')
+const OUT_FILE = join(REPO_ROOT, 'app/src/lib/coachNotesData.generated.js')
 
 function loadYaml(path) {
   return yaml.load(readFileSync(path, 'utf-8'))

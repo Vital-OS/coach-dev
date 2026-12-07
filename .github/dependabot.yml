@@ -3,45 +3,57 @@ version: 2
 updates:
 - package-ecosystem: github-actions
   schedule:
-    interval: weekly
-    day: monday
-    time: 07:00
+    interval: monthly
+    time: "07:00"
     timezone: Europe/Vienna
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 2
   commit-message:
     prefix: ci
   directory: /
-  target-branch: dev
   groups:
     actions:
       patterns:
       - '*'
 - package-ecosystem: npm
-  schedule: &id001
-    interval: weekly
-    day: monday
-    time: 07:00
+  schedule:
+    interval: monthly
+    time: "07:00"
     timezone: Europe/Vienna
-  open-pull-requests-limit: 5
-  commit-message: &id002
+  open-pull-requests-limit: 2
+  commit-message:
     prefix: deps
   directories:
   - /
   - /functions
   - /backend/fuel
-  target-branch: dev
-  cooldown: &id003
-    default-days: 7
-  groups: &id004
+  cooldown:
+    default-days: 14
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
+  groups:
     minor-and-patch:
       update-types:
       - minor
       - patch
 - package-ecosystem: pip
-  schedule: *id001
-  open-pull-requests-limit: 5
-  commit-message: *id002
-  cooldown: *id003
-  groups: *id004
+  schedule:
+    interval: monthly
+    time: "07:00"
+    timezone: Europe/Vienna
+  open-pull-requests-limit: 2
+  commit-message:
+    prefix: deps
+  cooldown:
+    default-days: 14
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
+  groups:
+    minor-and-patch:
+      update-types:
+      - minor
+      - patch
   directory: /
-  target-branch: dev

@@ -1,0 +1,9 @@
+[Unit]
+Description=Coach: COACH-PULSE.json täglich schreiben
+
+[Timer]
+OnCalendar=*-*-* 06:45:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

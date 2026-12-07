@@ -15,6 +15,13 @@ name: Org-Bot (PR anlegen & mergen)
 # Der PR-Code wird nie ausgecheckt oder ausgeführt; gelesen wird nur die
 # Dateiliste über die API. Das Klassifikationsskript kommt aus dem Default-Branch.
 #
+# Nach dem Umzug nimmsel23/coach-dev → Vital-OS/coach-dev bleibt
+# github.repository / GITHUB_REPOSITORY im Job auf dem alten Namen
+# (Lauf 46660537634: REPO=nimmsel23/coach-dev, 404 auf
+# GET /repos/nimmsel23/coach-dev/installation). Der Event-Payload
+# (github.event.repository) trägt den aktuellen Namen. Token, Checkout
+# und gh-Aufrufe lesen ihn dort.
+#
 # Sweep zweimal stündlich (:17, :47) und per repository_dispatch vom Org-Sweep: jeder offene Agenten-PR wird neu bewertet. So
 # bleibt kein grüner PR liegen, nur weil ein Event gefehlt hat, und PRs hinter
 # der Basis bekommen die Basis nachgezogen.
@@ -54,12 +61,15 @@ jobs:
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: ${{ github.event.repository.owner.login }}
+          repositories: ${{ github.event.repository.name }}
       - name: PR anlegen, falls noch keiner offen ist
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          REPO: ${{ github.repository }}
+          REPO: ${{ github.event.repository.full_name }}
           BRANCH: ${{ github.ref_name }}
-          BASE: ${{ github.event.repository.default_branch }}
+          # Trunk ist master. Der Repo-Default ist noch dev, bis #60 ihn umstellt.
+          BASE: master
           MSG: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
@@ -69,41 +79,68 @@ jobs:
           [ "$ahead" -gt 0 ] || { echo "Branch liegt nicht vor $BASE."; exit 0; }
           title=$(printf '%s\n' "$MSG" | sed -n '1p')
           [ -n "$title" ] || title="$BRANCH"
-          gh pr create -R "$REPO" --head "$BRANCH" --base "$BASE" --title "$title" \
-            --body "Automatisch vom Org-Bot angelegt (Branch \`$BRANCH\`). Klasse und Merge: siehe org/DECISIONS/2026-11-16-merge-klassen.md in vos."
+          # Zwischen der Liste und dem Anlegen kann ein zweiter Lauf oder ein
+          # Agent denselben PR öffnen. "already exists" ist dann Erfolg.
+          if out=$(gh pr create -R "$REPO" --head "$BRANCH" --base "$BASE" --title "$title" \
+            --body "Automatisch vom Org-Bot angelegt (Branch \`$BRANCH\`). Klasse und Merge: siehe org/DECISIONS/2026-11-16-merge-klassen.md in vos." 2>&1); then
+            printf '%s\n' "$out"
+          else
+            status=$?
+            printf '%s\n' "$out" >&2
+            case "$out" in
+              *"already exists"*) echo "PR existiert bereits."; exit 0 ;;
+            esac
+            exit "$status"
+          fi
 
   classify-merge:
     if: >-
       vars.ORG_BOT_APP_ID != '' &&
       (
         (github.event_name == 'pull_request_target' &&
-         github.event.pull_request.head.repo.full_name == github.repository &&
+         github.event.pull_request.head.repo.full_name == github.event.repository.full_name &&
          !github.event.pull_request.draft) ||
         (github.event_name == 'check_suite' && github.event.check_suite.app.slug != 'github-actions' &&
-         github.event.check_suite.head_branch != github.event.repository.default_branch) ||
+         github.event.check_suite.head_branch != github.event.repository.default_branch &&
+         github.event.check_suite.head_branch != 'master' &&
+         github.event.check_suite.head_branch != 'main') ||
         (github.event_name == 'check_run' && github.event.check_run.app.slug != 'github-actions' &&
-         github.event.check_run.check_suite.head_branch != github.event.repository.default_branch) ||
+         github.event.check_run.check_suite.head_branch != github.event.repository.default_branch &&
+         github.event.check_run.check_suite.head_branch != 'master' &&
+         github.event.check_run.check_suite.head_branch != 'main') ||
         github.event_name == 'schedule' ||
         github.event_name == 'repository_dispatch' ||
         github.event_name == 'workflow_dispatch'
       )
     runs-on: ubuntu-latest
+    # Check-Runs und Commit-Status liest das Skript mit dem Workflow-Token
+    # (CHECKS_TOKEN). Merge und Update-Branch bleiben beim App-Token.
+    # Job-Rechte ersetzen die Workflow-Rechte, deshalb contents: read hier wiederholen.
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
     steps:
       - uses: actions/create-github-app-token@v2
         id: app
         with:
           app-id: ${{ vars.ORG_BOT_APP_ID }}
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: ${{ github.event.repository.owner.login }}
+          repositories: ${{ github.event.repository.name }}
       - name: Klassifikation aus dem Default-Branch
         uses: actions/checkout@v5
         with:
+          repository: ${{ github.event.repository.full_name }}
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
           sparse-checkout: .github/scripts
       - name: Klasse bestimmen und handeln
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          REPO: ${{ github.repository }}
+          CHECKS_TOKEN: ${{ github.token }}
+          REPO: ${{ github.event.repository.full_name }}
           MODE: ${{ vars.ORG_BOT_MODE || 'docs' }}
           EVENT: ${{ github.event_name }}
           ONE_PR: ${{ github.event.pull_request.number || '' }}

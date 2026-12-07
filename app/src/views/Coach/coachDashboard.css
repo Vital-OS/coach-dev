@@ -1,0 +1,72 @@
+.coach-dashboard { --dashboard-rule: color-mix(in srgb, var(--ink) 14%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: .5rem 0 2rem; }
+.coach-dashboard > * { min-width: 0; }
+.coach-dashboard-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--dashboard-rule); }
+.coach-roster-tools { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.coach-client-search { display: flex; flex: 1 1 15rem; gap: .65rem; align-items: center; min-height: 44px; padding: 0 .85rem; border: 1px solid var(--dashboard-rule); border-radius: .65rem; color: var(--dim); }
+.coach-client-search input { min-width: 0; width: 100%; padding: .65rem 0; background: transparent; color: var(--ink); outline: none; }
+.coach-client-search input::placeholder { color: var(--dim); }
+.coach-client-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.coach-select { min-height: 44px; max-width: 100%; border: 1px solid var(--dashboard-rule); border-radius: .65rem; padding: .6rem .75rem; background: var(--bg); color: var(--ink); font-size: .875rem; }
+.coach-workspace-connection { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; padding: .7rem 0; margin: .5rem 0; font-size: .8125rem; color: var(--dim); }
+.coach-workspace-connection p { flex: 1 1 15rem; }
+.coach-client-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 0 1.75rem; }
+.coach-client-item { min-width: 0; padding: 1.5rem 0; border-top: 1px solid var(--dashboard-rule); }
+.coach-activity-dot { flex-shrink: 0; width: .5rem; height: .5rem; margin-top: .6rem; border-radius: 50%; background: var(--dim); }
+.coach-activity-dot.active { background: var(--accent); }
+.coach-activity-dot.inactive { background: transparent; border: 1px solid var(--dim); }
+.coach-feed-section { border-top: 1px solid var(--dashboard-rule); padding-top: 1.75rem; }
+.coach-client-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.coach-client-nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; border-bottom: 1px solid var(--dashboard-rule); }
+.coach-client-nav button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .65rem .25rem; border-bottom: 2px solid transparent; font-size: .875rem; color: var(--dim); }
+.coach-client-nav button.active { border-color: var(--accent); color: var(--ink); font-weight: 600; }
+.coach-client-nav button:hover { color: var(--ink); }
+.coach-client-workbench { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+.coach-workspace { min-width: 0; padding-top: 1.25rem; border-top: 1px solid var(--dashboard-rule); }
+.coach-dashboard button:focus-visible, .coach-dashboard select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.coach-dashboard button:disabled { opacity: .5; cursor: wait; }
+.coach-dashboard ::selection { background: var(--accent); color: var(--bg); }
+@media (min-width: 1400px) { .coach-client-workbench { grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); } .coach-workspace { border-top: 0; border-left: 1px solid var(--dashboard-rule); padding: 0 0 0 1.5rem; } }
+@media (max-width: 639px) {
+  .coach-dashboard { gap: 1.25rem; padding: 0 0 1rem; }
+  .coach-dashboard-heading { gap: .75rem; padding-bottom: 1rem; }
+  .coach-dashboard-heading > div:first-child { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .coach-dashboard-heading > div:last-child { width: 100%; }
+  .coach-dashboard-heading .vos-btn { flex: 1 1 0; }
+  .coach-roster-tools { gap: .5rem; }
+  .coach-roster-tools .coach-client-search { flex: 1 1 100%; }
+  .coach-roster-tools .coach-select { flex: 1 1 0; min-width: 0; }
+  .coach-roster-tools .vos-btn { flex: 1 1 100%; }
+  .coach-workspace-connection { padding: .25rem 0; margin: .25rem 0; }
+  .coach-client-item { padding: 1rem 0; }
+  .coach-client-item .vos-btn { flex: 1 1 calc(50% - .25rem); padding: 0 .75rem; }
+  .coach-client-item .vos-btn.primary { flex-basis: 100%; }
+  .coach-feed-section { padding-top: 1.25rem; }
+  .coach-client-toolbar { gap: .5rem; }
+  .coach-client-nav { gap: .25rem .75rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .coach-client-nav button { flex: none; white-space: nowrap; }
+}
+@media (max-width: 639px) { .coach-dashboard { gap: 1.25rem; } .coach-client-workbench { display: flex; flex-direction: column; } .coach-client-workbench > * { width: 100%; } .coach-workspace { order: -1; } }
+
+.coach-workspace-list > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 1rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--dashboard-rule); }
+.coach-workspace-list > li > :first-child { flex: 1 1 18rem; overflow-wrap: anywhere; }
+.coach-workspace-list > li > :last-child { flex: 0 1 auto; }
+.coach-dashboard a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.coach-workspace { overflow-wrap: anywhere; }
+.coach-feed-section > header > .vos-btn, .coach-workspace-list .vos-btn { flex: none; min-height: 44px; white-space: nowrap; }
+.coach-workspace .vos-btn { min-height: 44px; white-space: nowrap; }
+
+.coach-nutrition { display: grid; gap: 2rem; }
+.coach-nutrition-columns { display: grid; gap: 2rem; align-items: start; }
+.coach-nutrition-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 1rem; }
+.coach-nutrition-label { display: grid; gap: .5rem; font-size: .875rem; }
+.coach-nutrition-input { width: 100%; min-width: 0; min-height: 44px; padding: .7rem .75rem; border: 1px solid var(--dashboard-rule); border-radius: .65rem; color: var(--ink); background: var(--bg); font-size: 1rem; }
+.coach-nutrition-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.coach-nutrition-input::placeholder { color: var(--dim); }
+.coach-nutrition-result { border-top: 1px solid var(--dashboard-rule); padding-top: 1.5rem; }
+.coach-nutrition-totals { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.coach-nutrition-totals dt { color: var(--dim); font-size: .75rem; }
+.coach-nutrition-totals dd { font-size: 1.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.coach-nutrition .vos-btn { min-height: 44px; flex: none; }
+.coach-nutrition-recipes { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 2rem; }
+.coach-nutrition-recipes article { border-top: 1px solid var(--dashboard-rule); padding-top: 1rem; overflow-wrap: anywhere; }
+@media (min-width: 900px) { .coach-nutrition-columns { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); } .coach-nutrition-result { border-top: 0; border-left: 1px solid var(--dashboard-rule); padding: 0 0 0 1.5rem; } }

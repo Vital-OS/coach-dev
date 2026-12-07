@@ -1,0 +1,7 @@
+[Unit]
+Description=Coach: Rhythmus, Queue und Entscheide nach Firestore dashboards
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/dev/coach-dev
+ExecStart=/usr/bin/python3 %h/dev/coach-dev/coach_pulse.py --write
