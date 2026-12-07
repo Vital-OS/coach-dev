@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#EEF2F4" />
+  <title>COO · Klienten & nächste Schritte · C-Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/workspaces/coo/workspace.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="icon" aria-hidden="true"></div>
+        <div>
+          <h1></h1>
+          <p class="meta">
+            <span class="badge git-badge"></span>
+            <span>Dein Coaching-Arbeitsplatz</span>
+          </p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="kpis" aria-label="KPIs"></div>
+        <div class="sync"><span class="dot"></span><span class="sync-label">Sync…</span></div>
+        <details class="model-settings"><summary>KI-Einstellung</summary><label class="llm">Modell für neue Entwürfe
+          <select id="model" aria-label="LLM wählen"></select>
+        </label></details>
+      </div>
+    </header>
+
+    <p id="action-feedback" role="status" hidden></p>
+    <div class="grid">
+      <section class="panel" aria-label="Ablauf">
+
+        <div class="panel-body" id="focus"></div>
+      </section>
+      <details class="panel custom-request" aria-label="Eigener Auftrag">
+        <summary>Eigenen Auftrag formulieren</summary>
+        <div class="panel-body">
+          <details class="skill-picker"><summary id="skill-label">Skill wählen (optional)</summary><div class="skills" id="launcher"></div></details>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <form class="composer" id="composer">
+            <textarea id="prompt" placeholder="Was soll der COO für diesen Klienten vorbereiten?" aria-label="Chat"></textarea>
+            <div class="composer-row">
+              <span class="hint">Erst prüfen, dann freigeben.</span>
+              <button class="btn" type="submit">Auftrag starten</button>
+            </div>
+          </form>
+        </div>
+      </details>
+      <section class="panel results" aria-label="Ergebnisse">
+        <h2>Entwürfe & Ergebnisse</h2>
+        <div class="panel-body" id="queue"></div>
+      </section>
+    </div>
+
+    <footer class="note">Vorbereitung bleibt ein Entwurf, bis du sie freigibst. <a href="/coach/">Zum Coach-Start</a></footer>
+  </div>
+  <script type="module">
+import { renderMarkdown } from '/workspaces/_shared/markdown.js';
+import { createJobAdapter, runWorkspace, copyText } from '/workspaces/_shared/runtime.js';
+import { mountCooFrontdoor, selectedClientContext } from '/workspaces/_shared/coo.js';
+const ROLE = {"id": "coo", "title": "COO · Klienten & nächste Schritte", "icon": "◎", "gitBadge": "Rolle aus Git", "kpis": [], "focus": [], "launcher": []};
+
+/** Git-as-a-Brain: load prompt + skills from same workspace folder (no Firestore sync). */
+let BRAIN = { systemPrompt: "", skillsConfig: null, loaded: false };
+
+async function loadWorkspaceBrain() {
+  try {
+    const base = `/workspaces/${ROLE.id}`;
+    const [promptRes, skillsRes] = await Promise.all([
+      fetch(`${base}/system-prompt.md`, { cache: "no-cache" }),
+      fetch(`${base}/skills.json`, { cache: "no-cache" }),
+    ]);
+    if (!promptRes.ok || !skillsRes.ok) {
+      throw new Error(`HTTP ${promptRes.status}/${skillsRes.status}`);
+    }
+    const systemPrompt = await promptRes.text();
+    const skillsConfig = await skillsRes.json();
+    BRAIN = { systemPrompt, skillsConfig, loaded: true };
+    if (skillsConfig?.version) {
+      ROLE.gitBadge = `Rolle: ${ROLE.id} · v${skillsConfig.version}`;
+    }
+    if (Array.isArray(skillsConfig?.tools)) {
+      ROLE.brainToolNames = skillsConfig.tools.map((t) => t.name);
+    }
+    return BRAIN;
+  } catch (err) {
+    console.warn("[csuite] loadWorkspaceBrain failed", err);
+    BRAIN = { systemPrompt: "", skillsConfig: null, loaded: false, error: String(err?.message || err) };
+    return BRAIN;
+  }
+}
+
+
+const MODELS = [
+  { id: "gemini", label: "Gemini" },
+  { id: "claude", label: "Claude" },
+  { id: "codex", label: "Codex" },
+];
+
+const LS = {
+  model: `csuite-${ROLE.id}-model`,
+  queue: `csuite-${ROLE.id}-queue-v1`,
+  chat: `csuite-${ROLE.id}-chat-v1`,
+};
+
+function uid() {
+  return `local_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+}
+function now() { return new Date().toISOString(); }
+function fmtTime(iso) {
+  try { return new Date(iso).toLocaleString("de-AT", { dateStyle: "short", timeStyle: "short" }); }
+  catch { return iso; }
+}
+function readLs(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
+  catch { return fallback; }
+}
+function writeLs(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+
+const jobAdapter = createJobAdapter(ROLE.id, {
+  onConnection: (mode) => {
+    $(".dot").classList.toggle("live", mode === "coach");
+    $(".sync-label").textContent = mode === "coach" ? "Coach verbunden" : "Coach nicht verbunden";
+  },
+  onQueue: (items) => {
+    const changed = items.find(item => {
+      const previous = state.queue.find(row => row.id === item.id);
+      return previous && ['queued', 'running'].includes(previous.status) && ['pending_approval', 'failed'].includes(item.status) && (!selectedClientContext() || item.context?.clientId === selectedClientContext().clientId);
+    });
+    state.queue = items;
+    if (changed) log('system', changed.status === 'failed' ? `Entwurf fehlgeschlagen: ${changed.error}` : `Entwurf bereit: ${draftTitle(changed)}. Du findest ihn unter „Entwürfe & Ergebnisse“.`);
+    try { renderQueue(); } catch (_) {}
+  },
+});
+
+/** Start a durable job. Errors remain errors. */
+export const llmRouter = {
+  model: ["gemini", "claude", "codex"].includes(readLs(LS.model, "gemini")) ? readLs(LS.model, "gemini") : "gemini",
+  setModel(id) { this.model = id; writeLs(LS.model, id); },
+  async run({ skillId, context = {}, message = null }) {
+    const selected = selectedClientContext();
+    if (!selected) throw new Error("Bitte zuerst einen Klienten auswählen und den Stand laden.");
+    return runWorkspace({ workspaceId: ROLE.id, skillId: skillId || null, engine: this.model, context, message, ...selected });
+  },
+};
+
+
+const state = {
+  queue: [],
+  chat: readLs(LS.chat, []),
+  busy: false,
+  sync: "offline",
+};
+
+const $ = (sel) => document.querySelector(sel);
+
+function log(role, text) {
+  if (role === 'system' && !text.startsWith('Bereit.')) {
+    const feedback = $('#action-feedback');
+    feedback.textContent = text;
+    feedback.hidden = false;
+    feedback.classList.toggle('error', /fehlgeschlagen|nicht gestartet|nicht gespeichert|nicht erreichbar/i.test(text));
+  }
+  state.chat.push({ id: uid(), role, text, at: now() });
+  state.chat = state.chat.slice(-100);
+  writeLs(LS.chat, state.chat);
+  renderChat();
+}
+
+function renderHeader() {
+  $(".brand h1").textContent = "Coaching";
+  $(".icon").textContent = "C";
+  $(".git-badge").textContent = "COO";
+  const kpiRoot = $(".kpis");
+  kpiRoot.innerHTML = ROLE.kpis.map((k) => {
+    const val = k.id === "queue" ? String(state.queue.filter((q) => q.status === "pending_approval").length) : k.value;
+    return `<div class="kpi"><span class="n">${val}</span><span class="l">${k.label}</span></div>`;
+  }).join("");
+  const sel = $("#model");
+  sel.innerHTML = MODELS.map((m) => `<option value="${m.id}" ${m.id === llmRouter.model ? "selected" : ""}>${m.label}</option>`).join("");
+}
+
+function renderFocus() {
+  const root = $("#focus");
+  if (!ROLE.focus.length) { root.innerHTML = `<p class="empty">Skill wählen → Auftrag beschreiben → Ergebnis prüfen → freigeben → Dokument ablegen. Alle Schritte bleiben im Verlauf erhalten. Grundlage sind die Rollenbeschreibung und deine Angaben; Klientendaten werden nicht automatisch geladen.</p>`; return; }
+  root.innerHTML = ROLE.focus.map((card, idx) => `
+    <article class="card" data-focus="${idx}">
+      <h3>${card.title}</h3>
+      <p class="sub">${card.meta}</p>
+      <ul>${card.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+      <div class="actions">
+        ${card.skills.map(([id, label]) => `<button class="btn" data-skill="${id}" data-focus="${idx}">${label}</button>`).join("")}
+      </div>
+    </article>`).join("");
+}
+
+function renderLauncher() {
+  $("#launcher").innerHTML = ROLE.launcher.map((s) => `
+    <button class="skill" data-launch="${s.id}" type="button">
+      <strong>${s.title}</strong><span>${s.sub}</span>
+    </button>`).join("");
+}
+
+function renderChat() {
+  const root = $("#chat");
+  if (!state.chat.length) {
+    root.innerHTML = `<p class="empty">Konsole bereit — Skills oder Chat nutzen.</p>`;
+    return;
+  }
+  root.innerHTML = state.chat.map((m) => `
+    <div class="msg ${m.role}"><span class="who">${m.role === "user" ? "Du" : m.role === "system" ? "System" : ROLE.id.toUpperCase()}</span>${escapeHtml(m.text)}</div>
+  `).join("");
+  root.scrollTop = root.scrollHeight;
+}
+
+function draftTitle(item) {
+  const ctx = item.context || {};
+  const brief = ctx.brief || '';
+  const title = {prepare:'Gesprächsvorbereitung', review:'Trainingsstand', followup:'Follow-up'}[ctx.operation]
+    || (brief.startsWith('Bereite das nächste Gespräch') ? 'Gesprächsvorbereitung' : brief.startsWith('Prüfe den dokumentierten Trainingsstand') ? 'Trainingsstand' : null)
+    || (item.skillId === 'draft_followup_email' ? 'Follow-up' : null)
+    || item.preview?.match(/^#\s+(.+)$/m)?.[1] || item.title;
+  return title + (ctx.clientName && !title.includes(ctx.clientName) ? ` · ${ctx.clientName}` : '');
+}
+const editedDrafts = new Map();
+function renderQueue() {
+  const root = $("#queue");
+  const labels = { queued: "Wartet", running: "Wird erstellt", pending_approval: "Bitte prüfen", approved: "Freigegeben", rejected: "Abgelehnt", completed: "Dokument abgelegt", failed: "Fehlgeschlagen" };
+  const drafts = new Map([...root.querySelectorAll('textarea:not([readonly])')].map(el => [el.dataset.edit, { value: el.value, editing: !el.hidden, revision: el.dataset.revision, focused: el === document.activeElement, start: el.selectionStart, end: el.selectionEnd }]));
+  for (const saved of editedDrafts.values()) saved.focused = false;
+  for (const [id, draft] of drafts) editedDrafts.set(id, draft);
+  for (const item of state.queue) if (item.status !== 'pending_approval') editedDrafts.delete(item.id);
+  for (const [id, draft] of editedDrafts) drafts.set(id, draft);
+  const clientId = selectedClientContext()?.clientId;
+  const visibleJobs = clientId ? state.queue.filter(item => item.context?.clientId === clientId) : state.queue;
+  const expanded = new Map([...root.querySelectorAll("details.queue-card")].map(el => [el.dataset.id, el.open]));
+  root.innerHTML = visibleJobs.length ? visibleJobs.map((item, index) => `
+    <details class="queue-card" data-id="${item.id}" ${expanded.get(item.id) ?? index === 0 ? "open" : ""}><summary>
+      <h3>${escapeHtml(draftTitle(item))}</h3>
+      <span class="sub"><span class="job-status" data-status="${item.status}">${labels[item.status] || escapeHtml(item.status)}</span> ${fmtTime(item.updatedAt)}</span></summary><div class="document-body">
+      ${item.error ? `<p role="alert">${escapeHtml(item.error)}</p>` : ""}
+      ${item.preview ? `<div class="draft-prose" data-preview="${item.id}">${renderMarkdown(drafts.get(item.id)?.value ?? item.preview)}</div><textarea hidden aria-label="Entwurf bearbeiten" data-edit="${item.id}" data-revision="${item.revision}" ${item.status !== "pending_approval" ? "readonly" : ""}>${escapeHtml(item.preview)}</textarea>` : ""}
+      ${item.status === 'pending_approval' && item.context?.clientId ? `<p class="hint">Freigabe speichert und committet diesen Text in business-vitaltraining · klienten/freigaben/${escapeHtml(item.context.clientId)}/. Kein automatischer Push.</p>` : ''}
+      ${item.git ? `<p class="hint">Committed · ${escapeHtml(item.git.commit.slice(0, 8))}<br>${escapeHtml(item.git.repository)} · ${escapeHtml(item.git.path)}</p>` : ''}
+      <div class="actions">
+        ${item.status === "pending_approval" ? `<button class="btn ok" data-approve="${item.id}"> ${item.context?.clientId ? "Freigeben & committen" : "Entwurf freigeben"}</button><button class="btn" data-toggle-edit="${item.id}">${drafts.get(item.id)?.editing ? "Vorschau" : "Bearbeiten"}</button>` : ""}
+        ${["pending_approval", "approved"].includes(item.status) && !item.git ? `<button class="btn danger" data-reject="${item.id}">Ablehnen</button>` : ""}
+        ${item.status === "approved" && !item.git ? `<button class="btn ok" data-complete="${item.id}">Als Dokument ablegen</button>` : ""}
+        ${item.status === "completed" || item.git ? `<a class="btn" href="/api/csuite/runs/${item.id}/document">Dokument herunterladen</a>` : ""}
+        ${item.preview ? `<button class="btn ghost" data-copy="${item.id}">Kopieren</button>` : ""}
+      </div>
+    </div></details>`).join("") : `<p class="empty">Noch keine Aufträge zu dieser Auswahl. Starte oben eine Gesprächsvorbereitung oder beschreibe einen eigenen Auftrag.</p>`;
+  for (const el of root.querySelectorAll('textarea:not([readonly])')) {
+    const draft = drafts.get(el.dataset.edit);
+    if (!draft) continue;
+    el.value = draft.value;
+    el.hidden = !draft.editing;
+    root.querySelector(`[data-preview="${el.dataset.edit}"]`).hidden = draft.editing;
+    el.dataset.revision = draft.revision;
+    if (draft.focused) { el.focus(); el.setSelectionRange(draft.start, draft.end); }
+  }
+  renderHeader();
+}
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+let selectedSkill = null;
+async function loadJobs() {
+  try { state.queue = await jobAdapter.listApprovals(); }
+  catch (error) { log("system", error.message); state.queue = []; }
+}
+async function runSkill(skillId, context = {}) {
+  if (state.busy) return;
+  state.busy = true;
+  try {
+    const result = await llmRouter.run({ skillId, context });
+    log("system", `Auftrag gespeichert. ${result.engine} erstellt den Entwurf; der Status bleibt nach dem Neuladen erhalten.`);
+    try { state.queue = await jobAdapter.listApprovals(); renderQueue(); }
+    catch (error) { log("system", `Auftrag gespeichert; Status gerade nicht abrufbar: ${error.message}`); }
+    return true;
+  } catch (error) { log("system", `Auftrag nicht gestartet: ${error.message}`); return false; }
+  finally { state.busy = false; }
+}
+async function runChat(text) {
+  return runSkill(null, { brief: text });
+}
+
+function wire() {
+  $("#model").addEventListener("change", (e) => {
+    llmRouter.setModel(e.target.value);
+    log("system", `Modell gewechselt → ${e.target.value}`);
+  });
+  $("#focus").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-skill]");
+    if (!btn) return;
+    const card = ROLE.focus[Number(btn.dataset.focus)];
+    runSkill(btn.dataset.skill, { ...(card?.ctx || {}) });
+  });
+  $("#launcher").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-launch]");
+    if (!btn) return;
+    const id = btn.dataset.launch;
+    selectedSkill = id;
+    $("#skill-label").textContent = `Gewählt: ${btn.querySelector("strong").textContent}`;
+    $(".skill-picker").open = false;
+    $("#prompt").placeholder = `Auftrag für ${id}: Ziel, Fakten und gewünschtes Ergebnis …`;
+    $("#prompt").focus();
+    log("system", `Skill gewählt: ${id}. Beschreibe jetzt deinen Auftrag im Textfeld.`);
+  });
+  $("#queue").addEventListener("click", async (e) => {
+    const toggle = e.target.closest('[data-toggle-edit]');
+    if (toggle) {
+      const ta = $("#queue").querySelector(`[data-edit="${toggle.dataset.toggleEdit}"]`);
+      const preview = $("#queue").querySelector(`[data-preview="${toggle.dataset.toggleEdit}"]`);
+      ta.hidden = !ta.hidden;
+      preview.hidden = !ta.hidden;
+      preview.innerHTML = renderMarkdown(ta.value);
+      toggle.textContent = ta.hidden ? 'Bearbeiten' : 'Vorschau';
+      if (!ta.hidden) ta.focus();
+      return;
+    }
+    const approve = e.target.closest("[data-approve]");
+    const copyBtn = e.target.closest("[data-copy]");
+    const reject = e.target.closest("[data-reject]");
+    const readItem = (id) => {
+      const ta = document.querySelector(`textarea[data-edit="${id}"]`);
+      const item = state.queue.find((q) => q.id === id);
+      if (!item) return null;
+      if (ta) item.revision = Number(ta.dataset.revision);
+      item.preview = ta?.value ?? item.preview;
+      return item;
+    };
+    if (copyBtn) {
+      const item = readItem(copyBtn.dataset.copy);
+      if (!item) return;
+      const ok = await copyText(item.preview);
+      log("system", ok ? `Kopiert: ${item.title}` : `Kopieren fehlgeschlagen: ${item.title}`);
+      return;
+    }
+    try {
+    if (e.target.closest("[data-complete]")) {
+      const item = readItem(e.target.closest("[data-complete]").dataset.complete);
+      if (!item) return;
+      item.status = "completed";
+      await jobAdapter.upsertApproval(item);
+      state.queue = await jobAdapter.listApprovals();
+      renderQueue();
+      log("system", "Freigegebenes Dokument dauerhaft abgelegt.");
+    }
+    if (approve) {
+      const id = approve.dataset.approve;
+      const item = readItem(id);
+      if (!item) return;
+      item.status = "approved";
+      item.updatedAt = now();
+      await jobAdapter.upsertApproval(item);
+      state.queue = await jobAdapter.listApprovals();
+      log("system", `Freigegeben: ${draftTitle(item)}. ${item.context?.clientId ? "Dokument im Vitaltraining-Repository committed." : "Du kannst das Dokument jetzt ablegen."}`);
+      renderQueue();
+    }
+    if (reject) {
+      const id = reject.dataset.reject;
+      await jobAdapter.removeApproval(id);
+      state.queue = await jobAdapter.listApprovals();
+      log("system", `Abgelehnt und im Verlauf gespeichert: ${id}`);
+      renderQueue();
+    }
+    } catch (error) {
+      log("system", `Änderung nicht gespeichert: ${error.message}`);
+      await loadJobs(); renderQueue();
+    }
+  });
+  const form = $("#composer");
+  const input = $("#prompt");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || state.busy) return;
+    log("user", text);
+    const skill = selectedSkill;
+    (skill ? runSkill(skill, { brief: text }) : runChat(text)).then((started) => {
+      if (started) { input.value = ""; selectedSkill = null; $("#skill-label").textContent = "Skill wählen (optional)"; input.placeholder = "Beschreibe deinen Auftrag …"; }
+    });
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+}
+
+async function boot() {
+  const conn = await jobAdapter.connect();
+  state.sync = conn.mode;
+  $(".dot").classList.toggle("live", conn.mode === "coach");
+  $(".sync-label").textContent = conn.mode === "coach" ? "Coach verbunden" : "Coach nicht verbunden";
+  if (conn.note) log("system", conn.note);
+  const brain = await loadWorkspaceBrain();
+  ROLE.focus = [];
+  ROLE.kpis = [{ id: "queue", label: "zur Prüfung", value: "0" }];
+  if (brain.loaded) ROLE.launcher = (brain.skillsConfig.tools || brain.skillsConfig.skills || []).map((tool) => ({ id: tool.name || tool.id, title: (tool.name || tool.id).replaceAll("_", " "), sub: tool.description || "" }));
+  await loadJobs();
+  renderHeader();
+  await mountCooFrontdoor($("#focus"), { onAction: runSkill, onSelect: renderQueue });
+  renderLauncher();
+  renderChat();
+  renderQueue();
+  wire();
+  if (!state.chat.length) {
+    const brainNote = brain.loaded
+      ? "Bereit. Wähle eine Person und starte eine Vorbereitung."
+      : `Rollenbeschreibung nicht geladen (${brain.error || "offline"}). Bitte neu laden.`;
+    log("system", brainNote);
+  }
+}
+
+boot();
+
+  </script>
+</body>
+</html>

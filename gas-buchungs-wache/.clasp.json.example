@@ -1,0 +1,23 @@
+{
+  "scriptId": "1NlqKzgeTq3o0I7MmFDZ4pjKE4WsM8OcNjOPqoD4lgbHzBdjPP9XE0zxA",
+  "rootDir": "",
+  "scriptExtensions": [
+    ".js",
+    ".gs"
+  ],
+  "htmlExtensions": [
+    ".html"
+  ],
+  "jsonExtensions": [
+    ".json"
+  ],
+  "filePushOrder": [
+    "Config.js",
+    "Heuristik.js",
+    "Linear.js",
+    "Notify.js",
+    "BuchungsWache.js",
+    "Triggers.js"
+  ],
+  "skipSubdirectories": true
+}

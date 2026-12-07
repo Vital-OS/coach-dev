@@ -1,0 +1,46 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.6/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "app/src/**/*.{js,jsx,mjs,cjs,ts,tsx}",
+      "workspace-ui/**/*.{js,jsx,mjs,cjs,ts,tsx}",
+      "app/*.js",
+      "app/*.cjs",
+      "scripts/**/*.mjs",
+      "scripts/**/*.js",
+      "scripts/**/*.cjs",
+      "package.json",
+      "!**/node_modules/**",
+      "!**/dist/**",
+      "!**/dist-*/**",
+      "!**/*.generated.js",
+      "!**/.cache/**",
+      "!gas-*/**"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "linter": {
+    "enabled": false
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded",
+      "trailingCommas": "all"
+    }
+  },
+  "assist": {
+    "enabled": false
+  }
+}

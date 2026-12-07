@@ -1,0 +1,8 @@
+{
+  "name": "vos-cfo-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:workspace:cloud": "node build.mjs"
+  }
+}

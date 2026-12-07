@@ -1,0 +1,342 @@
+{
+  "workspaceId": "cmo",
+  "roleTitle": "Chief Marketing Officer — Sichtbarkeit, Leads & Markenstimme",
+  "defaultModel": "gemini",
+  "temperature": 0.7,
+  "version": "1.3",
+  "tools": [
+    {
+      "name": "draft_social_post",
+      "title": "✍️ LinkedIn-Post aus Roh-Idee",
+      "description": "Schreibe einen LinkedIn-Post mit konkretem Einstieg, hilfreicher Substanz und einer unaufdringlichen Einladung.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "idea": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Anonymisiertes Briefing mit belegbaren Fakten."
+          },
+          "audience": {
+            "type": "string",
+            "description": "Zielgruppe, optional."
+          },
+          "goal": {
+            "type": "string",
+            "description": "Gewünschte nächste Handlung, optional."
+          }
+        },
+        "required": [
+          "idea"
+        ]
+      }
+    },
+    {
+      "name": "draft_newsletter",
+      "title": "📧 Newsletter-Entwurf erstellen",
+      "description": "Erstelle Betreff, Preheader und einen persönlichen Newsletter mit einer klaren nächsten Handlung.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Anonymisiertes Briefing mit belegbaren Fakten."
+          },
+          "audience": {
+            "type": "string",
+            "description": "Zielgruppe, optional."
+          },
+          "goal": {
+            "type": "string",
+            "description": "Gewünschte nächste Handlung, optional."
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      }
+    },
+    {
+      "name": "generate_hooks",
+      "title": "🎯 Hook- & Winkel-Varianten",
+      "description": "Erstelle fünf unterschiedliche, ehrliche Einstiege mit jeweils einem konkreten inhaltlichen Winkel.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Anonymisiertes Briefing mit belegbaren Fakten."
+          },
+          "audience": {
+            "type": "string",
+            "description": "Zielgruppe, optional."
+          },
+          "goal": {
+            "type": "string",
+            "description": "Gewünschte nächste Handlung, optional."
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      }
+    },
+    {
+      "name": "repurpose_coaching_insight",
+      "title": "♻️ Coaching-Impuls recyceln",
+      "description": "Verwandle eine anonymisierte Coaching-Erkenntnis in einen Post und einen kurzen Newsletter-Impuls.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "insight": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Anonymisiertes Briefing mit belegbaren Fakten."
+          },
+          "audience": {
+            "type": "string",
+            "description": "Zielgruppe, optional."
+          },
+          "goal": {
+            "type": "string",
+            "description": "Gewünschte nächste Handlung, optional."
+          }
+        },
+        "required": [
+          "insight"
+        ]
+      }
+    },
+    {
+      "name": "draft_linkedin_post",
+      "description": "Erstellt einen LinkedIn-Post-Entwurf (Hook, Substanz, CTA) für Vitaltrainer. Immer pending_approval — kein Publish ohne CEO-Freigabe. Nutzen wenn ein Thema/Slot im Fokus liegt oder Daniel einen Post anfordert.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Kernthema (z. B. Konsistenz 40+)."
+          },
+          "angle": {
+            "type": "string",
+            "description": "Optionaler Winkel (Alltag, Mythos, Case)."
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      }
+    },
+    {
+      "name": "draft_instagram_caption",
+      "description": "Instagram-Caption inkl. optionaler Hashtags/Format-Hinweis. Immer pending_approval vor Veröffentlichung.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Thema der Caption."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "reel",
+              "carousel",
+              "static"
+            ],
+            "description": "Format-Hinweis für Tonlänge."
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      }
+    },
+    {
+      "name": "fitness_content",
+      "description": "PT-Content-Draft (IG Feed/Reels, Newsletter, Exercise-Tutorial) nach fitness-content-Playbook. evidence-based, kein Bro-Science, immer pending_approval — Review durch Daniel.",
+      "requiresApproval": true,
+      "source": "knowledge/fitness-content.md",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "instagram_feed",
+              "instagram_reel",
+              "newsletter",
+              "exercise_tutorial",
+              "tiktok"
+            ],
+            "description": "Zielformat."
+          },
+          "topic": {
+            "type": "string",
+            "description": "Thema / Übungsname / Newsletter-Schwerpunkt."
+          },
+          "audience": {
+            "type": "string",
+            "description": "Optional: Nische (z. B. Männer 40+)."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Anzahl Varianten (default 1)."
+          }
+        },
+        "required": [
+          "platform",
+          "topic"
+        ]
+      }
+    },
+    {
+      "name": "plan_content_week",
+      "description": "Skizziert 3–4 Content-Slots der Woche (Kanal, Thema, Status). Reine Planung — kein Publish, daher requiresApproval false.",
+      "requiresApproval": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "string",
+            "description": "ISO-Woche oder 'current'."
+          }
+        }
+      }
+    },
+    {
+      "name": "nurture_lead_reply",
+      "description": "Antwort-Entwurf an einen Interessenten (DM/Mail). Immer pending_approval — kein Versand ohne Freigabe.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "leadName": {
+            "type": "string",
+            "description": "Name des Leads."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Kanal (instagram, linkedin, email, …)."
+          },
+          "context": {
+            "type": "string",
+            "description": "Was der Lead geschrieben/gefragt hat."
+          }
+        },
+        "required": [
+          "leadName",
+          "context"
+        ]
+      }
+    },
+    {
+      "name": "offer_teaser",
+      "description": "Kurzer Angebots-Teaser für Bio, Link-in-Bio oder Antwortanhang. pending_approval weil öffentlich/outbound.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string",
+            "description": "Paketname (z. B. 10er Coaching)."
+          }
+        },
+        "required": [
+          "package"
+        ]
+      }
+    },
+    {
+      "name": "audit_brand_voice",
+      "description": "Prüft einen Entwurf gegen die Markenstimme (Substanz, 40+, kein Hype). Interne Analyse — kein Versand.",
+      "requiresApproval": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "draft": {
+            "type": "string",
+            "description": "Zu prüfender Text."
+          }
+        },
+        "required": [
+          "draft"
+        ]
+      }
+    },
+    {
+      "name": "vitaltrainer_business_advice",
+      "description": "MVP-Wrapper um vitaltrainer-advisor — nur Marketing/Akquise/Preis-Skizze. Workspace-MVP: Pfade unter ~/vitaltraining oft dünn (social-media leer). Nie selbst versenden; bei Outbound-Text pending_approval. Nicht für Gewerbe/Steuer/Verträge (→ CFO/Advisor manuell).",
+      "requiresApproval": false,
+      "source": "~/.claude/skills/vitaltrainer-advisor/SKILL.md",
+      "quality": "mvp",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Frage (z. B. lokale Akquise, Content-Mix, Paket-Teaser)."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "marketing",
+              "acquisition",
+              "pricing_sketch"
+            ],
+            "description": "Enger Scope — default marketing."
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      }
+    }
+  ],
+  "externalSkills": [
+    {
+      "id": "vitaltrainer-advisor",
+      "path": "~/.claude/skills/vitaltrainer-advisor/SKILL.md",
+      "quality": "mvp",
+      "useVia": "vitaltrainer_business_advice",
+      "notes": "Workspace-MVP / nie live getestet. Roleplay-Obersekretär; Referenzen teils leer. Nur als Inspiration/Checkliste, nicht als SOT."
+    },
+    {
+      "id": "fitness-content",
+      "path": "knowledge/fitness-content.md",
+      "quality": "ported",
+      "useVia": "fitness_content",
+      "notes": "Port von alexclowe personal-trainer fitness-content (evidence-based drafts)."
+    }
+  ],
+  "collections": {
+    "readAccess": [
+      "csuite/cmo/approvals",
+      "csuite/cmo/threads",
+      "csuite/cmo/agent_logs"
+    ],
+    "writeAccess": [
+      "csuite/cmo/approvals",
+      "csuite/cmo/threads",
+      "csuite/cmo/agent_logs"
+    ],
+    "notes": "Reichweiten-/Lead-Rohdaten kommen später aus Coach-APIs oder manueller CEO-Eingabe. Außenwirkung nur über approvals mit status pending_approval. vitaltrainer-advisor = WS-MVP."
+  },
+  "llm": {
+    "endpoint": "",
+    "responseField": "text",
+    "notes": "Optionales HTTPS-Gateway: POST {model, temperature, systemPrompt, tool, parameters}; Antwort {text}. Firebase-ID-Token als Bearer. Provider-Schlüssel bleiben auf dem Gateway. Ohne Gateway: manueller Prompt-Transfer."
+  }
+}

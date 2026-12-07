@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+"""Retired Fitness service controller in the Coach fork."""
+import sys
+print("This Coach checkout does not control Fitness services. Use npm run dev or bin/coach-release --yes.", file=sys.stderr)
+sys.exit(1)

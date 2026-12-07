@@ -1,0 +1,125 @@
+{
+  "_note": "Firestore rules SSOT = ~/vitalos/firestore.rules — NEVER add a firestore block here or deploy rules from coach-dev. Only vitalos deploys rules.",
+  "hosting": [
+    {
+      "target": "coach",
+      "public": "dist-coach",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "/portal",
+          "destination": "/portal.html"
+        },
+        {
+          "source": "/api/**",
+          "run": { "serviceId": "coach-api", "region": "europe-west4" }
+        },
+        {
+          "source": "/fuel-api/**",
+          "run": { "serviceId": "coach-api", "region": "europe-west4" }
+        },
+        {
+          "source": "/fitness-api/**",
+          "run": { "serviceId": "coach-api", "region": "europe-west4" }
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "/release.json",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/assets/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "max-age=31536000, immutable"
+            }
+          ]
+        },
+        {
+          "source": "/coach-sw.js",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/index.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/coach-manifest.webmanifest",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ],
+      "redirects": [
+        {
+          "source": "/coach",
+          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "type": 302
+        },
+        {
+          "source": "/coach/",
+          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "type": 302
+        },
+        {
+          "source": "/coach/hub",
+          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "type": 302
+        },
+        {
+          "source": "/coach/hub.html",
+          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "type": 302
+        },
+        {
+          "source": "/coach/practice",
+          "destination": "https://vos-coach.vercel.app/coach/practice",
+          "type": 302
+        },
+        {
+          "source": "/coach/practice.html",
+          "destination": "https://vos-coach.vercel.app/coach/practice",
+          "type": 302
+        },
+        {
+          "source": "/coach/crm",
+          "destination": "https://vos-coach.vercel.app/coach/practice",
+          "type": 302
+        },
+        {
+          "source": "/coach/heute",
+          "destination": "https://vos-coach.vercel.app/coach/practice",
+          "type": 302
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Living Dashboard → https://nimmsel23.github.io/<repo>/
+# Engine + Doku: https://github.com/Vital-OS/dashboards/tree/engine
+# Täglich und bei Push auf master. Gebaut wird immer Branch master (Daniel 23.11.).
+# Montags zusätzlich Claude-Tiefenanalyse. Der Zeitplan läuft auf dem Default-Branch.
+name: Dashboard
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "40 4 * * 1"   # Mo: mit Claude-Tiefenanalyse
+    - cron: "40 4 * * 0,2-6"
+  workflow_dispatch:
+    inputs:
+      deep:
+        description: Claude-Tiefenanalyse jetzt ausführen
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+  actions: read
+  pull-requests: read
+  pages: write
+  id-token: write
+concurrency:
+  group: dashboard-pages
+  cancel-in-progress: false  # Montags-Tiefenanalyse nicht durch Push abbrechen
+jobs:
+  dashboard:
+    uses: Vital-OS/dashboards/.github/workflows/repo-dashboard.yml@engine
+    with:
+      engine_owner: Vital-OS
+      branch: master
+      deep: ${{ github.event.schedule == '40 4 * * 1' || inputs.deep == true }}
+    secrets: inherit

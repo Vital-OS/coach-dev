@@ -1,0 +1,127 @@
+# Check für Coach: Build auf jedem PR gegen master und jedem Push auf master,
+# ohne Deploy und ohne Firebase-Secrets.
+# Gleiche Build-Kette wie deploy-coach.yml (KB + Plan-Pin + npm run build:firebase:coach).
+
+name: Check (Coach)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Initialize pinned Plan source
+        run: git submodule update --init modules/plan
+
+      - name: fitness-dev-Stand lesen
+        id: fitref
+        run: echo "ref=$(tr -d '[:space:]' < modules/plan/fitness.ref)" >> "$GITHUB_OUTPUT"
+
+      - name: fitness-dev auschecken
+        uses: actions/checkout@v4
+        with:
+          repository: Vital-OS/fitness-dev
+          ref: ${{ steps.fitref.outputs.ref }}
+          path: .fitness-dev
+          token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: FITNESS_ROOT setzen
+        run: echo "FITNESS_ROOT=$GITHUB_WORKSPACE/.fitness-dev" >> "$GITHUB_ENV"
+
+      - name: Checkout fitness KB (SOT)
+        uses: actions/checkout@v4
+        with:
+          repository: nimmsel23/fitness
+          ref: main
+          path: fitness-kb
+          submodules: recursive
+
+      - name: Fitness-KB einhängen
+        run: |
+          mkdir -p fitness/catalog
+          rm -rf fitness/catalog/kb
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness/catalog/kb
+          test -d fitness/catalog/kb/exercises/6pack
+          echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/fitness/catalog/kb" >> "$GITHUB_ENV"
+          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: sixpack-dev auschecken (KB-Daten)
+        run: |
+          git clone --depth 1 --branch master https://github.com/Vital-OS/6pack-dev.git ../6pack-dev
+
+      - name: Install
+        run: |
+          npm install -g npm@12.2.2  # gleiche npm-Version wie lokal (Lockfile-Format)
+          npm ci --ignore-scripts --no-audit --no-fund
+          # 6pack-dev/catalogContent.mjs importiert js-yaml aus seinem eigenen Ordner
+          mkdir -p ../6pack-dev/node_modules
+          ln -sfn "$PWD/node_modules/js-yaml" ../6pack-dev/node_modules/js-yaml
+
+      - name: JavaScript lint (ESLint)
+        run: npm run lint
+
+      - name: Format changed JavaScript (Biome)
+        env:
+          BIOME_SINCE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/master' }}
+        run: |
+          if git diff --name-only --diff-filter=ACMRT "$BIOME_SINCE"... | grep -qE '\.(js|mjs|cjs|ts|tsx|jsx)$'; then
+            npx --yes @biomejs/biome@2.6.6 format --changed --no-errors-on-unmatched --since="$BIOME_SINCE"
+          else
+            echo "Keine JS/TS-Aenderungen gegenueber $BIOME_SINCE - Biome-Schritt uebersprungen."
+          fi
+
+      - name: Tooling (knip report)
+        continue-on-error: true
+        run: npm run tooling:knip
+
+
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Python lint (Ruff)
+        run: |
+          python -m pip install 'ruff==0.17.6'
+          ruff check .
+
+      - name: Workspace runtime tests
+        run: |
+          python -m pip install 'fastapi>=0.115,<1' 'httpx>=0.27,<1'
+          python -m unittest tests.test_csuite_runtime tests.test_coo_operations tests.test_coo_calendar tests.test_coo_approvals tests.test_coo_tools
+
+      - name: Coach functional tests
+        run: npm run test:coach:functional
+
+      - name: KB-Daten generieren
+        run: npm run build:kb-data
+
+      - name: Build (Coach)
+        run: npm run build:firebase:coach
+
+      - name: Workspace tests and separate build
+        run: |
+          npm run test:workspace
+          npm run build:workspace
+          npm run build:workspace:cloud

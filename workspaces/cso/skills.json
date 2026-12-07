@@ -1,0 +1,98 @@
+{
+  "workspaceId": "cso",
+  "roleTitle": "Chief Sales Officer — Beratender Vertrieb",
+  "version": "1.0",
+  "defaultModel": "claude",
+  "temperature": 0.4,
+  "tools": [
+    {
+      "name": "prepare_discovery_briefing",
+      "title": "📋 Erstgespräch-Briefing erstellen",
+      "description": "Interne CEO-Vorbereitung: Fakten, Datenlücken, drei Fit-Kriterien, Gesprächsagenda, offene Fragen und nächster Schritt.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000,
+            "description": "Anonymisierte Ausgangslage, Ziel, bisheriger Kontakt und bekannte Angebotsdaten."
+          }
+        },
+        "required": [
+          "context"
+        ]
+      }
+    },
+    {
+      "name": "qualify_lead_fit",
+      "title": "🔍 Lead vorqualifizieren (Fit-Check)",
+      "description": "Prüfe Zielklarheit/Leidensdruck, Umsetzungsbereitschaft und realistisches Budget jeweils als belegt, offen oder unpassend. Begründe Fit/offen/kein Fit. Eine optionale Inbound-Antwort braucht Freigabe.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000,
+            "description": "Anonymisierte Anfrage mit bekannten Zielen, Bereitschaft, Budget und Programmrahmen."
+          }
+        },
+        "required": [
+          "context"
+        ]
+      }
+    },
+    {
+      "name": "handle_sales_objection",
+      "title": "🛡️ Einwand-Behandlung & Gesprächsleitfaden",
+      "description": "Einwand verstehen: empathische Spiegelung, diagnostische Rückfragen, ehrliche Antwort, Grenze und nächster Schritt. Keine Überredung.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000,
+            "description": "Wörtlicher Einwand, Call-Kontext und belegbare Angebotsdetails."
+          }
+        },
+        "required": [
+          "context"
+        ]
+      }
+    },
+    {
+      "name": "draft_sales_followup",
+      "title": "✉️ Follow-up nach Verkaufsgespräch",
+      "description": "Kurzer persönlicher Entwurf für Follow-up, Inbound-Antwort oder Kalendereinladung: Bezug, offene Frage, unverbindlicher nächster Schritt. Keine Termine oder Links erfinden.",
+      "requiresApproval": true,
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000,
+            "description": "Call-Notizen oder Inbound-Anfrage, gewünschter Nachrichtentyp, vereinbarter nächster Schritt."
+          }
+        },
+        "required": [
+          "context"
+        ]
+      }
+    }
+  ],
+  "llm": {
+    "endpoint": "",
+    "responseField": "text",
+    "notes": "Optionales vertrauenswürdiges HTTPS-Gateway. POST {model, temperature, systemPrompt, tool, parameters} mit Firebase-ID-Token als Bearer; Antwort {text}. Modell-IDs: claude, gpt, gemini, openrouter_local. Gateway validiert Token, Coach-Berechtigung, Schemas und Provider-Zuordnung. Anbieter-Schlüssel nur serverseitig. Ohne Gateway nutzt callLLM die lokale Coach-Runtime /api/csuite/runs. GPT wird auf Codex abgebildet; OpenRouter/Lokal benötigt das Gateway."
+  }
+}

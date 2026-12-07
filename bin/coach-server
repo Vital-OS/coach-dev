@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Project-owned runtime control; no Git push or data migration.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+case "${1:-status}" in
+  install)
+    units="$HOME/.config/systemd/user"
+    mkdir -p "$units"
+    # Preserve the old inactive Fitness unit; keep its name as a compatibility alias.
+    if [[ -f "$units/fitness-api.service" && ! -L "$units/fitness-api.service" ]]; then
+      if systemctl --user is-active --quiet fitness-api.service; then
+        echo 'Stop the existing fitness-api.service before installing Coach.' >&2
+        exit 1
+      fi
+      archive="$ROOT/.worktrees/legacy-services"
+      mkdir -p "$archive"
+      [[ ! -e "$archive/fitness-api.service" ]] || { echo 'Legacy unit already archived; inspect before replacing.' >&2; exit 1; }
+      mv "$units/fitness-api.service" "$archive/fitness-api.service"
+    fi
+    ln -sfn "$ROOT/systemd/coach-api.service" "$units/coach-api.service"
+    ln -sfn coach-api.service "$units/fitness-api.service"
+    systemctl --user daemon-reload
+    systemctl --user enable --now coach-api.service
+    ;;
+  start|stop|restart)
+    action="$1"
+    unit=coach-api.service
+    printf 'Coach API: %s %s\n' "$action" "$unit"
+    if systemctl --user "$action" "$unit"; then
+      printf 'systemd: Aktion erfolgreich.\n'
+    else
+      result=$?
+      printf 'systemd: Aktion fehlgeschlagen (Exit %s).\n' "$result" >&2
+      systemctl --user status --no-pager --full "$unit" >&2 || true
+      exit "$result"
+    fi
+
+    if ! details="$(systemctl --user show --no-pager \
+      --property=Id,ActiveState,SubState,MainPID,Result "$unit")"; then
+      printf 'Coach API: Status nach der Aktion konnte nicht gelesen werden.\n' >&2
+      exit 1
+    fi
+    printf '%s\n' "$details"
+
+    if [[ "$action" == start || "$action" == restart ]]; then
+      if ! systemctl --user is-active --quiet "$unit"; then
+        printf 'Coach API: Dienst ist nach %s nicht aktiv.\n' "$action" >&2
+        systemctl --user status --no-pager --full "$unit" >&2 || true
+        exit 1
+      fi
+      printf 'Warte auf Coach API unter http://127.0.0.1:9150/health ...\n'
+      health=''
+      deadline=$((SECONDS + 30))
+      while (( SECONDS < deadline )); do
+        if health="$(curl --fail --silent --max-time 1 \
+          http://127.0.0.1:9150/health)"; then
+          break
+        fi
+        health=''
+        sleep 0.5
+      done
+      if [[ -z "$health" ]]; then
+        printf 'Coach API: HTTP-Healthcheck nach 30 Sekunden fehlgeschlagen.\n' >&2
+        systemctl --user status --no-pager --full "$unit" >&2 || true
+        exit 1
+      fi
+      printf 'HTTP /health: %s\n' "$health"
+    fi
+    ;;
+  status)
+    systemctl --user status --no-pager --full coach-api.service
+    ;;
+  open)
+    if ! curl --fail --silent http://127.0.0.1:9150/health >/dev/null; then
+      echo 'Coach-Server ist nicht erreichbar. Mit coach-server start starten.' >&2
+      exit 1
+    fi
+    xdg-open http://127.0.0.1:9150/coach/local.html
+    ;;
+  logs) journalctl --user -u coach-api.service -n 80 --no-pager ;;
+  health) curl --fail --silent --show-error http://127.0.0.1:9150/_coach/backends ;;
+  *) echo 'Usage: bin/coach-server install|start|stop|restart|status|logs|health|open' >&2; exit 2 ;;
+esac

@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+import sys
+sys.exit("Blind mirror disabled: Supabase owns practice edits; Git owns prompts. See supabase/README.md.")

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# fitness-log — Session-/Klienten-Log CLI (same as: coach log / coach clients)
+set -euo pipefail
+COACH="${COACH_DEV:-$HOME/dev/coach-dev}"
+export PYTHONPATH="${COACH}${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m fitness.log.cli "$@"

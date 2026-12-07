@@ -1,0 +1,80 @@
+# Preview-Deploy für Fitness: dev-Push → 24h-Channel "dev", PR → eigener PR-Channel.
+#
+# Warum vitalos-Checkout: Die Vite-Configs aliassen Nachbar-Repos
+# (Cross-Repo-Imports) — ein nackter Checkout dieses Repos kann nie bauen
+# (deshalb waren die alten Workflows in workflows.disabled/). Das Meta-Repo
+# vitalos liefert per Submodules alle Nachbarn, danach wird DIESES Submodule
+# auf den gerade gepushten Commit gesetzt und nur dieser Workspace gebaut.
+# Status steht im Living Dev Dashboard, nicht in Telegram.
+
+name: Preview (Fitness dev)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'src/**'
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/**'
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout vitalos (Meta-Repo, liefert Nachbar-Repos)
+        uses: actions/checkout@v4
+        with:
+          repository: Vital-OS/vitalos
+          ref: master
+
+      - name: Submodules via HTTPS + Token
+        run: |
+          git config --global url."https://x-access-token:${{ github.token }}@github.com/".insteadOf "git@github.com:"
+          git submodule sync
+          git submodule update --init --recursive
+
+      - name: fitness-app auf den ausgelösten Commit setzen
+        run: |
+          cd coach-app
+          SHA="${{ github.event.pull_request.head.sha || github.sha }}"
+          git fetch origin "$SHA"
+          git checkout "$SHA"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.3.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (Workspaces)
+        run: pnpm install --frozen-lockfile
+
+      - name: Firebase config bereitstellen (coach-app/firebase.config.js ist gitignored)
+        run: |
+          if [ -n "$FIREBASE_CONFIG" ]; then
+            echo "$FIREBASE_CONFIG" > coach-app/firebase.config.js
+          elif [ ! -f coach-app/firebase.config.js ]; then
+            cp firebase.config.js coach-app/firebase.config.js
+          fi
+        env:
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+
+      - name: Build Fitness
+        run: pnpm --filter ./coach-app run build:firebase
+
+      - name: Deploy Preview Channel
+        id: firebase_deploy
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS || secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: fitness-aos
+          entryPoint: coach-app
+          channelId: ''
+          expires: 24h
