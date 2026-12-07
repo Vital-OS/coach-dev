@@ -8,6 +8,8 @@ Verarbeitet die `[CTO-SIGNAL]`-Mails des Zapier-Wächters (CI-Sweep stündlich, 
 - **`DRY_RUN` ist standardmäßig an**: Testlauf schreibt nichts, meldet per Mail an `DANIEL_EMAIL`, was passiert wäre.
 - Mails bekommen nach Verarbeitung das Label `cto/signal-verarbeitet`; die Such-Query übersieht nichts, Wiederholungen sind harmlos.
 
+> **Live seit 2026-12-07** (Account nimmsel23@gmail.com): https://script.google.com/d/1ay9iyfAoBT0jvk0oK8d-pMgT0J1eYQVSzhPT0QH7SuX8jBje9nWwugx9/edit — Script-ID `1ay9iyfAoBT0jvk0oK8d-pMgT0J1eYQVSzhPT0QH7SuX8jBje9nWwugx9`
+
 ## Routinen
 
 | Ablauf | Wann | Funktion |
