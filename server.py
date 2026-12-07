@@ -292,6 +292,8 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    from coach_client_copilot import PrivateNetworkHeader
+    app.add_middleware(PrivateNetworkHeader)
 
     app.state.backends = backends
     app.state.fitness_api_local = False
