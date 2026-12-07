@@ -6,6 +6,9 @@
 # GH_SUBMODULE_TOKEN. Live bei jedem Push auf master (Owner 2026-12-04, ersetzt die
 # Handfreigabe vom 2026-11-30) und weiter per workflow_dispatch mit production=true
 # auf master (bin/coach-release). Die paths-Liste unten begrenzt, was einen Deploy auslöst.
+# Dependabot deployt nicht live (Owner 2026-12-04): package.json steht bewusst nicht in der
+# Liste, Dependency-Bumps ändern nur package.json/package-lock.json/functions/backend/fuel.
+# Ändert sich package.json inhaltlich (Build-Skripte), per workflow_dispatch production=true.
 
 name: Deploy Coach
 
@@ -26,7 +29,6 @@ on:
       - 'workspaces/**'
       - 'fitness/catalog/kb/**'
       - 'scripts/**'
-      - 'package.json'
       - 'firebase.json'
       - '.github/workflows/deploy-coach.yml'
       - '!**/*.md'

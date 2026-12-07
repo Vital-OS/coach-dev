@@ -33,6 +33,21 @@ export const addNote = (slug, body) => {
       .single(),
   )
 }
+export const legacyNotePath = (date) => `coaching-notes/legacy/${date}.md`
+export const legacyNoteBody = (date, body) => `## Gesprächsnotiz — ${date}\n\n${String(body || '').trim()}\n`
+export const importLegacyNote = (slug, date, body) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Das Datum der lokalen Notiz ist ungültig.')
+  if (!String(body || '').trim()) throw new Error('Die lokale Notiz ist leer.')
+  const content = legacyNoteBody(date, body)
+  if (!content.trim()) throw new Error('Die lokale Notiz ist leer.')
+  return value(
+    supabase
+      .from('client_documents')
+      .insert({ slug, kind: 'coaching_note', path: legacyNotePath(date), body: content })
+      .select()
+      .single(),
+  )
+}
 // Optimistic concurrency: a stale tab must never overwrite a newer cloud edit.
 export async function saveDocument(document, body) {
   const rows = await value(

@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SQL = (ROOT / "supabase/migrations/0004_desk_workspace_links.sql").read_text()
+SQL = (ROOT / "supabase/migrations/20261130173009_desk_workspace_links.sql").read_text()
 
 
 class DeskWorkspaceLinksTest(unittest.TestCase):
@@ -30,8 +30,8 @@ class DeskWorkspaceLinksTest(unittest.TestCase):
             self.assertEqual(rows[role], "null")
             self.assertFalse((ROOT / "workspaces" / role).exists())
 
-    def test_github_layout_keeps_crm_at_0003_and_a_config(self):
-        crm = (ROOT / "supabase/migrations/0003_crm_clients_anamnesis_notes.sql").read_text()
+    def test_crm_migration_matches_remote_version_and_config(self):
+        crm = (ROOT / "supabase/migrations/20261129110748_crm_clients_anamnesis_notes.sql").read_text()
         config = (ROOT / "supabase/config.toml").read_text()
         self.assertIn("create table public.crm_clients", crm)
         self.assertIn('project_id = "vos"', config)

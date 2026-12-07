@@ -47,7 +47,9 @@ def run_row(item):
         'status': str(item.get('status') or 'queued'),
         'title': str(item.get('title') or '')[:300],
         'revision': max(0, int(item.get('revision') or 0)),
-        'preview': str(item.get('preview') or '')[:4000],
+        # Der Entwurf kann Klienten- und Trainingsdetails enthalten (Owner 2026-12-04):
+        # Supabase bekommt nur Status und Titel, nie den Text. Spalte bleibt (not null).
+        'preview': '',
         'updated_at': updated,
     }
 
