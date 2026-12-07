@@ -6,6 +6,8 @@ Digitaler Verkauf des Geschenkgutscheins **THE FIRE 4x4 TRANSFORMATION BLUEPRINT
 
 Eigenes Apps-Script-Projekt neben `gas-klienten-wache/` und `gas-buero/`. Bewusst getrennt: Die Klienten-Wache darf nur Daniel mailen, dieses Skript mailt (im Live-Modus) Käufer. Kein Zapier, kein Web-App-Deploy, kein `doPost`: ein Zeit-Trigger fragt alle 10 Minuten Stripe ab.
 
+> **Live seit 2026-12-07** (Account **nimmdaniel@gmail.com** — LIVE-Sperre verlangt genau dieses Konto): https://script.google.com/d/1JrH1i1cCPEa0Yp8PXF01fVk_C5FbJV1AAQJrkLYPceRwNNg3ldIXFvZ0/edit — Script-ID `1JrH1i1cCPEa0Yp8PXF01fVk_C5FbJV1AAQJrkLYPceRwNNg3ldIXFvZ0`
+
 ## Leitplanken
 
 - **`MODE` ist standardmäßig `TEST`.** Im Testmodus geht jede Mail **nur an Daniel** (`DANIEL_EMAIL`), nie an einen Käufer. Erst `MODE=LIVE` verschickt an Käufer. Erst umstellen, wenn du mit `testGutschein` und einem Testlauf das Ergebnis gesehen hast.
