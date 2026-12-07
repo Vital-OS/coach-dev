@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T23:20:24+00:00",
+  "generated_at": "2026-12-07T00:03:22+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-06T23:20:05Z",
+   "pushed_at": "2026-12-07T00:02:59Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 79,
+   "dev_behind": 80,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "5b7d3de8 2026-12-07T00:20:02+01:00"
+   "master_head": "6d5ac118 2026-12-07T01:02:54+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5b7d3de8081e85e277d96f8b50986c6f89803daa"
+   "sha": "6d5ac118307e32ce4c2de3a6f7755287c994335c"
   },
   "commits": [
+   {
+    "sha": "6d5ac118",
+    "date": "2026-12-07T01:02:54+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(gas-gutschein): Live-Script-ID nach Deploy dokumentieren"
+   },
    {
     "sha": "5b7d3de8",
     "date": "2026-12-07T00:20:02+01:00",
@@ -142,19 +148,9 @@
     "date": "2026-12-06T15:32:20Z",
     "author": "nimmsel23",
     "subject": "fix(ci): Supabase-Migrationen an die Remote-Historie von vos angleichen (#134)"
-   },
-   {
-    "sha": "7a0371d1",
-    "date": "2026-12-06T15:21:08Z",
-    "author": "nimmsel23",
-    "subject": "fix(fuel): websocket-driver auf 0.8.3 heben (#133)"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-16",
-    "n": 0
-   },
    {
     "day": "2026-11-17",
     "n": 1
@@ -234,18 +230,22 @@
    {
     "day": "2026-12-06",
     "n": 26
+   },
+   {
+    "day": "2026-12-07",
+    "n": 2
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Check (Coach)",
     "branch": "master",
-    "event": "check_suite",
-    "status": "pending",
+    "event": "push",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T23:20:16Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47715593900",
-    "sha": "5b7d3de"
+    "created_at": "2026-12-07T00:03:02Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47719811933",
+    "sha": "6d5ac11"
    },
    {
     "name": "Clasp push",
@@ -253,18 +253,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T23:20:07Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47715575215",
-    "sha": "5b7d3de"
+    "created_at": "2026-12-07T00:03:02Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47719811917",
+    "sha": "6d5ac11"
    },
    {
-    "name": "Check (Coach)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T23:20:07Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47715575193",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-06T23:22:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47715813901",
     "sha": "5b7d3de"
    },
    {
@@ -356,16 +356,6 @@
     "created_at": "2026-12-06T21:30:43Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47704339465",
     "sha": "2c3d526"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/gas-pr-wache",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T21:07:02Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47701850729",
-    "sha": "d89f153"
    }
   ],
   "issues": [
@@ -503,7 +493,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-06T23:19:06Z",
+    "updated_at": "2026-12-06T23:20:30Z",
     "labels": [
      "dashboard"
     ],
@@ -847,7 +837,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 79 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 80 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
