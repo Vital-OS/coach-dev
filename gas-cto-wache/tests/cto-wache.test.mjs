@@ -59,7 +59,11 @@ function umgebung({ props = {}, jetzt = '2026-12-07T15:00:00Z', antworten = () =
       },
     },
     GmailApp: {
-      search: () => threads.map((t) => thread_(t, labelAenderungen, loeschungen)),
+      search: (_q, start, max) => {
+        const von = start || 0
+        const bis = max ? von + max : undefined
+        return threads.slice(von, bis).map((t) => thread_(t, labelAenderungen, loeschungen))
+      },
     },
     ScriptApp: {
       WeekDay: {
@@ -322,6 +326,8 @@ test('Suchanfrage: Standard enthält CEO und Run failed, override bleibt', () =>
   assert.match(q, /nimmsel23\+ceo@gmail.com/)
   assert.match(q, /\[CEO-DISPATCH\]/)
   assert.match(q, /Run failed/)
+  assert.match(q, /subject:main/)
+  assert.match(q, /-subject:preview/)
   assert.match(q, /after:2026\/12\/06/)
   assert.equal(ctx.signalSuchquery_('subject:eigen after:2020/01/01', '2026/12/06'), 'subject:eigen after:2020/01/01')
 })
@@ -440,6 +446,88 @@ test('Ohne Treffer keine Signal-Mail, Stempel wird trotzdem gesetzt', () => {
   env.ctx.tagesSignale()
   assert.equal(env.mails.length, 0)
   assert.ok(env.store.SIGNALE_ZULETZT)
+})
+
+test('Signal-Suche blättert und lässt den Stempel stehen, wenn das Fenster nicht zu Ende gelesen ist', () => {
+  const threads = []
+  for (let i = 0; i < 4; i++) {
+    threads.push({
+      id: 'n' + i,
+      messages: [{
+        von: 'notifications@github.com',
+        an: 'nimmsel23@gmail.com',
+        betreff: '[nimmsel23/vos] Run failed: Check (codex/pr-' + i + ')',
+        text: '',
+        datum: '2026-12-07T0' + (8 - i) + ':00:00Z',
+      }],
+    })
+  }
+  threads.push({
+    id: 'echt',
+    messages: [{
+      von: 'notifications@github.com',
+      an: 'nimmsel23@gmail.com',
+      betreff: '[nimmsel23/vos] Run failed: Check (main)',
+      text: 'Branch: main',
+      datum: '2026-12-07T04:00:00Z',
+    }],
+  })
+  const env = umgebung({
+    props: { DANIEL_EMAIL: 'daniel@example.org', DRY_RUN: 'false' },
+    threads,
+  })
+  env.ctx.CTO_WACHE.MAX_THREADS = 2
+  env.ctx.CTO_WACHE.MAX_SUCHSEITEN = 1
+  env.ctx.tagesSignale()
+  assert.equal(env.mails.length, 0)
+  assert.equal(env.store.SIGNALE_ZULETZT, undefined)
+
+  const weiter = umgebung({
+    props: { DANIEL_EMAIL: 'daniel@example.org', DRY_RUN: 'false' },
+    threads,
+  })
+  weiter.ctx.CTO_WACHE.MAX_THREADS = 2
+  weiter.ctx.CTO_WACHE.MAX_SUCHSEITEN = 5
+  weiter.ctx.tagesSignale()
+  assert.equal(weiter.mails.length, 1)
+  assert.match(weiter.mails[0].body, /#all\/echt/)
+  assert.ok(weiter.store.SIGNALE_ZULETZT)
+})
+
+test('Commits ohne Markdown verdrängen keine Entscheidungsdatei', () => {
+  const liste = []
+  for (let i = 0; i < 40; i++) {
+    const sha = 'js' + String(i).padStart(4, '0')
+    const stunde = String(23 - Math.floor(i / 4)).padStart(2, '0')
+    liste.push({
+      sha,
+      html_url: 'https://github.com/nimmsel23/vos/commit/' + sha,
+      commit: { committer: { date: '2026-12-06T' + stunde + ':00:00Z' } },
+      files: [{ filename: 'cto/src/datei' + i + '.js', status: 'modified' }],
+    })
+  }
+  const md = {
+    sha: 'md0001aaa',
+    html_url: 'https://github.com/nimmsel23/vos/commit/md0001aaa',
+    commit: { committer: { date: '2026-12-01T10:00:00Z' } },
+    files: [{ filename: 'cto/how-to/entscheidung.md', status: 'added' }],
+  }
+  liste.push(md)
+  const env = umgebung({
+    props: { DANIEL_EMAIL: 'daniel@example.org', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM', DRY_RUN: 'false' },
+    antworten: (url) => {
+      if (url.includes('/commits?') && url.includes('path=cto') && !url.includes('page=2')) return { body: liste.map(({ files, ...c }) => c) }
+      if (url.includes('/commits?')) return { body: [] }
+      const treffer = liste.find((c) => url.includes('/commits/' + c.sha))
+      if (treffer) return { body: treffer }
+      if (url.includes('/contents/')) return { body: '# Entscheidung unter cto\n' }
+      return null
+    },
+  })
+  env.ctx.wochenlisteTechnik()
+  assert.equal(env.mails.length, 1)
+  assert.match(env.mails[0].body, /Entscheidung unter cto/)
+  assert.match(env.mails[0].body, /cto\/how-to\/entscheidung\.md/)
 })
 
 test('Trigger: Mo 16:00 und Werktag 08:30, fremde Handler bleiben, zweiter Lauf doppelt nicht', () => {
