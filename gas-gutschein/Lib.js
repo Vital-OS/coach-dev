@@ -48,7 +48,9 @@ function neueNummer_(praefix, laenge, vorhandene, bytesQuelle) {
 
 // ---------- Log (Sheet) ----------
 
-var LOG_KOPF_ = ['Nummer', 'Stripe-Session', 'Käufer-Mail', 'Datum', 'Status'];
+var LOG_KOPF_ = ['Nummer', 'Stripe-Session', 'Käufer-Mail', 'Datum', 'Status', 'Gültig bis'];
+// Status bleibt Spalte 5 (Index 4). „Gültig bis“ ist leer, solange keine Frist gilt.
+var LOG_STATUS_SPALTE_ = 5;
 // Status: TEST (nur Probemail an Daniel), RESERVIERT (live, Nummer vergeben, Mail noch nicht raus), LIVE (verschickt)
 
 /** Zellen, die mit = + - @ beginnen, werden als Text gespeichert (keine Formeln aus Fremddaten). */
@@ -131,7 +133,7 @@ function htmlEsc_(s) {
 }
 
 /**
- * Füllt Gutschein.html. Leere optionale Felder (Für, Von, Gültig bis) fallen
+ * Füllt Vorlage.html. Leere optionale Felder (Für, Von, Gültig bis) fallen
  * komplett weg; Nummer und Datum sind Pflicht. Nichts wird erfunden.
  * werte: { fuer, von, nummer, datum, gueltig_bis, qr_png }
  */
@@ -231,11 +233,6 @@ function istEmail_(s) {
   return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(String(s || ''));
 }
 
-function vorname_(name) {
-  var w = einzeiler_(name).split(' ')[0];
-  return w || '';
-}
-
 /** TEST (Standard): nur Daniel. LIVE: Käufer, Kopie an Daniel. Ohne Käufer-Mail: nur Daniel. */
 function empfaengerWaehlen_(modus, g, danielEmail) {
   var kaeuferOk = istEmail_(g.email);
@@ -249,32 +246,29 @@ function modus_Normalisieren_(wert) {
   return String(wert || '').trim().toUpperCase() === 'LIVE' ? 'LIVE' : 'TEST';
 }
 
+var MAIL_BETREFF_ = 'Dein Gutschein für THE FIRE 4x4 TRANSFORMATION BLUEPRINT';
+
+var MAIL_TEXT_ = [
+  'Hallo,',
+  '',
+  'danke für deinen Kauf. Im Anhang findest du den Gutschein für THE FIRE 4x4 TRANSFORMATION BLUEPRINT (Basis) als PDF, zum Ausdrucken oder Weiterleiten.',
+  '',
+  'So wird er eingelöst: Den QR-Code im PDF scannen und ein kostenloses 20-Minuten-Erstgespräch buchen. Dort besprechen wir den Start.',
+  '',
+  'Fragen? Einfach auf diese Mail antworten.',
+  '',
+  'Daniel',
+].join('\n');
+
 function mailBetreff_(nummer, empf, g) {
-  var basis = 'Dein Geschenkgutschein – THE FIRE 4x4 TRANSFORMATION BLUEPRINT (' + nummer + ')';
-  if (empf.test) return '[TEST] ' + basis;
-  if (empf.ohneKaeufer) return '[Gutschein ohne Käufer-E-Mail] ' + basis;
-  return basis;
+  if (empf.test) return '[TEST] ' + MAIL_BETREFF_;
+  if (empf.ohneKaeufer) return '[Gutschein ohne Käufer-E-Mail] ' + MAIL_BETREFF_;
+  return MAIL_BETREFF_;
 }
 
+/** Käufermail, exakt dieser Text. TEST ändert nur den Betreff ([TEST]) und den Empfänger. */
 function mailText_(g, nummer, empf) {
-  var gruss = vorname_(g.name) ? 'Hallo ' + vorname_(g.name) + ',' : 'Hallo,';
-  var zeilen = [];
-  if (empf.test) {
-    zeilen.push('TESTLAUF – diese Mail geht nur an dich. Im Live-Betrieb ginge sie an: ' + (g.email || '(keine E-Mail im Kauf)') + ' (Kopie an dich).');
-    zeilen.push('');
-  } else if (empf.ohneKaeufer) {
-    zeilen.push('ACHTUNG – im Stripe-Kauf steht keine gültige Käufer-E-Mail. Bitte den Gutschein selbst weiterleiten.');
-    zeilen.push('');
-  }
-  zeilen.push(gruss);
-  zeilen.push('');
-  zeilen.push('vielen Dank für deinen Kauf! Im Anhang findest du den Geschenkgutschein ' + GUTSCHEIN.PRODUKT_NAME + ' (Nr. ' + nummer + ') als PDF. Du kannst ihn ausdrucken oder digital weitergeben.');
-  zeilen.push('');
-  zeilen.push('Einlösen: den QR-Code auf dem Gutschein scannen und das kostenlose Erstgespräch (20 Minuten) buchen, oder direkt an nimmdaniel@gmail.com schreiben.');
-  zeilen.push('');
-  zeilen.push('Beste Grüße');
-  zeilen.push('Daniel Nimmrichter');
-  return zeilen.join('\n');
+  return MAIL_TEXT_;
 }
 
 function dateinameSicher_(s) {

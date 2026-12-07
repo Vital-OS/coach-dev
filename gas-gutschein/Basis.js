@@ -39,7 +39,11 @@ function logSheet_() {
     console.log('Log-Sheet angelegt: ' + ss.getUrl());
   }
   var sheet = ss.getSheets()[0];
-  if (sheet.getLastRow() === 0) sheet.appendRow(LOG_KOPF_);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(LOG_KOPF_);
+  } else if (String(sheet.getRange(1, LOG_KOPF_.length).getValue() || '') !== LOG_KOPF_[LOG_KOPF_.length - 1]) {
+    sheet.getRange(1, LOG_KOPF_.length).setValue(LOG_KOPF_[LOG_KOPF_.length - 1]);
+  }
   return sheet;
 }
 
@@ -49,10 +53,17 @@ function logLesen_(sheet) {
   return logAuswerten_(zeilen);
 }
 
-function logAnhaengen_(sheet, nummer, g, datumText, status) {
-  sheet.appendRow([zelleSicher_(nummer), zelleSicher_(g.sessionId), zelleSicher_(g.email), zelleSicher_(datumText), status]);
+function logAnhaengen_(sheet, nummer, g, datumText, status, gueltigText) {
+  sheet.appendRow([
+    zelleSicher_(nummer),
+    zelleSicher_(g.sessionId),
+    zelleSicher_(g.email),
+    zelleSicher_(datumText),
+    status,
+    zelleSicher_(gueltigText || ''),
+  ]);
 }
 
 function logStatusSetzen_(sheet, zeile, status) {
-  sheet.getRange(zeile, LOG_KOPF_.length).setValue(status);
+  sheet.getRange(zeile, LOG_STATUS_SPALTE_).setValue(status);
 }

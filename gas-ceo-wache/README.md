@@ -8,6 +8,8 @@ und keinen Server. Gleiche Bauart wie [`gas-klienten-wache/`](../gas-klienten-wa
 (`DRY_RUN` und `triggerEinrichten`).
 
 
+> **Live seit 2026-12-07** (Account nimmsel23@gmail.com): https://script.google.com/d/1X_7R3QNLTnsl-YwQt0HhHrD5HUBGvemwCVIkLj9yUPtTQilg_nFNu5Lk/edit — Script-ID `1X_7R3QNLTnsl-YwQt0HhHrD5HUBGvemwCVIkLj9yUPtTQilg_nFNu5Lk`
+
 ## Harte Regeln (im Code verankert, durch Tests abgesichert)
 
 - **Einziger Empfänger ist Daniel** (`DANIEL_EMAIL`, siehe `Notify.js`). Keine Mail an Klienten,

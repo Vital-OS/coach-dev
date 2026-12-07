@@ -12,7 +12,7 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = vm.createContext({});
 for (const f of ['Config.js', 'Lib.js', 'Qr.js']) vm.runInContext(readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 const g = ctx;
-const vorlage = readFileSync(path.join(dir, 'Gutschein.html'), 'utf8');
+const vorlage = readFileSync(path.join(dir, 'Vorlage.html'), 'utf8');
 const sysBytes = () => [...randomBytes(32)];
 const QR = g.QR_PNG_BASE64;
 
@@ -176,6 +176,27 @@ test('Stripe-Abfrage: Payment Link, nur abgeschlossene, Seite, Startzeit', () =>
   assert.equal(q, 'payment_link=plink_1&status=complete&limit=100&created%5Bgte%5D=1700000000');
   assert.match(g.checkoutQuery_('plink_1', 1, 'cs_9'), /&starting_after=cs_9$/);
   assert.equal(g.GUTSCHEIN.PAYMENT_LINK_ID, 'plink_1Ugs8LQbZKk8eFMu44Y9igdS');
+});
+
+test('Käufer-Mail: exakter Betreff und Text, TEST nur mit Präfix', () => {
+  const text = [
+    'Hallo,',
+    '',
+    'danke für deinen Kauf. Im Anhang findest du den Gutschein für THE FIRE 4x4 TRANSFORMATION BLUEPRINT (Basis) als PDF, zum Ausdrucken oder Weiterleiten.',
+    '',
+    'So wird er eingelöst: Den QR-Code im PDF scannen und ein kostenloses 20-Minuten-Erstgespräch buchen. Dort besprechen wir den Start.',
+    '',
+    'Fragen? Einfach auf diese Mail antworten.',
+    '',
+    'Daniel',
+  ].join('\n');
+  const gutsch = { email: 'anna@example.com', name: 'Anna Beispiel' };
+  assert.equal(g.MAIL_TEXT_, text);
+  assert.equal(g.mailText_(gutsch, 'TF-7KQ4RX', { test: false }), text);
+  assert.equal(g.mailText_(gutsch, 'TF-7KQ4RX', { test: true }), text);
+  assert.equal(g.mailBetreff_('TF-7KQ4RX', { test: false, ohneKaeufer: false }, gutsch), 'Dein Gutschein für THE FIRE 4x4 TRANSFORMATION BLUEPRINT');
+  assert.equal(g.mailBetreff_('TF-7KQ4RX', { test: true, ohneKaeufer: false }, gutsch), '[TEST] Dein Gutschein für THE FIRE 4x4 TRANSFORMATION BLUEPRINT');
+  assert.doesNotMatch(text, /Gültig bis|TF-/);
 });
 
 test('Empfänger: TEST nur Daniel, LIVE Käufer mit Kopie, LIVE ohne Käufer-Mail nur Daniel', () => {

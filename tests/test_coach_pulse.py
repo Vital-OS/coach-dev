@@ -128,59 +128,37 @@ class DecisionsStateTest(unittest.TestCase):
         self.assertEqual(state["recent"][0]["kind"], "Zeile")  # neueste zuerst
 
 
-class CommitAndPushTest(unittest.TestCase):
-    """Der Push muss synchron laufen — ein Daemon-Thread würde beim oneshot-Prozessende abgerissen.
+class PublishTest(unittest.TestCase):
+    def test_html_escapes_text(self):
+        html = cp.render_html({"standZeit": "2026-12-07T00:00:00+01:00", "rhythmus": [],
+                               "queue": {"available": False},
+                               "entscheide": {"recent": [{"at": "t", "kind": "Entscheid", "id": "x",
+                                                          "text": "<script>"}]}})
+        self.assertNotIn("<script>", html)
+        self.assertIn("&lt;script&gt;", html)
 
-    git-Aufruffolge in _commit_and_push:
-      add → diff --cached --quiet → commit → pull --rebase --autostash → push
-    """
+    def test_publish_writes_both_documents_and_checks_stand(self):
+        seen = {}
 
-    def _git(self, returncodes):
-        calls = []
-        def fake_run(cmd, **kwargs):
-            calls.append(" ".join(str(c) for c in cmd))
-            m = MagicMock()
-            m.returncode = returncodes[len(calls) - 1]
-            m.stdout = m.stderr = b""
-            return m
-        return calls, fake_run
+        class Session:
+            def post(self, url, json=None, timeout=None):
+                seen["url"] = url
+                seen["writes"] = json["writes"]
+                return MagicMock(status_code=200, text="")
 
-    def _target(self, tmp):
-        ws = Path(tmp)
-        target = ws / "team" / "owner" / "COACH-PULSE.json"
-        target.parent.mkdir(parents=True)
-        target.write_text("{}", encoding="utf-8")
-        return ws, target
+            def get(self, url, timeout=None):
+                return MagicMock(status_code=200, json=lambda: {
+                    "fields": {"standZeit": {"stringValue": "2026-12-07T01:00:00+01:00"}}})
 
-    def test_pushes_synchronously(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            ws, target = self._target(tmp)
-            calls, fake = self._git([0, 1, 0, 0, 0])  # diff rc 1 = es gibt Änderungen
-            with patch.object(cp, "workspace_root", return_value=ws), \
-                 patch.object(cp.subprocess, "run", side_effect=fake), \
-                 patch("threading.Thread") as thread_cls:
-                ok = cp._commit_and_push(target, "msg")
-            self.assertTrue(ok)
-            self.assertTrue(any("push" in c for c in calls), calls)
-            self.assertTrue(any("pull" in c and "--rebase" in c for c in calls), calls)
-            thread_cls.assert_not_called()  # kein Hintergrund-Thread
+        stored = cp.publish({"standZeit": "2026-12-07T01:00:00+01:00", "rhythmus": []}, session=Session())
+        self.assertEqual(stored, "2026-12-07T01:00:00+01:00")
+        names = [write["update"]["name"] for write in seen["writes"]]
+        self.assertTrue(any(name.endswith("/pulse/current") for name in names))
+        self.assertTrue(any(name.endswith("/docs/coach-backend") for name in names))
 
-    def test_push_failure_returns_false(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            ws, target = self._target(tmp)
-            calls, fake = self._git([0, 1, 0, 0, 1])  # push schlägt fehl
-            with patch.object(cp, "workspace_root", return_value=ws), \
-                 patch.object(cp.subprocess, "run", side_effect=fake):
-                self.assertFalse(cp._commit_and_push(target, "msg"))
-
-    def test_nothing_staged_skips_push(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            ws, target = self._target(tmp)
-            calls, fake = self._git([0, 0])  # diff rc 0 = nichts gestagt
-            with patch.object(cp, "workspace_root", return_value=ws), \
-                 patch.object(cp.subprocess, "run", side_effect=fake):
-                self.assertTrue(cp._commit_and_push(target, "msg"))
-            self.assertEqual(len(calls), 2)  # add + diff, kein commit/pull/push
+    def test_write_refuses_without_clients_dir(self):
+        with patch.object(cp, "clients_root", return_value=Path("/nonexistent/klienten")):
+            self.assertEqual(cp.main(["--write"]), 1)
 
 
 if __name__ == "__main__":

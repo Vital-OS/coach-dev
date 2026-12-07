@@ -85,7 +85,7 @@ function gutscheinVerarbeiten_(g, modus, daniel, sheet, log) {
       zeile = res.zeile;
     } else {
       nummer = neueNummer_(GUTSCHEIN.NUMMER_PRAEFIX, GUTSCHEIN.NUMMER_ZEICHEN, log.nummern, zufallsBytes_);
-      logAnhaengen_(sheet, nummer, g, datumKurz_(datumTeile), 'RESERVIERT');
+      logAnhaengen_(sheet, nummer, g, datumKurz_(datumTeile), 'RESERVIERT', gueltigZelle_(datumTeile));
       zeile = sheet.getLastRow();
       log.nummern[nummer] = true;
       log.reserviert[g.sessionId] = { nummer: nummer, zeile: zeile };
@@ -102,7 +102,7 @@ function gutscheinVerarbeiten_(g, modus, daniel, sheet, log) {
     log.live[g.sessionId] = true;
     delete log.reserviert[g.sessionId];
   } else {
-    logAnhaengen_(sheet, nummer, g, datumKurz_(datumTeile), 'TEST');
+    logAnhaengen_(sheet, nummer, g, datumKurz_(datumTeile), 'TEST', gueltigZelle_(datumTeile));
     log.nummern[nummer] = true;
     log.test[g.sessionId] = true;
   }
@@ -111,11 +111,17 @@ function gutscheinVerarbeiten_(g, modus, daniel, sheet, log) {
 }
 
 function gutscheinPdf_(werte, nummer) {
-  var vorlage = HtmlService.createTemplateFromFile('Gutschein').getRawContent();
+  var vorlage = HtmlService.createTemplateFromFile('Vorlage').getRawContent();
   var html = vorlageFuellen_(vorlage, Object.assign({ qr_png: QR_PNG_BASE64 }, werte));
   return Utilities.newBlob(html, 'text/html', 'Gutschein ' + nummer + '.html')
     .getAs('application/pdf')
     .setName('Gutschein-' + dateinameSicher_(nummer) + '.pdf');
+}
+
+/** Kurzdatum für die Log-Spalte, oder '' wenn keine Frist gilt (leer oder 0). */
+function gueltigZelle_(datumTeile) {
+  var bis = gueltigBisTeile_(datumTeile, prop_('GUELTIG_TAGE'));
+  return bis ? datumKurz_(bis) : '';
 }
 
 function gutscheinWerte_(g, nummer, datumTeile) {
