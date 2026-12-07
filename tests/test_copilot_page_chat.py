@@ -45,6 +45,32 @@ class PageChatTests(unittest.TestCase):
         self.assertNotIn(secret, response.text)
         run.assert_not_called()
 
+    def test_tailnet_owner_reaches_the_page_chat(self):
+        with patch("coach_csuite.cli_path", return_value="/usr/bin/vibe"), \
+             patch("coach_csuite.run_engine", return_value=("Im Tailnet.", "vibe")):
+            response = TestClient(client().app, base_url="https://ideapad.tail7a15d6.ts.net:8443").post(
+                "/api/copilot/chat",
+                headers={
+                    "Origin": self.ORIGIN,
+                    "Tailscale-User-Login": "nimmsel23@gmail.com",
+                    "X-Forwarded-For": "100.64.0.5",
+                },
+                json={"page": "tisch", "question": "Was steht an?"},
+            )
+        self.assertEqual(response.status_code, 200, response.text)
+        stranger = TestClient(client().app, base_url="https://ideapad.tail7a15d6.ts.net:8443").post(
+            "/api/copilot/chat",
+            headers={"Origin": self.ORIGIN, "Tailscale-User-Login": "fremd@example.com"},
+            json={"page": "tisch", "question": "Was steht an?"},
+        )
+        self.assertEqual(stranger.status_code, 403)
+
+    def test_loopback_rejects_a_forwarded_client(self):
+        response = client().post("/api/copilot/chat", headers={
+            "Origin": self.ORIGIN, "X-Forwarded-For": "100.64.0.5",
+        }, json={"page": "tisch", "question": "Was steht an?"})
+        self.assertEqual(response.status_code, 403)
+
     def test_funnel_and_unknown_page_stop_early(self):
         api = client()
         funnel = api.post("/api/copilot/chat", headers={"Tailscale-Funnel-Request": "true", "Origin": self.ORIGIN},

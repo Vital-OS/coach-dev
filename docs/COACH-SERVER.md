@@ -136,10 +136,10 @@ historische alternative App-Komposition, kein zusätzlicher Laufzeitdienst.
 | `GET /api/client/<id>/copilot/engines` | verfügbare lokale CLI-Engines; Vibe ist Standard |
 | `GET /api/client/<id>/copilot/chats` | WACLI-Direktchats lesend suchen, exakte Telefonnummer bevorzugen |
 | `POST /api/client/<id>/copilot/draft` | Nachrichten seit der letzten Notiz und Rohnotiz lokal analysieren; liefert nur einen bearbeitbaren Entwurf |
-| `POST /api/copilot/chat` | Sidechat von Lagebrief, Leitstand und Tisch. Nur Loopback, nur Herkunft `vos-zentrale.web.app` (plus localhost). Vibe, eine Antwort, kein Chat-Protokoll auf der Platte. |
+| `POST /api/copilot/chat` | Sidechat von Lagebrief, Leitstand und Tisch. Loopback oder Tailnet `:8443` (Owner-Login, Host `*.ts.net`), nie Funnel. Herkunft `vos-zentrale.web.app` (plus localhost). Vibe, eine Antwort, kein Chat-Protokoll auf der Platte. |
 
 Alle Routen sind loopback-only. Der Seitenchat lässt zusätzlich die Herkunft der
-VOS-Zentrale zu, weiterhin nur vom Laptop. WACLI läuft mit `--read-only`; die Coach-API
+VOS-Zentrale zu, direkt vom Laptop oder über `https://ideapad.tail7a15d6.ts.net:8443/api/copilot`. Der Funnel bleibt ohne diesen Pfad. WACLI läuft mit `--read-only`; die Coach-API
 persistiert keinen Chatdump. Vibe läuft mit temporärem `VIBE_HOME`, damit auch
 sein lokales Sitzungsprotokoll nach dem Lauf entfernt wird. Andere ausgewählte
 CLIs können eigene Verlaufsregeln haben. Die Praxisansicht speichert nur den
