@@ -65,28 +65,40 @@ function githubEntscheidungenSeit_(seitIso) {
     });
   });
   var shas = Object.keys(nachSha);
-  if (shas.length > CTO_WACHE.MAX_COMMITS) {
-    shas.sort(function (a, b) {
-      return new Date(commitDatum_(nachSha[b])) - new Date(commitDatum_(nachSha[a]));
-    });
-    console.log('Hinweis: mehr als ' + CTO_WACHE.MAX_COMMITS + ' Commits, ältere werden in diesem Lauf nicht gelesen.');
-    shas = shas.slice(0, CTO_WACHE.MAX_COMMITS);
-  }
-  var roh = shas.map(function (sha) {
+  shas.sort(function (a, b) {
+    return new Date(commitDatum_(nachSha[b])) - new Date(commitDatum_(nachSha[a]));
+  });
+  // Neueste zuerst. Commits ohne Entscheidungs-.md werden übersprungen und verdrängen keine Datei.
+  // Sobald MAX_PUNKTE verschiedene Pfade da sind, sind ältere Pfade nur noch Platz 16 und fallen weg.
+  var roh = [];
+  var pfade = {};
+  var abrufe = 0;
+  for (var i = 0; i < shas.length; i++) {
+    if (Object.keys(pfade).length >= CTO_WACHE.MAX_PUNKTE) break;
+    if (abrufe >= CTO_WACHE.MAX_COMMIT_ABRUFE) {
+      console.log('Hinweis: ' + (shas.length - i) + ' weitere Commits nicht gelesen (Grenze ' + CTO_WACHE.MAX_COMMIT_ABRUFE + ' Abrufe).');
+      break;
+    }
+    abrufe++;
+    var sha = shas[i];
     var kurz = nachSha[sha];
     var detail = commitDetail_(repo, sha);
-    var datum = commitDatum_(detail) || commitDatum_(kurz);
-    return {
+    var dateien = (detail.files || []).map(function (f) {
+      return { pfad: f.filename, status: f.status };
+    }).filter(function (d) {
+      return dateiGeaendert_(d.status) && istEntscheidungsPfad_(d.pfad);
+    });
+    if (!dateien.length) continue;
+    dateien.forEach(function (d) { pfade[d.pfad] = 1; });
+    roh.push({
       sha: sha,
       commitUrl: (detail.html_url || kurz.html_url || ''),
-      datum: datum,
-      dateien: (detail.files || []).map(function (f) {
-        return { pfad: f.filename, status: f.status };
-      }),
+      datum: commitDatum_(detail) || commitDatum_(kurz),
+      dateien: dateien,
       texte: {},
-    };
-  });
-  var auswahl = entscheidungenSammeln_(roh, { seit: seitIso, repo: repo.voll, max: CTO_WACHE.MAX_COMMITS });
+    });
+  }
+  var auswahl = entscheidungenSammeln_(roh, { seit: seitIso, repo: repo.voll, max: CTO_WACHE.MAX_PUNKTE });
   auswahl.forEach(function (e) {
     try {
       var text = githubDateiText_(repo, e.pfad, e.sha);

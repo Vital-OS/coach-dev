@@ -23,8 +23,11 @@ var CTO_WACHE = {
   TAGE_RUECKBLICK: 7,
   ERSTER_RUECKBLICK_STUNDEN: 36,
   MAX_PUNKTE: 15,
-  MAX_COMMITS: 40,
-  MAX_THREADS: 40,
+  /** Höchstens so viele Commit-Details je Wochenlauf. Commits ohne .md zählen nicht als Treffer. */
+  MAX_COMMIT_ABRUFE: 80,
+  /** Gmail-Seite. Die Suche blättert, bis das Zeitfenster durch ist. */
+  MAX_THREADS: 50,
+  MAX_SUCHSEITEN: 10,
   FEHLER_MAIL_PAUSE_TAGE: 3,
   WURZELN: ['org/DECISIONS/', 'cto/'],
   BETREFF_WOCHE: '[CTO] Technik-Entscheidungen der Woche',
