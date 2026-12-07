@@ -14,11 +14,16 @@ function umgebung({ props = {}, sessions = [], konto = 'nimmdaniel@gmail.com', s
   const st = { props: { ...props }, mails: [], sheets: [], fetches: [], sessions, pdfs: [], spur: [] };
   const sheetData = []; // Zeilen inkl. Kopf
   const sheet = {
+    getParent: () => ({ getUrl: () => 'u' }),
     getLastRow: () => sheetData.length,
     appendRow: (r) => sheetData.push(r),
     getRange: (zeile, spalte, n, m) => ({
+      getValue: () => (sheetData[zeile - 1] || [])[spalte - 1] || '',
       getValues: () => sheetData.slice(zeile - 1, zeile - 1 + n).map((r) => r.slice(spalte - 1, spalte - 1 + m).concat(Array(m).fill('')).slice(0, m)),
-      setValue: (v) => { sheetData[zeile - 1][spalte - 1] = v; },
+      setValue: (v) => {
+        if (!sheetData[zeile - 1]) sheetData[zeile - 1] = [];
+        sheetData[zeile - 1][spalte - 1] = v;
+      },
     }),
   };
   st.sheetData = sheetData;
@@ -76,18 +81,20 @@ test('TEST (Standard, MODE nicht gesetzt): Mail nur an Daniel, nie an den Käufe
   for (const m of st.mails) {
     assert.equal(m.to, 'daniel@example.com');
     assert.equal(m.opt.cc, undefined);
-    assert.match(m.subject, /^\[TEST\]/);
-    assert.match(m.body, /TESTLAUF/);
+    assert.equal(m.subject, '[TEST] ' + ctx.MAIL_BETREFF_);
+    assert.equal(m.body, ctx.MAIL_TEXT_);
     assert.equal(m.opt.attachments.length, 1);
   }
   assert.ok(!st.mails.some((m) => /kaeufer\.example/.test(m.to)));
-  assert.match(st.mails[0].body, /cs_1@kaeufer\.example/); // „ginge sie an …“
-  // Log: Kopf + 2 TEST-Zeilen, Nummern zufällig und verschieden
-  assert.deepEqual([...st.sheetData[0]], ['Nummer', 'Stripe-Session', 'Käufer-Mail', 'Datum', 'Status']);
+  assert.doesNotMatch(st.mails[0].body, /Gültig bis/);
+  // Log: Kopf + 2 TEST-Zeilen, Nummern zufällig und verschieden, keine Frist
+  assert.deepEqual([...st.sheetData[0]], ['Nummer', 'Stripe-Session', 'Käufer-Mail', 'Datum', 'Status', 'Gültig bis']);
   assert.equal(st.sheetData.length, 3);
   assert.match(st.sheetData[1][0], NR);
   assert.notEqual(st.sheetData[1][0], st.sheetData[2][0]);
   assert.equal(st.sheetData[1][4], 'TEST');
+  assert.equal(st.sheetData[1][5], '');
+  assert.equal(st.sheetData[2][5], '');
   // zweiter Lauf: nichts mehr
   ctx.runGutscheine();
   assert.equal(st.mails.length, 2);
@@ -102,13 +109,14 @@ test('LIVE: Käufer bekommt den Gutschein, Kopie an Daniel, Log LIVE, kein Doppe
   const m = st.mails[0];
   assert.equal(m.to, 'cs_1@kaeufer.example');
   assert.equal(m.opt.cc, 'daniel@example.com');
-  assert.doesNotMatch(m.subject, /TEST/);
-  assert.match(m.subject, /TF-[2-9A-HJKMNP-Z]{6}/);
+  assert.equal(m.subject, ctx.MAIL_BETREFF_);
+  assert.equal(m.body, ctx.MAIL_TEXT_);
   assert.match(m.opt.attachments[0].name, /^Gutschein-TF-[2-9A-HJKMNP-Z]{6}\.pdf$/);
   assert.equal(st.sheetData.length, 2);
   assert.equal(st.sheetData[1][4], 'LIVE');
   assert.equal(st.sheetData[1][1], 'cs_1');
   assert.equal(st.sheetData[1][2], 'cs_1@kaeufer.example');
+  assert.equal(st.sheetData[1][5], '');
   // PDF enthält Für/Von aus Stripe und dieselbe Nummer wie Log und Mail
   assert.match(st.pdfs[0].html, /Max Muster/);
   assert.ok(st.pdfs[0].html.includes(st.sheetData[1][0]));
@@ -129,10 +137,23 @@ test('Wechsel TEST → LIVE: bereits getestete Käufe gehen jetzt live raus, mit
   assert.notEqual(st.sheetData[2][0], testNr);
 });
 
-test('Gültigkeit: GUELTIG_TAGE gesetzt → „Gültig bis“ im PDF', () => {
+test('Gültigkeit: leer und 0 lassen PDF-Zeile und Log-Spalte leer; eine positive Zahl bleibt', () => {
+  const leer = umgebung({ props: { ...BASIS, MODE: 'LIVE', GUELTIG_TAGE: '' }, sessions: [s('cs_1')] });
+  leer.ctx.runGutscheine();
+  assert.doesNotMatch(leer.st.pdfs[0].html, /Gültig bis/);
+  assert.equal(leer.st.sheetData[1][5], '');
+
+  const nullTage = umgebung({ props: { ...BASIS, MODE: 'LIVE', GUELTIG_TAGE: '0' }, sessions: [s('cs_1')] });
+  nullTage.ctx.runGutscheine();
+  assert.doesNotMatch(nullTage.st.pdfs[0].html, /Gültig bis/);
+  assert.equal(nullTage.st.sheetData[1][5], '');
+
   const { ctx, st } = umgebung({ props: { ...BASIS, MODE: 'LIVE', GUELTIG_TAGE: '365' }, sessions: [s('cs_1')] });
   ctx.runGutscheine();
+  const bis = ctx.datumKurz_(ctx.gueltigBisTeile_(ctx.wienDatumTeile_(s('cs_1').created), '365'));
   assert.match(st.pdfs[0].html, /Gültig bis:/);
+  assert.ok(st.pdfs[0].html.includes(ctx.datumLang_(ctx.gueltigBisTeile_(ctx.wienDatumTeile_(s('cs_1').created), '365'))));
+  assert.equal(st.sheetData[1][5], bis);
 });
 
 test('Kollision im echten Ablauf: Zufallsquelle liefert erst eine vergebene, dann eine freie Nummer', () => {
@@ -155,7 +176,9 @@ test('Versandfehler in LIVE: Nummer bleibt reserviert, Wiederholung nutzt diesel
   ctx.MailApp.sendEmail = original;
   ctx.runGutscheine();
   assert.equal(st.mails.length, 1);
-  assert.ok(st.mails[0].subject.includes(nr));
+  assert.ok(st.pdfs[0].html.includes(nr));
+  assert.equal(st.mails[0].subject, ctx.MAIL_BETREFF_);
+  assert.equal(st.mails[0].body, ctx.MAIL_TEXT_);
   assert.equal(st.sheetData.length, 2);
   assert.equal(st.sheetData[1][4], 'LIVE');
 });
@@ -224,6 +247,19 @@ test('LIVE-Schreibvorgang: Flush der Log-Zeile, bevor das Lock frei wird', () =>
   assert.equal(st.sheetData[1][4], 'LIVE');
   assert.equal(st.spur[frei], 'release');
   assert.ok(st.spur.slice(frei + 1).every((e) => e !== 'flush'));
+});
+
+test('einrichtungPruefen: leeres oder 0 GUELTIG_TAGE ist keine Warnung', () => {
+  for (const wert of [undefined, '', '0']) {
+    const props = { ...BASIS };
+    if (wert !== undefined) props.GUELTIG_TAGE = wert;
+    const lines = [];
+    const { ctx } = umgebung({ props });
+    ctx.console.log = (s) => lines.push(String(s));
+    ctx.einrichtungPruefen();
+    assert.equal(lines.find((l) => l.startsWith('GUELTIG_TAGE')), 'GUELTIG_TAGE: leer (Standard: keine Gültigkeit)');
+    assert.doesNotMatch(lines.join('\n'), /FEHLT|ACHTUNG|Warnung/);
+  }
 });
 
 test('testGutschein: nur an Daniel, unabhängig von MODE, ohne Log und ohne Stripe', () => {

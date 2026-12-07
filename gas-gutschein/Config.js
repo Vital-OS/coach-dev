@@ -22,7 +22,9 @@ var GUTSCHEIN = {
   NUMMER_PRAEFIX: 'TF-',
   NUMMER_ZEICHEN: 6,
 
-  // Log-Sheet (Nummer, Stripe-Session, Käufer-Mail, Datum, Status): Eindeutigkeit + Doppelversand-Schutz
+  // Log-Sheet (Nummer, Stripe-Session, Käufer-Mail, Datum, Status, Gültig bis):
+  // Eindeutigkeit + Doppelversand-Schutz. „Gültig bis“ bleibt leer, solange
+  // GUELTIG_TAGE fehlt oder 0 ist.
   LOG_SHEET_NAME: 'Gutschein-Log',
 
   PRODUKT_NAME: 'THE FIRE 4x4 TRANSFORMATION BLUEPRINT – Basis',
