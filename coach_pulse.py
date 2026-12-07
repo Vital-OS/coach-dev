@@ -3,22 +3,21 @@
 
 Liest ausschließlich lokale Spiegeldaten (der eigentliche Firestore-Pull läuft über
 `fitness sync` / `/firestore/pull-workout-logs` bzw. coach_sixpack.py — hier wird nichts
-nach Firestore geschrieben und nichts neu geholt):
+aus der App-Datenbank neu geholt):
 
 - Klienten aus `~/.local/Klienten/*/client.json` (wie coach_local_plans.clients_root())
 - Trainingsdaten aus dem lokalen Fitness-Mirror (`fitness_workout_logs_for_uid`)
 - Queue-Stand aus der C-Suite-SQLite (`coach_csuite_runtime`, optional)
 - letzte Entscheide aus ANTWORTEN.md (Parsing ohne coach_org-Import, kein FastAPI nötig)
 
-Ergebnis als JSON auf stdout oder per `--write` nach
-`~/.vos/org/COACH-PULSE.json` (vos-Repo, `VOS_DIR`/`COACH_VOS_DIR`) — von dort
-liest vos (#173) die Zentrale-Quelle. Anonyme Ausgabe mit `--anonymize`
-(K-01/T-01…, keine Namen).
+Ergebnis als JSON auf stdout. `--write` legt denselben Stand in die Firestore-Datenbank
+`dashboards` (Projekt vitalos-prod): `pulse/current` und die Zentrale-Seite
+`docs/coach-backend`. Die Zentrale liest das nach dem Login. Kein Git-Transport.
 
 CLI:
     python3 coach_pulse.py                  # JSON auf stdout
-    python3 coach_pulse.py --anonymize      # ohne Namen (für vos/öffentliche Nähe)
-    python3 coach_pulse.py --write          # nach COACH-PULSE.json + git commit + push (synchron)
+    python3 coach_pulse.py --anonymize      # K-/T-IDs statt Namen
+    python3 coach_pulse.py --write          # nach Firestore (braucht Google-ADC)
 """
 from __future__ import annotations
 
@@ -27,8 +26,8 @@ import json
 import os
 import re
 import sqlite3
-import subprocess
 import sys
+from html import escape as html_escape
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -59,15 +58,19 @@ def vos_repo_root() -> Path:
     return (Path.home() / ".vos").resolve()
 
 
-def pulse_publish_path() -> Path:
-    return vos_repo_root() / "org" / "COACH-PULSE.json"
-
-
 def _default_antworten_path() -> Path:
     configured = os.environ.get("COACH_ANTWORTEN_FILE")
     if configured:
         return Path(configured).expanduser().resolve()
-    return vos_repo_root() / "org" / "ANTWORTEN.md"
+    candidates = (
+        Path.home() / "workspace" / "team" / "owner" / "ANTWORTEN.md",
+        Path.home() / ".vos" / "vos" / "org" / "ANTWORTEN.md",
+        vos_repo_root() / "org" / "ANTWORTEN.md",
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return candidates[0]
 
 
 def _read_profiles(root: Path) -> list[dict[str, Any]]:
@@ -238,60 +241,124 @@ def build(anonymize: bool = False) -> dict[str, Any]:
     return {
         "stand": now.strftime("%Y-%m-%d"),
         "standZeit": now.isoformat(),
-        "quelle": "coach-dev coach_pulse.py (lokale Spiegel, kein Firestore-Schreibzugriff)",
+        "quelle": "coach-dev coach_pulse.py → Firestore pulse/current",
         "rhythmus": build_rhythm(anonymize=anonymize),
         "queue": queue_state(),
         "entscheide": decisions_state(),
     }
 
 
-def _commit_and_push(path: Path, message: str) -> bool:
-    """Commit + push **synchron** — bewusst KEIN Thread.
+PROJECT = "vitalos-prod"
+DATABASE = "dashboards"
+FS = f"https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/{DATABASE}"
 
-    Anders als coach_org.py (FastAPI-Handler: Antwort soll nicht auf git warten)
-    ist dies ein Batch-Skript (systemd Type=oneshot): Ein Daemon-Thread würde beim
-    Prozessende abgerissen und der Push ginge still verloren (Beobachtung vom
-    2026-11-29: Commit lokal, Push nie gelaufen). Also blockierend, mit Timeouts.
 
-    True = gepusht oder nichts zu pushen; False = Fehler (Aufrufer meldet Exit 1).
-    """
-    repo = vos_repo_root()
-    try:
-        rel = str(path.relative_to(repo))
-    except ValueError:
-        return False
-    git = ["git", "-C", str(repo)]
-    if subprocess.run([*git, "add", "--", rel], capture_output=True, timeout=30).returncode != 0:
-        return False
-    # Sprachunabhängig prüfen, ob überhaupt etwas gestagt ist (rc 0 = leer).
-    if subprocess.run([*git, "diff", "--cached", "--quiet", "--", rel], capture_output=True, timeout=30).returncode == 0:
-        return True
-    if subprocess.run([*git, "commit", "-q", "-m", message, "--", rel], capture_output=True, timeout=30).returncode != 0:
-        return False
-    if subprocess.run([*git, "pull", "-q", "--rebase", "--autostash"], capture_output=True, timeout=120).returncode != 0:
-        return False
-    return subprocess.run([*git, "push", "-q"], capture_output=True, timeout=120).returncode == 0
+def render_html(pulse: dict[str, Any]) -> str:
+    """Seite für docs/coach-backend. Die Shell kann dieselbe JSON auch selbst zeichnen."""
+    def cell(value: Any) -> str:
+        return html_escape("—" if value is None else str(value))
+
+    rows = []
+    for row in pulse.get("rhythmus") or []:
+        rows.append(
+            "<tr>"
+            f"<td>{cell(row.get('name') or row.get('id'))}</td>"
+            f"<td>{cell(row.get('lage'))}</td>"
+            f"<td>{cell(row.get('pauseTage'))}</td>"
+            f"<td>{cell(row.get('letzteEinheit'))}</td>"
+            f"<td>{cell(row.get('einheiten'))}</td>"
+            f"<td>{cell(row.get('proWoche'))}</td>"
+            "</tr>"
+        )
+    rhythm = (
+        "<table><tr><th>Name</th><th>Lage</th><th>Pause (Tage)</th>"
+        "<th>Letzte Einheit</th><th>Einheiten</th><th>pro Woche</th></tr>"
+        + "".join(rows) + "</table>"
+    ) if rows else "<p>Keine Rhythmus-Daten im Stand.</p>"
+    queue = pulse.get("queue") or {}
+    if queue.get("available"):
+        queue_html = (
+            f"<p>{cell(queue.get('pendingApproval'))} Entwürfe warten auf Freigabe, "
+            f"{cell(queue.get('runs'))} Runs insgesamt. "
+            f"Ältester seit {cell(queue.get('oldestPendingAt'))}.</p>"
+        )
+    else:
+        queue_html = "<p>Queue nicht lesbar.</p>"
+    decisions = pulse.get("entscheide") or {}
+    items = []
+    for item in decisions.get("recent") or []:
+        items.append(
+            f"<li>{cell(item.get('at'))} — {cell(item.get('kind'))} "
+            f"<code>{cell(item.get('id'))}</code>: {cell(item.get('text'))}</li>"
+        )
+    decisions_html = "<ul>" + "".join(items) + "</ul>" if items else "<p>Keine Entscheide im Stand.</p>"
+    stand = cell(pulse.get("standZeit"))
+    return (
+        "<!doctype html><html lang=de><head><meta charset=utf-8>"
+        "<title>Coach-Backend · Lage</title></head><body>"
+        "<h1>Coach-Backend · Lage</h1>"
+        f"<p>Stand {stand}. Geschrieben von coach_pulse auf diesem Rechner.</p>"
+        f"<h2>Kundenrhythmus</h2>{rhythm}"
+        f"<h2>Wartende Entwürfe</h2>{queue_html}"
+        f"<h2>Entscheide</h2>{decisions_html}"
+        "</body></html>"
+    )
+
+
+def _string_field(value: str) -> dict[str, str]:
+    return {"stringValue": value}
+
+
+def publish(pulse: dict[str, Any], session: Any | None = None) -> str:
+    """Schreibt pulse/current und docs/coach-backend. Gibt die gespeicherte standZeit zurück."""
+    if session is None:
+        import google.auth
+        from google.auth.transport.requests import AuthorizedSession
+        creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+        session = AuthorizedSession(creds)
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    text = json.dumps(pulse, ensure_ascii=False)
+    base = f"projects/{PROJECT}/databases/{DATABASE}/documents"
+    body = {"writes": [
+        {"update": {"name": f"{base}/pulse/current", "fields": {
+            "json": _string_field(text),
+            "standZeit": _string_field(str(pulse.get("standZeit") or "")),
+            "erzeugt": _string_field(now),
+        }}},
+        {"update": {"name": f"{base}/docs/coach-backend", "fields": {
+            "html": _string_field(render_html(pulse)),
+            "erzeugt": _string_field(now),
+        }}},
+    ]}
+    response = session.post(f"{FS}/documents:commit", json=body, timeout=60)
+    if response.status_code >= 300:
+        raise RuntimeError(f"Firestore HTTP {response.status_code}: {response.text[:400]}")
+    check = session.get(f"{FS}/documents/pulse/current?mask.fieldPaths=standZeit", timeout=30)
+    if check.status_code >= 300:
+        raise RuntimeError(f"Firestore-Leserückprobe HTTP {check.status_code}")
+    stored = check.json().get("fields", {}).get("standZeit", {}).get("stringValue")
+    if stored != pulse.get("standZeit"):
+        raise RuntimeError(f"standZeit nicht gespeichert ({stored})")
+    return str(stored)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--anonymize", action="store_true", help="K-/T-IDs statt Namen und Slugs")
-    parser.add_argument(
-        "--write",
-        action="store_true",
-        help="Nach org/COACH-PULSE.json im vos-Repo schreiben, committen und pushen",
-    )
+    parser.add_argument("--write", action="store_true", help="Nach Firestore dashboards schreiben (pulse/current)")
     args = parser.parse_args(argv)
+    if args.write and not clients_root().is_dir():
+        print(f"coach_pulse: Klientenordner fehlt: {clients_root()}", file=sys.stderr)
+        return 1
     pulse = build(anonymize=args.anonymize)
-    text = json.dumps(pulse, ensure_ascii=False, indent=2)
     if args.write:
-        path = pulse_publish_path()
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text + "\n", encoding="utf-8")
-        if not _commit_and_push(path, "coach-pulse: Rhythmus, Queue, Entscheide"):
-            print("coach_pulse: git commit/push fehlgeschlagen", file=sys.stderr)
+        try:
+            stored = publish(pulse)
+        except Exception as exc:
+            print(f"coach_pulse: Firestore-Schreiben fehlgeschlagen: {exc}", file=sys.stderr)
             return 1
-    print(text)
+        print(stored, file=sys.stderr)
+    print(json.dumps(pulse, ensure_ascii=False, indent=2))
     return 0
 
 
