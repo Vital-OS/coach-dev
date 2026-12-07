@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from typing import Optional
 
 import typer
@@ -12,6 +13,65 @@ from fitness.catalog.core.resolver import resolve_query as run_resolve_query, bu
 
 app = typer.Typer(help="Klienten-Workouts loggen (~/Klienten/<id>/)")
 console = Console()
+
+
+def _resolve_exercises(exercises: list[dict]) -> list[dict]:
+    """Resolve name-only JSON entries before saving a client workout.
+
+    The interactive path already asks the catalog resolver, but callers using
+    ``--exercises-file`` used to bypass it and save null exercise IDs. Keep
+    supplied IDs intact and give unmatched names the same stable inbox ID as
+    ``fitness-log add``.
+    """
+    records = build_exercise_index()
+    resolved: list[dict] = []
+    for raw in exercises:
+        exercise = dict(raw)
+        name = str(exercise.get("name") or exercise.get("display_name") or "").strip()
+        if not name or exercise.get("id") or exercise.get("exercise_id"):
+            resolved.append(exercise)
+            continue
+
+        match = run_resolve_query(name, records)
+        if not match.matched:
+            # Common workout lists use plural movement labels (e.g. "Goblet
+            # Squats") while the exercise catalog keeps singular templates.
+            singular = re.sub(r"\bsquats\b", "squat", name, flags=re.IGNORECASE)
+            if singular != name:
+                match = run_resolve_query(singular, records)
+        if match.matched and match.canonical_id:
+            exercise_id = match.canonical_id
+            record = next((r for r in records if r.exercise_id == exercise_id), None)
+            exercise.update({
+                "id": exercise_id,
+                "name": match.display_name or name,
+                "exercise_id_at_log": exercise_id,
+                "primaryMuscles": exercise.get("primaryMuscles") or (record.primary_muscles if record else None) or [],
+                "secondaryMuscles": exercise.get("secondaryMuscles") or (record.secondary_muscles if record else None) or [],
+                "stabilizers": exercise.get("stabilizers") or (record.stabilizers if record else None) or [],
+            })
+            if exercise_id.startswith(("wger_", "yuhonas_")):
+                exercise.setdefault("inferred", True)
+                exercise.setdefault("review_state", "unreviewed")
+            console.print(
+                f"  → Katalog-Match: [bold]{exercise['name']}[/bold] "
+                f"(id={exercise_id}, confidence={match.confidence})"
+            )
+        else:
+            slug = re.sub(r"[^a-z0-9]+", "_", name.casefold()).strip("_") or "exercise"
+            exercise_id = f"inbox_{slug}"
+            exercise.update({
+                "id": exercise_id,
+                "name": name,
+                "exercise_id_at_log": exercise_id,
+                "primaryMuscles": exercise.get("primaryMuscles") or [],
+                "secondaryMuscles": exercise.get("secondaryMuscles") or [],
+                "stabilizers": exercise.get("stabilizers") or [],
+            })
+            console.print(f"  [yellow]Kein Katalog-Match für '{name}'; als {exercise_id} vorgemerkt[/yellow]")
+        exercise.setdefault("setsArray", [])
+        resolved.append(exercise)
+    return resolved
 
 
 def _prompt_exercises_interactive() -> list[dict]:
@@ -96,6 +156,10 @@ def log_client_workout(
         if not exercises:
             console.print("[red]FAIL:[/red] Keine Übungen eingegeben, abgebrochen.")
             raise typer.Exit(code=1)
+    if not isinstance(exercises, list) or not all(isinstance(item, dict) for item in exercises):
+        console.print("[red]FAIL:[/red] exercises-file muss eine JSON-Liste aus Übungsobjekten enthalten.")
+        raise typer.Exit(code=1)
+    exercises = _resolve_exercises(exercises)
     try:
         result = run_log_client_workout(
             client, exercises, day=date, block=block, duration=duration, location=location

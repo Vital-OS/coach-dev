@@ -1,6 +1,6 @@
 # 6Pack integration
 
-`6pack/` is the Fitness submodule for `nimmsel23/6pack-dev`, following its
+`6pack/` is the Fitness submodule for `Vital-OS/6pack-dev`, following its
 `fitness` branch. Develop the standalone app on `dev`; merge changes into
 `fitness` when they are ready for the Fitness tab. Update the Fitness gitlink
 to that commit to include it in the Fitness build.

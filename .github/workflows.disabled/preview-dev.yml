@@ -5,18 +5,18 @@
 # (deshalb waren die alten Workflows in workflows.disabled/). Das Meta-Repo
 # vitalos liefert per Submodules alle Nachbarn, danach wird DIESES Submodule
 # auf den gerade gepushten Commit gesetzt und nur dieser Workspace gebaut.
-# Telegram-Link kommt wie bei der lokalen Pipeline (scripts/deploy-preview.mjs).
+# Status steht im Living Dev Dashboard, nicht in Telegram.
 
 name: Preview (Fitness dev)
 
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: [master]
     paths:
       - 'src/**'
   pull_request:
-    branches: [vitalos, dev]
+    branches: [master]
     paths:
       - 'src/**'
 
@@ -27,7 +27,7 @@ jobs:
       - name: Checkout vitalos (Meta-Repo, liefert Nachbar-Repos)
         uses: actions/checkout@v4
         with:
-          repository: nimmsel23/vitalos
+          repository: Vital-OS/vitalos
           ref: master
 
       - name: Submodules via HTTPS + Token
@@ -76,19 +76,5 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS || secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: fitness-aos
           entryPoint: coach-app
-          channelId: ${{ github.event_name != 'pull_request' && 'dev' || '' }}
+          channelId: ''
           expires: 24h
-
-      - name: Telegram-Link senden
-        if: success()
-        uses: appleboy/telegram-action@master
-        with:
-          to: ${{ secrets.TELEGRAM_TO }}
-          token: ${{ secrets.TELEGRAM_TOKEN }}
-          message: |
-            🚀 Preview für Fitness (${{ github.event_name == 'pull_request' && format('PR #{0}', github.event.pull_request.number) || 'dev' }}) gebaut!
-
-            🔗 ${{ steps.firebase_deploy.outputs.details_url }}
-            ⏱️ Gültig 24h.
-
-            Commit: ${{ github.event.pull_request.title || github.event.head_commit.message }}

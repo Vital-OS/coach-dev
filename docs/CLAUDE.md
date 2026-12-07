@@ -1,4 +1,4 @@
-> Current Coach architecture and releases: [COACH-ARCHITECTURE.md](COACH-ARCHITECTURE.md). The inherited Fitness release paths below do not define Coach releases.
+> Current Coach architecture and releases: [COACH-ARCHITECTURE.md](COACH-ARCHITECTURE.md). The inherited Fitness release paths below do not define Coach releases. Trunk seit 30.11.2026: Pull Requests gegen `master`, Check auf dem PR und auf `master`. Kein Promote `dev` → `master`.
 
 # CLAUDE.md
 
@@ -20,6 +20,13 @@ Repo (`git@github.com:nimmsel23/coach-dev.git`), `fitness-dev` ist nur als
 zusätzlicher Git-Remote verknüpft (gemeinsame Historie/Fork-Basis). Die
 Coach-HTTP-API ist Python/`server.py` `:9150`, nicht Hono/`server.mjs`.
 Vollständige Neufassung dieser Doku steht noch aus.
+
+**Coach-Web-App (2026-12-01):** Die veröffentlichte Oberfläche liegt geschlossen
+unter `app/` (`app/src/`, HTML-Einstiege, `app/vite.config.js`,
+`app/public-coach/`). Build-Ausgabe bleibt `dist-coach/` im Repo-Root.
+Python, das früher in `src/` lag (`relax_api.py`, `coach_workspace_api.py`,
+`fuel_recipe_catalog.py`, `coach_nutrition_preferences.py`), steht im Root;
+die zugehörigen `test_*.py` unter `tests/`.
 
 **Sub-Docs (lies mit, je nach Bereich):**
 - `../fitness/CLAUDE.md` — Python-Backend (Prod-API :9150, Dispatcher, Alembic, Packages)
@@ -252,7 +259,7 @@ Neue Übung = Issue-Vorlage „Neue Übung“. Bot: `.github/workflows/inbox-bot
 - Inbox-Fixes immer dort machen, nicht in `backend/fitness/catalog/kb/inbox/`
   (normale Kopie in diesem Repo, trotz `.gitmodules`-Eintrag kein echtes Submodul).
 - CI/Deploy baut den Katalog aus `nimmsel23/fitness@main`; Freigaben erscheinen
-  mit dem nächsten Coach-Deploy (Live-Deploy bleibt manuell: Deploy Coach, production=true).
+  mit dem nächsten Coach-Deploy (Live-Deploy läuft seit 2026-12-04 bei jedem Push auf master, Pfadfilter in deploy-coach.yml; Dependabot-Bumps deployen nicht, `package.json` steht nicht im Filter).
 
 ## Push-Benachrichtigungen (Klienten-Workout → Coach)
 
@@ -267,7 +274,7 @@ dort liegt auch der Hash-Router. Details, Datenfluss, Deploy-Stand: `docs/PUSH-N
 |-------|-----|------|
 | **Coach-API (SOT)** | `~/dev/coach-dev/server.py` + `fitness/api` | **9150** |
 | Node/Hono + Cloud Functions | `~/dev/backend` (historisch auch als fitness-backend) | optional Dev `:9100` — **nicht** Coach-Laufzeit |
-| Fuel (fremd, Proxy) | VitalOS Docker `vitalos_api` | `:8000/api/fuel` via `coach-backends.json` |
+| Fuel (in-process) | `attach_fuel_api()` / `backend/fuel` | `:9150/api/fuel` (kein Proxy-Default) |
 
 Coach-Edits nur in coach-dev. `~/dev/backend` nicht als zweites Coach-API-Zuhause
 nutzen. Siehe [COACH-SERVER.md](COACH-SERVER.md).

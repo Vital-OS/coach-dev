@@ -1,4 +1,17 @@
-## Aktive Reihenfolge — Owner 2026-12-01
+# Aktuell: Coach-Workspace trennen
+
+- [x] Biome/ESLint für App und Workspace sowie Ruff für Python eingerichtet; Prüfungen und CI ergänzt.
+
+- [x] App, Workspace und Cloud-Praxis getrennt gebaut; lokale Routen und Planeditor im Browser geprüft.
+- [x] Supabase-Rechte und Konfliktschutz geprüft.
+- [ ] Mit echtem Coach-Login Notiz speichern, neu laden und in zweitem Tab Konflikt prüfen.
+- [ ] THE FIRE 4x4 (Issue Vitaltrainer#31): `COACH_THE_FIRE_SERVICE_KEY` in `~/.config/coach/backend.env` eintragen, coach-api neu starten, dann `/api/the-fire/blueprints` und ein Panel-Login in der Praxis mit echtem Coach-Konto abnehmen.
+- [ ] Vercel-Preview mit produktivem Auth-Redirect abnehmen.
+- [ ] CRM auf diesem Branch (`crm.html`, `/coach/crm`): Auth Site URL und Allow-List im Supabase-Dashboard, OTP-Login, RLS mit Zweitkonto.
+
+<details><summary>Bisherige offene Punkte</summary>
+
+## Aktive Reihenfolge auf dev — Owner 2026-12-01
 
 0. **Option 3 / Supabase-CRM (#33):** Cloud-SOT live — UI `https://vos-coach.web.app/crm.html`, Daten/Auth Supabase `vos`, Coach-Rolle gesetzt. **Noch Owner:** Auth Site URL + Allow-List im Supabase-Dashboard auf dieselbe CRM-URL; OTP/Login dort abnehmen; RLS mit Zweitkonto; Testdaten löschen; Issue schließen. Laptop/`coach-api` nur optionaler Spiegel.
 1. Skills-Deployment aus skills-dev nach 6pack-dev umstellen; beide Standalone-Sites erhalten.
@@ -17,6 +30,15 @@ Videocache/Schnitt sind lokal committed; Veröffentlichungen und Geräte-Abnahme
 - [ ] Nach autorisiertem Coach-API-Reload die neue Workspace-Übersicht aus Firebase über Tailscale mit echtem Coach-Login abnehmen; UID-Zuordnungen und Versandversion prüfen.
 - [ ] 14-Tage-Aktivitätsstatus mit angemeldetem Coach und echten Fitness-Lebenszeichen prüfen; weitere Apps als Quellen anbinden.
 # NEXT (coach-dev)
+
+## Coach API restart output
+- [ ] Nach Merge und Checkout-Update `coach api restart` im User-Terminal ausführen und `ActiveState` plus HTTP `/health` Ausgabe abnehmen. Der Agent-Shell fehlt der Zugriff auf den systemd-User-Bus.
+
+## Digitale Klientenbetreuung
+- [ ] Copilot lokal mit Coach-Login und anonymem Test-Workspace praktisch abnehmen: exakte Telefonnummer, manuelle Chat-Auswahl, erster 50er- und Folgelauf mit `--after`; keinen echten Chat an eine CLI senden, bevor deren Datenverarbeitung für den Einsatz klar ist.
+- [ ] Gesprächsnotiz und Altbestand-Import mit echtem Coach-Supabase-Login auf Konfliktverhalten und erneutes Laden prüfen.
+- [ ] Erst nach lokalem Betrieb eine zentrale Coaching-Queue für mehrere Agents evaluieren; lokale Coach-API und Workspace bleiben bis dahin der Einstieg.
+
 
 ## Ausgelassen seit C-Suite-MVP (2026-11-24) — bewusst / noch offen
 
@@ -61,7 +83,7 @@ Videocache/Schnitt sind lokal committed; Veröffentlichungen und Geräte-Abnahme
 - [x] Chat-SubTabs für ungelesene Nachrichten + CF/SW-Push `onClientMessage`.
 - [x] Inbox `github_pr`: Link „Auf GitHub öffnen“ statt Fake-Approve.
 - [x] Übungs-Inbox als GitHub-Issues in `nimmsel23/fitness` (Inbox-Bot: /approve, /reenrich, /unlink …); App listet die Issues (`githubInbox.js`), 2026-11-20.
-- [ ] Coach Sheet (neu: Sheet/Bearbeiten/Rohdaten) live prüfen; Live-Deploy (Deploy Coach, production=true) steht noch aus.
+- [ ] Coach Sheet (neu: Sheet/Bearbeiten/Rohdaten) live prüfen; Live-Deploy läuft seit 2026-12-04 bei jedem Push auf master (Deploy Coach); nach dem nächsten Merge prüfen.
 - [ ] Ausbaustufen-Issues (Label `ausbaustufe`, aus der Dashboard-Tiefenanalyse) sichten: schließen = erledigt/verworfen.
 - [x] `firebase deploy` `functions:fitness:onCoachInbox` + `onClientMessage` (europe-west1, 2026-11-10).
 - [ ] website-Submodule: nur Remote-erreichbare SHAs pinnen (Dependabot); lokal unpushed Landing `71f101a` ggf. im website-Repo pushen oder verwerfen.
@@ -123,3 +145,5 @@ Videocache/Schnitt sind lokal committed; Veröffentlichungen und Geräte-Abnahme
 - [ ] `tests/test_coach_cli.py` schlägt fehl (erwartet `backend.notifier.cli`, schon vor dem client.env-Commit 3a629e21) — reparieren oder Test anpassen.
 - [ ] CRM (`feature/supabase`, coach-dev#33): Coach-Rolle in Supabase setzen, `crm.html` per OTP-Login durchspielen (Notiz-Sortierung prüfen), RLS mit zweitem Konto ohne Coach-Rolle testen, Testdaten löschen, danach PR `feature/supabase` → `dev`. Vor echten Klientendaten klären, ob `KLIENT.md`/Firestore oder Supabase führt (Epic #37).
 - [ ] Org-Umzug Vital-OS: Entscheidung offen, ob coach-dev, `daniel-vitaltrainer-firebase` und `fitness` ebenfalls in die Org ziehen; danach `nimmsel23/`-Verweise in CI/Skripten/Doku nachziehen (`Vital-OS/vitalos#85`).
+
+</details>
