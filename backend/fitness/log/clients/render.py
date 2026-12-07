@@ -95,10 +95,16 @@ def render_timeline(
 
 def _format_exercise_sets(ex: dict[str, Any]) -> str:
     """Formatiert Sätze/Reps/Gewichte einer Übung übersichtlich."""
-    sets = ex.get("sets") or []
-    if isinstance(sets, list) and sets and isinstance(sets[0], dict):
+    sets = ex.get("sets")
+    if sets is None and isinstance(ex.get("setsArray"), list):
+        sets = ex["setsArray"]
+    if isinstance(sets, list):
+        if not sets:
+            return "Satzdaten offen"
         parts = []
         for st in sets:
+            if not isinstance(st, dict):
+                continue
             r = st.get("reps")
             w = st.get("weight")
             item = f"{r}x" if r is not None else ""
@@ -107,10 +113,15 @@ def _format_exercise_sets(ex: dict[str, Any]) -> str:
             if item:
                 parts.append(item)
         if parts:
-            return f"{len(sets)} Sätze ({', '.join(parts)})"
+            count = len(sets)
+            label = "Satz" if count == 1 else "Sätze"
+            return f"{count} {label} ({', '.join(parts)})"
+        count = len(sets)
+        label = "Satz" if count == 1 else "Sätze"
+        return f"{count} {label} · Werte offen"
 
-    # Fallback bei flachen Feldern
-    n_sets = ex.get("sets") or 1
+    # Fallback bei flachen Feldern; ohne Angabe keine Satzanzahl erfinden.
+    n_sets = ex.get("sets")
     reps = ex.get("reps")
     weight = ex.get("weight")
     parts = []
@@ -118,8 +129,13 @@ def _format_exercise_sets(ex: dict[str, Any]) -> str:
         parts.append(f"{reps} Wdh")
     if weight:
         parts.append(f"{weight}kg")
-    details = f" · {', '.join(parts)}" if parts else ""
-    return f"{n_sets} Sätze{details}"
+    if not parts:
+        return "Satzdaten offen"
+    if n_sets:
+        count = int(n_sets)
+        label = "Satz" if count == 1 else "Sätze"
+        return f"{count} {label} · {', '.join(parts)}"
+    return ", ".join(parts)
 
 
 def render_clients_table(clients: list[ClientMeta]) -> None:

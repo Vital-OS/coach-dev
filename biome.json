@@ -20,7 +20,8 @@
       "!**/dist/**",
       "!**/dist-*/**",
       "!**/*.generated.js",
-      "!**/.cache/**"
+      "!**/.cache/**",
+      "!gas-*/**"
     ]
   },
   "formatter": {

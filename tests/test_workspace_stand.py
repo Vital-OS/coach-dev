@@ -66,6 +66,9 @@ class WorkspaceStandTests(unittest.TestCase):
             'context': {'clientName': 'Akte'},
         })
         self.assertEqual(set(row), {'id', 'role', 'status', 'title', 'revision', 'preview', 'updated_at'})
+        # Der Entwurfstext (kann Trainingsdetails enthalten) verlässt den Laptop nicht.
+        self.assertEqual(row['preview'], '')
+        self.assertNotIn('Entwurf', str(row))
         self.assertIsNone(run_row({'id': 'job-2', 'workspaceId': 'ceo', 'updatedAt': '2026-11-30T18:00:00+00:00'}))
 
     def test_issue_row_keeps_open_role_issues_only(self):
@@ -164,12 +167,13 @@ class WorkspaceStandTests(unittest.TestCase):
         self.assertEqual(seen[0]['status'], 'pending_approval')
         self.assertNotIn('context', seen[0])
         self.assertNotIn('brain', seen[0])
+        self.assertEqual(run_row(seen[0])['preview'], '')
 
     def test_pages_and_migration_agree(self):
         config = (ROOT / 'workspace-ui/src/lib/supabase/config.js').read_text(encoding='utf-8')
         stand_js = (ROOT / 'workspaces/_shared/stand.js').read_text(encoding='utf-8')
         runtime_js = (ROOT / 'workspaces/_shared/runtime.js').read_text(encoding='utf-8')
-        sql = (ROOT / 'supabase/migrations/0005_csuite_runs_and_workspace_issues.sql').read_text(encoding='utf-8')
+        sql = (ROOT / 'supabase/migrations/20261130230444_csuite_runs_and_workspace_issues.sql').read_text(encoding='utf-8')
         key = 'sb_publishable_SF1nvfQ0BUHeEQURw3Fb8Q_6Y78lNVr'
         self.assertIn(key, config)
         self.assertIn(key, stand_js)

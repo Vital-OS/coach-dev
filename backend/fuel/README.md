@@ -50,3 +50,7 @@ Scripts: `fuel`, `fuel-api`, `fuel-meal`, `fuel-supplement`, `fuel-ingredient`,
 | Kern | `daily_journals` (+ meal/supplement catalogs, frames) |
 
 `http_fallback.py` absichtlich nicht `http.py` (Stdlib-Shadowing, Package-Root auf `sys.path`).
+
+## Node-Abhängigkeiten
+
+`firebase-admin@13` zieht `@firebase/database@1.1.5` → `faye-websocket@0.11.4` → `websocket-driver`. Die Range ist `>=0.5.1`; pnpm hat 0.7.5 festgehalten, Dependabot kommt darüber nicht hinaus (Fix ab 0.8.3). Der Override `websocket-driver: ^0.8.3` steht in `pnpm-workspace.yaml`: pnpm 11.3 (pin in `package.json`) liest `pnpm.overrides` in `package.json` nicht mehr. Kein Major-Bump von `firebase-admin`.

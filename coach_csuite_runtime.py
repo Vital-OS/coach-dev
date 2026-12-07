@@ -245,7 +245,7 @@ class Runtime:
 
 
 def install_routes(router, runtime, guard):
-    from coach_csuite import RunBody
+    from coach_csuite import RunBody, from_cloud, guard_cloud, limit_cloud_body
 
     @router.get('/coo/calendar')
     def coo_calendar(request: Request, refresh: bool = False):
@@ -288,7 +288,7 @@ def install_routes(router, runtime, guard):
 
     @router.get('/runs')
     def runs(request: Request, workspaceId: str = 'coo'):
-        guard(request)
+        guard_cloud(request)
         from coach_workspace_stand import configured_client, maybe_sync_linear
         client = configured_client()
         if client is not None:
@@ -297,12 +297,14 @@ def install_routes(router, runtime, guard):
 
     @router.post('/runs', status_code=202)
     def start(request: Request, body: RunBody):
-        guard(request)
+        guard_cloud(request)
+        if from_cloud(request):
+            limit_cloud_body(body)
         return runtime.create(body)
 
     @router.get('/runs/{run_id}')
     def get(request: Request, run_id: str):
-        guard(request)
+        guard_cloud(request)
         return runtime.get(run_id)
 
     @router.post('/runs/{run_id}/decision')

@@ -1,6 +1,9 @@
 #!/bin/bash
 # Hosting releases are owned by Coach CI or bin/coach-release.
 # This hook only retains the existing GAS summary deployment on dev.
+# master ist anders: .github/workflows/clasp-push.yml schiebt alle gas-*
+# (nur clasp push, Secrets CLASPRC_NIMMSEL23 / CLASPRC_NIMMDANIEL).
+# Doku: docs/clasp-auto-push.md. Dieser Hook deployed auf dev weiter.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 

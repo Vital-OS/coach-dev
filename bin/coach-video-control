@@ -2,10 +2,14 @@
 # Lokales Firebase-Video-Werkzeug über den bestehenden Coach-Server ausliefern.
 set -euo pipefail
 coach_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-video_root="${SIXPACK_ROOT:-$(dirname "$coach_root")/6pack-dev}"
+video_root="${SIXPACK_ROOT:-$coach_root/modules/plan/training/6pack}"
+if [[ ! -f "$video_root/video-control.html" ]]; then
+  printf '%s\n' "Plan training source missing: $video_root" >&2
+  exit 1
+fi
 cd "$video_root"
 ./scripts/pnpm-cloud.sh run build:video-control
 mkdir -p "$coach_root/app/public-coach/videos"
 cp -R "$video_root/dist-video-control/." "$coach_root/app/public-coach/videos/"
 cp "$video_root/dist-video-control/video-control.html" "$coach_root/app/public-coach/videos/index.html"
-printf '%s\n' 'Video-Control: http://localhost:9150/videos/'
+printf '%s\n' 'Video-Control: http://localhost:9150/videos/' 'Tailnet: https://ideapad.tail7a15d6.ts.net:8443/videos/'

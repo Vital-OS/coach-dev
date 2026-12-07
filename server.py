@@ -315,6 +315,13 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
             app.mount("/api/relax", relax_app, name="relax-api")
             app.mount("/relax-api", relax_app, name="relax-api-compat")
 
+    # Video-Control (6Pack-PWA): optionaler Server-Pfad hinter /videos/api —
+    # Health-Check, lokaler Clip-Cache und ffmpeg-Schnitt am Rechner. Firestore
+    # bleibt der primäre Sync; die PWA fällt ohne diesen Server auf Firebase zurück.
+    # Vor den Catch-all-Statik-Routen registrieren, damit die API nicht überdeckt wird.
+    from video_api import router as video_api_router
+    app.include_router(video_api_router)
+
     @app.middleware("http")
     async def local_plan_cache_control(request: Request, call_next):
         response = await call_next(request)
@@ -442,15 +449,24 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     app.include_router(local_traction_router)
     from coach_workspace_api import router as workspace_router
     app.include_router(workspace_router)
+    from coach_tailnet_login import create_router as create_tailnet_login_router
+    app.include_router(create_tailnet_login_router())
     from coach_org import create_router as create_org_router
     app.include_router(create_org_router())
     from coach_csuite import create_router as create_csuite_router
     app.include_router(create_csuite_router())
+    from coach_advent import create_router as create_advent_router
+    app.include_router(create_advent_router())
+
+    from coach_the_fire import create_router as create_the_fire_router
+    app.include_router(create_the_fire_router())
 
     from coach_legacy_clients import (
         include_legacy_clients, legacy_ui, schmiede_dir, konsole_dir, spa_document,
     )
     include_legacy_clients(app)
+    from coach_client_copilot import router as client_copilot_router
+    app.include_router(client_copilot_router)
     from coach_yuhonas import create_router as create_yuhonas_router
     app.include_router(create_yuhonas_router())
 

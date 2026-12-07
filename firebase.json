@@ -31,6 +31,18 @@
           "destination": "/coach/hub.html"
         },
         {
+          "source": "/api/**",
+          "run": { "serviceId": "coach-api", "region": "europe-west4" }
+        },
+        {
+          "source": "/fuel-api/**",
+          "run": { "serviceId": "coach-api", "region": "europe-west4" }
+        },
+        {
+          "source": "/fitness-api/**",
+          "run": { "serviceId": "coach-api", "region": "europe-west4" }
+        },
+        {
           "source": "**",
           "destination": "/index.html"
         }
@@ -93,6 +105,18 @@
               "value": "same-origin"
             }
           ]
+        }
+      ],
+      "redirects": [
+        {
+          "source": "/coach",
+          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "type": 302
+        },
+        {
+          "source": "/coach/",
+          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "type": 302
         }
       ]
     }
