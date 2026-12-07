@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T09:36:56+00:00",
+  "generated_at": "2026-12-07T16:10:22+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-07T09:36:34Z",
+   "pushed_at": "2026-12-07T16:01:30Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -153,7 +153,7 @@
   "activity": [
    {
     "day": "2026-11-17",
-    "n": 1
+    "n": 0
    },
    {
     "day": "2026-11-18",
@@ -239,6 +239,56 @@
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T16:01:53Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47861308120",
+    "sha": "29362d7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/advent-supabase-leads",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-07T16:01:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47861286063",
+    "sha": "e3d9ddd"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T10:29:01Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47800584060",
+    "sha": "29362d7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "cursor/cto-wache-filter-6acd",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-07T09:49:20Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47793861364",
+    "sha": "9179c16"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "cursor/cto-wache-filter-6acd",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T09:49:20Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47793861197",
+    "sha": "9179c16"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/gas-cto-wache",
     "event": "pull_request_target",
     "status": "completed",
@@ -251,8 +301,8 @@
     "name": "Clasp push",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-07T09:36:35Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47791709974",
     "sha": "29362d7"
@@ -261,21 +311,11 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-07T09:36:35Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47791709927",
     "sha": "29362d7"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T09:36:19Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47791666667",
-    "sha": "d6c5aee"
    },
    {
     "name": "Check (Coach)",
@@ -318,16 +358,6 @@
     "sha": "d3c9e00"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T01:28:41Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47729283276",
-    "sha": "4b48f16"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "cto-signal-wache-gas",
     "event": "pull_request_target",
@@ -356,26 +386,6 @@
     "created_at": "2026-12-07T00:07:44Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47720316599",
     "sha": "d3c9e00"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/gas-gutschein-vorlage",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T22:32:01Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47710671049",
-    "sha": "f3d64ae"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/gas-gutschein-vorlage",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T22:29:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47710448495",
-    "sha": "f3d64ae"
    }
   ],
   "issues": [
@@ -513,7 +523,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-07T02:54:26Z",
+    "updated_at": "2026-12-07T09:37:06Z",
     "labels": [
      "dashboard"
     ],
@@ -745,6 +755,30 @@
   ],
   "pulls": [
    {
+    "number": 154,
+    "title": "chore(website): 6Pack Download-Seite v1.0 + App-Datenschutz aktualisieren",
+    "created_at": "2026-12-07T16:01:41Z",
+    "updated_at": "2026-12-07T16:01:47Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/154",
+    "author": "vitalos-org-bot[bot]",
+    "head": "vibe/advent-supabase-leads",
+    "base": "master",
+    "draft": false
+   },
+   {
+    "number": 153,
+    "title": "fix(gas): CTO-Wache übersieht keine Signale und keine Markdown-Dateien",
+    "created_at": "2026-12-07T09:40:00Z",
+    "updated_at": "2026-12-07T09:49:22Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/153",
+    "author": "nimmsel23",
+    "head": "cursor/cto-wache-filter-6acd",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 147,
     "title": "gas-buero: einmaliger Gewerbe-Hinweis und Ausgabenliste",
     "created_at": "2026-12-06T22:09:03Z",
@@ -863,7 +897,13 @@
   "ai": null,
   "ai_at": null
  },
- "inventory": {},
+ "inventory": {
+  "status": "success",
+  "attempted_at": "2026-12-07T16:11:50Z",
+  "last_success_at": "2026-12-07T16:11:50Z",
+  "last_success_sha": "29362d71",
+  "source_sha": "29362d71"
+ },
  "product": [],
  "view_audits": []
 }
