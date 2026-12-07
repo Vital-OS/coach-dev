@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T00:54:23+00:00",
+  "generated_at": "2026-12-07T02:54:16+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-07T00:53:56Z",
+   "pushed_at": "2026-12-07T02:53:54Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 83,
+   "dev_behind": 84,
    "dev_ahead": 16,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "4b48f16c 2026-12-07T01:53:53+01:00"
+   "master_head": "d6c5aeea 2026-12-07T02:53:52Z"
   },
   "work": {
    "branch": "master",
-   "sha": "4b48f16c114f29314b0bddc2e24b121fe81e8f3b"
+   "sha": "d6c5aeea09ba40a365de9d5b019032a74b3e2a98"
   },
   "commits": [
+   {
+    "sha": "d6c5aeea",
+    "date": "2026-12-07T02:53:52Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "org-bot: PR-Race beim Anlegen nicht rot werden lassen (#150)"
+   },
    {
     "sha": "4b48f16c",
     "date": "2026-12-07T01:53:53+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-06T17:51:23+01:00",
     "author": "nimmsel23",
     "subject": "feat(gas-klienten-wache): Log-Briefing — Substanz des Coach-Summary-Bots übernehmen"
-   },
-   {
-    "sha": "465001e8",
-    "date": "2026-12-06T17:07:29+01:00",
-    "author": "nimmsel23",
-    "subject": "gas-klienten-wache: Klientenmanagement-Automationen als eigenes Apps Script (#65)"
    }
   ],
   "activity": [
@@ -233,29 +233,49 @@
    },
    {
     "day": "2026-12-07",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-pr-race",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-07T02:53:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47738663588",
+    "sha": "d3c9e00"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-07T00:53:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47725426570",
-    "sha": "4b48f16"
+    "created_at": "2026-12-07T02:53:55Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47738658176",
+    "sha": "d6c5aee"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-07T00:37:28Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47723626382",
-    "sha": "e43ea7f"
+    "created_at": "2026-12-07T02:53:41Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47738633646",
+    "sha": "4b48f16"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T01:28:41Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47729283276",
+    "sha": "4b48f16"
    },
    {
     "name": "Clasp push",
@@ -286,16 +306,6 @@
     "created_at": "2026-12-07T00:25:19Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47722279454",
     "sha": "cd81f0b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/org-bot-pr-race",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-07T00:07:44Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47720316619",
-    "sha": "d3c9e00"
    },
    {
     "name": "Check (Coach)",
@@ -346,16 +356,6 @@
     "created_at": "2026-12-06T22:25:34Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47710013691",
     "sha": "4e25247"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/gas-gutschein-texte",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-06T22:20:11Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47709454185",
-    "sha": "16ce460"
    }
   ],
   "issues": [
@@ -493,7 +493,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-07T00:29:05Z",
+    "updated_at": "2026-12-07T00:54:31Z",
     "labels": [
      "dashboard"
     ],
@@ -725,18 +725,6 @@
   ],
   "pulls": [
    {
-    "number": 150,
-    "title": "org-bot: PR-Race beim Anlegen nicht rot werden lassen",
-    "created_at": "2026-12-07T00:07:41Z",
-    "updated_at": "2026-12-07T00:07:41Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/150",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/org-bot-pr-race",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 147,
     "title": "gas-buero: einmaliger Gewerbe-Hinweis und Ausgabenliste",
     "created_at": "2026-12-06T22:09:03Z",
@@ -849,7 +837,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 83 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (16 vor, 84 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
