@@ -25,12 +25,14 @@ Keine Klientendaten im Repo: Namen, Beträge und PDFs liegen nur in Drive/Gmail.
    Ist eine E-Mail-Adresse bekannt: Gmail-Entwurf mit PDF, **nicht** verschickt.
 4. Eigene Rechnungen ohne Zahlungsmail: Zeile in der Rechnungsliste anlegen (Klient, Adresse, E-Mail, Leistung, Betrag) und in Spalte **Erzeugen** „ja“ eintragen → beim nächsten Lauf Nummer + PDF (+ Entwurf). Genauso nach Korrekturen (z. B. Adresse nachgetragen): „ja“ → PDF wird neu erzeugt.
 5. Meldet offene Rechnungen, die mehr als 7 Tage über der Fälligkeit sind.
+6. Sobald in der Rechnungsliste (alle Jahre) die erste Rechnung den Status `bezahlt` hat – per Zahlungserkennung oder von dir von Hand – geht **einmalig** die Meldung „Gewerbe jetzt anmelden“ plus „Erste bezahlte Rechnung: Nummer, Datum“ an dich (Telegram oder Selbst-Mail). Keine Checkliste, keine Links, kein rechtlicher Text. Das Skript merkt sich das in der Script Property `GEWERBE_HINWEIS_GESENDET` (kannst du auch selbst setzen, dann kommt nichts). `GEWERBE_HINWEIS_AUS=true` schaltet den Hinweis ab. Im Testlauf nur Log, kein Versand.
 
 Fälligkeit: Pakete (THE FIRE, 10er-Block, Gutschein) im Voraus, Einzelstunden 7 Tage. Status-Werte in der Liste: `offen`, `bezahlt`, `storniert`.
 
 **B · Wöchentlicher Büro-Check** (sonntags)
 - Linear, Team ELD, Projekt „Org & Büro“: offene Issues, die in 14 Tagen fällig oder überfällig sind.
 - Lose Dateien direkt in `02 Buchhaltung` oder `Eingangsbelege` → `Eingangsbelege/<Jahr>`.
+- Jeder so abgelegte Beleg (lose Dateien und, am ersten Sonntag im Monat, Gmail-Anhänge) bekommt eine Zeile in `Ausgabenliste <Jahr>` (Google Sheet im selben Jahresordner, wird beim ersten scharfen Lauf mit fixierter Kopfzeile angelegt). Spalten in dieser Reihenfolge: Datum, Absender, Dateiname, Link, Betrag, Kategorie, Notiz. Datum ist das Mail- bzw. Erstelldatum der Datei, Absender die Absenderin der Mail (bei losen Dateien leer), Link die Drive-URL der abgelegten Datei. **Betrag, Kategorie und Notiz bleiben leer – Betrag selbst nachtragen.** Bestehende Zeilen werden nicht geändert. Dieselbe Datei (gleicher Link bzw. dieselbe Datei-ID) wird nicht ein zweites Mal eingetragen. Im Testlauf keine Schreibvorgänge.
 - Behördenmails (SVS, Finanzamt/FinanzOnline): Fristdatum → Google Kalender als „Frist: …“ mit Erinnerung eine Woche vorher. Kein Datum erkennbar → Meldung zum Selbst-Ansehen.
 - „Frist: …“-Einträge der nächsten 14 Tage werden gemeldet.
 - **Erster Sonntag im Monat:** Anhänge (PDF/Bilder) aus Beleg-Mails → `Eingangsbelege/<Jahr>`.
@@ -69,6 +71,8 @@ Dann im Apps-Script-Editor (`npx @google/clasp open`):
    | `TELEGRAM_CHAT_ID` | nein | deine Chat-ID |
    | `NOTIFY_EMAIL` | nein | Mail-Ziel, falls kein Telegram (Standard: dein Google-Konto) |
    | `DRY_RUN` | nein | **Standard = Testlauf.** Erst `false` schaltet scharf |
+   | `GEWERBE_HINWEIS_AUS` | nein | `true` schaltet den einmaligen Gewerbe-Hinweis ab |
+   | `GEWERBE_HINWEIS_GESENDET` | nein | Wird nach dem Versand gesetzt. Manuell setzen verhindert den Hinweis ebenfalls |
 
 2. `einrichtungPruefen` ausführen → Google fragt einmal nach Berechtigungen (Gmail, Drive, Kalender, Sheets). Bestätigen.
 3. `musterRechnungErzeugen` ausführen → Muster-PDF in `Ausgangsrechnungen/<Jahr>/_Muster`. Layout prüfen, QR-Code mit der Banking-App scannen (nicht bezahlen).
@@ -84,7 +88,7 @@ Abschalten: `triggerEntfernen`.
 node --test 'gas-buero/tests/*.test.mjs'
 ```
 
-Prüft die reinen Hilfsfunktionen (Nummern, Beträge, Fristen, EPC-QR, Grenze) und beide Abläufe im Testlauf gegen nachgebaute Google-Dienste (nichts darf geschrieben werden).
+Prüft die reinen Hilfsfunktionen (Nummern, Beträge, Fristen, EPC-QR, Grenze, Gewerbe-Hinweis, Ausgabenliste) und beide Abläufe im Testlauf gegen nachgebaute Google-Dienste (nichts darf geschrieben werden).
 
 ## Dateien
 

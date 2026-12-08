@@ -48,6 +48,12 @@ function neuesProtokoll_(titel, testlauf) {
 function melden_(titel, punkte, testlauf) {
   if (!punkte.length) return;
   var text = titel + '\n' + punkte.map(function (p) { return '• ' + p; }).join('\n');
+  senden_(text, 'Büro: ' + titel, testlauf);
+}
+
+/** Rohtext über denselben Kanal (Telegram, sonst Selbst-Mail). Im Testlauf nur Log. */
+function senden_(text, betreff, testlauf) {
+  if (!text) return;
   if (testlauf) {
     console.log('[Testlauf] Meldung (nicht verschickt):\n' + text);
     return;
@@ -69,7 +75,7 @@ function melden_(titel, punkte, testlauf) {
   }
   if (!ok) {
     var an = prop_('NOTIFY_EMAIL') || Session.getEffectiveUser().getEmail();
-    MailApp.sendEmail(an, 'Büro: ' + titel, text);
+    MailApp.sendEmail(an, betreff || 'Büro', text);
   }
 }
 

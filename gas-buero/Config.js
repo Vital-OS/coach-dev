@@ -14,6 +14,7 @@ var BUERO = {
 
   // Rechnungen
   RECHNUNGSLISTE_NAME: 'Rechnungsliste', // + Jahr, z. B. „Rechnungsliste 2026“
+  AUSGABENLISTE_NAME: 'Ausgabenliste', // + Jahr, z. B. „Ausgabenliste 2026“
   ZAHLUNGSZIEL_TAGE: 7, // Einzelstunden: zahlbar innerhalb von 7 Tagen
   UEBERFAELLIG_AB_TAGEN: 7, // Meldung, wenn eine offene Rechnung so viele Tage über der Fälligkeit liegt
   KU_HINWEIS: 'Umsatzsteuerbefreit – Kleinunternehmer gem. § 6 Abs. 1 Z 27 UStG',

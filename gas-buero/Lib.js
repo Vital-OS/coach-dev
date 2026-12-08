@@ -186,3 +186,88 @@ function istPdfOderBild_(name, mime) {
 function dateinameSicher_(s) {
   return String(s || '').replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, ' ').trim().slice(0, 120);
 }
+
+/** Spalten der Ausgabenliste (Reihenfolge fest; Betrag, Kategorie und Notiz trägt Daniel nach). */
+var AUSGABEN_SPALTEN = ['Datum', 'Absender', 'Dateiname', 'Link', 'Betrag', 'Kategorie', 'Notiz'];
+
+function ausgabenlisteName_(jahr) {
+  var basis = (typeof BUERO !== 'undefined' && BUERO.AUSGABENLISTE_NAME) ? BUERO.AUSGABENLISTE_NAME : 'Ausgabenliste';
+  return basis + ' ' + jahr;
+}
+
+function dateiIdAusLink_(link) {
+  var m = String(link || '').match(/\/d\/([\w-]+)/);
+  return m ? m[1] : '';
+}
+
+/** true, wenn Link oder Datei-ID schon in der Ausgabenliste steht. */
+function ausgabenlisteIstDuplikat_(rows, link) {
+  var ziel = String(link || '');
+  var id = dateiIdAusLink_(ziel);
+  if (!ziel && !id) return false;
+  return (rows || []).some(function (r) {
+    var vorhanden = String(r.link || '');
+    if (ziel && vorhanden === ziel) return true;
+    return !!(id && dateiIdAusLink_(vorhanden) === id);
+  });
+}
+
+/** Eine neue Zeile: Betrag, Kategorie und Notiz bleiben leer. */
+function ausgabenZeileWerte_(eintrag) {
+  return [
+    eintrag.datum || '',
+    eintrag.absender || '',
+    eintrag.dateiname || '',
+    eintrag.link || '',
+    '',
+    '',
+    '',
+  ];
+}
+
+/**
+ * Ob der einmalige Gewerbe-Hinweis gesendet werden soll.
+ * props.aus / props.gesendet stammen aus den Script Properties.
+ * Jeder gesetzte Wert in gesendet (auch manuell) blockiert; aus nur bei „true“.
+ */
+function gewerbeHinweisSollSenden_(props, hatBezahlte) {
+  props = props || {};
+  if (String(props.aus || '').toLowerCase() === 'true') return false;
+  if (String(props.gesendet || '').trim()) return false;
+  return !!hatBezahlte;
+}
+
+function gewerbeHinweisText_(nummer, datumText) {
+  return 'Gewerbe jetzt anmelden\nErste bezahlte Rechnung: ' + nummer + ', ' + datumText;
+}
+
+function gewerbeHinweisDatumText_(r) {
+  if (r && istDatum_(r.datum)) return datumDe_(r.datum);
+  if (r && istDatum_(r.bezahltAm)) return datumDe_(r.bezahltAm);
+  return '';
+}
+
+/** Zeitpunkt der Rechnung, sonst der Zahlung. null, wenn beides fehlt. */
+function zeitBezahlte_(r) {
+  if (r && istDatum_(r.datum)) return r.datum.getTime();
+  if (r && istDatum_(r.bezahltAm)) return r.bezahltAm.getTime();
+  return null;
+}
+
+/** Früheste bezahlte Rechnung. Ohne Datum ans Ende, dort nach Nummer. */
+function ersteBezahlteAusRows_(rows) {
+  var bezahlt = (rows || []).filter(function (r) {
+    return String(r.status || '').toLowerCase() === 'bezahlt' && r.nummer;
+  });
+  bezahlt.sort(function (a, b) {
+    var da = zeitBezahlte_(a);
+    var db = zeitBezahlte_(b);
+    if (da === null && db === null) return String(a.nummer).localeCompare(String(b.nummer));
+    if (da === null) return 1;
+    if (db === null) return -1;
+    if (da !== db) return da - db;
+    return String(a.nummer).localeCompare(String(b.nummer));
+  });
+  return bezahlt[0] || null;
+}
+
