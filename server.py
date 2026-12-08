@@ -325,7 +325,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     @app.middleware("http")
     async def local_plan_cache_control(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith(("/api/coach/local/", "/api/client/", "/k/")) or request.url.path == "/api/clients":
+        if request.url.path.startswith(("/api/coach/local/", "/api/client/", "/api/stammdaten", "/k/")) or request.url.path == "/api/clients":
             response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -460,6 +460,8 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         include_legacy_clients, legacy_ui, schmiede_dir, konsole_dir, spa_document,
     )
     include_legacy_clients(app)
+    from coach_stammdaten import create_router as create_stammdaten_router
+    app.include_router(create_stammdaten_router())
     from coach_client_copilot import router as client_copilot_router
     app.include_router(client_copilot_router)
     from coach_yuhonas import create_router as create_yuhonas_router
