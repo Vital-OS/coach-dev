@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from coach_csuite_runtime import Runtime
 from coach_workspace_stand import (
@@ -188,6 +189,45 @@ class WorkspaceStandTests(unittest.TestCase):
         self.assertNotIn('for insert', sql)
         self.assertNotIn('for update', sql)
         self.assertIn("role in ('coo', 'cmo', 'cso', 'cpo', 'cto', 'cfo')", sql)
+
+
+class CopilotStandTests(unittest.TestCase):
+    def test_keeps_titles_and_drops_client_names(self):
+        class Fake:
+            def request(self, method, path):
+                if 'csuite_runs' in path:
+                    return [{'id': 'run-1', 'role': 'cfo', 'status': 'pending_approval', 'title': 'Kasse', 'preview': 'geheim'}]
+                return [{'identifier': 'ELD-2', 'role': 'cto', 'title': 'Deploy', 'state': 'Todo', 'full_name': 'Ada'}]
+
+        stand_view = stand.copilot_stand(Fake())
+        self.assertTrue(stand_view['available'])
+        self.assertEqual(stand_view['runs'][0]['title'], 'Kasse')
+        self.assertNotIn('preview', stand_view['runs'][0])
+        self.assertNotIn('full_name', stand_view['issues'][0])
+        self.assertNotIn('Ada', json.dumps(stand_view))
+
+    def test_reports_missing_credentials(self):
+        with patch.object(stand, 'configured_client', return_value=None):
+            self.assertEqual(stand.copilot_stand(), {'available': False})
+
+
+class FileKeyTests(unittest.TestCase):
+    def test_coach_env_is_read_before_the_older_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            env = root / '.env'
+            env.mkdir()
+            (env / 'fitness.env').write_text('LINEAR_API_KEY=aus-fitness\n', encoding='utf-8')
+            (env / 'coach.env').write_text(
+                'LINEAR_API_KEY=aus-coach\nSTRIPE_RESTRICTED_KEY=rk_test\nSUPABASE_SECRET_KEY=\n',
+                encoding='utf-8',
+            )
+            with patch.object(stand.Path, 'home', return_value=root), \
+                 patch.dict(stand.os.environ, {}, clear=False):
+                stand.os.environ.pop('LINEAR_API_KEY', None)
+                self.assertEqual(stand.linear_key(), 'aus-coach')
+                self.assertEqual(stand._file_key('STRIPE_RESTRICTED_KEY'), 'rk_test')
+                self.assertEqual(stand._file_key('SUPABASE_SECRET_KEY'), '')
 
 
 if __name__ == '__main__':
