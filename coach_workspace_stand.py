@@ -95,6 +95,7 @@ def issue_row(issue):
 
 def _file_key(name):
     for path in (
+        Path.home() / '.env' / 'coach.env',
         Path.home() / '.env' / 'fitness.env',
         Path.home() / '.env' / 'aos.env',
         Path.home() / '.env' / 'supabase.env',
@@ -216,6 +217,29 @@ def publish_run(item, client=None):
         return None
     client.upsert_runs([row])
     return row
+
+
+def copilot_stand(client=None):
+    """Auftragstitel und Issues für den Seitenchat. Ohne Klientennamen, ohne Entwürfe."""
+    client = configured_client() if client is None else client
+    if client is None:
+        return {'available': False}
+    runs = client.request(
+        'GET',
+        '/rest/v1/csuite_runs?select=id,role,status,title&order=updated_at.desc&limit=24',
+    ) or []
+    issues = client.request(
+        'GET',
+        '/rest/v1/workspace_issues?select=identifier,role,title,state&order=updated_at.desc&limit=40',
+    ) or []
+    keep_run = ('id', 'role', 'status', 'title')
+    keep_issue = ('identifier', 'role', 'title', 'state')
+    return {
+        'available': True,
+        'source': 'supabase',
+        'runs': [{key: row.get(key) for key in keep_run} for row in runs if isinstance(row, dict)],
+        'issues': [{key: row.get(key) for key in keep_issue} for row in issues if isinstance(row, dict)],
+    }
 
 
 def stand_payload(role, local_runs, client=None):
