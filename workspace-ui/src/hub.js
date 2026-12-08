@@ -1,4 +1,5 @@
 import { mount } from './csuite-run.js'
+import { mountHubCopilot } from './hub-copilot.js'
 
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
 const laptop = 'https://ideapad.tail7a15d6.ts.net:8443/coach/'
@@ -16,3 +17,5 @@ if (run && !local && !location.hostname.endsWith('.ts.net')) {
   run.hidden = false
   mount(run)
 }
+
+mountHubCopilot(document.body, document.querySelector('main'))
