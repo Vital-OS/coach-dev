@@ -136,8 +136,10 @@ historische alternative App-Komposition, kein zusätzlicher Laufzeitdienst.
 | `GET /api/client/<id>/copilot/engines` | verfügbare lokale CLI-Engines; Vibe ist Standard |
 | `GET /api/client/<id>/copilot/chats` | WACLI-Direktchats lesend suchen, exakte Telefonnummer bevorzugen |
 | `POST /api/client/<id>/copilot/draft` | Nachrichten seit der letzten Notiz und Rohnotiz lokal analysieren; liefert nur einen bearbeitbaren Entwurf |
+| `POST /api/copilot/chat` | Sidechat von Lagebrief, Leitstand und Tisch. Loopback oder Tailnet `:8443` (Owner-Login, Host `*.ts.net`), nie Funnel. Herkunft `vos-zentrale.web.app` (plus localhost). Vibe, eine Antwort, kein Chat-Protokoll auf der Platte. |
 
-Alle Routen sind loopback-only. WACLI läuft mit `--read-only`; die Coach-API
+Alle Routen sind loopback-only. Der Seitenchat lässt zusätzlich die Herkunft der
+VOS-Zentrale zu, direkt vom Laptop oder über `https://ideapad.tail7a15d6.ts.net:8443/api/copilot`. Der Funnel bleibt ohne diesen Pfad. WACLI läuft mit `--read-only`; die Coach-API
 persistiert keinen Chatdump. Vibe läuft mit temporärem `VIBE_HOME`, damit auch
 sein lokales Sitzungsprotokoll nach dem Lauf entfernt wird. Andere ausgewählte
 CLIs können eigene Verlaufsregeln haben. Die Praxisansicht speichert nur den
@@ -145,7 +147,7 @@ bearbeiteten Entwurf über die angemeldete Coach-Supabase-Session. Der
 Altbestand-Import verwendet stabile Pfade und überschreibt abweichende
 Supabase-Dokumente nicht.
 
-`bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand` und `coach_clients`. Zurück kommen Titel, Status, Linear-Kennung und Klientenname. Entwurf, Notiz und Plan bleiben auf der API. Kein Funnel, kein eigener Port.
+`bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand`, `coach_clients`, `coach_pulse` sowie Stammdaten `klienten_*` (Surface aus `~/.local/Klienten/lib/clientctl/registry.py`) gegen `/api/stammdaten` (`coach_stammdaten.py` → clientctl). Rename/Delete brauchen `apply=true`. Entwurf, Notiz und Plan bleiben auf der API. Kein Funnel, kein eigener Port. Bootstrap `klienten-mcp` spricht clientctl noch direkt; langfristig reicht coach-mcp.
 
 ## Org-Dashboard-API (`/api/org`, seit 2026-11-13)
 
