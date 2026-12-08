@@ -161,7 +161,7 @@ class CoachApiMcpTests(unittest.TestCase):
         self.assertTrue(any(path.startswith("/journal?") and "date=2026-12-01" in path for path in paths))
         self.assertIn("/fitness/inbox", paths)
         self.assertIn("/api/org/coaching", paths)
-        self.assertTrue(any(path.startswith("/fitness/coach/feed?") and "limit=5" in path for path in paths))
+        self.assertTrue(any(path.startswith("/fitness/coach/feed?") and "limit=5" in path and "uid=uid1" in path for path in paths))
         self.assertTrue(all(item[1] == f"Bearer {TOKEN}" for item in Handler.seen))
         self.assertTrue(all(item[2] == "uid1" for item in Handler.seen))
 
@@ -191,6 +191,26 @@ class CoachApiMcpTests(unittest.TestCase):
         self.assertTrue(payload["result"]["isError"])
         self.assertNotIn("secret", payload["result"]["content"][0]["text"])
         self.assertIn("COACH_API_TOKEN", payload["result"]["content"][0]["text"])
+
+    def test_unexpected_tool_error_stays_in_the_session(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("coach_api_mcp_under_test", SERVER)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        def boom(*_args, **_kwargs):
+            raise TimeoutError("timed out")
+
+        module.call_tool = boom
+        reply = module.handle({
+            "jsonrpc": "2.0",
+            "id": 7,
+            "method": "tools/call",
+            "params": {"name": "coach_health", "arguments": {}},
+        })
+        self.assertTrue(reply["result"]["isError"])
+        self.assertIn("timed out", reply["result"]["content"][0]["text"])
 
     def test_smoke_script_lists_tools(self):
         proc = subprocess.run([sys.executable, str(ROOT / "mcp" / "smoke.py")], capture_output=True, timeout=8, check=False)

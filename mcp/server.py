@@ -73,6 +73,24 @@ def api_base() -> str:
     return raw
 
 
+def _configured_uid() -> str | None:
+    raw = os.environ.get("COACH_UID", "").strip()
+    if not raw:
+        return None
+    return _ident(raw, "COACH_UID")
+
+
+def _uid_arg(args: dict) -> str | None:
+    """Explicit uid wins. Otherwise COACH_UID goes in the query.
+
+    GET /fitness/coach/feed and /fitness/coach/drafts only read ?uid=.
+    Session and journal routes also honor X-User-UID; the query still
+    matches the tool description when the argument is left empty.
+    """
+    given = _optional(args, "uid", lambda value: _ident(value, "uid"))
+    return given or _configured_uid()
+
+
 def _headers() -> dict[str, str]:
     headers = {"Accept": "application/json"}
     token = os.environ.get("COACH_API_TOKEN", "").strip()
@@ -97,7 +115,10 @@ def _request(method: str, path: str, query: dict | None = None, body: dict | Non
     opener = urllib.request.build_opener(_NoRedirect())
     try:
         with opener.open(request, timeout=30) as response:
-            raw = response.read()
+            try:
+                raw = response.read()
+            except Exception as error:
+                raise RuntimeError("coach-api hat die Antwort abgebrochen.") from error
     except urllib.error.HTTPError as error:
         detail = error.read().decode(errors="replace")[:500]
         try:
@@ -106,7 +127,9 @@ def _request(method: str, path: str, query: dict | None = None, body: dict | Non
         except json.JSONDecodeError:
             pass
         raise RuntimeError(f"coach-api {error.code} {method} {path}: {detail}") from error
-    except urllib.error.URLError as error:
+    except RuntimeError:
+        raise
+    except Exception as error:
         raise RuntimeError("coach-api ist nicht erreichbar. coach-api.service auf diesem Laptop muss laufen.") from error
     if not raw:
         return {"ok": True}
@@ -250,37 +273,32 @@ def _profiles(_args: dict):
 
 def _feed(args: dict):
     _take(args, {"uid", "limit"})
-    uid = _optional(args, "uid", lambda value: _ident(value, "uid"))
     limit = _optional(args, "limit", lambda value: _int(value, "limit", 1, 100))
-    return "GET", "/fitness/coach/feed", _query(args, {"uid": uid, "limit": limit if limit is not None else 20}), None
+    return "GET", "/fitness/coach/feed", _query(args, {"uid": _uid_arg(args), "limit": limit if limit is not None else 20}), None
 
 
 def _session(args: dict):
     _take(args, {"date", "uid", "id"})
     day = _optional(args, "date", lambda value: _date(value, "date"))
-    uid = _optional(args, "uid", lambda value: _ident(value, "uid"))
     sid = _optional(args, "id", lambda value: _ident(value, "id"))
-    return "GET", "/session", _query(args, {"date": day, "uid": uid, "id": sid}), None
+    return "GET", "/session", _query(args, {"date": day, "uid": _uid_arg(args), "id": sid}), None
 
 
 def _session_history(args: dict):
     _take(args, {"uid", "limit"})
-    uid = _optional(args, "uid", lambda value: _ident(value, "uid"))
     limit = _optional(args, "limit", lambda value: _int(value, "limit", 1, 50))
-    return "GET", "/session/history", _query(args, {"uid": uid, "limit": limit if limit is not None else 10}), None
+    return "GET", "/session/history", _query(args, {"uid": _uid_arg(args), "limit": limit if limit is not None else 10}), None
 
 
 def _journal_days(args: dict):
     _take(args, {"uid"})
-    uid = _optional(args, "uid", lambda value: _ident(value, "uid"))
-    return "GET", "/journal/list", _query(args, {"uid": uid}), None
+    return "GET", "/journal/list", _query(args, {"uid": _uid_arg(args)}), None
 
 
 def _journal(args: dict):
     _take(args, {"date", "uid"})
     day = _optional(args, "date", lambda value: _date(value, "date"))
-    uid = _optional(args, "uid", lambda value: _ident(value, "uid"))
-    return "GET", "/journal", _query(args, {"date": day, "uid": uid}), None
+    return "GET", "/journal", _query(args, {"date": day, "uid": _uid_arg(args)}), None
 
 
 def _inbox(_args: dict):
@@ -310,9 +328,8 @@ def _weekly(args: dict):
 
 def _coverage(args: dict):
     _take(args, {"uid", "days"})
-    uid = _optional(args, "uid", lambda value: _ident(value, "uid"))
     days = _optional(args, "days", lambda value: _int(value, "days", 1, 90))
-    return "GET", "/coverage/detailed", _query(args, {"uid": uid, "days": days if days is not None else 7}), None
+    return "GET", "/coverage/detailed", _query(args, {"uid": _uid_arg(args), "days": days if days is not None else 7}), None
 
 
 def _notes(args: dict):
@@ -352,15 +369,13 @@ def _search(args: dict):
 def _plan_today(args: dict):
     _take(args, {"date", "uid"})
     day = _optional(args, "date", lambda value: _date(value, "date"))
-    uid = _optional(args, "uid", lambda value: _ident(value, "uid"))
-    return "GET", "/plan/today", _query(args, {"date": day, "uid": uid}), None
+    return "GET", "/plan/today", _query(args, {"date": day, "uid": _uid_arg(args)}), None
 
 
 def _drafts(args: dict):
     _take(args, {"uid", "status"})
-    uid = _optional(args, "uid", lambda value: _ident(value, "uid"))
     status = _optional(args, "status", lambda value: _string(value, "status", re.compile(r"^(pending|approved|dismissed)$"), "pending, approved oder dismissed"))
-    return "GET", "/fitness/coach/drafts", _query(args, {"uid": uid, "status": status}), None
+    return "GET", "/fitness/coach/drafts", _query(args, {"uid": _uid_arg(args), "status": status}), None
 
 
 def _macrocycles(args: dict):
@@ -408,7 +423,7 @@ def _tool(name: str, title: str, description: str, schema: dict, build, *, write
 
 _ID = {"type": "string", "minLength": 1, "maxLength": 128}
 _DATE = {"type": "string", "description": "YYYY-MM-DD. Leer lässt die API den heutigen Tag nehmen."}
-_UID = {"type": "string", "description": "Firebase-UID oder Klienten-Kennung. Leer: aktive UID der Coach-API (X-User-UID / COACH_UID)."}
+_UID = {"type": "string", "description": "Firebase-UID oder Klienten-Kennung. Leer heißt: COACH_UID als ?uid= und als X-User-UID. Der Feed und die Entwürfe lesen nur ?uid=."}
 
 TOOLS = [
     _tool("coach_health", "Coach-API Status", "Liveness der lokalen Coach-API: Dienst, Port, ob Fitness, Fuel und Relax im Prozess hängen. GET /health.", _schema({}), _health),
@@ -502,9 +517,10 @@ def handle(message: dict) -> dict | None:
         try:
             payload = call_tool(params.get("name") or "", params.get("arguments") or {})
             return {"jsonrpc": "2.0", "id": ident, "result": _result(json.dumps(payload, ensure_ascii=False))}
-        except RuntimeError as error:
+        except Exception as error:
             print(f"coach-api-mcp {params.get('name')} failed", file=sys.stderr)
-            return {"jsonrpc": "2.0", "id": ident, "result": _result(str(error), error=True)}
+            text = str(error).strip() or error.__class__.__name__
+            return {"jsonrpc": "2.0", "id": ident, "result": _result(text, error=True)}
     if method and ident is not None and not str(method).startswith("notifications/"):
         return {"jsonrpc": "2.0", "id": ident, "error": {"code": -32601, "message": "Methode nicht unterstützt"}}
     return None
@@ -555,7 +571,14 @@ def main() -> int:
             return 0
         if not message:
             continue
-        reply = handle(message)
+        try:
+            reply = handle(message)
+        except Exception as error:
+            print(f"coach-api-mcp {message.get('method')} failed", file=sys.stderr)
+            ident = message.get("id")
+            if ident is None:
+                continue
+            reply = {"jsonrpc": "2.0", "id": ident, "error": {"code": -32603, "message": str(error).strip() or error.__class__.__name__}}
         if reply is None:
             continue
         _write_message(out, reply, framed)
