@@ -145,7 +145,9 @@ bearbeiteten Entwurf über die angemeldete Coach-Supabase-Session. Der
 Altbestand-Import verwendet stabile Pfade und überschreibt abweichende
 Supabase-Dokumente nicht.
 
-`bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand` und `coach_clients`. Zurück kommen Titel, Status, Linear-Kennung und Klientenname. Entwurf, Notiz und Plan bleiben auf der API. Kein Funnel, kein eigener Port.
+`bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand`, `coach_clients` und `coach_pulse`. Zurück kommen Titel, Status, Linear-Kennung und Klientenname. Entwurf, Notiz und Plan bleiben auf dieser schmalen Schnittstelle. Kein Funnel, kein eigener Port.
+
+`mcp/server.py` (`bin/coach-api-mcp`) ist der zweite stdio-MCP für Coding-Agenten und spricht die fachlichen Routen derselben API an: Praxis-Klienten, Sessions, Journal, Pläne, Inbox, Check-in-Rhythmus. Lesen ist der Normalfall; `coach_feedback` schreibt nur mit `confirm=true`. URL und Token kommen aus `COACH_API` / `COACH_API_TOKEN` oder `~/.env/coach.env` (`COACH_MCP_ENV_FILE`). Konfiguration: [mcp/README.md](../mcp/README.md).
 
 ## Org-Dashboard-API (`/api/org`, seit 2026-11-13)
 
