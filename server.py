@@ -286,12 +286,18 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     # Firebase Hosting (fitness-aos / vos-coach) → Funnel `:9150` braucht CORS;
     # attach_fitness_api mountet Router ohne die CORSMiddleware aus fitness.api.main.
     from fastapi.middleware.cors import CORSMiddleware
+    # Chrome Private Network Access: öffentliche Seiten (vos-zentrale.web.app)
+    # schicken Access-Control-Request-Private-Network an das Tailnet. Ohne
+    # allow_private_network antwortet Starlette mit 400 „Disallowed CORS private-network“.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
         allow_methods=["*"],
         allow_headers=["*"],
+        allow_private_network=True,
     )
+    from coach_client_copilot import PrivateNetworkHeader
+    app.add_middleware(PrivateNetworkHeader)
 
     app.state.backends = backends
     app.state.fitness_api_local = False
