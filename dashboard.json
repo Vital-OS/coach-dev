@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-08T22:09:35+00:00",
+  "generated_at": "2026-12-08T22:18:14+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-08T22:08:51Z",
+   "pushed_at": "2026-12-08T22:17:43Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 24,
+   "dev_behind": 25,
    "dev_ahead": 18,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "6c75f750 2026-12-08T23:08:36+01:00"
+   "master_head": "6616299d 2026-12-08T23:17:34+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "6c75f750feca711ef81c59e2abe818c2e367b627"
+   "sha": "6616299d381ff7efbefd7294198b146f2dc2b351"
   },
   "commits": [
+   {
+    "sha": "6616299d",
+    "date": "2026-12-08T23:17:34+01:00",
+    "author": "nimmsel23",
+    "subject": "fuel(llm): modus-abhaengig — lokal vibe/cli statt API-Key, cloud Vertex"
+   },
    {
     "sha": "6c75f750",
     "date": "2026-12-08T23:08:36+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-07T17:06:09Z",
     "author": "cursor[bot]",
     "subject": "fix(vercel): Git-Deployments nur noch für master (#155)"
-   },
-   {
-    "sha": "c0028435",
-    "date": "2026-12-07T17:01:16Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(gas): clasp-deploy für CEO- und PR-Wache unter nimmsel23 (#157)"
    }
   ],
   "activity": [
@@ -233,28 +233,28 @@
    },
    {
     "day": "2026-12-08",
-    "n": 14
+    "n": 15
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-08T22:09:33Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48173261756",
-    "sha": "6c75f75"
-   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-08T22:08:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48173092095",
+    "created_at": "2026-12-08T22:17:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48174801151",
+    "sha": "6616299"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-08T22:11:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48173690321",
     "sha": "6c75f75"
    },
    {
@@ -356,26 +356,6 @@
     "created_at": "2026-12-08T00:52:00Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47957591513",
     "sha": "37dfc61"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "buero-gewerbe-ausgaben",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T17:12:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47875876526",
-    "sha": "50a221a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "buero-gewerbe-ausgaben",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-07T17:12:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47875868075",
-    "sha": "50a221a"
    }
   ],
   "issues": [
@@ -513,7 +493,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-08T22:08:48Z",
+    "updated_at": "2026-12-08T22:09:44Z",
     "labels": [
      "dashboard"
     ],
@@ -830,7 +810,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (18 vor, 24 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (18 vor, 25 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
