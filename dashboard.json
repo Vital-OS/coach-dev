@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T17:06:36+00:00",
+  "generated_at": "2026-12-08T01:01:12+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-07T17:06:19Z",
+   "pushed_at": "2026-12-08T01:00:50Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,59 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 88,
-   "dev_ahead": 16,
+   "dev_behind": 8,
+   "dev_ahead": 18,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
-   "dev_head": "fd1bb291 2026-12-01T17:53:55+01:00",
-   "master_head": "b4942cde 2026-12-07T17:06:09Z"
+   "dev_head": "544928b9 2026-12-07T17:12:10Z",
+   "master_head": "efbea009 2026-12-08T02:00:04+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "b4942cde9a1d34657b79789d6044c59285a7df22"
+   "sha": "efbea0091a0a28194f6d17f2a7a7c92390d17d0c"
   },
   "commits": [
+   {
+    "sha": "efbea009",
+    "date": "2026-12-08T02:00:04+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: vibe/advent-supabase-leads nach master"
+   },
+   {
+    "sha": "37dfc613",
+    "date": "2026-12-08T01:45:33+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(hub): Copilot-Spalte neben die Hub-Karten setzen"
+   },
+   {
+    "sha": "bac1667b",
+    "date": "2026-12-08T01:28:19+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(copilot): Stand ohne Klientennamen für den Seitenchat"
+   },
+   {
+    "sha": "224e10e0",
+    "date": "2026-12-08T01:07:00+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(mcp): Puls in den lokalen Coach-Stand aufnehmen"
+   },
+   {
+    "sha": "1dec5e9d",
+    "date": "2026-12-08T00:59:34+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(mcp): lokalen Coach-Stand für Vibe, Claude und Grok öffnen"
+   },
+   {
+    "sha": "27057f51",
+    "date": "2026-12-07T22:09:38+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: auto-update NEXT.md"
+   },
+   {
+    "sha": "a7ad4d20",
+    "date": "2026-12-07T17:10:26Z",
+    "author": "nimmsel23",
+    "subject": "fix(ci): Migration advent_seats ins Repo nachziehen (#158)"
+   },
    {
     "sha": "b4942cde",
     "date": "2026-12-07T17:06:09Z",
@@ -46,6 +88,12 @@
     "date": "2026-12-07T16:52:46Z",
     "author": "Cursor Agent",
     "subject": "fix(vercel): Git-Deployments nur noch für master"
+   },
+   {
+    "sha": "e3d9ddd5",
+    "date": "2026-12-07T16:59:38+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(website): 6Pack Download-Seite v1.0 + App-Datenschutz aktualisieren"
    },
    {
     "sha": "29362d71",
@@ -100,61 +148,9 @@
     "date": "2026-12-06T23:07:17Z",
     "author": "Cursor Agent",
     "subject": "coach_pulse: --write nach org/COACH-PULSE.json in vos"
-   },
-   {
-    "sha": "5b09d5fa",
-    "date": "2026-12-06T22:31:55Z",
-    "author": "nimmsel23",
-    "subject": "gas-gutschein: Vorlage umbenennen (Namenskonflikt Gutschein.js/.html), scriptId eintragen (#149)"
-   },
-   {
-    "sha": "64cd52a1",
-    "date": "2026-12-06T23:25:46+01:00",
-    "author": "nimmsel23",
-    "subject": "Buchungs-Wache: THE-FIRE-Buchungen per Mail, ohne Grok-Bot (#140)"
-   },
-   {
-    "sha": "abb19f5c",
-    "date": "2026-12-06T22:20:05Z",
-    "author": "nimmsel23",
-    "subject": "fix(gas-gutschein): keine Gültigkeit als Standard, fester Käufer-Mailtext (#148)"
-   },
-   {
-    "sha": "1e676941",
-    "date": "2026-12-06T21:30:53Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "gas-ceo-wache: fünf CEO-Bot-Routinen als Apps-Script-Automation (ohne Grok-Guthaben) (#143)"
-   },
-   {
-    "sha": "864e7a77",
-    "date": "2026-12-06T21:30:45Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "gas-pr-wache: Nila-West-Routinen (Konsistenz-Check, THE-FIRE-Entwürfe) als Apps Script (#145)"
-   },
-   {
-    "sha": "cae0a86b",
-    "date": "2026-12-06T21:30:37Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(gas): Clasp-Push auf master für alle gas-* Ordner (#146)"
-   },
-   {
-    "sha": "3805e5a9",
-    "date": "2026-12-06T20:52:44Z",
-    "author": "nimmsel23",
-    "subject": "fix(gas-gutschein): Log flushen, bevor das Script-Lock frei wird (#144)"
-   },
-   {
-    "sha": "59837d23",
-    "date": "2026-12-06T20:40:15Z",
-    "author": "nimmsel23",
-    "subject": "feat(gas-gutschein): THE FIRE Gutschein-Generator (Stripe -> PDF -> Mail, TEST-Modus) (#142)"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-17",
-    "n": 0
-   },
    {
     "day": "2026-11-18",
     "n": 0
@@ -225,7 +221,7 @@
    },
    {
     "day": "2026-12-05",
-    "n": 21
+    "n": 22
    },
    {
     "day": "2026-12-06",
@@ -233,29 +229,93 @@
    },
    {
     "day": "2026-12-07",
-    "n": 10
+    "n": 13
+   },
+   {
+    "day": "2026-12-08",
+    "n": 5
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-07T17:06:27Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47874669942",
-    "sha": "b4942cd"
-   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-07T17:06:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47874624992",
-    "sha": "b4942cd"
+    "created_at": "2026-12-08T01:00:50Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47958864618",
+    "sha": "efbea00"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T00:52:55Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47957725495",
+    "sha": "a7ad4d2"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/advent-supabase-leads",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-08T00:52:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47957591513",
+    "sha": "37dfc61"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T23:59:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47949614449",
+    "sha": "a7ad4d2"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "buero-gewerbe-ausgaben",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T17:12:15Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47875876526",
+    "sha": "50a221a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "buero-gewerbe-ausgaben",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-07T17:12:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47875868075",
+    "sha": "50a221a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-coach-dev-advent-seats-migration",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-07T17:10:35Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47875534553",
+    "sha": "995cee6"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/ci-fix-coach-dev-advent-seats-migration",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T17:07:52Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47874968782",
+    "sha": "995cee6"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -326,96 +386,6 @@
     "created_at": "2026-12-07T16:53:06Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47871918927",
     "sha": "474cea4"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/advent-supabase-leads",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-07T16:01:46Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47861286063",
-    "sha": "e3d9ddd"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T10:29:01Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47800584060",
-    "sha": "29362d7"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "cursor/cto-wache-filter-6acd",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-07T09:49:20Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47793861364",
-    "sha": "9179c16"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "cursor/cto-wache-filter-6acd",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T09:49:20Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47793861197",
-    "sha": "9179c16"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/gas-cto-wache",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-07T09:36:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47791720405",
-    "sha": "33b2e6e"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/gas-cto-wache",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T09:27:20Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47790110449",
-    "sha": "33b2e6e"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dependabot/github_actions/actions-9ef003be19",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T02:56:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47738922968",
-    "sha": "9203bbe"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/github_actions/actions-9ef003be19",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-07T02:56:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47738920788",
-    "sha": "9203bbe"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/org-bot-pr-race",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-07T02:53:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47738663588",
-    "sha": "d3c9e00"
    }
   ],
   "issues": [
@@ -553,7 +523,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-07T17:01:46Z",
+    "updated_at": "2026-12-07T17:06:44Z",
     "labels": [
      "dashboard"
     ],
@@ -797,18 +767,6 @@
     "draft": false
    },
    {
-    "number": 154,
-    "title": "chore(website): 6Pack Download-Seite v1.0 + App-Datenschutz aktualisieren",
-    "created_at": "2026-12-07T16:01:41Z",
-    "updated_at": "2026-12-07T16:01:47Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/154",
-    "author": "vitalos-org-bot[bot]",
-    "head": "vibe/advent-supabase-leads",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 153,
     "title": "fix(gas): CTO-Wache übersieht keine Signale und keine Markdown-Dateien",
     "created_at": "2026-12-07T09:40:00Z",
@@ -824,7 +782,7 @@
     "number": 147,
     "title": "gas-buero: einmaliger Gewerbe-Hinweis und Ausgabenliste",
     "created_at": "2026-12-06T22:09:03Z",
-    "updated_at": "2026-12-06T22:25:34Z",
+    "updated_at": "2026-12-07T17:12:09Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/147",
     "author": "nimmsel23",
@@ -933,7 +891,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (16 vor, 88 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (18 vor, 8 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
