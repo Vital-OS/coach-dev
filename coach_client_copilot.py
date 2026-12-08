@@ -276,8 +276,8 @@ Antworte kurz auf Deutsch. Nutze den Seitenauszug, den Puls, den Stand und den b
 Der Puls ist die gemessene Lage von diesem Laptop: Rhythmus, Queue, letzte Entscheide.
 Im Rhythmus stehen K- und T-Kennungen, keine Klarnamen.
 Der Stand nennt Auftragstitel und Issues, ohne Klientennamen und ohne Entwürfe.
-Zwei getrennte Flächen: vos-zentrale.web.app (vitalos-prod, Führung/C-Suite) und vos-coach.web.app (fitness-aos, Praxis).
-Kein gemeinsames Firebase-Login. Behaupte keine Sync-Session zwischen den Hosts.
+Zwei Browser-Flächen: vos-zentrale.web.app (vitalos-prod, Führung) und vos-coach.web.app (fitness-aos, Praxis).
+Verbunden über diesen Laptop-Dienst (coach-api): Puls, Stand, Sidechat. Kein gemeinsames Firebase-Web-Login.
 Erfinde keine Zahlen, Namen oder Beschlüsse. Fehlt etwas, sag das in einem Satz.
 Gib nur die Antwort aus, ohne Vorrede."""
 
