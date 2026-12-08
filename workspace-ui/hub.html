@@ -16,6 +16,9 @@
         --ink: #142338;
         --muted: #4f6078;
         --sidebar: #16384f;
+        --sidebar-ink: #e8eef3;
+        --sidebar-muted: #c5d4e2;
+        --gold: #c6a15b;
         --accent: #2f7a6f;
         --accent-soft: rgba(47, 122, 111, 0.14);
         --shadow: 0 2px 10px rgba(20, 45, 70, 0.08);
@@ -24,8 +27,11 @@
       }
       * { box-sizing: border-box; }
       body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
         margin: 0;
         min-height: 100vh;
+        min-height: 100dvh;
         font-family: var(--font);
         color: var(--ink);
         background:
@@ -34,10 +40,15 @@
           linear-gradient(180deg, #f4f8ff 0%, var(--bg) 100%);
       }
       main {
-        max-width: 920px;
-        margin: 0 auto;
-        padding: 2rem 1.25rem 3rem;
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+        height: 100vh;
+        height: 100dvh;
+        overflow: auto;
+        padding: 1.75rem 1.75rem 3rem;
       }
+      .sheet { max-width: 920px; }
       .eyebrow {
         margin: 0;
         font-size: 0.75rem;
@@ -79,6 +90,10 @@
       a.card:hover {
         border-color: rgba(47, 122, 111, 0.45);
         background: var(--accent-soft);
+      }
+      a.card:focus-visible, .run button:focus-visible, .run select:focus-visible, .run textarea:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
       a.card strong { font-size: 1.05rem; }
       a.card span {
@@ -141,10 +156,137 @@
         color: var(--muted);
       }
       footer code { color: var(--accent); font-weight: 650; }
+      footer a { color: var(--accent); font-weight: 650; }
+      .copilot {
+        grid-column: 2;
+        grid-row: 1;
+        width: 340px;
+        height: 100vh;
+        height: 100dvh;
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--sidebar);
+        color: var(--sidebar-ink);
+      }
+      .copilot.is-shut { width: 44px; }
+      .copilot-rail {
+        display: none;
+        flex: 1;
+        border: 0;
+        background: transparent;
+        color: var(--sidebar-muted);
+        writing-mode: vertical-rl;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font: 600 12px/1 var(--font);
+        cursor: pointer;
+      }
+      .copilot.is-shut .copilot-rail { display: flex; align-items: center; justify-content: center; }
+      .copilot.is-shut .copilot-head,
+      .copilot.is-shut .copilot-log,
+      .copilot.is-shut .copilot-form { display: none; }
+      .copilot-head {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding: 14px 14px 12px;
+        border-bottom: 2px solid var(--gold);
+        flex: none;
+      }
+      .copilot-head strong {
+        font-family: var(--display);
+        font-size: 1.35rem;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .copilot-head span {
+        color: var(--sidebar-muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .copilot-head button {
+        margin-left: auto;
+        border: 0;
+        background: transparent;
+        color: var(--sidebar-muted);
+        font: 500 0.78rem/1 var(--font);
+        cursor: pointer;
+        padding: 0.2rem 0;
+      }
+      .copilot-log {
+        flex: 1;
+        overflow: auto;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .copilot-msg { margin: 0; white-space: pre-wrap; font-size: 0.92rem; line-height: 1.45; }
+      .copilot-msg.user {
+        align-self: flex-end;
+        max-width: 92%;
+        background: rgba(47, 122, 111, 0.38);
+        border-radius: 10px;
+        padding: 8px 10px;
+      }
+      .copilot-msg.status { color: var(--sidebar-muted); font-size: 0.82rem; }
+      .copilot-form {
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+        padding: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        flex: none;
+      }
+      .copilot-form textarea {
+        flex: 1;
+        resize: none;
+        min-height: 44px;
+        max-height: 120px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--sidebar-ink);
+        font: inherit;
+        padding: 8px;
+      }
+      .copilot-form textarea::placeholder { color: var(--sidebar-muted); }
+      .copilot-form button {
+        border: 0;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font: 650 0.85rem/1 var(--font);
+        padding: 0.7rem 0.8rem;
+        cursor: pointer;
+      }
+      .copilot-form button:disabled { opacity: 0.55; cursor: default; }
+      .copilot-rail:focus-visible, .copilot-head button:focus-visible, .copilot-form textarea:focus-visible, .copilot-form button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+      @media (max-width: 800px) {
+        body { display: block; }
+        main { height: auto; min-height: 100vh; min-height: 100dvh; padding-right: 3.25rem; }
+        .copilot {
+          position: fixed;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 30;
+          width: min(340px, 100%);
+          box-shadow: -16px 0 40px rgba(8, 20, 32, 0.28);
+        }
+        .copilot.is-shut { width: 44px; box-shadow: none; }
+      }
     </style>
   </head>
   <body>
     <main>
+      <div class="sheet">
       <p class="eyebrow">VitalOS · Coaching</p>
       <h1>Coach Hub</h1>
       <p class="lead">
@@ -236,8 +378,10 @@
       </div>
 
       <footer>
-        Tailnet: <code>https://ideapad.tail7a15d6.ts.net:8443/coach/</code>
+        <a href="https://vos-zentrale.web.app/lagebrief">Zentrale · Lagebrief</a>
+        · Tailnet: <code>https://ideapad.tail7a15d6.ts.net:8443/coach/</code>
       </footer>
+      </div>
     </main>
     <script type="module" src="/src/hub.js"></script>
   </body>
