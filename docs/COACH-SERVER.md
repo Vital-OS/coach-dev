@@ -145,6 +145,8 @@ bearbeiteten Entwurf über die angemeldete Coach-Supabase-Session. Der
 Altbestand-Import verwendet stabile Pfade und überschreibt abweichende
 Supabase-Dokumente nicht.
 
+`bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand` und `coach_clients`. Zurück kommen Titel, Status, Linear-Kennung und Klientenname. Entwurf, Notiz und Plan bleiben auf der API. Kein Funnel, kein eigener Port.
+
 ## Org-Dashboard-API (`/api/org`, seit 2026-11-13)
 
 Modul `coach_org.py` (eingebunden in `server.py` neben `coach_local_traction`). Liefert dem Org-Dashboard

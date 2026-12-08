@@ -248,6 +248,18 @@ def build(anonymize: bool = False) -> dict[str, Any]:
     }
 
 
+def copilot_pulse() -> dict[str, Any]:
+    """Anonymisierter Puls für den Zentrale-Copilot und den lokalen MCP."""
+    pulse = build(anonymize=True)
+    pulse["hinweis"] = "Rhythmus mit K- und T-Kennungen, ohne Klarnamen."
+    rhythm = list(pulse.get("rhythmus") or [])
+    while rhythm and len(json.dumps(pulse, ensure_ascii=False)) > 8000:
+        rhythm.pop()
+        pulse["rhythmus"] = rhythm
+        pulse["gekuerzt"] = True
+    return pulse
+
+
 PROJECT = "vitalos-prod"
 DATABASE = "dashboards"
 FS = f"https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/{DATABASE}"
