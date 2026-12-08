@@ -49,6 +49,8 @@ Bewusst nicht hier, weil Apps Script keinen Coding-Agenten starten kann:
 
 GitHub REST, Token aus `GITHUB_TOKEN`, Repo aus `DECISIONS_REPO` (Standard `nimmsel23/vos`), Branch aus `DECISIONS_BRANCH` (Standard `main`).
 
+Commits ohne `.md` unter den beiden Ordnern verdrängen keine Entscheidungsdatei. Das Skript geht die Commits der Woche von neu nach alt durch und hört auf, sobald 15 verschiedene Markdown-Pfade da sind oder 80 Commit-Details gelesen wurden.
+
 Je Pfad bleibt die neueste Fassung. Titel ist die erste Markdown-Überschrift, sonst der Dateiname. In der Mail stehen Titel, Pfad, kurzer Commit und Link. Entfernte Dateien, andere Endungen und Pfade außerhalb der beiden Ordner zählen nicht.
 
 Linear (nur wenn `LINEAR_API_KEY` gesetzt ist): offene Issues im Team `ELD` mit Label `Owner-Entscheidung`. Fehlt der Schlüssel, entfällt der Block ohne Fehlermail. Ist der Schlüssel gesetzt und Linear antwortet nicht, wird das geloggt; gibt es zugleich Dateien, geht die Wochenliste trotzdem raus. Gibt es nichts zu melden, keine Mail.
@@ -59,7 +61,7 @@ Betreff: `[CTO] Technik-Entscheidungen der Woche`. Höchstens etwa 15 Punkte, Da
 
 Suche über `GmailApp` im Postfach des Skripts. `SIGNAL_QUERY` ersetzt die vorgebaute Suche. Ohne `after:` oder `newer_than:` in der Property hängt das Skript `after:` an den Tag vor dem letzten Lauf. Danach zählt der genaue Zeitstempel der Mail.
 
-Der letzte scharfe Lauf steht in `SIGNALE_ZULETZT`. Fehlt die Property, blickt der erste Lauf 36 Stunden zurück, nicht ins ganze Postfach.
+Der letzte vollständig gelesene Zeitpunkt steht in `SIGNALE_ZULETZT`. Fehlt er, blickt der erste Lauf 36 Stunden zurück. Die Suche blättert und richtet sich nach der neuesten Mail eines Threads, nicht nach einer älteren Mail im selben Thread. Zieht die Seitengrenze vorher, merkt sich `SIGNALE_CURSOR`, wie weit der Lauf gekommen ist. Der nächste Lauf liest älter weiter und danach das, was seitdem neu war. `Run failed` ist in der Suche auf `main`/`master` eingegrenzt, Vercel auf Produktion ohne Preview.
 
 Weg gefiltert: Erfolgsmails, Preview-Deployments, Pull-Request-Branches, CI auf anderen Branches als `master` oder `main`. Je Repo oder Projekt bleibt eine Zeile (die neueste). Security-Alerts ohne Branch im Betreff zählen, weil sie am Repo hängen und nicht an einem PR.
 
@@ -93,7 +95,8 @@ Script Properties, nur die Namen hier:
 | `LINEAR_OWNER_LABEL` | nein | Standard `Owner-Entscheidung` |
 | `SIGNAL_QUERY` | nein | ersetzt die Gmail-Suche. Leer = vorgebaute Suche |
 | `CEO_POSTFACH` | nein | Standard `nimmsel23+ceo@gmail.com` |
-| `SIGNALE_ZULETZT` | nein | setzt das Skript selbst, nicht von Hand eintragen |
+| `SIGNALE_ZULETZT` | nein | setzt das Skript selbst: letzter vollständig gelesener Zeitpunkt |
+| `SIGNALE_CURSOR`, `SIGNALE_ZIEL` | nein | setzt das Skript selbst, wenn ein Lauf das Fenster nicht zu Ende liest |
 
 Ablauf:
 
