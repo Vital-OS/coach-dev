@@ -23,7 +23,7 @@ tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 
 Make source-code changes in the owning repository on `codex/`, `vibe/`, `claude/`, `research/` or `orch/`, and always commit scoped finished changes. Every `*-app` checkout is for intended Git merges/integration only and must not be edited directly.
 
-Use npm (package-lock.json). Commit scoped completed changes and open a PR against `master` (the Org-Bot merges when checks are green; never force-push, never push `master` directly). Do not update the historical VitalOS gitlink as a prerequisite for Coach releases. Preserve unrelated changes.
+Use npm (package-lock.json). Commit scoped completed changes and open a PR against `master` (the Org-Bot merges when checks are green; never force-push, never push `master` directly). Hooks aktivieren mit `git config core.hooksPath .githooks` — `pre-commit` formatiert gestagte JS/TS mit Biome 2.6.6 (dieselbe Version wie Check). Do not update the historical VitalOS gitlink as a prerequisite for Coach releases. Preserve unrelated changes.
 
 Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` and `bin/coach-release`. Rules are owned by VitalOS. Coach owns `firestore.rules.part`; VitalOS imports a committed copy through `scripts/import-coach-rules.mjs` and composes/deploys the shared ruleset. Do not deploy Firestore rules from Coach.
 

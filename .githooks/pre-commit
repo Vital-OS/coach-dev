@@ -28,6 +28,24 @@ if [ -n "$staged_all" ]; then
   fi
 fi
 
+# --- Biome-Format (blocking) für gestagte JS/TS ----------------------
+# Dieselbe Version wie Check (Coach), Schritt "Format changed JavaScript (Biome)".
+# Schreibt die Formatierung und staged die Dateien neu, damit lokale Merges
+# master nicht mit einem reinen Formatter-Diff rot machen.
+staged_js="$(git diff --cached --name-only --diff-filter=ACMRT | grep -E '\.(js|mjs|cjs|jsx|ts|tsx)$' || true)"
+if [ -n "$staged_js" ]; then
+  # shellcheck disable=SC2086
+  if ! npx --yes @biomejs/biome@2.6.6 format --write --staged --no-errors-on-unmatched -- $staged_js; then
+    echo "❌ Biome-Format fehlgeschlagen — Commit wird abgebrochen." >&2
+    echo "   Mit 'git commit --no-verify' kannst du den Hook überspringen, falls das Absicht ist." >&2
+    exit 1
+  fi
+  if ! printf '%s\n' "$staged_js" | git add --pathspec-from-file=- --; then
+    echo "❌ Formatierte Dateien konnten nicht neu gestaged werden." >&2
+    exit 1
+  fi
+fi
+
 # Coach cache versions are stamped into dist-coach after the build.
 
 # --- Build-Verifikation (blocking, nur bei build-relevanten Dateien) ----

@@ -5,7 +5,9 @@ import { excerptFromHtml, turnsForRequest, askHub } from '../src/hub-copilot.js'
 const ENDPOINT = 'https://ideapad.tail7a15d6.ts.net:8443/api/copilot/chat'
 
 test('the page excerpt drops scripts and stops at 6000 characters', () => {
-  const text = excerptFromHtml(`<style>.x{color:red}</style><script>secret()</script><p>Hub &amp; Praxis</p>${'x'.repeat(7000)}`)
+  const text = excerptFromHtml(
+    `<style>.x{color:red}</style><script>secret()</script><p>Hub &amp; Praxis</p>${'x'.repeat(7000)}`,
+  )
   assert.equal(text.includes('secret'), false)
   assert.equal(text.includes('color:red'), false)
   assert.equal(text.startsWith('Hub & Praxis'), true)
@@ -13,14 +15,17 @@ test('the page excerpt drops scripts and stops at 6000 characters', () => {
 })
 
 test('status rows stay out of the next request', () => {
-  assert.deepEqual(turnsForRequest([
-    { role: 'user', text: 'a' },
-    { role: 'assistant', kind: 'status', text: 'fehler' },
-    { role: 'assistant', text: 'b' },
-  ]), [
-    { role: 'user', text: 'a' },
-    { role: 'assistant', text: 'b' },
-  ])
+  assert.deepEqual(
+    turnsForRequest([
+      { role: 'user', text: 'a' },
+      { role: 'assistant', kind: 'status', text: 'fehler' },
+      { role: 'assistant', text: 'b' },
+    ]),
+    [
+      { role: 'user', text: 'a' },
+      { role: 'assistant', text: 'b' },
+    ],
+  )
 })
 
 test('the hub asks the tailnet copilot as page hub on vibe', async () => {
