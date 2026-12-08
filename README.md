@@ -59,6 +59,14 @@ Vitaltrainer-Portal. `vitalos` ist ein optionales, historisches Checkout; der
 Deploy-Workflow [`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
 initialisiert es nicht.
 
+Alle vier Einträge setzen `ignore = dirty`. `git status` und `git diff` melden
+dann nur noch einen anderen Gitlink-Commit, nicht uncommitteten Inhalt im
+Submodul-Worktree. Dependabot klont mit `--recurse-submodules`. Scheitert ein
+verschachteltes Submodul (SSH-URL, für den Updater nicht klonbar), bleibt der
+Worktree dirty. Ohne `ignore = dirty` sieht der Updater darin eine Änderung,
+`git add` stagt sie nicht, und `git commit` bricht die Gruppe ab. Ein
+verschobener Pin bleibt sichtbar.
+
 ```sh
 git submodule update --init modules/plan fitness/catalog/kb website
 # nur bei Bedarf:
