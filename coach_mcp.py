@@ -125,6 +125,13 @@ TOOLS = [
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False},
     },
+    {
+        "name": "coach_pulse",
+        "title": "Coach-Puls",
+        "description": "Gemessene Lage von diesem Laptop: Rhythmus mit K- und T-Kennungen, Queue, letzte Entscheide. Keine Klarnamen im Rhythmus.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False},
+    },
 ]
 
 
@@ -138,6 +145,9 @@ def call_tool(name: str, arguments: dict) -> dict:
         return slim_stand(_get(f"/api/csuite/stand?workspaceId={urllib.parse.quote(role)}"))
     if name == "coach_clients":
         return slim_clients(_get("/api/csuite/coo/overview"))
+    if name == "coach_pulse":
+        from coach_pulse import copilot_pulse
+        return copilot_pulse()
     raise RuntimeError(f"Unbekanntes Werkzeug: {name}")
 
 
@@ -159,7 +169,7 @@ def handle(message: dict) -> dict | None:
                 "protocolVersion": version,
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "coach", "version": "1"},
-                "instructions": "Lies den Coach nur über diese Werkzeuge. Sie laufen lokal gegen die coach-api. Freigaben, Entwürfe und Klientennotizen bleiben in der Coach-Oberfläche.",
+                "instructions": "Lies den Coach nur über diese Werkzeuge. coach_pulse ist die gemessene Lage. Die anderen Werkzeuge laufen lokal gegen die coach-api. Freigaben, Entwürfe und Klientennotizen bleiben in der Coach-Oberfläche.",
             },
         }
     if method == "ping" and ident is not None:

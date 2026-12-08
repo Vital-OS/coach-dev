@@ -88,7 +88,7 @@ class CoachMcpTests(unittest.TestCase):
         by_id = {item["id"]: item for item in replies}
         self.assertEqual(by_id[1]["result"]["serverInfo"]["name"], "coach")
         names = [tool["name"] for tool in by_id[2]["result"]["tools"]]
-        self.assertEqual(names, ["coach_roles", "coach_stand", "coach_clients"])
+        self.assertEqual(names, ["coach_roles", "coach_stand", "coach_clients", "coach_pulse"])
         stand = json.loads(by_id[3]["result"]["content"][0]["text"])
         self.assertEqual(stand["runs"][0]["title"], "Gespräch")
         self.assertNotIn("preview", stand["runs"][0])

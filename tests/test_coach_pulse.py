@@ -183,5 +183,15 @@ class CommitAndPushTest(unittest.TestCase):
             self.assertEqual(len(calls), 2)  # add + diff, kein commit/pull/push
 
 
+class CopilotPulseTests(unittest.TestCase):
+    def test_asks_for_anonymous_rhythm_and_caps_it(self):
+        fat = {"stand": "2026-12-08", "rhythmus": [{"id": f"K-{i:02d}", "lage": "im Rhythmus"} for i in range(400)]}
+        with patch.object(cp, "build", return_value=fat) as build:
+            pulse = cp.copilot_pulse()
+        build.assert_called_once_with(anonymize=True)
+        self.assertLessEqual(len(json.dumps(pulse, ensure_ascii=False)), 8000)
+        self.assertTrue(pulse["gekuerzt"])
+
+
 if __name__ == "__main__":
     unittest.main()
