@@ -143,6 +143,49 @@ CI ([`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
   veröffentlichten `origin/dev` an und prüft `release.json` auf
   `https://vos-coach.web.app`.
 
+## MCP für die Coach-API
+
+`mcp/server.py` ist ein stdio-MCP (nur Python-Standardbibliothek) auf die
+lokale Coach-API `:9150`: Klienten, Sessions, Journal, Pläne, Inbox,
+Check-in-Rhythmus. `bin/coach-mcp` bleibt der schmale Rollenstand.
+Details und die Werkzeugtabelle: [mcp/README.md](./mcp/README.md).
+
+Geheimnisse stehen in `~/.env/coach.env` (`COACH_API`, optional
+`COACH_API_TOKEN`, `COACH_UID`), nicht in der Client-Konfiguration.
+`/home/daniel` durch das echte Home ersetzen.
+
+`~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "coach-api": {
+      "command": "python3",
+      "args": ["/home/daniel/dev/coach-dev/mcp/server.py"],
+      "env": {
+        "COACH_MCP_ENV_FILE": "/home/daniel/.env/coach.env"
+      }
+    }
+  }
+}
+```
+
+`~/.codex/config.toml`:
+
+```toml
+[mcp_servers.coach-api]
+command = "python3"
+args = ["/home/daniel/dev/coach-dev/mcp/server.py"]
+
+[mcp_servers.coach-api.env]
+COACH_MCP_ENV_FILE = "/home/daniel/.env/coach.env"
+```
+
+```sh
+python3 mcp/smoke.py
+python3 -m unittest tests.test_coach_api_mcp -v
+```
+
 ## Dokumentation
 
 | Dokument | Inhalt |
