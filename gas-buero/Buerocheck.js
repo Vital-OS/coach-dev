@@ -74,7 +74,15 @@ function loseBelegeAblegen_(heute, log) {
       var f = files.next();
       if (f.getMimeType().indexOf('application/vnd.google-apps') === 0) continue; // Google-Dokumente/Listen bleiben, wo sie sind
       var jahr = f.getDateCreated().getFullYear();
-      if (!log.testlauf) f.moveTo(jahresordner_(BUERO.ORDNER_EINGANG, jahr, true));
+      if (!log.testlauf) {
+        f.moveTo(jahresordner_(BUERO.ORDNER_EINGANG, jahr, true));
+        ausgabeZeileAnlegen_(jahr, {
+          datum: f.getDateCreated(),
+          absender: '',
+          dateiname: f.getName(),
+          link: typeof f.getUrl === 'function' ? f.getUrl() : '',
+        }, false, log);
+      }
       log.punkt('Lose Datei „' + f.getName() + '“ nach ' + BUERO.ORDNER_EINGANG + '/' + jahr + ' verschoben.');
     }
   });
@@ -94,16 +102,67 @@ function belegeAusGmail_(heute, log) {
         var name = dateinameSicher_(ymd_(d) + '_' + von + '_' + a.getName());
         if (!log.testlauf) {
           ziel = jahresordner_(BUERO.ORDNER_EINGANG, d.getFullYear(), true);
-          if (ziel.getFilesByName(name).hasNext()) return;
-          ziel.createFile(a.copyBlob()).setName(name);
+          var schon = ziel.getFilesByName(name);
+          var datei = schon.hasNext() ? schon.next() : ziel.createFile(a.copyBlob()).setName(name);
+          ausgabeZeileAnlegen_(d.getFullYear(), {
+            datum: d,
+            absender: von,
+            dateiname: name,
+            link: typeof datei.getUrl === 'function' ? datei.getUrl() : '',
+          }, false, log);
         }
         anzahl++;
         log.info('Beleg: ' + name);
       });
     });
+    // Label erst nach der Ausgabenliste, sonst kommt ein schon abgelegter Beleg nie in die Liste.
     if (!log.testlauf) thread.addLabel(label);
   });
   if (anzahl) log.punkt(anzahl + ' Beleg(e) aus Gmail in ' + BUERO.ORDNER_EINGANG + ' abgelegt.');
+}
+
+// ---------- Ausgabenliste ----------
+
+function ausgabenliste_(jahr, anlegen) {
+  var leer = { sheet: null, rows: [] };
+  var ordner;
+  try { ordner = jahresordner_(BUERO.ORDNER_EINGANG, jahr, anlegen); } catch (e) { if (anlegen) throw e; return leer; }
+  if (!ordner) return leer;
+  var name = ausgabenlisteName_(jahr);
+  var it = ordner.getFilesByName(name);
+  var ss;
+  if (it.hasNext()) ss = SpreadsheetApp.open(it.next());
+  else if (anlegen) {
+    ss = SpreadsheetApp.create(name);
+    DriveApp.getFileById(ss.getId()).moveTo(ordner);
+    ss.getSheets()[0].appendRow(AUSGABEN_SPALTEN).setFrozenRows(1);
+  } else return leer;
+  var sheet = ss.getSheets()[0];
+  var werte = sheet.getDataRange().getValues();
+  var kopf = werte[0] || AUSGABEN_SPALTEN;
+  var idx = function (n) { return kopf.indexOf(n); };
+  var rows = werte.slice(1).map(function (z) {
+    return {
+      datum: z[idx('Datum')],
+      absender: String(z[idx('Absender')] || ''),
+      dateiname: String(z[idx('Dateiname')] || ''),
+      link: String(z[idx('Link')] || ''),
+    };
+  }).filter(function (r) { return r.link || r.dateiname; });
+  return { sheet: sheet, rows: rows };
+}
+
+/** Neue Zeile in der Ausgabenliste. Im Testlauf kein Schreibzugriff. Bestehende Zeilen bleiben unangetastet. */
+function ausgabeZeileAnlegen_(jahr, eintrag, testlauf, log) {
+  if (testlauf) {
+    log.info('Ausgabenliste: würde „' + (eintrag.dateiname || '') + '“ eintragen (Testlauf, nicht geschrieben).');
+    return;
+  }
+  if (!eintrag || !eintrag.link) return;
+  var liste = ausgabenliste_(jahr, true);
+  if (ausgabenlisteIstDuplikat_(liste.rows, eintrag.link)) return;
+  liste.sheet.appendRow(ausgabenZeileWerte_(eintrag));
+  liste.rows.push({ link: eintrag.link, dateiname: eintrag.dateiname || '' });
 }
 
 // ---------- Fristen ----------
