@@ -81,22 +81,27 @@
       "redirects": [
         {
           "source": "/coach",
-          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "destination": "/hub.html",
           "type": 302
         },
         {
           "source": "/coach/",
-          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "destination": "/hub.html",
           "type": 302
         },
         {
           "source": "/coach/hub",
-          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "destination": "/hub.html",
           "type": 302
         },
         {
           "source": "/coach/hub.html",
-          "destination": "https://vos-coach.vercel.app/coach/hub",
+          "destination": "/hub.html",
+          "type": 302
+        },
+        {
+          "source": "/hub",
+          "destination": "/hub.html",
           "type": 302
         },
         {

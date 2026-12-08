@@ -134,7 +134,7 @@ export function mountHubCopilot(host, source, { ask = askHub, store = sessionSto
     if (!turns.length) {
       const empty = document.createElement("p");
       empty.className = "copilot-msg status";
-      empty.textContent = "Frag etwas zum Hub. Die Antwort entsteht auf diesem Laptop, aus dem Text dieser Seite.";
+      empty.textContent = "Frag etwas zum Hub. Antwort vom Laptop (Tailnet). Führung/C-Suite: vos-zentrale.web.app — anderes Firebase-Login.";
       log.append(empty);
     }
     for (const row of turns) {

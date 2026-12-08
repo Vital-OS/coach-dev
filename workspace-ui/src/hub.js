@@ -1,17 +1,20 @@
 import { mount } from './csuite-run.js'
 import { mountHubCopilot } from './hub-copilot.js'
 
+// C-Suite lebt in der Zentrale (vitalos-prod), nicht unter /coach/* auf dem Laptop.
+// data-runtime bleibt nur für echte Laptop-Oberflächen (Lokal, Shell, Legacy-COO-React).
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
 const laptop = 'https://ideapad.tail7a15d6.ts.net:8443/coach/'
+const laptopOnly = new Set(['local.html', 'shell', 'coo/react'])
 for (const link of document.querySelectorAll('a[data-runtime]')) {
-  if (!local) {
-    link.href = new URL(link.dataset.runtime, laptop).href
+  const target = link.dataset.runtime || ''
+  if (!local && laptopOnly.has(target)) {
+    link.href = new URL(target, laptop).href
     link.querySelector('span')?.append(' · Laptop erforderlich')
   }
 }
 
-// Auf dem Laptop und über die Tailnet-Adresse gibt es die C-Suite-Seiten selbst;
-// der Auftrag aus der Cloud nur auf der Cloud-Herkunft (Vercel).
+// C-Suite-Auftrag aus der Cloud-Herkunft (Vercel / Firebase Hosting) an coach-api.
 const run = document.querySelector('[data-csuite-run]')
 if (run && !local && !location.hostname.endsWith('.ts.net')) {
   run.hidden = false
