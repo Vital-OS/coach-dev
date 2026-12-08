@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-08T22:08:39+00:00",
+  "generated_at": "2026-12-08T22:09:35+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-08T22:08:32Z",
+   "pushed_at": "2026-12-08T22:08:51Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,35 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 13,
+   "dev_behind": 24,
    "dev_ahead": 18,
    "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "754156b4 2026-12-08T23:08:17+01:00"
+   "master_head": "6c75f750 2026-12-08T23:08:36+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "754156b410929c413c61f945bd2f0a052e3fe623"
+   "sha": "6c75f750feca711ef81c59e2abe818c2e367b627"
   },
   "commits": [
+   {
+    "sha": "6c75f750",
+    "date": "2026-12-08T23:08:36+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge pull request #160 from Vital-OS/cursor/coach-api-mcp-ef83"
+   },
+   {
+    "sha": "9b84b9d2",
+    "date": "2026-12-08T23:08:29+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge pull request #153 from Vital-OS/cursor/cto-wache-filter-6acd"
+   },
+   {
+    "sha": "46fa7b44",
+    "date": "2026-12-08T23:08:23+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge pull request #147 from Vital-OS/buero-gewerbe-ausgaben"
+   },
    {
     "sha": "754156b4",
     "date": "2026-12-08T23:08:17+01:00",
@@ -46,6 +64,18 @@
     "date": "2026-12-08T03:11:56Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "chore(gas): scriptId für CTO-Wache eintragen (#156)"
+   },
+   {
+    "sha": "501e7d44",
+    "date": "2026-12-08T01:53:17Z",
+    "author": "Cursor Agent",
+    "subject": "fix(mcp): keep the session up and scope the feed by uid"
+   },
+   {
+    "sha": "d007f45f",
+    "date": "2026-12-08T01:43:36Z",
+    "author": "Cursor Agent",
+    "subject": "feat(mcp): expose the local Coach API as stdio tools"
    },
    {
     "sha": "282502a6",
@@ -90,10 +120,22 @@
     "subject": "docs: auto-update NEXT.md"
    },
    {
+    "sha": "50a221aa",
+    "date": "2026-12-07T17:12:04Z",
+    "author": "Cursor Agent",
+    "subject": "merge master into buero-gewerbe-ausgaben (advent_seats #158) Co-authored-by: nimmsel23 <nimmsel23@users.noreply.github.com>"
+   },
+   {
     "sha": "a7ad4d20",
     "date": "2026-12-07T17:10:26Z",
     "author": "nimmsel23",
     "subject": "fix(ci): Migration advent_seats ins Repo nachziehen (#158)"
+   },
+   {
+    "sha": "7400dc58",
+    "date": "2026-12-07T17:06:47Z",
+    "author": "Cursor Agent",
+    "subject": "merge master into buero-gewerbe-ausgaben so Vercel git deploys stay on master Co-authored-by: nimmsel23 <nimmsel23@users.noreply.github.com>"
    },
    {
     "sha": "b4942cde",
@@ -106,48 +148,6 @@
     "date": "2026-12-07T17:01:16Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "feat(gas): clasp-deploy für CEO- und PR-Wache unter nimmsel23 (#157)"
-   },
-   {
-    "sha": "474cea48",
-    "date": "2026-12-07T16:52:46Z",
-    "author": "Cursor Agent",
-    "subject": "fix(vercel): Git-Deployments nur noch für master"
-   },
-   {
-    "sha": "e3d9ddd5",
-    "date": "2026-12-07T16:59:38+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(website): 6Pack Download-Seite v1.0 + App-Datenschutz aktualisieren"
-   },
-   {
-    "sha": "29362d71",
-    "date": "2026-12-07T09:36:32Z",
-    "author": "nimmsel23",
-    "subject": "feat(gas): CTO-Wache für Wochenliste und Signal-Digest (#152)"
-   },
-   {
-    "sha": "d6c5aeea",
-    "date": "2026-12-07T02:53:52Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "org-bot: PR-Race beim Anlegen nicht rot werden lassen (#150)"
-   },
-   {
-    "sha": "4b48f16c",
-    "date": "2026-12-07T01:53:53+01:00",
-    "author": "nimmsel23",
-    "subject": "coach_pulse: --write legt den Puls in Firestore ab"
-   },
-   {
-    "sha": "e43ea7fc",
-    "date": "2026-12-07T01:28:11+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(gas-cto-signal-wache): Live-Script-ID nach Deploy dokumentieren"
-   },
-   {
-    "sha": "a483b477",
-    "date": "2026-12-07T01:27:22+01:00",
-    "author": "nimmsel23",
-    "subject": "gas-cto-signal-wache: [CTO-SIGNAL]-Mails zu GitHub-Issues (#151)"
    }
   ],
   "activity": [
@@ -225,47 +225,47 @@
    },
    {
     "day": "2026-12-06",
-    "n": 27
+    "n": 29
    },
    {
     "day": "2026-12-07",
-    "n": 13
+    "n": 17
    },
    {
     "day": "2026-12-08",
-    "n": 9
+    "n": 14
    }
   ],
   "workflows": [
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-12-08T22:08:33Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48173073073",
-    "sha": "9b84b9d"
-   },
-   {
-    "name": "Clasp push",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-08T22:08:33Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48173072854",
-    "sha": "9b84b9d"
-   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-08T14:29:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48082094645",
-    "sha": "17f6b8c"
+    "created_at": "2026-12-08T22:09:33Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48173261756",
+    "sha": "6c75f75"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-08T22:08:39Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48173092095",
+    "sha": "6c75f75"
+   },
+   {
+    "name": "Clasp push",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T22:08:33Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48173072854",
+    "sha": "9b84b9d"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -376,16 +376,6 @@
     "created_at": "2026-12-07T17:12:13Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47875868075",
     "sha": "50a221a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-coach-dev-advent-seats-migration",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-07T17:10:35Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/47875534553",
-    "sha": "995cee6"
    }
   ],
   "issues": [
@@ -523,7 +513,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-08T14:27:50Z",
+    "updated_at": "2026-12-08T22:08:48Z",
     "labels": [
      "dashboard"
     ],
@@ -840,7 +830,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (18 vor, 13 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (18 vor, 24 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
