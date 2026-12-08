@@ -149,6 +149,28 @@ Supabase-Dokumente nicht.
 
 `bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand`, `coach_clients`, `coach_pulse` sowie Stammdaten `klienten_*` (Surface aus `~/.local/Klienten/lib/clientctl/registry.py`) gegen `/api/stammdaten` (`coach_stammdaten.py` → clientctl). Rename/Delete brauchen `apply=true`. Entwurf, Notiz und Plan bleiben auf der API. Kein Funnel, kein eigener Port. Bootstrap `klienten-mcp` spricht clientctl noch direkt; langfristig reicht coach-mcp.
 
+## Buchhaltung (seit 2026-12-08)
+
+PWA aus Workspace scavenged nach `klienten-ui/buchhaltung/`; Backend
+`coach_buchhaltung.py` (SQLite-Sync + hledger-Reports). Legacy
+Invoice/hledger-Export aus `klienten-python` ist über
+`coach_legacy_clients` mitgemountet (`/api/billing`, `/api/hledger`,
+`/konsole/api/…`).
+
+| Route | Zweck |
+| --- | --- |
+| `/buchhaltung/` | Vanilla-PWA (offline IndexedDB + Sync) |
+| `GET/PUT/DELETE /api/buchhaltung/transactions[/{id}]` | Sync-Store |
+| `PUT/GET/DELETE /api/buchhaltung/receipts/…` | Belegfotos (BLOB in `store.sqlite`) |
+| `GET /api/buchhaltung/hledger/{status,bal,is,journal}` | Reports gegen Journal |
+| `POST /api/buchhaltung/hledger/export-tx` | PWA-Tx → Journal (`pwa_tx_id:`) |
+| `/api/billing/*`, `/api/hledger/*` | Praxis-Invoices → Journal-Export |
+
+- **SSOT Journal:** `~/.local/buchhaltung/YYYY.journal` (`HLEDGER_JOURNAL_DIR`)
+- **Sync-DB:** `~/.local/buchhaltung/store.sqlite` (`BUCHHALTUNG_ROOT`)
+- **Zugang:** `local_only` (Loopback / Tailnet `:8443`), nie Funnel
+- **Tests:** `PYTHONPATH=backend:. python3 -m unittest tests.test_buchhaltung`
+
 ## Org-Dashboard-API (`/api/org`, seit 2026-11-13)
 
 Modul `coach_org.py` (eingebunden in `server.py` neben `coach_local_traction`). Liefert dem Org-Dashboard
