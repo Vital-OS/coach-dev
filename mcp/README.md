@@ -33,7 +33,7 @@ MCP-Konfiguration. Der Prozess liest:
 | `COACH_MCP_ENV_FILE` | nein | Pfad zu einer Env-Datei. Sonst wird `~/.env/coach.env` geladen, wenn die Datei existiert. Bereits gesetzte Variablen gewinnen. |
 | `COACH_API` | nein | Basis-URL. Standard `http://127.0.0.1:9150`. Alias `COACH_API_BASE`. Ohne User, Passwort, Query. |
 | `COACH_API_TOKEN` | nein | Wenn gesetzt, Header `Authorization: Bearer …`. Die lokale API auf :9150 braucht das im Normalfall nicht. |
-| `COACH_UID` | nein | Standard-UID als `X-User-UID`, wenn ein Werkzeug kein `uid` mitbekommt. |
+| `COACH_UID` | nein | Standard-UID, wenn ein Werkzeug kein `uid` mitbekommt. Geht als `?uid=` raus (Feed und Entwürfe lesen nur das) und zusätzlich als `X-User-UID`. |
 
 Beispiel `~/.env/coach.env` (Werte nicht ins Repo und nicht in die MCP-JSON):
 
