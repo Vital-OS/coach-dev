@@ -233,6 +233,14 @@
         padding: 8px 10px;
       }
       .copilot-msg.status { color: var(--sidebar-muted); font-size: 0.82rem; }
+      .copilot-msg.writing { display: flex; align-items: center; gap: 8px; }
+      .copilot-spinner {
+        width: 14px; height: 14px; flex: none; border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.2); border-top-color: var(--gold);
+        animation: copilot-spin .7s linear infinite;
+      }
+      @keyframes copilot-spin { to { transform: rotate(360deg); } }
+      .copilot.is-writing .copilot-form { opacity: 0.72; }
       .copilot-form {
         display: flex;
         gap: 8px;
