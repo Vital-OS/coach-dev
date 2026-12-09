@@ -379,10 +379,17 @@ def run_vibe(system: str, user: str) -> str:
         # this temporary directory while reusing the owner's provider config.
         vibe_home = root / "vibe-home"
         vibe_home.mkdir(mode=0o700)
-        config = Path.home() / ".vibe/config.toml"
+        owner_vibe = Path.home() / ".vibe"
+        config = owner_vibe / "config.toml"
         if config.is_file():
             shutil.copyfile(config, vibe_home / "config.toml")
             (vibe_home / "config.toml").chmod(0o600)
+        # Keys liegen oft in ~/.vibe/.env; ohne Kopie scheitert der Lauf unter
+        # isoliertem VIBE_HOME mit Missing MISTRAL_API_KEY / Keyring-Hinweis.
+        dotenv = owner_vibe / ".env"
+        if dotenv.is_file():
+            shutil.copyfile(dotenv, vibe_home / ".env")
+            (vibe_home / ".env").chmod(0o600)
         return _run_cmd(
             [bin_path, "--prompt-file", str(prompt_path), "--system-prompt-file", str(system_path),
              "--output", "text", "--max-turns", "1", "--enabled-tools", "", "--trust"],

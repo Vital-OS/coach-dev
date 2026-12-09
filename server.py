@@ -286,12 +286,18 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     # Firebase Hosting (fitness-aos / vos-coach) → Funnel `:9150` braucht CORS;
     # attach_fitness_api mountet Router ohne die CORSMiddleware aus fitness.api.main.
     from fastapi.middleware.cors import CORSMiddleware
+    # Chrome Private Network Access: öffentliche Seiten (vos-zentrale.web.app)
+    # schicken Access-Control-Request-Private-Network an das Tailnet. Ohne
+    # allow_private_network antwortet Starlette mit 400 „Disallowed CORS private-network“.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
         allow_methods=["*"],
         allow_headers=["*"],
+        allow_private_network=True,
     )
+    from coach_client_copilot import PrivateNetworkHeader
+    app.add_middleware(PrivateNetworkHeader)
 
     app.state.backends = backends
     app.state.fitness_api_local = False
@@ -325,7 +331,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     @app.middleware("http")
     async def local_plan_cache_control(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith(("/api/coach/local/", "/api/client/", "/k/")) or request.url.path == "/api/clients":
+        if request.url.path.startswith(("/api/coach/local/", "/api/client/", "/api/stammdaten", "/api/buchhaltung", "/api/billing", "/api/hledger", "/k/")) or request.url.path == "/api/clients":
             response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -465,6 +471,12 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         include_legacy_clients, legacy_ui, schmiede_dir, konsole_dir, spa_document,
     )
     include_legacy_clients(app)
+    from coach_buchhaltung import create_router as create_buchhaltung_router
+    from coach_buchhaltung import mount_buchhaltung_ui
+    app.include_router(create_buchhaltung_router())
+    mount_buchhaltung_ui(app)
+    from coach_stammdaten import create_router as create_stammdaten_router
+    app.include_router(create_stammdaten_router())
     from coach_client_copilot import router as client_copilot_router
     app.include_router(client_copilot_router)
     from coach_yuhonas import create_router as create_yuhonas_router

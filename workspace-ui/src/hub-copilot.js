@@ -1,5 +1,14 @@
 // Dieselbe Spalte wie in der Zentrale, hier neben dem Coach Hub.
 const ENDPOINT = 'https://ideapad.tail7a15d6.ts.net:8443/api/copilot/chat'
+const DEBUG = '[vos-copilot]'
+
+function debug(...args) {
+  try {
+    console.info(DEBUG, ...args)
+  } catch {
+    /* ignore */
+  }
+}
 
 export function excerptFromHtml(html) {
   return String(html || '')
@@ -55,6 +64,14 @@ function writeJson(store, key, value) {
 }
 
 export async function askHub(body, fetchImpl = fetch) {
+  debug('request', {
+    endpoint: ENDPOINT,
+    page: 'hub',
+    questionChars: (body.question || '').length,
+    contextChars: (body.context || '').length,
+    history: (body.history || []).length,
+  })
+  const started = performance.now()
   let response
   try {
     response = await fetchImpl(ENDPOINT, {
@@ -62,12 +79,24 @@ export async function askHub(body, fetchImpl = fetch) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...body, page: 'hub', engine: 'vibe' }),
     })
-  } catch {
+  } catch (error) {
+    debug('network-error', {
+      ms: Math.round(performance.now() - started),
+      name: error && error.name,
+      message: error && error.message,
+    })
     throw new Error(
       'Der Copilot im Tailnet ist nicht erreichbar. Tailscale muss laufen, und coach-api einmal neu starten.',
     )
   }
   const value = await response.json().catch(() => ({}))
+  debug('response', {
+    ms: Math.round(performance.now() - started),
+    status: response.status,
+    ok: response.ok,
+    hasAnswer: Boolean(value && value.answer),
+    detail: typeof value.detail === 'string' ? value.detail.slice(0, 180) : value.detail,
+  })
   if (response.status === 404) {
     throw new Error('Der laufende Coach-Dienst kennt den Sidechat noch nicht. Einmal coach-api neu starten.')
   }
@@ -124,6 +153,7 @@ export function mountHubCopilot(host, source, { ask = askHub, store = sessionSto
   const savedOpen = readJson(store, 'vos-copilot-open', null)
   let open = savedOpen == null ? window.innerWidth >= 900 : savedOpen !== false
   let pending = false
+  debug('mount', { page: 'hub', open, turns: turns.length, endpoint: ENDPOINT })
 
   function paint() {
     aside.classList.toggle('is-shut', !open)
@@ -132,7 +162,8 @@ export function mountHubCopilot(host, source, { ask = askHub, store = sessionSto
     if (!turns.length) {
       const empty = document.createElement('p')
       empty.className = 'copilot-msg status'
-      empty.textContent = 'Frag etwas zum Hub. Die Antwort entsteht auf diesem Laptop, aus dem Text dieser Seite.'
+      empty.textContent =
+        'Frag etwas zum Hub. Antwort vom Laptop (Tailnet). Führung/C-Suite: vos-zentrale.web.app — anderes Firebase-Login.'
       log.append(empty)
     }
     for (const row of turns) {
@@ -141,10 +172,17 @@ export function mountHubCopilot(host, source, { ask = askHub, store = sessionSto
       item.textContent = row.text
       log.append(item)
     }
+    aside.classList.toggle('is-writing', pending)
     if (pending) {
       const wait = document.createElement('p')
-      wait.className = 'copilot-msg status'
-      wait.textContent = 'Copilot schreibt …'
+      wait.className = 'copilot-msg status writing'
+      wait.setAttribute('aria-busy', 'true')
+      const spin = document.createElement('span')
+      spin.className = 'copilot-spinner'
+      spin.setAttribute('aria-hidden', 'true')
+      const label = document.createElement('span')
+      label.textContent = 'Copilot schreibt …'
+      wait.append(spin, label)
       log.append(wait)
     }
     log.scrollTop = log.scrollHeight
