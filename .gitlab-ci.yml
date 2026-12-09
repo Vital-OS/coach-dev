@@ -1,0 +1,41 @@
+# GitLab CI für coach-dev — gespiegelt aus .github/workflows/check.yml (nur Check, kein Deploy).
+# Läuft auf gitlab.com Shared Runnern mit eigenem Kontingent (unabhängig von GitHub Actions).
+
+stages:
+  - check
+
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+
+check:
+  stage: check
+  image: python:3.13-slim
+  timeout: 15m
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+  script:
+    - name: Supabase migration filenames
+      script:
+        - python3 - << 'PY'
+          import re, sys
+          from pathlib import Path
+          root = Path("supabase/migrations")
+          pat = re.compile(r"^[0-9]{14}_[a-z0-9_]+\.sql$")
+          versions = []
+          errors = []
+          for path in sorted(root.glob("*.sql")):
+              if not pat.match(path.name):
+                  errors.append(f"bad name: {path.name}")
+                  continue
+              versions.append(path.name.split("_", 1)[0])
+          for version in sorted({v for v in versions if versions.count(v) > 1}):
+              errors.append(f"duplicate version: {version}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"{len(versions)} migration files, unique 14-digit versions")
+          PY
+    - name: Python-Syntax (Server-Module)
+      script:
+        - python3 -m py_compile server.py coach_client_copilot.py coach_pulse.py
