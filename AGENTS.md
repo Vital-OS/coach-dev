@@ -2,6 +2,12 @@
 
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: PR gegen `master`, Check auf dem PR und auf `master`, Org-Bot mergt bei Grün. Kein Promote `dev` → `master`.
 
+**Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
+konkreten Klienten → Substanz in `~/.local/Klienten/<slug>/`, **nicht nur**
+`KLIENT.md` (auch `ANAMNESE.md`, `NOTES-*`/`STRATEGIE-*`, Maps, `client.json`/
+`client.env` je Thema). Coach-Muster → `~/.local/Klienten/COACH.md`. SOT:
+`~/.local/Klienten/AGENTS.md` / `~/AGENTS.md` §5. Nicht nur Chat.
+
 Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ warten).
 
 `TODO.md`, `RESULTS.md` und `NEXT.md` immer pro Repo im jeweiligen Root pflegen,

@@ -70,3 +70,4 @@ dist-coach.pre-*/
 /workspaces/_shared/supabase.js
 
 /dist-workspace-cloud/
+.vercel
