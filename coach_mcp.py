@@ -203,6 +203,20 @@ def call_klienten(cmd: str, args: dict) -> dict:
             method="POST",
             body={"apply": bool(args.get("apply")), "purge": bool(args.get("purge"))},
         )
+    if cmd == "workout":
+        cid = urllib.parse.quote(str(args.get("client_id") or ""), safe="")
+        return _api(
+            f"/api/stammdaten/{cid}/workout",
+            method="POST",
+            body={
+                "exercises": args.get("exercises") or [],
+                "date": args.get("date"),
+                "block": args.get("block") or "",
+                "location": args.get("location") or "",
+                "duration": args.get("duration") or "",
+                "dry_run": bool(args.get("dry_run")),
+            },
+        )
     raise RuntimeError(f"Unbekanntes klienten-Werkzeug: {cmd}")
 
 
@@ -244,9 +258,9 @@ def handle(message: dict) -> dict | None:
                 "serverInfo": {"name": "coach", "version": "2"},
                 "instructions": (
                     "Coach lokal über diese Werkzeuge. coach_pulse = gemessene Lage. "
-                    "klienten_* = Stammdaten (client.json) über /api/stammdaten; "
-                    "rename/delete brauchen apply=true. Freigaben, Entwürfe und "
-                    "Coaching-Notizen bleiben in der Coach-Oberfläche."
+                    "klienten_* = Stammdaten und klienten_workout über /api/stammdaten; "
+                    "rename/delete brauchen apply=true. Workout-Namen ohne erfundene Sätze. "
+                    "Freigaben, Entwürfe und Coaching-Notizen bleiben in der Coach-Oberfläche."
                 ),
             },
         }

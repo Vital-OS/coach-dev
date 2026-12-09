@@ -180,4 +180,31 @@ def create_router() -> APIRouter:
             raise HTTPException(400, str(error)) from error
         return {"ok": True, "dry_run": False, **result}
 
+    @router.post("/{client_id}/workout")
+    async def log_client_workout(client_id: str, request: Request):
+        """Gleicher Schreibweg wie `coach client workout` → `coach workout log`."""
+        _ensure_clientctl()
+        from clientctl.workout import WorkoutError, log_workout
+
+        body = await request.json()
+        if not isinstance(body, dict):
+            raise HTTPException(400, "Objekt erwartet")
+        exercises = body.get("exercises")
+        if isinstance(exercises, str):
+            exercises = [exercises]
+        if not isinstance(exercises, list):
+            raise HTTPException(400, "exercises muss eine Liste von Übungsnamen sein")
+        try:
+            return log_workout(
+                client_id,
+                [str(item) for item in exercises],
+                date=body.get("date") or None,
+                block=str(body.get("block") or ""),
+                location=str(body.get("location") or ""),
+                duration=str(body.get("duration") or ""),
+                dry_run=bool(body.get("dry_run")),
+            )
+        except WorkoutError as error:
+            raise HTTPException(400, str(error)) from error
+
     return router

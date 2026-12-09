@@ -19,6 +19,8 @@ if BACKEND_ROOT.name == 'fitness':
     BACKEND_ROOT = BACKEND_ROOT.parent
 KLIENTEN_ROOT = Path(os.getenv('KLIENTEN_PYTHON_ROOT', str(ROOT / 'klienten-python')))
 PRAXIS_DEV_ROOT = Path(os.getenv('PRAXIS_DEV_ROOT', str(ROOT.parent / 'praxis-dev')))
+CLIENTS_ROOT = Path(os.getenv('CLIENTS_ROOT', str(Path.home() / '.local' / 'Klienten')))
+CLIENTCTL_LIB = CLIENTS_ROOT / 'lib'
 
 
 @dataclass(frozen=True)
@@ -27,7 +29,7 @@ class Command:
     description: str
     prefix: tuple[str, ...] = ()
     entry: str = 'main'
-    owner: str = 'fitness'  # fitness | klienten
+    owner: str = 'fitness'  # fitness | klienten | clientctl
 
 
 COMMANDS = {
@@ -35,7 +37,7 @@ COMMANDS = {
     'log': Command('fitness.log.cli', 'Sessions: ls, show, week, history, stats, add, wizard'),
     'console': Command('fitness.log.cli', 'Coach-Konsole mit Klienten-Logs und Analyse', ('console',)),
     'drafts': Command('fitness.log.cli', 'Gespeicherte Analyse-Entwürfe', ('drafts',)),
-    'workout': Command('fitness.coach.cli', 'Workout für einen Klienten erfassen (--client)'),
+    'workout': Command('fitness.coach.cli', 'Klienten-Workout: log <client> <Übung> … (merged, ohne erfundene Sätze)'),
     'catalog': Command('fitness.catalog.cli', 'Katalog, Quellen, Audit, Enrichment und Review'),
     'inbox': Command('fitness.catalog.cli', 'Katalog-Inbox prüfen und bearbeiten', ('inbox',)),
     'catalog-tui': Command('fitness.cli', 'Interaktiven Katalog öffnen', ('catalog',)),
@@ -51,6 +53,14 @@ COMMANDS = {
     'fitness': Command('fitness.cli', 'Vollständige bestehende Fitness-CLI'),
     'client-env': Command('coach_client_env', 'Regelbare client.env-Schalter eines Klienten anzeigen/setzen', entry='env_main'),
     'frame': Command('coach_client_env', 'Frame-Map-Interview pro Klient: status|on|off', entry='frame_main'),
+    # Stammdaten-CLI: ~/.local/Klienten/lib/clientctl (bin/clientctl).
+    # coach client list|show|create|set|rename|delete — Aliase clientctl/stammdaten.
+    # Rename ist kein mv: Ordner + Refs + .coaching-ids (+ Praxis best-effort).
+    'client': Command(
+        'clientctl.cli',
+        'Klienten-Stammdaten (client.json): list/show/create/set/rename/delete',
+        entry='run', owner='clientctl',
+    ),
     # klienten-python / Praxis (venv unter KLIENTEN_PYTHON_ROOT)
     'praxis': Command(
         'klienten_manager.praxis_cli',
@@ -74,6 +84,7 @@ ALIASES = {
     'fitness-inbox': 'notifications', 'fitness-push': 'push', 'fitness-mail': 'mail',
     'fitness-activity': 'activity', 'fitness-tui': 'tui',
     'klienten': 'klientenctl', 'konsole': 'konsolectl', 'praxisctl': 'praxis',
+    'clientctl': 'client', 'stammdaten': 'client',
 }
 LOCAL = {'server': 'coach-server', 'api': 'coach-server', 'release': 'coach-release'}
 HELP_OVERRIDES = {
@@ -106,12 +117,25 @@ sys.argv = [label, *sys.argv[6:]]
 getattr(importlib.import_module(module), entry)()
 '''
 
+# Stammdaten-CLI: ~/.local/Klienten/lib/clientctl
+RUN_CLIENTCTL = '''import importlib, sys
+lib, module, entry, label = sys.argv[1:5]
+if lib and lib not in sys.path:
+    sys.path.insert(0, lib)
+sys.argv = [label, *sys.argv[5:]]
+getattr(importlib.import_module(module), entry)()
+'''
+
 
 def help_text() -> str:
     fitness = [(n, s) for n, s in COMMANDS.items() if s.owner == 'fitness']
+    clientctl = [(n, s) for n, s in COMMANDS.items() if s.owner == 'clientctl']
     klienten = [(n, s) for n, s in COMMANDS.items() if s.owner == 'klienten']
     lines = ['Usage: coach <command> [arguments ...]', '', 'Coach-Werkzeuge:']
     lines += [f'  {name:<16} {spec.description}' for name, spec in fitness]
+    if clientctl:
+        lines += ['', 'Klienten-Stammdaten (~/.local/Klienten):']
+        lines += [f'  {name:<16} {spec.description}' for name, spec in clientctl]
     lines += ['', 'Praxis / Klienten (klienten-python):']
     lines += [f'  {name:<16} {spec.description}' for name, spec in klienten]
     lines += [
@@ -119,12 +143,16 @@ def help_text() -> str:
         '  restart          Kurzform für server restart',
         '  status / open    Kurzformen für server status / server open',
         '  release          Bestehender Coach-Release-Befehl', '',
-        'Beispiele:', '  coach clients matthias --days 30',
+        'Beispiele:',
+        '  coach workout log matthias-mayer --date 2026-12-08 --location "FitInn" "Pec Deck" Dips',
+        '  coach clients matthias --days 30',
+        '  coach client list', '  coach client rename felix-schmidt felix',
         '  coach praxis', '  coach klientenctl list', '  coach konsolectl --help',
         '  coach catalog --help', '  coach sync status', '  coach restart',
         '  coach api restart', '',
         'Hilfe pro Werkzeug: coach <command> --help',
-        'Aliase: klienten→klientenctl, konsole→konsolectl, praxisctl→praxis;',
+        'Aliase: clientctl/stammdaten→client, klienten→klientenctl,',
+        'konsole→konsolectl, praxisctl→praxis;',
         'alte fitness-* Befehlsnamen bleiben als Unterbefehle gültig.',
     ]
     return '\n'.join(lines)
@@ -165,6 +193,14 @@ def command_argv(args: list[str]) -> list[str]:
         return [
             _klienten_python(), '-c', RUN_KLIENTEN,
             str(KLIENTEN_ROOT), str(PRAXIS_DEV_ROOT),
+            spec.module, spec.entry, f'coach {name}', *spec.prefix, *rest,
+        ]
+    if spec.owner == 'clientctl':
+        if not (CLIENTCTL_LIB / 'clientctl').is_dir():
+            raise FileNotFoundError(f'clientctl fehlt unter {CLIENTCTL_LIB}')
+        return [
+            sys.executable, '-c', RUN_CLIENTCTL,
+            str(CLIENTCTL_LIB),
             spec.module, spec.entry, f'coach {name}', *spec.prefix, *rest,
         ]
     fitness_pkg = BACKEND_ROOT / 'fitness'
