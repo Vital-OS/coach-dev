@@ -2,15 +2,19 @@
 	path = vitalos
 	url = git@github.com:Vital-OS/vitalos.git
 	branch = master
+	ignore = dirty
 [submodule "plan"]
 	path = modules/plan
 	url = https://github.com/Vital-OS/plan-dev.git
 	branch = master
+	ignore = dirty
 [submodule "website"]
 	path = website
 	url = git@github.com:nimmsel23/daniel-vitaltrainer-firebase.git
 	branch = main
+	ignore = dirty
 [submodule "fitness/catalog/kb"]
 	path = backend/fitness/catalog/kb
 	url = git@github.com:nimmsel23/fitness.git
 	branch = main
+	ignore = dirty
