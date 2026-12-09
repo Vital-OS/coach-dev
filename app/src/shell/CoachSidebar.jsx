@@ -194,7 +194,7 @@ export default function CoachSidebar({
                         onClick={() => onNavigate('clients')}
                         className="w-full rounded-xl px-3 py-2 text-left text-xs text-fit-dim hover:bg-white/5 hover:text-fit-ink"
                       >
-                        +{messageOverflow} weitere Nachrichten…
+                        +{messageOverflow} weitere Chats…
                       </button>
                     )}
                   </div>

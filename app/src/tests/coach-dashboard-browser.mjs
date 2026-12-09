@@ -233,7 +233,7 @@ try {
   )
   await waitFor(`window.location.hash.includes('plan=local-p')`)
   await evaluate(
-    `Array.from(document.querySelectorAll('.coach-client-nav button')).find(b=>b.textContent.includes('Nachrichten')).click()`,
+    `Array.from(document.querySelectorAll('.coach-client-nav button')).find(b=>b.textContent.includes('Chat')).click()`,
   )
   await waitFor(`document.body.innerText.includes('ClientMessages')`)
   await evaluate(
