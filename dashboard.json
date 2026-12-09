@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T11:35:25+00:00",
+  "generated_at": "2026-12-09T11:56:24+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-09T11:35:01Z",
+   "pushed_at": "2026-12-09T11:56:02Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,89 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 84,
+   "dev_behind": 134,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "a2ecdf1c 2026-12-09T12:34:57+01:00"
+   "master_head": "66366c02 2026-12-09T12:55:29+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a2ecdf1ccb0de4b7b18171ff2f3337204cb40011"
+   "sha": "66366c0207ebffc378a98d1bf9928f619f04d8e9"
   },
   "commits": [
+   {
+    "sha": "66366c02",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: backup/root-move nach master (master ist Obermenge — Root-Move abgeschlossen; public-coach/ bewusst untracked)"
+   },
+   {
+    "sha": "dcd43130",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: vibe/video-api-wip-oldbase nach master (master ist Obermenge — video_api.py + Tests in master)"
+   },
+   {
+    "sha": "9b2619dc",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: codex/coach-workspace-reset nach master (master ist Obermenge — Portal-Separation via PR #80 in master)"
+   },
+   {
+    "sha": "16c6c2e8",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: vibe/the-fire-4x4-backdoor nach master (master ist Obermenge — THE-FIRE evolviert; vos-SOT-Weg vercel_authenticated_blueprint)"
+   },
+   {
+    "sha": "bbc1d385",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: codex/plan-training-pin nach master (master ist Obermenge — Submodule-Pins frischer in master; coach-video-control identisch)"
+   },
+   {
+    "sha": "55106b64",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: buero-automatik-gas nach master (master ist Obermenge — gas-buero liegt vollstaendiger in master)"
+   },
+   {
+    "sha": "0f517172",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: origin/draft/coach-practice-on-firebase nach master (master ist Obermenge — deploy-coach.yml + firebase.json in master evolviert)"
+   },
+   {
+    "sha": "62510718",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: origin/cursor/readme-coach-0791 nach master (master ist Obermenge — README in master ueber die Branch-Fassung evolutioniert)"
+   },
+   {
+    "sha": "f3ed77a0",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: origin/cursor/fix-mixed-client-cardio-79d0 nach master (master ist Obermenge — scopeFeedToClient + Feed-Scope-Test in master enthalten)"
+   },
+   {
+    "sha": "dfa81574",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: origin/cursor/feed-date-highlight-3336 nach master (master ist Obermenge — feedHighlight.js evolviert in master enthalten)"
+   },
+   {
+    "sha": "42217d96",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: origin/cursor/coach-console-logs-1e68 nach master (master ist Obermenge — Client-Console-Stack liegt evolviert unter app/src/views/Coach/)"
+   },
+   {
+    "sha": "a1451f11",
+    "date": "2026-12-09T12:55:29+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: origin/codex/fix-bugbot-supabase-sync nach master (master ist Obermenge — Publish-Ordnung evolviert in coach_csuite_runtime.py (publisher/publish_lock))"
+   },
    {
     "sha": "a2ecdf1c",
     "date": "2026-12-09T12:34:57+01:00",
@@ -76,78 +148,6 @@
     "date": "2026-12-09T11:04:03+01:00",
     "author": "nimmsel23",
     "subject": "merge: origin/dependabot/github_actions/actions-9ef003be19 nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "8e481e60",
-    "date": "2026-12-09T11:04:03+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: origin/vibe/pr-merge-agent-aac181 nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "4df827cc",
-    "date": "2026-12-09T11:04:03+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: origin/orch/the-fire-blueprint-roadmap nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "88e65dd2",
-    "date": "2026-12-09T11:04:03+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: origin/cursor/fix-publish-order-e6e9 nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "9343afbb",
-    "date": "2026-12-09T11:04:03+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: origin/codex/ci-fix-coach-dev-supabase-migrations-1209 nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "d2b26302",
-    "date": "2026-12-09T11:04:03+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: vibe/video-api nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "160dcfc5",
-    "date": "2026-12-09T11:04:03+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: codex/client-plan-smart-suggestion nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "870efe48",
-    "date": "2026-12-09T11:04:03+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: wip/workout-catalog-client-training nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "40473ebe",
-    "date": "2026-12-09T11:04:03+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: codex/no-empty-sets-false-positive nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "50ac369c",
-    "date": "2026-12-09T11:01:34+01:00",
-    "author": "nimmsel23",
-    "subject": "wip: uncommitted workout-catalog/client-training Arbeit gerettet (war stash@{0} auf vibe/fuel-llm-mode-20261208)"
-   },
-   {
-    "sha": "7f418296",
-    "date": "2026-12-09T08:02:54Z",
-    "author": "Cursor Agent",
-    "subject": "fix(ci): Remote-Migrationen vos_workflow ins Repo nachziehen"
-   },
-   {
-    "sha": "f36fb3e1",
-    "date": "2026-12-09T07:56:54Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: bump the minor-and-patch group across 2 directories with 14 updates"
-   },
-   {
-    "sha": "a0c8e4c5",
-    "date": "2026-12-09T07:52:10Z",
-    "author": "nimmsel23",
-    "subject": "fix(vercel): build when the previous SHA is missing from the shallow clone (#166)"
    }
   ],
   "activity": [
@@ -201,31 +201,31 @@
    },
    {
     "day": "2026-12-01",
-    "n": 26
+    "n": 31
    },
    {
     "day": "2026-12-02",
-    "n": 2
+    "n": 9
    },
    {
     "day": "2026-12-03",
-    "n": 2
+    "n": 3
    },
    {
     "day": "2026-12-04",
-    "n": 18
-   },
-   {
-    "day": "2026-12-05",
     "n": 22
    },
    {
+    "day": "2026-12-05",
+    "n": 31
+   },
+   {
     "day": "2026-12-06",
-    "n": 38
+    "n": 42
    },
    {
     "day": "2026-12-07",
-    "n": 23
+    "n": 25
    },
    {
     "day": "2026-12-08",
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-09",
-    "n": 28
+    "n": 40
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-09T11:35:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48292849891",
-    "sha": "a2ecdf1"
+    "created_at": "2026-12-09T11:56:07Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48296409318",
+    "sha": "66366c0"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -253,9 +253,9 @@
     "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-09T11:20:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48290409928",
-    "sha": "fbdd0c0"
+    "created_at": "2026-12-09T11:38:07Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48293370744",
+    "sha": "a2ecdf1"
    },
    {
     "name": "Deploy Coach",
@@ -366,29 +366,33 @@
     "created_at": "2026-12-09T01:11:48Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48202711294",
     "sha": "2a44f75"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dependabot/pip/minor-and-patch-5d9eb5a94a",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T01:03:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48201574869",
-    "sha": "30eb985"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/pip/minor-and-patch-5d9eb5a94a",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-09T01:03:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48201570395",
-    "sha": "30eb985"
    }
   ],
   "issues": [
+   {
+    "number": 169,
+    "title": "CI auf GitLab ausbauen (GitHub CI consumed — eigenes Kontingent auf gitlab.com)",
+    "created_at": "2026-12-09T11:52:22Z",
+    "updated_at": "2026-12-09T11:52:22Z",
+    "labels": [
+     "enhancement",
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/169",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 168,
+    "title": "Plan-Zustellung an Klienten via Firebase/Firestore (Fitness/Ernährung/Entspannung)",
+    "created_at": "2026-12-09T11:52:19Z",
+    "updated_at": "2026-12-09T11:52:19Z",
+    "labels": [
+     "enhancement",
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/168",
+    "author": "nimmdaniel"
+   },
    {
     "number": 131,
     "title": "Impeccable init: PRODUCT.md für Coach erstellen",
@@ -523,7 +527,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-09T11:18:11Z",
+    "updated_at": "2026-12-09T11:35:34Z",
     "labels": [
      "dashboard"
     ],
@@ -770,8 +774,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, a2ecdf1)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48292849891"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 66366c0)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48296409318"
    },
    {
     "level": "red",
