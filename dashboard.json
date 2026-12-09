@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T21:18:03+00:00",
+  "generated_at": "2026-12-09T21:31:05+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-09T21:17:40Z",
+   "pushed_at": "2026-12-09T21:30:43Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 137,
+   "dev_behind": 138,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "68eb7b91 2026-12-09T22:16:20+01:00"
+   "master_head": "18de64be 2026-12-09T22:30:40+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "68eb7b912464e58f93b9a1127ab4fd32866135f3"
+   "sha": "18de64bec81d0e241b97caf0090f02decdbe0827"
   },
   "commits": [
+   {
+    "sha": "18de64be",
+    "date": "2026-12-09T22:30:40+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: NEXT.md — fuel pots/kitchen CLI: Mikros am Topf + Mirror-Sync offen"
+   },
    {
     "sha": "68eb7b91",
     "date": "2026-12-09T22:16:20+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-09T11:14:07+01:00",
     "author": "nimmsel23",
     "subject": "merge: origin/dev nach master (CRM-Files: dev-Version als SOT genommen, README kombiniert)"
-   },
-   {
-    "sha": "b503cb4f",
-    "date": "2026-12-09T11:13:25+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: origin/feature/supabase nach master (CRM #33; README manuell kombiniert)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-09",
-    "n": 43
+    "n": 44
    }
   ],
   "workflows": [
@@ -243,19 +243,19 @@
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-09T21:17:43Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48407460191",
-    "sha": "68eb7b9"
+    "created_at": "2026-12-09T21:30:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48409958330",
+    "sha": "18de64b"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-09T14:57:49Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48330294665",
-    "sha": "99d6470"
+    "created_at": "2026-12-09T21:20:35Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48408011787",
+    "sha": "68eb7b9"
    },
    {
     "name": "Deploy Coach",
@@ -507,7 +507,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-09T14:55:12Z",
+    "updated_at": "2026-12-09T21:18:11Z",
     "labels": [
      "dashboard"
     ],
@@ -754,8 +754,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 68eb7b9)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48407460191"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 18de64b)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48409958330"
    },
    {
     "level": "red",
