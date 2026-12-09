@@ -1,5 +1,10 @@
 # Coach repository
 
+## VitalOS-Architektur (nur dieses Repo, Stand 2026-12-09)
+- **coach-dev = Backend-SOT** (gesamtes Backend inkl. `backend/fitness`, fuel-Backend-Paket). coach-api = einzige Laptop-Service, auch als Cloud Run.
+- `~/coach-dev` = Coach-Workspace (Symlink auf `~/coach`); dieses Repo = `~/dev/coach-dev`.
+- Remote-Konvention: `upstream` = Vital-OS/fitness-dev.git, `origin` = dieses Repo. Vollständige Linie/Rollen siehe `~/.vibe/AGENTS.md` bzw. Epic vitalos#161.
+
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: PR gegen `master`, Check auf dem PR und auf `master`, Org-Bot mergt bei Grün. Kein Promote `dev` → `master`.
 
 **Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
