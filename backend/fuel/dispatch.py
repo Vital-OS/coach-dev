@@ -226,6 +226,13 @@ app = typer.Typer(
     no_args_is_help=False,
 )
 
+# Töpfe & Küche (Firestore-Collections der Fuel-App, Cloud-Kanal) — eigene
+# Sub-CLIs in pots_cli.py; in-process registriert (kein _run_cli_or_exit-Pfad).
+from .pots_cli import kitchen_app, pots_app  # noqa: E402
+
+app.add_typer(pots_app, name="pots")
+app.add_typer(kitchen_app, name="kitchen")
+
 DATE_FLAGS = {"--gestern", "-g", "--vorgestern", "--tag", "--day", "-d"}
 DATE_FLAGS_WITH_VALUE = {"--tag", "--day", "-d"}
 
@@ -556,6 +563,10 @@ def _known_commands() -> set[str]:
     names = set()
     for c in app.registered_commands:
         names.add(c.name or (c.callback.__name__ if c.callback else None))
+    # Sub-Apps (add_typer) tauchen als registered_groups auf — ohne sie würde
+    # z. B. "fuel pots list" als Freitext-Mahlzeit durchs Smart-Routing rutschen.
+    for g in app.registered_groups:
+        names.add(g.name)
     names.discard(None)
     return names | {"--help", "-h", "-help", "help"}
 
