@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T10:13:50+00:00",
+  "generated_at": "2026-12-09T10:14:54+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-09T10:13:29Z",
+   "pushed_at": "2026-12-09T10:14:10Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 78,
-   "dev_ahead": 18,
-   "oldest_unpromoted": "2026-11-30T03:47:34+01:00",
+   "dev_behind": 79,
+   "dev_ahead": 0,
+   "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "b503cb4f 2026-12-09T11:13:25+01:00"
+   "master_head": "4467cb11 2026-12-09T11:14:07+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "b503cb4f9fb10a850298b3803232338599640c80"
+   "sha": "4467cb1140d602d96a8726a92eb87cc55d18fefb"
   },
   "commits": [
+   {
+    "sha": "4467cb11",
+    "date": "2026-12-09T11:14:07+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: origin/dev nach master (CRM-Files: dev-Version als SOT genommen, README kombiniert)"
+   },
    {
     "sha": "b503cb4f",
     "date": "2026-12-09T11:13:25+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-09T01:11:29Z",
     "author": "Cursor Agent",
     "subject": "fix(ci): preserve caught network error in hub copilot"
-   },
-   {
-    "sha": "30eb9859",
-    "date": "2026-12-09T01:03:52Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: bump the minor-and-patch group across 1 directory with 8 updates"
    }
   ],
   "activity": [
@@ -197,11 +197,11 @@
    },
    {
     "day": "2026-11-30",
-    "n": 13
+    "n": 15
    },
    {
     "day": "2026-12-01",
-    "n": 12
+    "n": 26
    },
    {
     "day": "2026-12-02",
@@ -225,7 +225,7 @@
    },
    {
     "day": "2026-12-07",
-    "n": 19
+    "n": 21
    },
    {
     "day": "2026-12-08",
@@ -233,19 +233,29 @@
    },
    {
     "day": "2026-12-09",
-    "n": 24
+    "n": 25
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-09T10:14:29Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48279071117",
+    "sha": "4467cb1"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-09T10:13:32Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48278903234",
-    "sha": "b503cb4"
+    "created_at": "2026-12-09T10:14:14Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48279026568",
+    "sha": "4467cb1"
    },
    {
     "name": "Deploy Coach",
@@ -253,19 +263,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-09T10:13:32Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48278903128",
-    "sha": "b503cb4"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-09T10:07:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48277821122",
-    "sha": "a31586d"
+    "created_at": "2026-12-09T10:14:14Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48279026052",
+    "sha": "4467cb1"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -553,7 +553,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-09T10:05:03Z",
+    "updated_at": "2026-12-09T10:14:03Z",
     "labels": [
      "dashboard"
     ],
@@ -800,13 +800,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, b503cb4)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48278903234"
-   },
-   {
-    "level": "red",
-    "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (18 vor, 78 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 4467cb1)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48279026568"
    }
   ],
   "ai": null,
