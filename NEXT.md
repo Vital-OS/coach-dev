@@ -1,5 +1,7 @@
 # Aktuell: Coach-Workspace trennen
 
+- [ ] Fiber-Tendenz P2: Branch `vibe/fiber-backend` (fiber_g in nutrients.yaml micro_keys + Gemini-PROMPT-Regel 8 mit Reissorten) wartet auf Parent-Push/PR gegen master — gehört zusammen mit fuel-dev `vibe/fiber-tendency` (App-Pfad) und dem Backend-Monorepo `vibe/fiber-tendency` (dach.mjs fiber_g, D-A-CH 30 g/Tag). Handoff: /tmp/fiber-tendency-handoff.md.
+
 - [ ] fuel pots/kitchen CLI: `add` unterstützt noch keine Mikros/Components am Topf (nur Makros); lokaler JSON-Mirror (`~/.aos/fuel/users/<uid>/`) synct `fuel_pots`/`fuel_pantry` noch nicht (nur nutrition/supplements/journal/catalog) — bei Bedarf `firestore.py` erweitern.
 - [x] Biome/ESLint für App und Workspace sowie Ruff für Python eingerichtet; Prüfungen und CI ergänzt.
 
