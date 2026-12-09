@@ -14,4 +14,15 @@ alwaysApply: true
 - Klientenschmiede = ClientForge on those workspaces. Konsole/Espo = unused, don't care.
 - Vue shell = leftover frame, not architecture center.
 - Trunk/default: `master`.
+## coach-api (`server.py` :9150) — know this
+
+One local FastAPI process. Not "the product". Glue:
+
+- Static: `dist-coach` under `/coach/`, Schmiede, Konsole, catalog, website
+- In-process APIs: fitness/catalog/inbox, fitness-api, relax; fuel often proxied
+- Laptop-only: `/api/client*`, `/k/`, local plans, org/csuite run bridge
+- Side jobs live as `coach_*.py` + CLI `coach`, not all via HTTP
+
+Browser+Supabase can replace static+CRUD. Catalog gate, plan-push, sync watchers, local disk bridges still assume this process until replaced.
+
 Keep answers short. Do not re-bucket after Owner correction.
