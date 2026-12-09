@@ -136,6 +136,7 @@ export default defineConfig(async ({ mode }) => {
               shell: resolve(__dirname, 'coach-shell.html'),
               index: resolve(__dirname, 'index.html'),
               coach: resolve(__dirname, 'coach.html'),
+              crm: resolve(__dirname, '../crm.html'),
             }
           : undefined,
         output: {
