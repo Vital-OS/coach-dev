@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T18:22:40+00:00",
+  "generated_at": "2026-12-09T21:18:03+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-09T14:55:15Z",
+   "pushed_at": "2026-12-09T21:17:40Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 136,
+   "dev_behind": 137,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "99d64709 2026-12-09T15:54:33+01:00"
+   "master_head": "68eb7b91 2026-12-09T22:16:20+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "99d64709d34ba0e68540c62da37e9d7654f80efd"
+   "sha": "68eb7b912464e58f93b9a1127ab4fd32866135f3"
   },
   "commits": [
+   {
+    "sha": "68eb7b91",
+    "date": "2026-12-09T22:16:20+01:00",
+    "author": "nimmsel23",
+    "subject": "fuel: pots & kitchen CLI — Töpfe/Küche via Firestore verwalten (Cloud-Kanal der Webapp)"
+   },
    {
     "sha": "99d64709",
     "date": "2026-12-09T15:54:33+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-09T11:13:25+01:00",
     "author": "nimmsel23",
     "subject": "merge: origin/feature/supabase nach master (CRM #33; README manuell kombiniert)"
-   },
-   {
-    "sha": "a31586d2",
-    "date": "2026-12-09T11:04:04+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: origin/dependabot/pip/minor-and-patch-5d9eb5a94a nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
    }
   ],
   "activity": [
@@ -233,10 +233,20 @@
    },
    {
     "day": "2026-12-09",
-    "n": 42
+    "n": 43
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-09T21:17:43Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48407460191",
+    "sha": "68eb7b9"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
@@ -245,16 +255,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-09T14:57:49Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48330294665",
-    "sha": "99d6470"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-09T14:54:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48329649267",
     "sha": "99d6470"
    },
    {
@@ -754,8 +754,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 99d6470)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48329649267"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 68eb7b9)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48407460191"
    },
    {
     "level": "red",
