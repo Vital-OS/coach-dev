@@ -88,7 +88,14 @@ Vitaltrainer Issue #31) — getrennt von der Plan-Generierung:
 ## Migrationen (Projekt vos)
 
 Jede Migration am Projekt vos wird mit exakt der Remote-Version als Datei in
-`coach-dev/supabase/migrations` committet; nie nur per MCP/Dashboard.
-Dateiname: `<version>_<name>.sql` mit der Version aus
+`coach-dev/supabase/migrations` committet. Dateiname:
+`<YYYYMMDDHHMMSS>_<name>.sql`, Version aus
 `supabase_migrations.schema_migrations`. Keine lokale Datei ohne dieses
 Remote-Gegenstück.
+
+`apply_migration` und der SQL-Editor schreiben sofort und vergeben die
+Version erst auf der Remote-DB. Die Datei dazu entsteht nicht von selbst;
+ohne sie wird Supabase Preview auf `master` rot. Schemaänderung als Datei
+im PR anfangen und Remote nur mit dieser Version nachziehen. Steht die
+Fassung schon nur remote, die gespeicherten Statements committen und nicht
+noch einmal anwenden. Dieselbe Regel: [AGENTS.md](../AGENTS.md).
