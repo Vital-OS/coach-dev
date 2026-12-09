@@ -1,5 +1,10 @@
 # Coach (`coach-dev`)
 
+Entwicklungsworkspace als Coach: Coaching-Apps, gemeinsame Backends und
+Arbeitswerkzeuge gehören fachlich hierher. Weniger Quell-Repos bei weiterhin
+getrennten App-Veröffentlichungen: [Konsolidierungsplan](docs/COACH-WORKSPACE-CONSOLIDATION.md).
+
+
 Eigenständiges Coach-Produkt: HTTP-Server, Katalog/Inbox, Anbindung des
 Plan-Editors und Firebase-Hosting für die Coach-Oberfläche. Zielbild:
 [FREEDOM.md](./FREEDOM.md). Quartalsfokus: [FOCUS.md](./FOCUS.md).

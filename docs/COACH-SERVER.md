@@ -9,10 +9,11 @@ Catalog/`fitness.api`, Fuel und Relax **in-process**, Coach domains, Catalog UI
 Quartals-FOCUS (3 Monatsmissionen): [FOCUS.md](../FOCUS.md). Ownership: [OWNERSHIP-MAP.md](OWNERSHIP-MAP.md).
 
 Domain **data** (DBs, client files, YAML-KB repo) stay with their owners. No
-second catalog implementation and no mandatory tree-move of `~/dev/backend`
-into this repo.
+second catalog implementation. Gemeinsamer Backend-Code liegt bereits unter
+`coach-dev/backend/`; Restrepo-Abgleich und App-Zusammenführung siehe
+[Coach-Workspace-Konsolidierung](COACH-WORKSPACE-CONSOLIDATION.md).
 
-## Domain APIs (Keeper-Audit 2026-11-09)
+## Domain APIs (Quellprüfung 2026-12-01; laufende Unit separat prüfen)
 
 | Coach route | Mode | Notes |
 | --- | --- | --- |
@@ -45,6 +46,12 @@ returns 502 without taking down other domains or static UI.
 `coach-backends.json` ist absichtlich leer (`{}`). Nur wenn ein Domain-Worker
 bewusst wieder ausgelagert wird, kommt ein Eintrag hinzu — nie auf Coachs
 eigenes `:9150` zeigen.
+
+### Verbleibende Quellabhängigkeit
+
+- **Relax** läuft in-process, aber `relax_api.py` lädt weiterhin
+  `~/dev/relax-dev/server.py` (oder `COACH_RELAX_API_FILE`). Physischer
+  Source-Umzug und Laufzeit-Cutover sind getrennte Abnahmen.
 
 ## Start and manage
 

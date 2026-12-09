@@ -103,8 +103,12 @@ noch einmal anwenden. Dieselbe Regel: [AGENTS.md](../AGENTS.md).
 ## Klientenschmiede-CRM
 
 Die CRM-Seite (`crm.html`, `src/crm/crm-main.js`, `src/lib/supabase/crm.js`)
-liegt jetzt in master. `getMyProfile()` filtert explizit auf die eigene
-User-ID, weil ein Coach per RLS auch Profile aktiver Klienten lesen darf.
-Die Tabellen `crm_clients`, `crm_anamnesis` und `crm_notes` (Migration 0003)
-sind nur für `profiles.role = 'coach'` les- und schreibbar. Die Praxisansicht
-unter `workspace-ui/` verwendet sie nicht; die Datensätze bleiben.
+liegt in master. Cloud-SOT für die CRM-UI ist Firebase Hosting `vos-coach`
+(`https://vos-coach.web.app/crm.html`, Aliase `/coach/crm` und `/coach/heute`) —
+nicht Laptop/coach-api; Auth Site URL und Redirect-Allow-List im
+Supabase-Dashboard zeigen auf die CRM-URL, nicht auf `127.0.0.1`.
+`getMyProfile()` filtert explizit auf die eigene User-ID, weil ein Coach per
+RLS auch Profile aktiver Klienten lesen darf. Die Tabellen `crm_clients`,
+`crm_anamnesis` und `crm_notes` (Migration 0003) sind nur für
+`profiles.role = 'coach'` les- und schreibbar. Die Praxisansicht unter
+`workspace-ui/` verwendet sie nicht; die Datensätze bleiben.
