@@ -626,12 +626,15 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         )
 
     @app.api_route("/coach/practice", methods=["GET", "HEAD"])
+    async def coach_practice_ui():
+        return frontend(workspace_ui, "practice.html")
+
     @app.api_route("/coach/crm", methods=["GET", "HEAD"])
     @app.api_route("/coach/crm/", methods=["GET", "HEAD"])
     @app.api_route("/coach/heute", methods=["GET", "HEAD"])
     @app.api_route("/coach/heute/", methods=["GET", "HEAD"])
     async def coach_crm_ui():
-        return frontend(workspace_ui, "practice.html")
+        return frontend(coach, "crm.html")
 
     @app.api_route("/coach/shell", methods=["GET", "HEAD"])
     @app.api_route("/coach/shell/", methods=["GET", "HEAD"])
