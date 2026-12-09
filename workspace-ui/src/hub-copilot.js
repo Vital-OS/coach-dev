@@ -87,6 +87,7 @@ export async function askHub(body, fetchImpl = fetch) {
     })
     throw new Error(
       'Der Copilot im Tailnet ist nicht erreichbar. Tailscale muss laufen, und coach-api einmal neu starten.',
+      { cause: error },
     )
   }
   const value = await response.json().catch(() => ({}))
