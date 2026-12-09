@@ -15,12 +15,11 @@ Beispiele:
 from __future__ import annotations
 
 import json
-import os
-import sys
-import urllib.error
-import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
+
+from fitness.core.identity import account_label, client_account, resolve_uid
+from fitness.log.transport import request_session
 
 import typer
 import yaml
@@ -31,16 +30,8 @@ from rich.table import Table
 from ..muscles import muscle_to_group
 
 # ── Setup ─────────────────────────────────────────────────────────────────────
-logger.remove()
-logger.add(sys.stderr, format="<level>{level: <7}</level> {message}", level="INFO")
-
 console = Console()
 
-# Default: Python-Prod-Backend :9150 (fitness-api.service, im Normalfall aktiv).
-# Der Node-Dev-Server :9100 läuft nur manuell — FITNESS_API=http://127.0.0.1:9100
-# setzen wenn bewusst dorthin geloggt werden soll. Beide schreiben dieselbe
-# ~/.aos/fitness/-Session-JSON (SOT).
-API = os.environ.get("FITNESS_API", "http://127.0.0.1:9150")
 USERS_DIR = Path.home() / ".aos" / "fitness" / "users"
 CONFIG = Path(__file__).resolve().parent.parent / "catalog" / "kb" / "activities.yml"
 
@@ -53,38 +44,8 @@ def load_activities() -> dict:
         return yaml.safe_load(f)
 
 
-def detect_uid() -> str:
-    env = os.environ.get("FITNESS_UID")
-    if env:
-        return env
-    if not USERS_DIR.exists():
-        raise typer.BadParameter(f"{USERS_DIR} fehlt — keine uid-Dirs vorhanden")
-    candidates = []
-    for d in USERS_DIR.iterdir():
-        if not d.is_dir() or d.name in ("default", "kb"):
-            continue
-        sess = d / "sessions"
-        n = len(list(sess.glob("*.json"))) if sess.exists() else 0
-        candidates.append((d.name, n))
-    if not candidates:
-        raise typer.BadParameter("Keine uid in ~/.aos/fitness/users/ gefunden")
-    candidates.sort(key=lambda x: -x[1])
-    return candidates[0][0]
-
-
 def post_session(uid: str, day: str, payload: dict) -> dict:
-    req = urllib.request.Request(
-        f"{API}/session?date={day}",
-        method="POST",
-        data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json", "X-User-UID": uid},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=5) as r:
-            return json.loads(r.read())
-    except urllib.error.URLError as e:
-        logger.error(f"Server nicht erreichbar ({API}): {e}")
-        raise typer.Exit(1)
+    return request_session(uid, day, payload=payload)
 
 
 # ── Commands ──────────────────────────────────────────────────────────────────
@@ -101,6 +62,7 @@ def log(
     intensity: int = typer.Option(None, "--intensity", "-i", min=1, max=10),
     day: str = typer.Option(None, "--date", help="YYYY-MM-DD (Default heute)"),
     uid_override: str = typer.Option(None, "--uid"),
+    client: str = typer.Option(None, "--client", help="Klienten-ID"),
     dry_run: bool = typer.Option(False, "--dry-run"),
 ):
     """Eine Cardio/Activity-Session loggen."""
@@ -144,10 +106,10 @@ def log(
         "notes": notes,
     }
 
-    uid = uid_override or detect_uid()
+    uid = client_account(uid_override, client)
     target_day = day or date.today().isoformat()
 
-    console.print(f"[dim]→ {target_day}  uid={uid}[/dim]")
+    console.print(f"[dim]→ {target_day}  {account_label(uid)}[/dim]")
     console.print_json(data=activity_obj)
 
     if dry_run:
@@ -186,7 +148,7 @@ def types():
 @app.command()
 def whoami():
     """Erkannte uid + Session-Pfad."""
-    uid = detect_uid()
+    uid = resolve_uid()
     sess = USERS_DIR / uid / "sessions"
     n = len(list(sess.glob("*.json"))) if sess.exists() else 0
     console.print(f"[bold cyan]uid:[/bold cyan]      {uid}")
@@ -198,9 +160,10 @@ def whoami():
 def recent(
     days: int = typer.Option(14, "--days", "-d"),
     uid_override: str = typer.Option(None, "--uid"),
+    client: str = typer.Option(None, "--client", help="Klienten-ID"),
 ):
     """Letzte N Tage als Tabelle (Activities + Strength gemischt)."""
-    uid = uid_override or detect_uid()
+    uid = client_account(uid_override, client)
     sess = USERS_DIR / uid / "sessions"
     cutoff = (date.today() - timedelta(days=days)).isoformat()
     rows = []
@@ -245,7 +208,7 @@ def recent(
         table.add_column(col)
     for r in rows:
         table.add_row(*(str(r[c]) for c in ("date", "kind", "variant", "min", "rpe", "muscles", "exercises", "notes")))
-    console.print(f"[bold]{len(rows)} Sessions · letzten {days} Tage · uid={uid}[/bold]")
+    console.print(f"[bold]{len(rows)} Sessions · letzten {days} Tage · {account_label(uid)}[/bold]")
     console.print(table)
 
 
@@ -253,9 +216,10 @@ def recent(
 def stats(
     days: int = typer.Option(30, "--days", "-d"),
     uid_override: str = typer.Option(None, "--uid"),
+    client: str = typer.Option(None, "--client", help="Klienten-ID"),
 ):
     """Activity-Aggregat pro Typ (Anzahl, Minuten, Stil-Aufteilung)."""
-    uid = uid_override or detect_uid()
+    uid = client_account(uid_override, client)
     sess = USERS_DIR / uid / "sessions"
     cutoff = (date.today() - timedelta(days=days)).isoformat()
     rows = []
@@ -288,7 +252,7 @@ def stats(
         total = sum(mins)
         avg = round(total / len(mins), 1) if mins else 0
         table.add_row(typ, variant, str(len(mins)), str(total), str(avg))
-    console.print(f"[bold]Activity-Aggregat · letzten {days} Tage · uid={uid}[/bold]")
+    console.print(f"[bold]Activity-Aggregat · letzten {days} Tage · {account_label(uid)}[/bold]")
     console.print(table)
 
 

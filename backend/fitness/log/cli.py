@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Optional
 
 import typer
+from fitness.core.identity import client_account
 
 from .clients import (
     cmd_clients,
@@ -84,12 +85,13 @@ def cmd_add(
     day: Optional[str] = typer.Option(None, "--date", help="YYYY-MM-DD (Standard: heute)"),
     session_id: Optional[str] = typer.Option(None, "--session-id", help="An bestehende Session anhängen"),
     uid_override: Optional[str] = typer.Option(None, "--uid"),
+    client: Optional[str] = typer.Option(None, "--client", help="Klienten-ID"),
     dry_run: bool = typer.Option(False, "--dry-run"),
 ) -> None:
     add_exercise(
         exercise, sets=sets, reps=reps, weight=weight, block=block, notes=notes,
         effort=effort, location=location, duration=duration,
-        day=day, session_id=session_id, uid_override=uid_override, dry_run=dry_run,
+        day=day, session_id=session_id, uid_override=client_account(uid_override, client), dry_run=dry_run,
     )
 
 
@@ -97,8 +99,9 @@ def cmd_add(
 def cmd_wizard(
     day: Optional[str] = typer.Option(None, "--date", help="YYYY-MM-DD (Standard: heute)"),
     uid_override: Optional[str] = typer.Option(None, "--uid"),
+    client: Optional[str] = typer.Option(None, "--client", help="Klienten-ID"),
 ) -> None:
-    run_wizard(day=day, uid_override=uid_override)
+    run_wizard(day=day, uid_override=client_account(uid_override, client))
 
 
 # ── Entry-Point ───────────────────────────────────────────────────────────────

@@ -79,32 +79,24 @@ def _queue_unreviewed_enrichment(session: dict[str, Any]) -> None:
     Übungen anreicherte, die niemand tatsächlich geloggt hatte. Hier ist der
     Scope exakt die Übungen dieser einen Session.
     """
-    from fitness.catalog.core.resolver import build_exercise_index, resolve_query, find_by_id
+    from fitness.catalog.core.resolver import find_by_id
+    from fitness.catalog_runtime.index import get_records
     from fitness.catalog.api.watcher import process_inbox_file_virtual
     from fitness.catalog.agent.gemini import load_gemini_key
 
     api_key = load_gemini_key()
-    records = build_exercise_index()
+    records = get_records()
     seen: set[str] = set()
     for ex in _performed_exercises(session):
-        name = ex.get("name") or ex.get("display_name") or ex.get("exercise_id")
-        if not name:
+        exercise_id = ex.get("id") or ex.get("exercise_id") or ex.get("exercise_id_at_log")
+        record = find_by_id(exercise_id, records) if isinstance(exercise_id, str) else None
+        if not record or record.source == "expert" or record.exercise_id in seen:
             continue
+        seen.add(record.exercise_id)
         try:
-            resolution = resolve_query(str(name), records)
+            process_inbox_file_virtual(record.exercise_id, record.display_name, api_key)
         except Exception as e:
-            logger.warning(f"resolve_query fuer proaktives Enrichment fehlgeschlagen ({name}): {e}")
-            continue
-        if not resolution.matched or not resolution.canonical_id or resolution.canonical_id in seen:
-            continue
-        seen.add(resolution.canonical_id)
-        record = find_by_id(resolution.canonical_id, records)
-        if record and record.source == "expert":
-            continue
-        try:
-            process_inbox_file_virtual(resolution.canonical_id, resolution.display_name, api_key)
-        except Exception as e:
-            logger.warning(f"Proaktives Enrichment fuer {resolution.canonical_id} fehlgeschlagen: {e}")
+            logger.warning(f"Proaktives Enrichment fuer {record.exercise_id} fehlgeschlagen: {e}")
 
 
 def _addon_signature(entry: dict[str, Any]) -> tuple:
