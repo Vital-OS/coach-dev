@@ -39,10 +39,23 @@ edits are cloud-owned; do not restore blind disk-to-cloud mirror commands.
 
 Schema-Änderungen an der Supabase-DB nur als Datei in
 `supabase/migrations/<version>_<name>.sql` per PR, mit exakt der
-Remote-Version. Wer eine Migration direkt auf Remote anwendet (MCP
-`apply_migration` o. ä.), muss im selben Zug die Datei mit identischer
-Version committen, sonst wird Supabase Preview auf `master` rot. Nie nur
-per MCP oder Dashboard.
+Remote-Version. Die Version sind 14 Ziffern (`YYYYMMDDHHMMSS`); Check (Coach)
+lehnt andere Dateinamen und doppelte Versionen ab.
+
+Nicht `apply_migration` und nicht den SQL-Editor auf Projekt vos
+(`flujtgatnpqhfgxfdzxx`) benutzen. Der Aufruf schreibt die Remote-DB sofort
+und vergibt die Version erst dabei. Die passende Datei ist ein zweiter
+Schritt, den die laufende Session nicht mehr committet hat — dreimal
+dieselbe Lücke: der Abgleich in PR #134, `advent_seats` in PR #158, und am
+09.12.2026 `vos_workflow_schema`, `accept_verified_stripe_event`,
+`project_stripe_checkout`. Supabase Preview sieht das erst danach und wird
+auf `master` rot. `nimmsel23/vos` AGENTS.md enthält diese Regel nicht; sie
+gilt trotzdem für jedes MCP- oder Dashboard-Schreiben auf dieses Projekt.
+
+Datei im PR anfangen (`<14 Ziffern>_<name>.sql`), Remote nur mit genau
+dieser Version nachziehen. Ist eine Migration schon nur remote angewendet,
+die gespeicherten Statements unter derselben Version committen und nichts
+erneut anwenden.
 
 Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
 `server.py` on port 9150 (`coach-api.service`) — one process for catalog/
