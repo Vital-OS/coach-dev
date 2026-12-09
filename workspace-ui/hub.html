@@ -233,6 +233,14 @@
         padding: 8px 10px;
       }
       .copilot-msg.status { color: var(--sidebar-muted); font-size: 0.82rem; }
+      .copilot-msg.writing { display: flex; align-items: center; gap: 8px; }
+      .copilot-spinner {
+        width: 14px; height: 14px; flex: none; border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.2); border-top-color: var(--gold);
+        animation: copilot-spin .7s linear infinite;
+      }
+      @keyframes copilot-spin { to { transform: rotate(360deg); } }
+      .copilot.is-writing .copilot-form { opacity: 0.72; }
       .copilot-form {
         display: flex;
         gap: 8px;
@@ -290,7 +298,9 @@
       <p class="eyebrow">VitalOS · Coaching</p>
       <h1>Coach Hub</h1>
       <p class="lead">
-        Gleichrangige Einstiege — Schmiede, Cloud, Lokal, COO-Agent. Kein bevorzugter Haupteinstieg.
+        Praxis hier (Klienten, Schmiede, Hub-Copilot). Führung in der
+        <a href="https://vos-zentrale.web.app/">Zentrale</a>
+        (vitalos-prod) — anderes Firebase-Login, absichtlich getrennt.
       </p>
 
       <p class="section">Klienten &amp; Praxis</p>
@@ -329,35 +339,43 @@
         <pre data-csuite-result></pre>
       </section>
 
-      <p class="section">C-Suite (Coach-only)</p>
+      <p class="section">Führung · Zentrale (vitalos-prod)</p>
       <div class="grid">
-        <a class="card" href="./ceo" data-runtime="ceo">
-          <strong>CEO Cockpit</strong>
-          <span>Auth-Portal · alle Rollen per Tab / iframe.</span>
+        <a class="card" href="https://vos-zentrale.web.app/ceo/">
+          <strong>CEO</strong>
+          <span>Führungsboard · Wochenfokus · Linear. Eigenes Google-Login.</span>
         </a>
-        <a class="card" href="./coo/dashboard" data-runtime="coo/dashboard">
+        <a class="card" href="https://vos-zentrale.web.app/coo/">
           <strong>COO</strong>
-          <span>Delivery · Sessions · Follow-ups.</span>
+          <span>Operatives Geschäft · Vorgänge · Kalender.</span>
         </a>
-        <a class="card" href="./cmo" data-runtime="cmo">
+        <a class="card" href="https://vos-zentrale.web.app/cmo/">
           <strong>CMO</strong>
-          <span>Content · Leads · Markenstimme.</span>
+          <span>Marketing-Desk · Feed. Noch dünne Shared-Shell.</span>
         </a>
-        <a class="card" href="./cso" data-runtime="cso">
+        <a class="card" href="https://vos-zentrale.web.app/cso/">
           <strong>CSO</strong>
-          <span>Sales · Call-Briefs · Follow-ups.</span>
+          <span>Vertrieb-Desk · Feed. Noch dünne Shared-Shell.</span>
         </a>
-        <a class="card" href="./cpo" data-runtime="cpo">
+        <a class="card" href="https://vos-zentrale.web.app/cpo/">
           <strong>CPO</strong>
-          <span>Angebot · Coach-Produkt · Backlog.</span>
+          <span>Produktboard · Roadmap.</span>
         </a>
-        <a class="card" href="./cto" data-runtime="cto">
+        <a class="card" href="https://vos-zentrale.web.app/cto/">
           <strong>CTO</strong>
-          <span>Werkstatt · Schreibpfade · CI.</span>
+          <span>Technikboard · CI · Blocker.</span>
         </a>
-        <a class="card" href="./cfo" data-runtime="cfo">
+        <a class="card" href="https://vos-zentrale.web.app/cfo/">
           <strong>CFO</strong>
-          <span>Umsatz · Offene Posten · Belege.</span>
+          <span>Finanzen-Desk — Module auf der Zentrale noch lückenhaft.</span>
+        </a>
+        <a class="card" href="https://vos-zentrale.web.app/cro/">
+          <strong>CRO</strong>
+          <span>Umsatz-Desk · Feed. Noch dünne Shared-Shell.</span>
+        </a>
+        <a class="card" href="https://vos-zentrale.web.app/lagebrief/">
+          <strong>Lagebrief + Copilot</strong>
+          <span>Führungszwischenpage mit Laptop-Sidechat.</span>
         </a>
       </div>
 
@@ -378,7 +396,11 @@
       </div>
 
       <footer>
-        <a href="https://vos-zentrale.web.app/lagebrief">Zentrale · Lagebrief</a>
+        Bridge:
+        <a href="https://vos-zentrale.web.app/">Zentrale</a>
+        ·
+        <a href="https://vos-zentrale.web.app/lagebrief/">Lagebrief</a>
+        · Hub-Copilot = Laptop-Sidechat (nicht dieselbe Firebase-Session)
         · Tailnet: <code>https://ideapad.tail7a15d6.ts.net:8443/coach/</code>
       </footer>
       </div>

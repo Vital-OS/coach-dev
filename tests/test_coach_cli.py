@@ -23,12 +23,21 @@ class CoachDispatcherTest(unittest.TestCase):
             self.assertEqual(argv[-1], '--help')
             if spec.owner == 'klienten':
                 self.assertIn('klienten_manager', ' '.join(argv))
+            elif spec.owner == 'clientctl':
+                self.assertIn(str(coach_cli.CLIENTCTL_LIB), argv)
+                self.assertIn('clientctl.cli', argv)
             else:
                 self.assertIn(str(coach_cli.FITNESS_ROOT), argv)
         self.assertEqual(coach_cli.command_argv(['inbox', 'list'])[-2:], ['inbox', 'list'])
-        self.assertIn('backend.notifier.cli', coach_cli.command_argv(['fitness-inbox', '--help']))
+        self.assertIn('fitness.notifier.cli', coach_cli.command_argv(['fitness-inbox', '--help']))
         self.assertEqual(coach_cli.ALIASES['klienten'], 'klientenctl')
         self.assertEqual(coach_cli.ALIASES['konsole'], 'konsolectl')
+        self.assertEqual(coach_cli.ALIASES['clientctl'], 'client')
+        self.assertEqual(coach_cli.command_argv(['client', 'list'])[-2:], ['coach client', 'list'])
+        self.assertEqual(
+            coach_cli.command_argv(['stammdaten', 'show', 'simon'])[-3:],
+            ['coach client', 'show', 'simon'],
+        )
 
     def test_arguments_are_passed_verbatim_without_a_shell_or_cwd_change(self):
         with patch('coach_cli.os.execv') as execute:

@@ -10,7 +10,8 @@ fitness — Domain CLI für alle Fitness-Subcommands.
   fitness activity <cmd> Cardio/Activity loggen
   fitness sync  <cmd>    KB-Sync + Firestore-Sync (kb|pull|push|watch|all) → fitness-sync
   fitness user-data <cmd> Runtime-Userdaten/SQLite-History prüfen und gezielt patchen
-  fitness coach <cmd>    Klienten-Workout loggen (~/Klienten/<id>/)
+  fitness workout <cmd>  Klienten-Workout loggen (gleich wie coach workout)
+  fitness coach <cmd>    Derselbe Logger, alter Einstieg
   fitness health         /health aller Services
   fitness status         systemd-Units Übersicht
   fitness coverage       Muskelabdeckung
@@ -157,6 +158,30 @@ app = typer.Typer(
 )
 app.add_typer(runtime_user_data_app, name="user-data")
 app.add_typer(coach_app, name="coach")
+
+
+@app.command(
+    context_settings={
+        "allow_extra_args": True,
+        "ignore_unknown_options": True,
+        "help_option_names": [],
+    },
+    name="workout",
+    help="Klienten-Workout: fitness workout log <client> <Übung> …  (derselbe Logger wie coach workout)",
+)
+def workout(ctx: typer.Context) -> None:
+    import click
+    import typer.main
+    from fitness.coach.cli import app as workout_app
+
+    command = typer.main.get_command(workout_app)
+    try:
+        command.main(args=list(ctx.args), prog_name="fitness workout", standalone_mode=False)
+    except click.exceptions.Exit as exc:
+        raise SystemExit(exc.exit_code) from exc
+    except click.ClickException as exc:
+        exc.show()
+        raise SystemExit(exc.exit_code) from exc
 
 @app.command(context_settings=_ctx, help="fitness.catalog CLI (audit|teach|resolve|log|history|report|plan|...) — für alles außer der TUI selbst, siehe: fitness catalog")
 def agent(ctx: typer.Context) -> None:

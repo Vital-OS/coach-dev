@@ -38,6 +38,8 @@ _CLIENT_PREFIXES = (
 _KONSOLE_PREFIXES = (
     "/api/overview",
     "/konsole/api/",
+    "/api/billing",
+    "/api/hledger",
     "/api/clients/anlegen",
     "/api/clients/lead",
     "/integrations/status",
