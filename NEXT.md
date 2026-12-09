@@ -1,5 +1,6 @@
 # Aktuell: Coach-Workspace trennen
 
+- [ ] fuel pots/kitchen CLI: `add` unterstützt noch keine Mikros/Components am Topf (nur Makros); lokaler JSON-Mirror (`~/.aos/fuel/users/<uid>/`) synct `fuel_pots`/`fuel_pantry` noch nicht (nur nutrition/supplements/journal/catalog) — bei Bedarf `firestore.py` erweitern.
 - [x] Biome/ESLint für App und Workspace sowie Ruff für Python eingerichtet; Prüfungen und CI ergänzt.
 
 - [x] App, Workspace und Cloud-Praxis getrennt gebaut; lokale Routen und Planeditor im Browser geprüft.
