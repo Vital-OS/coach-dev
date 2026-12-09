@@ -51,7 +51,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Initialize pinned Plan source
         run: git submodule update --init modules/plan
@@ -63,7 +63,7 @@ jobs:
         run: echo "ref=$(tr -d '[:space:]' < modules/plan/fitness.ref)" >> "$GITHUB_OUTPUT"
 
       - name: fitness-dev auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Vital-OS/fitness-dev
           ref: ${{ steps.fitref.outputs.ref }}
@@ -76,7 +76,7 @@ jobs:
       # fitness/catalog/kb ist lokal SSH-Submodul (fitness.git). SOT: nimmsel23/fitness
       # (nicht mehr aus fitness-dev — dort wurde das Paket entfernt).
       - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: nimmsel23/fitness
           ref: main
@@ -94,7 +94,7 @@ jobs:
           echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/fitness/catalog/kb" >> "$GITHUB_ENV"
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
