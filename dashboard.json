@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T11:56:24+00:00",
+  "generated_at": "2026-12-09T12:17:54+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-09T11:56:02Z",
+   "pushed_at": "2026-12-09T12:17:32Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 134,
+   "dev_behind": 135,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "66366c02 2026-12-09T12:55:29+01:00"
+   "master_head": "4823565e 2026-12-09T13:17:28+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "66366c0207ebffc378a98d1bf9928f619f04d8e9"
+   "sha": "4823565e26bea939c305db3ecc4a44b6c32ba0f1"
   },
   "commits": [
+   {
+    "sha": "4823565e",
+    "date": "2026-12-09T13:17:28+01:00",
+    "author": "nimmsel23",
+    "subject": "ci(gitlab): YAML fix — Heredoc als Block-Scalar (v1 war invalid, Pipeline schlug fehl)"
+   },
    {
     "sha": "66366c02",
     "date": "2026-12-09T12:55:29+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-09T11:04:03+01:00",
     "author": "nimmsel23",
     "subject": "merge: origin/dependabot/npm_and_yarn/minor-and-patch-42a782f4c2 nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
-   },
-   {
-    "sha": "34abe613",
-    "date": "2026-12-09T11:04:03+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: origin/dependabot/github_actions/actions-9ef003be19 nach master (manuell, CI tot, Konflikt-Check via merge-tree OK)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-09",
-    "n": 40
+    "n": 41
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-09T11:56:07Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48296409318",
-    "sha": "66366c0"
+    "created_at": "2026-12-09T12:17:35Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48300067636",
+    "sha": "4823565"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -253,9 +253,9 @@
     "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-09T11:38:07Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48293370744",
-    "sha": "a2ecdf1"
+    "created_at": "2026-12-09T11:59:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48296903569",
+    "sha": "66366c0"
    },
    {
     "name": "Deploy Coach",
@@ -527,7 +527,7 @@
     "number": 68,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-09T11:35:34Z",
+    "updated_at": "2026-12-09T11:56:33Z",
     "labels": [
      "dashboard"
     ],
@@ -774,8 +774,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 66366c0)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48296409318"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 4823565)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48300067636"
    },
    {
     "level": "red",
