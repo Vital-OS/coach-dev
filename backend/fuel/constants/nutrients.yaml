@@ -34,6 +34,10 @@ micro_keys:
   - potassium_mg
   - sodium_mg
   - boron_mg
+  # Ballaststoffe (D-A-CH-Richtwert 30 g/Tag) — wie alle Mikros aus der
+  # Nahrung geschaetzt, nie manuell geloggt. Key analog dach.mjs (fiber_g),
+  # NICHT der USDA-Baustein-Makroname "fiber".
+  - fiber_g
   - omega3_mg
   - omega3_ala_mg
   - omega3_epa_mg

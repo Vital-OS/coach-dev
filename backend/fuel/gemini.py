@@ -94,6 +94,7 @@ WICHTIGE REGELN:
 5. Markenangaben (z.B. "Hubers", "Clever", "Billa") nutzen wenn Etikettwerte bekannt sind.
 6. Trockenwaren (Reis, Nudeln, Pasta, Couscous, Bulgur, Quinoa, Getreide, Mehl, Haferflocken, Hülsenfrüchte/Linsen/Bohnen/Kichererbsen) IMMER als Rohgewicht interpretieren, AUSSER es steht explizit "gekocht", "cooked" oder "zubereitet" dabei. Roher Reis ≈ 350 kcal/100g, gekochter ≈ 130 kcal/100g — das macht einen Faktor ~2,7 aus. Im components-Feld immer dazuschreiben, ob roh oder gekocht interpretiert wurde.
 7. Eier ohne Haltungs-/Herkunftsangabe IMMER als Freilandei annehmen (Standard für diesen Nutzer). Ein Ei Größe M = ~50 g Ei-Inhalt ≈ 68 kcal / 6,3 g Protein / 5,0 g Fett. Freilandeier haben etwas mehr Omega-3 und Vitamin D als Bodenhaltung.
+8. Ballaststoffe als "fiber_g" schätzen (Gramm für die gesamte Menge). Reissorte im Namen beachten: weißer Reis (Basmati, Jasmin) hat kaum Ballaststoffe (~1 g/100 g roh), Parboiled etwas mehr (~1,8 g), Naturreis deutlich mehr (~3,6 g), Wildreis am meisten (~6 g). Weißbrot ~2,7 g/100 g, Vollkornbrot ~7 g, Hülsenfrüchte und Haferflocken hoch, Eier/Milch/Fleisch ~0.
 
 Antworte NUR mit JSON (keine Erklärungen, keine Markdown-Codeblöcke):
 {{
@@ -106,7 +107,7 @@ Antworte NUR mit JSON (keine Erklärungen, keine Markdown-Codeblöcke):
     "vitamin_b5_mg": <Zahl>, "vitamin_b6_mg": <Zahl>, "vitamin_b7_ug": <Zahl>, "folate_ug": <Zahl>,
     "vitamin_b12_ug": <Zahl>, "calcium_mg": <Zahl>, "phosphorus_mg": <Zahl>, "magnesium_mg": <Zahl>,
     "iron_mg": <Zahl>, "zinc_mg": <Zahl>, "selenium_ug": <Zahl>, "iodine_ug": <Zahl>,
-    "potassium_mg": <Zahl>, "sodium_mg": <Zahl>, "boron_mg": <Zahl>, "omega3_mg": <Zahl>
+    "potassium_mg": <Zahl>, "sodium_mg": <Zahl>, "boron_mg": <Zahl>, "fiber_g": <Zahl>, "omega3_mg": <Zahl>
   }},
   "components": [
     {{"name": "<komponente>", "qty": "<wie interpretiert>", "kcal": <Zahl>, "protein": <Zahl>, "carbs": <Zahl>, "fat": <Zahl>}}
