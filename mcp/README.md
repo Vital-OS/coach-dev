@@ -76,6 +76,7 @@ gekürzt und mit `truncated: true` markiert.
 | `coach_product_signals` | `GET /coaching-notes/product-signals` | Offene Produkt-Reibung |
 | `coach_checkins` | `GET /api/org/coaching` | Rhythmus mit Namen: ≤7 im Takt, 8–14 fällig, ≥15 überfällig |
 | `coach_org_state` | `GET /api/org/state` | Dieselbe Lage anonym (K-/T-Kennungen) plus letzte Antworten |
+| `coach_copilot_chat` | `POST /api/copilot/chat` | Der Sidechat der Zentrale: Frage plus Kontext an den Copilot, Antwort des lokalen Modells (`engine`, Standard `vibe`) |
 | `coach_exercise_search` | `GET /exercises/search` | Katalogsuche, sonst wger. Pflicht `q` |
 | `coach_plan_today` | `GET /plan/today` | Nächster Block nach der letzten Einheit |
 | `coach_drafts` | `GET /fitness/coach/drafts` | Lücken-Entwürfe, optional `uid`, `status` |

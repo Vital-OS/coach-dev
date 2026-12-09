@@ -359,6 +359,37 @@ def _org_state(_args: dict):
     return "GET", "/api/org/state", None, None
 
 
+_PAGE_RE = re.compile(r"[a-z0-9][a-z0-9._-]{0,39}")
+_ENGINE_RE = re.compile(r"[a-z0-9._-]{1,24}")
+
+
+def _copilot_history(value) -> list[dict]:
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        raise RuntimeError("history muss eine Liste von {role, text} sein.")
+    rows = []
+    for item in value[-6:]:
+        if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
+            raise RuntimeError("history-Eintraege brauchen role user oder assistant.")
+        rows.append({"role": item["role"], "text": _text(item.get("text"), "history.text", 4000)})
+    return rows
+
+
+def _copilot_chat(args: dict):
+    _take(args, {"page", "question", "context", "history", "engine"})
+    raw_context = args.get("context")
+    context = _text(raw_context, "context", 6000) if raw_context not in (None, "") else ""
+    body = {
+        "page": _string(args.get("page"), "page", _PAGE_RE, "eine Seitenkennung wie lagebrief, leitstand, tisch oder coo"),
+        "question": _text(args.get("question"), "question", 2000),
+        "context": context,
+        "history": _copilot_history(args.get("history")),
+        "engine": _string(args.get("engine") or "vibe", "engine", _ENGINE_RE, "eine Engine-Kennung wie vibe"),
+    }
+    return "POST", "/api/copilot/chat", None, body
+
+
 def _search(args: dict):
     _take(args, {"q", "limit"})
     query = _text(args.get("q"), "q", 80)
@@ -449,6 +480,27 @@ TOOLS = [
     _tool("coach_product_signals", "Produkt-Signale", "Offene UX-Reibungspunkte aus den Coaching-Notizen. GET /coaching-notes/product-signals.", _schema({}), _signals),
     _tool("coach_checkins", "Check-in-Rhythmus", "Live-Lage mit Klarnamen: letzte Einheit, Pause, Rhythmus. Schwellen: bis 7 Tage im Rhythmus, 8–14 fällig, ab 15 überfällig. GET /api/org/coaching. Die Coach-API lässt das nur lokal bzw. im Tailnet zu.", _schema({}), _checkins),
     _tool("coach_org_state", "Org-Lage anonym", "Anonymisierte Coaching-Lage (K-/T-Kennungen), heutiger Tag und letzte Owner-Antworten. GET /api/org/state.", _schema({}), _org_state),
+    _tool(
+        "coach_copilot_chat",
+        "Copilot der Zentrale",
+        "Der Sidechat der Zentrale ueber denselben Copilot-Pfad wie vos-zentrale (POST /api/copilot/chat): Puls- und Stand-Kontext der Coach-API plus Frage. Antwort des lokalen Modells, Standard-Engine vibe. Schreibt keine Geschaefte.",
+        _schema(
+            {
+                "page": {"type": "string", "minLength": 1, "maxLength": 40, "description": "Seite der Zentrale: lagebrief, leitstand, tisch oder ein Desk wie coo."},
+                "question": {"type": "string", "minLength": 1, "maxLength": 2000, "description": "Frage an den Copilot."},
+                "context": {"type": "string", "maxLength": 6000, "description": "Optionaler sichtbarer Seitentext (Auszug), wie die Zentrale ihn mitschickt."},
+                "history": {
+                    "type": "array",
+                    "maxItems": 6,
+                    "description": "Letzte Dialogrunden, je {role: user|assistant, text}.",
+                    "items": {"type": "object", "properties": {"role": {"type": "string", "enum": ["user", "assistant"]}, "text": {"type": "string", "minLength": 1, "maxLength": 4000}}, "required": ["role", "text"], "additionalProperties": False},
+                },
+                "engine": {"type": "string", "maxLength": 24, "description": "Antwort-Engine. Standard vibe."},
+            },
+            ["page", "question"],
+        ),
+        _copilot_chat,
+    ),
     _tool("coach_exercise_search", "Übung suchen", "Suche im lokalen Übungskatalog, sonst wger. GET /exercises/search.", _schema({"q": {"type": "string", "minLength": 1, "maxLength": 80}, "limit": {"type": "integer", "minimum": 1, "maximum": 50}}, ["q"]), _search),
     _tool("coach_plan_today", "Heutiger Planvorschlag", "Nächster Block aus dem lokalen plan.json nach der zuletzt geloggten Einheit. GET /plan/today.", _schema({"date": _DATE, "uid": _UID}), _plan_today),
     _tool("coach_drafts", "Check-in-Entwürfe", "Gespeicherte Lücken-Entwürfe (noch nicht versendet). GET /fitness/coach/drafts. Status pending, approved oder dismissed.", _schema({"uid": _UID, "status": {"type": "string", "enum": ["pending", "approved", "dismissed"]}}), _drafts),
