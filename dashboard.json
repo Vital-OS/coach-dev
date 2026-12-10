@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-10T15:57:05+00:00",
+  "generated_at": "2026-12-10T20:09:09+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-10T15:56:42Z",
+   "pushed_at": "2026-12-10T15:57:21Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -238,11 +238,21 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-10T19:42:54Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48631398633",
+    "sha": "7020fe0"
+   },
+   {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-10T15:56:45Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48586460971",
     "sha": "7020fe0"
@@ -251,8 +261,8 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-10T15:56:45Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48586460830",
     "sha": "7020fe0"
@@ -279,16 +289,6 @@
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-10T04:09:38Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48469835334",
-    "sha": "ec3a2ab"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "vibe/fuel-llm-mode-20261208",
     "event": "push",
     "status": "completed",
@@ -306,36 +306,6 @@
     "created_at": "2026-12-09T08:03:09Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48257274890",
     "sha": "7f41829"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/ci-fix-coach-dev-supabase-migrations-1209",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T08:03:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48257274811",
-    "sha": "7f41829"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-42a782f4c2",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T07:57:01Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48256365748",
-    "sha": "f36fb3e"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-42a782f4c2",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-09T07:57:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48256362714",
-    "sha": "f36fb3e"
    }
   ],
   "issues": [
@@ -514,17 +484,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/90",
     "author": "nimmsel23"
-   },
-   {
-    "number": 68,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-01T11:46:29Z",
-    "updated_at": "2026-12-09T22:17:20Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/68",
-    "author": "github-actions[bot]"
    },
    {
     "number": 64,
@@ -761,8 +720,21 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 7020fe0)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48586460971"
+   },
+   {
+    "level": "red",
+    "key": "ci:Check (Coach):master",
+    "text": "„Check (Coach)“ auf master ist rot (failure, 7020fe0)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48586460830"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
