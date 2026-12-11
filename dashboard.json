@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-11T22:49:35+00:00",
+  "generated_at": "2026-12-11T23:05:51+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-11T22:49:15Z",
+   "pushed_at": "2026-12-11T23:05:37Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 160,
+   "dev_behind": 161,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "c255e689 2026-12-11T23:49:11+01:00"
+   "master_head": "f82d1f8d 2026-12-12T00:05:24+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "c255e689ae22fd1785370ab4f4e42acd38c8d449"
+   "sha": "f82d1f8d4d43246a882aa0910c940990962a4ff3"
   },
   "commits": [
+   {
+    "sha": "f82d1f8d",
+    "date": "2026-12-12T00:05:24+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(video-api): gecachte Videos mit Cache-Control public statt no-store"
+   },
    {
     "sha": "c255e689",
     "date": "2026-12-11T23:49:11+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-10T16:55:35+01:00",
     "author": "nimmsel23",
     "subject": "chore: coach-icons aus website-Submodul zurück nach app/public (mini-app.json referenziert sie)"
-   },
-   {
-    "sha": "57c0d71b",
-    "date": "2026-12-10T16:53:52+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: website-Submodul entfernt — SOT liegt in nimmdaniel/Vitaltrainer-website bzw. nimmsel23/Vitaltrainer"
    }
   ],
   "activity": [
@@ -241,21 +241,11 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-11T22:49:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892474417",
-    "sha": "c255e68"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-11T22:49:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892474394",
-    "sha": "c255e68"
+    "created_at": "2026-12-11T23:05:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48894856038",
+    "sha": "1fdf36c"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -263,9 +253,19 @@
     "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-11T22:49:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892432455",
-    "sha": "74d102c"
+    "created_at": "2026-12-11T22:52:04Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892885763",
+    "sha": "c255e68"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-11T22:49:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892474394",
+    "sha": "c255e68"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -306,36 +306,6 @@
     "created_at": "2026-12-11T20:19:18Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48867548576",
     "sha": "8a218ad"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "vibe/public-static",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-11T19:47:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48861929248",
-    "sha": "90ebe01"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "vibe/public-static",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-11T19:47:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48861928950",
-    "sha": "90ebe01"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/public-static",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-11T19:47:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48861927963",
-    "sha": "90ebe01"
    }
   ],
   "issues": [
@@ -343,7 +313,7 @@
     "number": 173,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-10T20:09:20Z",
-    "updated_at": "2026-12-11T22:48:37Z",
+    "updated_at": "2026-12-11T22:49:41Z",
     "labels": [
      "dashboard"
     ],
@@ -765,9 +735,9 @@
   "signals": [
    {
     "level": "red",
-    "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, c255e68)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892474417"
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, c255e68)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892474394"
    }
   ],
   "ai": null,
