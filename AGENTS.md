@@ -135,8 +135,10 @@ Praxis-/Klienten-CLIs über den Coach-Dispatcher (nicht mehr nur als lose Binari
 
 ## Catalog / former fitness-agent (2026-11-09)
 
-YAML-KB-Daten-SOT: `~/dev/fitness`. Python catalog + FastAPI live under
-`fitness/` in this repo (`catalog/kb/` = Live-Spiegel). Entry: `coach catalog`
+YAML-KB-Daten-SOT: `~/.local/fitness` (Spiegel von nimmsel23/fitness). Python
+catalog + FastAPI live under `fitness/` in this repo; `catalog/kb/` ist nur ein
+Submodul-Pin (gitlink, nicht ausgecheckt) — keine physische KB-Kopie im
+Checkout. Entry: `coach catalog`
 (Alias `coach agent`). Node under `~/dev/backend` is **not** the catalog.
 Ownership: [docs/OWNERSHIP-MAP.md](docs/OWNERSHIP-MAP.md).
 
