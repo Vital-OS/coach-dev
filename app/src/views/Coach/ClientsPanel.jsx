@@ -200,7 +200,7 @@ export default function ClientsPanel({ unreadCounts = {} }) {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => navigate({ sub: 'exercises', client: '', date: '' })}
+            onClick={() => navigate({ sub: 'inquiries', client: '', date: '' })}
             className="vos-btn"
           >
             Anfragen <ArrowUpRight size={14} />
