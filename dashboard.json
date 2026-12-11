@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-11T23:17:32+00:00",
+  "generated_at": "2026-12-11T23:34:34+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-11T23:16:43Z",
+   "pushed_at": "2026-12-11T23:34:11Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 164,
+   "dev_behind": 165,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "3e29bffb 2026-12-12T00:16:13+01:00"
+   "master_head": "73bbffb4 2026-12-12T00:34:08+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3e29bffb25e1df61ce649c39bfdce6138c680e49"
+   "sha": "73bbffb44b584b28c32fc960bd06cb735b5fd1e9"
   },
   "commits": [
+   {
+    "sha": "73bbffb4",
+    "date": "2026-12-12T00:34:08+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: THE-FIRE-BLUEPRINT-ROADMAP.md entfernen (nie vom Owner geschrieben, Draft-Artefakt aus #103)"
+   },
    {
     "sha": "3e29bffb",
     "date": "2026-12-12T00:16:13+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-11T21:19:00+01:00",
     "author": "nimmsel23",
     "subject": "fix(catalog): leeren gitlink-Pin nicht als KB erkennen"
-   },
-   {
-    "sha": "efd925f9",
-    "date": "2026-12-11T20:47:43+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(server): Website-HTMLs aus public/ neben server.py servieren (#176)"
    }
   ],
   "activity": [
@@ -238,23 +238,23 @@
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-11T23:17:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48896534033",
-    "sha": "3e29bff"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-11T23:16:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48896396594",
+    "created_at": "2026-12-11T23:34:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48898940476",
+    "sha": "73bbffb"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-11T23:19:21Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48896832413",
     "sha": "3e29bff"
    },
    {
@@ -706,8 +706,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 3e29bff)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48896396594"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 73bbffb)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48898940476"
    },
    {
     "level": "red",
