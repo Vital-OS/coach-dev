@@ -1,6 +1,6 @@
 // Hash-Routing der Coach-Konsole (coach.html, Hosting-Site vos-coach).
 //
-//   #/exercises                      Übungsanfragen
+//   #/inquiries                     Klientenanfragen (Website-Formular)
 //   #/catalog                        Katalog Browser
 //   #/clients                        Klientenliste
 //   #/clients/<uid>/<detail>?date=   Klient mit Detail-Tab (Standard: workouts)
@@ -8,8 +8,18 @@
 // Reine Funktionen ohne React, damit sie mit `node --test` prüfbar sind.
 // Der Hash ist das, was functions/clientWorkout.js in die Push-Links schreibt.
 
-export const SUB_TAB_IDS = ['exercises', 'catalog', 'clients', 'traction']
-export const DETAIL_TAB_IDS = ['messages', 'workouts', 'sixpack', 'insights', 'habits', 'templates', 'trainingplan', 'plan', 'nutrition']
+export const SUB_TAB_IDS = ['inquiries', 'catalog', 'clients', 'traction']
+export const DETAIL_TAB_IDS = [
+  'messages',
+  'workouts',
+  'sixpack',
+  'insights',
+  'habits',
+  'templates',
+  'trainingplan',
+  'plan',
+  'nutrition',
+]
 
 const DEFAULT_ROUTE = { sub: 'clients', client: '', detail: 'workouts', date: '' }
 
@@ -20,9 +30,16 @@ function isIsoDate(value) {
 export function parseCoachHash(hash = '') {
   const raw = String(hash).replace(/^#\/?/, '')
   const [pathPart = '', queryPart = ''] = raw.split('?')
-  const segments = pathPart.split('/').filter(Boolean).map((s) => {
-    try { return decodeURIComponent(s) } catch { return s }
-  })
+  const segments = pathPart
+    .split('/')
+    .filter(Boolean)
+    .map((s) => {
+      try {
+        return decodeURIComponent(s)
+      } catch {
+        return s
+      }
+    })
   const params = new URLSearchParams(queryPart)
   const date = isIsoDate(params.get('date')) ? params.get('date') : ''
 
@@ -47,15 +64,15 @@ export function parseCoachHash(hash = '') {
 
 export function buildCoachHash({ sub, client, detail, date, planId } = {}) {
   const route = { ...DEFAULT_ROUTE, sub, client, detail, date }
-  if (!SUB_TAB_IDS.includes(route.sub)) return '#/exercises'
+  if (!SUB_TAB_IDS.includes(route.sub)) return '#/inquiries'
   if (route.sub !== 'clients') return `#/${route.sub}`
   if (!route.client) return '#/clients'
   const base = `#/clients/${encodeURIComponent(route.client)}`
-  const withDetail = route.detail !== DEFAULT_ROUTE.detail && DETAIL_TAB_IDS.includes(route.detail)
-    ? `${base}/${route.detail}`
-    : base
+  const withDetail =
+    route.detail !== DEFAULT_ROUTE.detail && DETAIL_TAB_IDS.includes(route.detail) ? `${base}/${route.detail}` : base
   const params = new URLSearchParams()
   if (isIsoDate(route.date)) params.set('date', route.date)
-  if (route.detail === 'trainingplan' && typeof planId === 'string' && planId && !planId.includes('/')) params.set('plan', planId)
+  if (route.detail === 'trainingplan' && typeof planId === 'string' && planId && !planId.includes('/'))
+    params.set('plan', planId)
   return params.size ? `${withDetail}?${params}` : withDetail
 }
