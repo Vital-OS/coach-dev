@@ -796,7 +796,7 @@ if __name__ == "__main__":
     parser.add_argument("--host", default=os.environ.get("COACH_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("COACH_PORT", "9150")))
     # Alias-Ports (Komma-Liste), default 8788 (ehem. vital-hub) und 5200 (ehem. klienten-dev); COACH_ALIAS_PORT=0 schaltet ab.
-    parser.add_argument("--alias-port", default=os.environ.get("COACH_ALIAS_PORT", "8788,5200"))
+    parser.add_argument("--alias-port", default=os.environ.get("COACH_ALIAS_PORT", "8788,5200,9100"))
     parser.add_argument("--reload", action="store_true")
     args = parser.parse_args()
     os.environ["COACH_PORT"] = str(args.port)
