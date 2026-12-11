@@ -9,7 +9,7 @@ if [[ ! -f "$video_root/video-control.html" ]]; then
 fi
 cd "$video_root"
 ./scripts/pnpm-cloud.sh run build:video-control
-mkdir -p "$coach_root/resources/public/videos"
-cp -R "$video_root/dist-video-control/." "$coach_root/resources/public/videos/"
-cp "$video_root/dist-video-control/video-control.html" "$coach_root/resources/public/videos/index.html"
+mkdir -p "$coach_root/public/videos"
+cp -R "$video_root/dist-video-control/." "$coach_root/public/videos/"
+cp "$video_root/dist-video-control/video-control.html" "$coach_root/public/videos/index.html"
 printf '%s\n' 'Video-Control: http://localhost:9150/videos/' 'Tailnet: https://ideapad.tail7a15d6.ts.net:8443/videos/'
