@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-11T17:20:53+00:00",
+  "generated_at": "2026-12-11T17:22:51+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-11T17:20:24Z",
+   "pushed_at": "2026-12-11T17:22:29Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 143,
+   "dev_behind": 144,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "9b077c5e 2026-12-11T18:20:21+01:00"
+   "master_head": "dde7a010 2026-12-11T18:22:26+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "9b077c5ecfe0a155c9d072deb6f69b05e97b1e00"
+   "sha": "dde7a010ece700a69af50d0f391fa11557862a64"
   },
   "commits": [
+   {
+    "sha": "dde7a010",
+    "date": "2026-12-11T18:22:26+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(server): statische Ausspielung nach website-Submodul-Rauswurf reparieren (#175)"
+   },
    {
     "sha": "9b077c5e",
     "date": "2026-12-11T18:20:21+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-09T12:55:29+01:00",
     "author": "nimmsel23",
     "subject": "merge: origin/cursor/feed-date-highlight-3336 nach master (master ist Obermenge — feedHighlight.js evolviert in master enthalten)"
-   },
-   {
-    "sha": "42217d96",
-    "date": "2026-12-09T12:55:29+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: origin/cursor/coach-console-logs-1e68 nach master (master ist Obermenge — Client-Console-Stack liegt evolviert unter app/src/views/Coach/)"
    }
   ],
   "activity": [
@@ -233,29 +233,59 @@
    },
    {
     "day": "2026-12-11",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-11T17:20:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48835136306",
-    "sha": "9b077c5"
-   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-11T17:20:25Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48835130086",
+    "created_at": "2026-12-11T17:22:30Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48835521340",
+    "sha": "dde7a01"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-11T17:22:28Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48835516295",
     "sha": "9b077c5"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "vibe/server-static-fix",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-11T17:22:18Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48835482682",
+    "sha": "d50efe5"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "vibe/server-static-fix",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-11T17:22:18Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48835482024",
+    "sha": "d50efe5"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/server-static-fix",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-11T17:22:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48835481384",
+    "sha": "d50efe5"
    },
    {
     "name": "Check (Coach)",
@@ -323,7 +353,7 @@
     "number": 173,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-10T20:09:20Z",
-    "updated_at": "2026-12-10T20:09:20Z",
+    "updated_at": "2026-12-11T17:21:00Z",
     "labels": [
      "dashboard"
     ],
@@ -746,8 +776,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 9b077c5)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48835130086"
+    "text": "„Check (Coach)“ auf master ist rot (failure, dde7a01)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48835521340"
    },
    {
     "level": "red",
