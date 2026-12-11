@@ -52,8 +52,8 @@ export default function CoachShell() {
     }
   }, [allowed])
 
-  const reportExerciseCount = useCallback(
-    (n) => setCounts((prev) => (prev.exercises === n ? prev : { ...prev, exercises: n })),
+  const reportInquiryCount = useCallback(
+    (n) => setCounts((prev) => (prev.inquiries === n ? prev : { ...prev, inquiries: n })),
     [],
   )
   const goTo = (sub) => navigateRoute({ sub, client: '', date: '' })
@@ -94,7 +94,7 @@ export default function CoachShell() {
       const list = Array.isArray(items) ? items : []
       const sig = list.map((item) => item.file_id || item.id || '').join('|')
       setInboxItems(list)
-      setCounts((prev) => (prev.exercises === list.length ? prev : { ...prev, exercises: list.length }))
+      setCounts((prev) => (prev.catalog === list.length ? prev : { ...prev, catalog: list.length }))
       if (primed && sig !== prevSig) window.dispatchEvent(new CustomEvent('fitness-inbox-updated'))
       primed = true
       prevSig = sig
@@ -107,7 +107,7 @@ export default function CoachShell() {
 
   const selectInbox = useCallback(
     (exercise) => {
-      navigateRoute({ sub: 'exercises', client: '', date: '' })
+      navigateRoute({ sub: 'catalog', client: '', date: '' })
       if (!exercise) return
       const githubUrl =
         typeof exercise.html_url === 'string' && exercise.html_url.startsWith('https://') ? exercise.html_url : null
@@ -146,15 +146,19 @@ export default function CoachShell() {
   const navCounts = { ...counts, clients: unread.total }
   const current = findNavItem(route.sub)
   const subtitle =
-    route.sub === 'exercises'
-      ? counts.exercises > 0
-        ? `${counts.exercises} offen`
-        : 'Alles freigegeben'
-      : route.sub === 'traction'
-        ? 'Live-Nutzung'
-        : route.sub === 'clients'
-          ? 'Klienten & Betreuung'
-          : 'Verwaltung & Freigaben'
+    route.sub === 'inquiries'
+      ? counts.inquiries > 0
+        ? `${counts.inquiries} neu`
+        : 'Keine neuen Anfragen'
+      : route.sub === 'catalog'
+        ? counts.catalog > 0
+          ? `Inbox: ${counts.catalog} offen`
+          : 'Katalog & Inbox'
+        : route.sub === 'traction'
+          ? 'Live-Nutzung'
+          : route.sub === 'clients'
+            ? 'Klienten & Betreuung'
+            : 'Verwaltung & Freigaben'
 
   return (
     <ErrorBoundary>
@@ -198,7 +202,7 @@ export default function CoachShell() {
                 <Coach
                   sub={route.sub}
                   onInspectExercise={inspectExercise}
-                  onInboxCount={reportExerciseCount}
+                  onInboxCount={reportInquiryCount}
                   unread={unread}
                 />
               </main>
