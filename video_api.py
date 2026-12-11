@@ -170,7 +170,7 @@ def cache_video(body: CacheRequest) -> dict:
 
 @router.get("/videos/api/cache/{file_id}")
 def cached_video(file_id: str) -> FileResponse:
-    return FileResponse(cached_path(file_id), media_type="video/mp4", headers={"Cache-Control": "no-store"})
+    return FileResponse(cached_path(file_id), media_type="video/mp4", headers={"Cache-Control": "public, max-age=86400"})
 
 
 @router.delete("/videos/api/cache/{file_id}")
