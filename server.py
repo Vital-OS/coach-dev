@@ -21,7 +21,7 @@ from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse, HTMLResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse, HTMLResponse
 from starlette.background import BackgroundTask
 
 from coach_sixpack import router as sixpack_router
@@ -337,8 +337,14 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
 
     @app.get("/sw.js")
     async def retire_root_worker():
-        return FileResponse(ROOT / "website/coach/retire-root-sw.js", media_type="application/javascript",
-                            headers={"Cache-Control": "no-store", "Service-Worker-Allowed": "/"})
+        # Root-SW-Retirement: Datei liegt nicht mehr im Repo (website-Submodul entfernt).
+        for candidate in (ROOT / "app" / "public" / "retire-root-sw.js",
+                          ROOT / "resources" / "public" / "retire-root-sw.js"):
+            if candidate.is_file():
+                return FileResponse(candidate, media_type="application/javascript",
+                                    headers={"Cache-Control": "no-store", "Service-Worker-Allowed": "/"})
+        return Response("// root service worker retired\n", media_type="application/javascript",
+                        headers={"Cache-Control": "no-store", "Service-Worker-Allowed": "/"})
 
     # Coach /health vor fitness.api system_router — sonst überschattet dessen /health die Coach-Identität.
     @app.get("/health")
@@ -656,14 +662,15 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     async def catalog_ui(path: str):
         return frontend(catalog, path)
 
-    # Statische Coach-Dateien unter :9150 — früher lag Website-Kram in public-coach/,
-    # damit man ihn lokal ohne Firebase erreicht. Seit dem Submodul gilt:
-    # resources/public = APKs/Entwürfe; website/coach = Portal/Icons; website/src =
-    # Vitaltrainer-Seiten (index/vitalos/6pack/…); optional gebautes Dashboard.
+    # Statische Coach-Dateien unter :9150. Seit dem website-Submodul-Rauswurf gilt:
+    # resources/public = APKs/Entwürfe; app/public = Portal-Statics (Icons, manifest,
+    # SWs); website/… = nur noch optional, falls das Repo daniel-vitaltrainer-firebase
+    # separat nach website/ ausgecheckt wird.
     # Root = Vital Centre (ehem. vital-hub :8788 public/); Catalog bleibt /catalog-ui/.
     # Root-Dateien (/vitalos.html) UND Prefix /website/… zeigen auf denselben Stand.
     public_dirs = [
         ROOT / "resources" / "public",
+        ROOT / "app" / "public",
         ROOT / "website" / "coach",
         ROOT / "website" / "src",
         ROOT / "website" / "vitalos-dashboard" / "dist",
@@ -725,7 +732,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         return JSONResponse({
             "detail": "Website asset missing",
             "path": relative or "/",
-            "hint": "Submodul website/ (daniel-vitaltrainer-firebase) auschecken; Homepage unter /website/",
+            "hint": "website/ ist kein Submodul mehr — Repo nimmsel23/daniel-vitaltrainer-firebase separat nach website/ auschecken, wenn die Homepage lokal gebraucht wird",
         }, status_code=404)
 
     @app.api_route("/website", methods=["GET", "HEAD"])
