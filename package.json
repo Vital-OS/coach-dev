@@ -52,7 +52,11 @@
     "format:check": "npx --yes @biomejs/biome@2.6.6 format --changed --since=origin/master",
     "format": "npx --yes @biomejs/biome@2.6.6 format --write --changed --since=origin/master",
     "lint:python": "uvx --from ruff==0.17.6 ruff check .",
-    "dev:6pack": "cd ../6pack-dev && pnpm run dev"
+    "dev:6pack": "cd ../6pack-dev && pnpm run dev",
+    "dev:fuel": "cd ../fuel-dev && pnpm run dev",
+    "dev:fitness": "cd ../fitness-dev && npm run dev",
+    "dev:plan": "cd ../plan-dev && pnpm run dev",
+    "dev:journal": "cd ../journal-dev && npm run dev"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
