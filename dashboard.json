@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-11T23:05:51+00:00",
+  "generated_at": "2026-12-11T23:06:46+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-11T23:05:37Z",
+   "pushed_at": "2026-12-11T23:06:04Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 161,
+   "dev_behind": 162,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "f82d1f8d 2026-12-12T00:05:24+01:00"
+   "master_head": "1fdf36ca 2026-12-12T00:05:28+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "f82d1f8d4d43246a882aa0910c940990962a4ff3"
+   "sha": "1fdf36ca0dddd638a3e43b5c008f161747d33219"
   },
   "commits": [
+   {
+    "sha": "1fdf36ca",
+    "date": "2026-12-12T00:05:28+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: video-control build aktualisieren (lokaler Video-Cache)"
+   },
    {
     "sha": "f82d1f8d",
     "date": "2026-12-12T00:05:24+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-11T18:20:21+01:00",
     "author": "nimmsel23",
     "subject": "chore: catalog/kb nur als Submodul-Pin, KB-SOT nach ~/.local/fitness (#174)"
-   },
-   {
-    "sha": "7020fe09",
-    "date": "2026-12-10T16:55:35+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: coach-icons aus website-Submodul zurück nach app/public (mini-app.json referenziert sie)"
    }
   ],
   "activity": [
@@ -238,24 +238,24 @@
   ],
   "workflows": [
    {
-    "name": "Check (Coach)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-11T23:05:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48894856038",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-11T23:06:44Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48895010832",
     "sha": "1fdf36c"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Check (Coach)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "push",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-11T22:52:04Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892885763",
-    "sha": "c255e68"
+    "conclusion": "failure",
+    "created_at": "2026-12-11T23:05:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48894856038",
+    "sha": "1fdf36c"
    },
    {
     "name": "Deploy Coach",
@@ -313,7 +313,7 @@
     "number": 173,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-10T20:09:20Z",
-    "updated_at": "2026-12-11T22:49:41Z",
+    "updated_at": "2026-12-11T23:06:02Z",
     "labels": [
      "dashboard"
     ],
@@ -733,6 +733,12 @@
  "assessment": {
   "status": "red",
   "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Coach):master",
+    "text": "„Check (Coach)“ auf master ist rot (failure, 1fdf36c)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48894856038"
+   },
    {
     "level": "red",
     "key": "ci:Deploy Coach:master",
