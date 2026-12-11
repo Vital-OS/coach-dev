@@ -36,8 +36,9 @@ def _resolve_data_dir() -> Path:
     legacy = PACKAGE_ROOT.parent / "kb"
     if legacy.exists():
         return legacy
-    # uv tool / detached: Coach-KB-Pin unter ~/dev/coach-dev/fitness/catalog/kb/
-    fallback = Path.home() / "dev" / "coach-dev" / "fitness" / "catalog" / "kb"
+    # Coach-Checkout: nur Submodul-Pin (gitlink), keine physische Kopie —
+    # die KB liegt unter ~/.local/fitness (SOT: nimmsel23/fitness)
+    fallback = Path.home() / ".local" / "fitness" / "backend" / "catalog" / "kb"
     return fallback
 
 DATA_DIR = _resolve_data_dir()
