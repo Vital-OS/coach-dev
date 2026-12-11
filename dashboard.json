@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-11T20:55:09+00:00",
+  "generated_at": "2026-12-11T20:56:04+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-11T20:54:57Z",
+   "pushed_at": "2026-12-11T20:55:20Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 150,
+   "dev_behind": 152,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "dd858b28 2026-12-11T21:54:40+01:00"
+   "master_head": "1135f35b 2026-12-11T21:54:53+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "dd858b282812649445a3c33c774b65d9f2684a2e"
+   "sha": "1135f35bb496620172a26f4c78fe8e817e9887e7"
   },
   "commits": [
+   {
+    "sha": "1135f35b",
+    "date": "2026-12-11T21:54:53+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: vibe/anfragen-tab (Anfragen = Klientenanfragen, Übungs-Inbox im Katalog)"
+   },
+   {
+    "sha": "1797bd9a",
+    "date": "2026-12-11T21:54:53+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(coach): Nav 'Anfragen' zeigt externe Klientenanfragen (Firestore inquiries)"
+   },
    {
     "sha": "dd858b28",
     "date": "2026-12-11T21:54:40+01:00",
@@ -136,18 +148,6 @@
     "date": "2026-12-09T12:55:29+01:00",
     "author": "nimmsel23",
     "subject": "merge: vibe/video-api-wip-oldbase nach master (master ist Obermenge — video_api.py + Tests in master)"
-   },
-   {
-    "sha": "9b2619dc",
-    "date": "2026-12-09T12:55:29+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: codex/coach-workspace-reset nach master (master ist Obermenge — Portal-Separation via PR #80 in master)"
-   },
-   {
-    "sha": "16c6c2e8",
-    "date": "2026-12-09T12:55:29+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: vibe/the-fire-4x4-backdoor nach master (master ist Obermenge — THE-FIRE evolviert; vos-SOT-Weg vercel_authenticated_blueprint)"
    }
   ],
   "activity": [
@@ -233,10 +233,20 @@
    },
    {
     "day": "2026-12-11",
-    "n": 8
+    "n": 10
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-11T20:56:01Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48873940179",
+    "sha": "1135f35"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
@@ -251,21 +261,11 @@
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-11T20:54:59Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48873762674",
     "sha": "1135f35"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-11T20:54:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48873605393",
-    "sha": "d2ecc11"
    },
    {
     "name": "Merge-Agent",
@@ -413,7 +413,7 @@
     "number": 173,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-10T20:09:20Z",
-    "updated_at": "2026-12-11T20:53:30Z",
+    "updated_at": "2026-12-11T20:55:18Z",
     "labels": [
      "dashboard"
     ],
@@ -838,6 +838,12 @@
     "key": "ci:Check (Coach):master",
     "text": "„Check (Coach)“ auf master ist rot (failure, 1135f35)",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48873762677"
+   },
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 1135f35)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48873762674"
    }
   ],
   "ai": null,
