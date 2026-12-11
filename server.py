@@ -663,12 +663,13 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         return frontend(catalog, path)
 
     # Statische Coach-Dateien unter :9150. Seit dem website-Submodul-Rauswurf gilt:
-    # resources/public = APKs/Entwürfe; app/public = Portal-Statics (Icons, manifest,
-    # SWs); website/… = nur noch optional, falls das Repo daniel-vitaltrainer-firebase
-    # separat nach website/ ausgecheckt wird.
+    # public/ (neben server.py) = Website-HTMLs (daniel-vitaltrainer-firebase-Stand);
+    # resources/public = APKs/Entwürfe; app/public = Portal-Statics der Firebase-App
+    # (Icons, manifest, SWs); website/… = nur noch optional bei separatem Checkout.
     # Root = Vital Centre (ehem. vital-hub :8788 public/); Catalog bleibt /catalog-ui/.
     # Root-Dateien (/vitalos.html) UND Prefix /website/… zeigen auf denselben Stand.
     public_dirs = [
+        ROOT / "public",
         ROOT / "resources" / "public",
         ROOT / "app" / "public",
         ROOT / "website" / "coach",
@@ -679,6 +680,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     if hub.is_dir():
         public_dirs.insert(0, hub)
     website_dirs = [
+        ROOT / "public",
         ROOT / "website" / "src",
         ROOT / "website" / "coach",
         ROOT / "website" / "vitalos-dashboard" / "dist",
