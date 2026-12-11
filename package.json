@@ -51,7 +51,8 @@
     "build:workspace:cloud": "vite build --config workspace-ui/vite.cloud.config.js && node scripts/prepare-workspace-cloud.mjs",
     "format:check": "npx --yes @biomejs/biome@2.6.6 format --changed --since=origin/master",
     "format": "npx --yes @biomejs/biome@2.6.6 format --write --changed --since=origin/master",
-    "lint:python": "uvx --from ruff==0.17.6 ruff check ."
+    "lint:python": "uvx --from ruff==0.17.6 ruff check .",
+    "dev:6pack": "cd ../6pack-dev && pnpm run dev"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
