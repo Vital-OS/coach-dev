@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-11T22:48:31+00:00",
+  "generated_at": "2026-12-11T22:49:35+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-11T22:48:11Z",
+   "pushed_at": "2026-12-11T22:49:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 159,
+   "dev_behind": 160,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "74d102cd 2026-12-11T23:48:07+01:00"
+   "master_head": "c255e689 2026-12-11T23:49:11+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "74d102cdb4acf09099e9679a85dcb9d7e7aec2d1"
+   "sha": "c255e689ae22fd1785370ab4f4e42acd38c8d449"
   },
   "commits": [
+   {
+    "sha": "c255e689",
+    "date": "2026-12-11T23:49:11+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: plan-Pointer aktualisieren — training/6pack ist jetzt Submodule auf 6pack-dev master"
+   },
    {
     "sha": "74d102cd",
     "date": "2026-12-11T23:48:07+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-10T16:53:52+01:00",
     "author": "nimmsel23",
     "subject": "chore: website-Submodul entfernt — SOT liegt in nimmdaniel/Vitaltrainer-website bzw. nimmsel23/Vitaltrainer"
-   },
-   {
-    "sha": "ec3a2abc",
-    "date": "2026-12-09T22:55:30+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: NEXT.md — Fiber-Tendenz P2-Branch wartet auf Push/PR"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-11",
-    "n": 17
+    "n": 18
    }
   ],
   "workflows": [
@@ -243,29 +243,29 @@
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-11T22:48:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892317278",
-    "sha": "74d102c"
+    "created_at": "2026-12-11T22:49:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892474417",
+    "sha": "c255e68"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-11T22:48:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892317025",
-    "sha": "74d102c"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-11T22:49:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892474394",
+    "sha": "c255e68"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-11T22:47:21Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892188904",
-    "sha": "1e43360"
+    "created_at": "2026-12-11T22:49:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892432455",
+    "sha": "74d102c"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -343,7 +343,7 @@
     "number": 173,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-10T20:09:20Z",
-    "updated_at": "2026-12-11T22:46:39Z",
+    "updated_at": "2026-12-11T22:48:37Z",
     "labels": [
      "dashboard"
     ],
@@ -766,14 +766,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 74d102c)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892317278"
-   },
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, 74d102c)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892317025"
+    "text": "„Check (Coach)“ auf master ist rot (failure, c255e68)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48892474417"
    }
   ],
   "ai": null,
