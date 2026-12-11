@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-11T21:22:32+00:00",
+  "generated_at": "2026-12-11T22:29:21+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-11T21:01:39Z",
+   "pushed_at": "2026-12-11T22:28:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 156,
+   "dev_behind": 157,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "ef6aaec3 2026-12-11T22:00:45+01:00"
+   "master_head": "c9902426 2026-12-11T23:28:41+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "ef6aaec31e21d8d774a5d85ecea27840c1ab1dd7"
+   "sha": "c99024267dd48f177fcc1a7e8ec88457619cbd5d"
   },
   "commits": [
+   {
+    "sha": "c9902426",
+    "date": "2026-12-11T23:28:41+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: video-control build aktualisieren (Move mit Ersetzen)"
+   },
    {
     "sha": "ef6aaec3",
     "date": "2026-12-11T22:00:45+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-09T22:30:40+01:00",
     "author": "nimmsel23",
     "subject": "docs: NEXT.md — fuel pots/kitchen CLI: Mikros am Topf + Mirror-Sync offen"
-   },
-   {
-    "sha": "68eb7b91",
-    "date": "2026-12-09T22:16:20+01:00",
-    "author": "nimmsel23",
-    "subject": "fuel: pots & kitchen CLI — Töpfe/Küche via Firestore verwalten (Cloud-Kanal der Webapp)"
    }
   ],
   "activity": [
@@ -233,10 +233,20 @@
    },
    {
     "day": "2026-12-11",
-    "n": 14
+    "n": 15
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-11T22:29:03Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48889377193",
+    "sha": "c990242"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -255,16 +265,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-11T21:03:39Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48875251301",
-    "sha": "ef6aaec"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-11T21:00:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48874761432",
     "sha": "ef6aaec"
    },
    {
@@ -796,8 +796,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, ef6aaec)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48874761432"
+    "text": "„Check (Coach)“ auf master ist rot (failure, c990242)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48889377193"
    },
    {
     "level": "red",
