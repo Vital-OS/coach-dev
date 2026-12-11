@@ -24,17 +24,22 @@ def _load_env(path: Path) -> None:
 _load_env(Path.home() / "fitness" / ".env")
 _load_env(Path.home() / ".env" / "fitness.env")
 
+def _looks_like_kb(directory: Path) -> bool:
+    # Leeres Submodul-Verzeichnis (nur gitlink-Pin, nicht ausgecheckt) ist keine KB.
+    return directory.is_dir() and any(directory.iterdir())
+
+
 def _resolve_data_dir() -> Path:
     override = os.environ.get("FITNESS_AGENT_KB", "").strip()
     if override:
         return Path(override).expanduser()
     # Source-Install: catalog/ ist Geschwister von catalog/ → catalog/kb/
     candidate = PACKAGE_ROOT.parent / "catalog" / "kb"
-    if candidate.exists():
+    if _looks_like_kb(candidate):
         return candidate
     # Legacy: catalog/ liegt innerhalb catalog/ → catalog/kb/
     legacy = PACKAGE_ROOT.parent / "kb"
-    if legacy.exists():
+    if _looks_like_kb(legacy):
         return legacy
     # Coach-Checkout: nur Submodul-Pin (gitlink), keine physische Kopie —
     # die KB liegt unter ~/.local/fitness (SOT: nimmsel23/fitness)
