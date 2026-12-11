@@ -56,7 +56,8 @@
     "dev:fuel": "cd ../fuel-dev && pnpm run dev",
     "dev:fitness": "cd ../fitness-dev && npm run dev",
     "dev:plan": "cd ../plan-dev && pnpm run dev",
-    "dev:journal": "cd ../journal-dev && npm run dev"
+    "dev:journal": "cd ../journal-dev && npm run dev",
+    "dev:relax": "cd ../relax-dev && npm run dev"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
