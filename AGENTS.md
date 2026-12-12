@@ -204,3 +204,7 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 8. Uebersicht/Rang: `TASKRC=~/.local/state/vitalos-org/taskrc \
    ~/.org/venv/bin/python ~/aos/bin/aos door plan quadrants --json`
    (Eisenhower-Sicht Q1–Q4).
+
+## Linear-CLIs & Workspace-Keys (2026-12-12)
+- `linear` v4.1.0 (offiziell) vs. `lin` v3.0.0 (alt, nur new/checkout). Keys pro Workspace: `~/.env/linear-eld.env` (eldanioo), `~/.env/linear-vit.env` (vos-vitalos, chmod 600).
+- Shell-Wrapper: `linear-vit issue query --team VIT …` / `linear-eld …` (Definition in `~/.config/shell/linear.sh`, via `paths.sh` geladen). vos-vitalos = Team VIT, Projekt „VitalOS Coach" (VIT-41..46, gespiegelt als GitHub-Epic Vital-OS/coach-dev#187); eldanioo = Team ELD (ELD-263 Hevy-Benchmark, gespiegelt als Epic #186).
