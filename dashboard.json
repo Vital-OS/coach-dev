@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T13:11:55+00:00",
+  "generated_at": "2026-12-12T13:12:44+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T13:11:39Z",
+   "pushed_at": "2026-12-12T13:12:02Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 170,
+   "dev_behind": 171,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "015c034d 2026-12-12T14:11:33+01:00"
+   "master_head": "3a9de553 2026-12-12T14:11:37+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "015c034da3529a07b98adc1337ab6c8797c458ad"
+   "sha": "3a9de553d9cca47022fe9adb2d2e884e68356b70"
   },
   "commits": [
+   {
+    "sha": "3a9de553",
+    "date": "2026-12-12T14:11:37+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Draft: Hevy-Coach-Gap-Matrix (Spezifikation für Epic #198, refs #199) (#210)"
+   },
    {
     "sha": "015c034d",
     "date": "2026-12-12T14:11:33+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-11T21:54:53+01:00",
     "author": "nimmsel23",
     "subject": "merge: vibe/anfragen-tab (Anfragen = Klientenanfragen, Übungs-Inbox im Katalog)"
-   },
-   {
-    "sha": "1797bd9a",
-    "date": "2026-12-11T21:54:53+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(coach): Nav 'Anfragen' zeigt externe Klientenanfragen (Firestore inquiries)"
    }
   ],
   "activity": [
@@ -233,16 +233,26 @@
    },
    {
     "day": "2026-12-12",
-    "n": 10
+    "n": 11
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-12T13:12:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978353773",
+    "sha": "3a9de55"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-12T13:11:40Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978274093",
     "sha": "3a9de55"
@@ -251,7 +261,7 @@
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "pending",
+    "status": "in_progress",
     "conclusion": null,
     "created_at": "2026-12-12T13:11:40Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978274056",
@@ -281,8 +291,8 @@
     "name": "Check (Coach)",
     "branch": "vibe/programmverwaltung-spec",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-12T13:11:19Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978242753",
     "sha": "4c102c1"
@@ -298,21 +308,11 @@
     "sha": "4c102c1"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:11:19Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978241604",
-    "sha": "323b82c"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "vibe/hevy-coach-gap-matrix-doc",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-12T13:11:17Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978239616",
     "sha": "f9eb500"
