@@ -95,6 +95,33 @@ class RuntimeTests(unittest.TestCase):
         finally:
             restored.pool.shutdown()
 
+    def test_interrupted_run_resumes_with_same_id_and_checkpoint(self):
+        item = self.start()
+        with self.runtime.db() as db:
+            self.runtime._change(db, item, status='running')
+        seen = []
+
+        def continue_run(engine, system, prompt, skill, body):
+            seen.append(prompt)
+            return 'Fortgesetzter Entwurf', engine
+
+        restored = Runtime(self.runtime.path, runner=continue_run)
+        try:
+            failed = restored.get(item['id'])
+            app = FastAPI()
+            app.include_router(create_router(restored))
+            with TestClient(app) as new_session:
+                url = f"/api/csuite/runs/{item['id']}/resume?expectedRevision={failed['revision']}"
+                self.assertEqual(new_session.post(url).status_code, 202)
+                self.assertEqual(new_session.post(url).status_code, 409)
+            result = restored.wait(item['id'])
+            self.assertEqual(result['id'], item['id'])
+            self.assertEqual(result['status'], 'pending_approval')
+            self.assertEqual(result['preview'], 'Fortgesetzter Entwurf')
+            self.assertIn('Originaler Entwurf', seen[0])
+        finally:
+            restored.pool.shutdown()
+
     def test_invalid_inputs_and_remote_origin_cannot_start_jobs(self):
         for body in ({'message': 'x', 'engine': 'stub'}, {'workspaceId': '../', 'message': 'x', 'engine': 'gemini'}, {'engine': 'gemini'}):
             self.assertIn(self.client.post('/api/csuite/runs', json=body).status_code, (400, 404))
