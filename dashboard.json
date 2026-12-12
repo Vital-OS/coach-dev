@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T13:12:44+00:00",
+  "generated_at": "2026-12-12T13:25:32+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T13:12:02Z",
+   "pushed_at": "2026-12-12T13:25:10Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 171,
+   "dev_behind": 177,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "3a9de553 2026-12-12T14:11:37+01:00"
+   "master_head": "f3a92523 2026-12-12T14:25:04+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3a9de553d9cca47022fe9adb2d2e884e68356b70"
+   "sha": "f3a925234cad49b132566c6ce937494bf678ed30"
   },
   "commits": [
+   {
+    "sha": "f3a92523",
+    "date": "2026-12-12T14:25:04+01:00",
+    "author": "nimmsel23",
+    "subject": "merge origin/master (#210/#212)"
+   },
+   {
+    "sha": "ffa4ba44",
+    "date": "2026-12-12T14:23:49+01:00",
+    "author": "nimmsel23",
+    "subject": "merge origin/master (PRs #210-#221) in lokalen master"
+   },
    {
     "sha": "3a9de553",
     "date": "2026-12-12T14:11:37+01:00",
@@ -64,6 +76,30 @@
     "date": "2026-12-12T14:00:45+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "fix(build): crm.html als Build-Input innerhalb des Vite-Roots (pre-existing RolldownError) (#213)"
+   },
+   {
+    "sha": "837073a1",
+    "date": "2026-12-12T13:08:49+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(agents): Linear-CLIs und Workspace-Keys dokumentieren (linear v4 vs lin v3, env-Files, Wrapper)"
+   },
+   {
+    "sha": "2e38c801",
+    "date": "2026-12-12T12:05:33+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(inquiries): Supabase-Signups (Google) als Zugangs-Anfragen im Anfragen-Tab"
+   },
+   {
+    "sha": "124cae55",
+    "date": "2026-12-12T11:41:02+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(bookings): eigene Terminbuchung ohne Calendly — Slots-API + Buchungs-POST schreibt in inquiries"
+   },
+   {
+    "sha": "82fc1b07",
+    "date": "2026-12-12T02:22:32+01:00",
+    "author": "nimmsel23",
+    "subject": "test(coach): InquiriesPanel im unreadWiring-Fixture stubben"
    },
    {
     "sha": "73bbffb4",
@@ -112,42 +148,6 @@
     "date": "2026-12-11T23:45:56+01:00",
     "author": "nimmsel23",
     "subject": "fix: video-control build aus 6pack-dev/dist übernehmen (neuester Hash)"
-   },
-   {
-    "sha": "c9902426",
-    "date": "2026-12-11T23:28:41+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: video-control build aktualisieren (Move mit Ersetzen)"
-   },
-   {
-    "sha": "ef6aaec3",
-    "date": "2026-12-11T22:00:45+01:00",
-    "author": "nimmsel23",
-    "subject": "feat: dev:relax Alias (relax-dev dev-runner)"
-   },
-   {
-    "sha": "a8953586",
-    "date": "2026-12-11T21:59:48+01:00",
-    "author": "nimmsel23",
-    "subject": "feat: dev:Aliase fuer fuel/fitness/plan/journal (starten die jeweiligen dev-Vites aus den Nachbar-Repos)"
-   },
-   {
-    "sha": "35e8feb4",
-    "date": "2026-12-11T21:59:09+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(server): 9100 als Alias-Port der coach-api (Vite-Proxy /sixpack/ aus 6pack-dev zeigt dorthin)"
-   },
-   {
-    "sha": "46807b8d",
-    "date": "2026-12-11T21:57:58+01:00",
-    "author": "nimmsel23",
-    "subject": "feat: npm run dev:6pack startet das 6pack-dev Vite (Fitness-Node :9100 ist tot, APIs laufen in coach-api :9150)"
-   },
-   {
-    "sha": "1135f35b",
-    "date": "2026-12-11T21:54:53+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: vibe/anfragen-tab (Anfragen = Klientenanfragen, Übungs-Inbox im Katalog)"
    }
   ],
   "activity": [
@@ -233,36 +233,56 @@
    },
    {
     "day": "2026-12-12",
-    "n": 11
+    "n": 17
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-12T13:12:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978353773",
-    "sha": "3a9de55"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T13:25:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48979552138",
+    "sha": "f3a9252"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "vibe/inquiries-bookings-backend",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-12T13:20:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48979140189",
+    "sha": "837073a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-12T13:11:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978274093",
+    "created_at": "2026-12-12T13:15:11Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978604040",
     "sha": "3a9de55"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/inquiries-bookings-backend",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-12T13:15:08Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978598731",
+    "sha": "837073a"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-12T13:11:40Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978274056",
     "sha": "3a9de55"
@@ -393,7 +413,7 @@
     "number": 219,
     "title": "Copilot als Langläufer + proaktive Cron-Checks (Hermes-Benchmark-Restlücken)",
     "created_at": "2026-12-12T13:03:26Z",
-    "updated_at": "2026-12-12T13:03:26Z",
+    "updated_at": "2026-12-12T13:24:56Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/219",
     "author": "nimmdaniel"
@@ -429,7 +449,7 @@
     "number": 215,
     "title": "EPIC: Zentrale Lagebrief/Leitstand/Tisch — Entscheidungs-UI mit Details & Kommentaren",
     "created_at": "2026-12-12T13:03:05Z",
-    "updated_at": "2026-12-12T13:03:05Z",
+    "updated_at": "2026-12-12T13:24:59Z",
     "labels": [
      "epic"
     ],
