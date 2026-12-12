@@ -79,3 +79,20 @@ Benchmark-Referenz: Hevy Coach Workout Builder + Training Plan Builder (Epic #19
 - modules/plan/docs/PLAN-TRAINING-CREATOR-UX.md (+V2), #188, #189, #168
 - Code: AssignPlan.jsx, ClientTrainingPlans.jsx, trainingProgramStore.js,
   lib/db/firestore/assignedPlans.js
+
+## 7. Umsetzung (coach-dev, #203)
+
+Datenhaltung entschieden: bestehende Plan-Ablage — `fitness/<coachUid>/coachTrainingPrograms`
+(plan-dev-Store, `programStore.js` im gepinnten Submodul). Coach baut keine zweite Ablage.
+
+- Neuer Sub-Tab **„Bibliothek“** (`#/library`): Programm-Liste mit Suche, Duplizieren
+  (Kopie als Entwurf, headVersion 0), Löschen (inkl. versions-Subcollection).
+- **Multi-Assign**: Dialog mit Checkbox-Klientenliste (Status „Klient“), optional pro
+  Klient Startwoche (Rückdatierung von `createdAt`) und Notiz (`assignNote`).
+  Batch über `assignCoachProgram` je Klient, Undo innerhalb von 10 s entfernt die
+  erzeugten Makrozyklen samt angelegter Klienten-Routinen.
+- **Session → Vorlage**: Workout-Vorlagen-Sektion (Routines des Coaches) mit
+  „Aus Session erstellen“ (letzte 30 Tage, Satzvorgaben aus den geloggten Sätzen).
+- Reine Logik in `app/src/views/Coach/programLibrary.js` (node --test),
+  Firestore-Compose in `app/src/lib/db/firestore/coachPrograms.js`.
+- plan-dev bleibt Editor-Owner; Wochenplanung V2 (#189) wird nur konsumiert.

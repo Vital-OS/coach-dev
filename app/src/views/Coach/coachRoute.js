@@ -3,13 +3,14 @@
 //   #/dashboard                      Coach-Dashboard (Default, Aktivitaets-Feed)
 //   #/inquiries                      Klientenanfragen (Website-Formular)
 //   #/catalog                        Katalog Browser
+//   #/library                        Programm-Bibliothek (Multi-Assign, Vorlagen)
 //   #/clients                        Klientenliste
 //   #/clients/<uid>/<detail>?date=   Klient mit Detail-Tab (Standard: overview)
 //
 // Reine Funktionen ohne React, damit sie mit `node --test` prüfbar sind.
 // Der Hash ist das, was functions/clientWorkout.js in die Push-Links schreibt.
 
-export const SUB_TAB_IDS = ['dashboard', 'inquiries', 'catalog', 'clients', 'traction']
+export const SUB_TAB_IDS = ['dashboard', 'inquiries', 'catalog', 'library', 'clients', 'traction']
 export const DETAIL_TAB_IDS = [
   'overview',
   'messages',
