@@ -30,15 +30,18 @@ test('scan and portion scaling retain species without counting total twice', () 
   assert.equal(scaleMeal({ micros: { omega3_epa_mg: null } }, 2).micros.omega3_epa_mg, null);
 });
 
-test('coverage suppresses scores for unknown or partial profiles, including old total-only logs', () => {
+test('coverage keeps relative scores for partial profiles, suppresses only unknown', () => {
   const status = { omega3_epa_dha_mg: { avg_daily: 300, total_week: 2100, percent_of_dach: 120, status: 'ok' } };
   const complete = omega3Coverage({ day: [{ micros: { omega3_epa_mg: 180, omega3_dha_mg: 120 } }] }, status);
   assert.equal(complete.omega3_epa_dha_mg.percent_of_dach, 120);
   const partial = omega3Coverage({ day: [{ micros: { omega3_epa_mg: 180, omega3_dha_mg: 120 } }, { micros: { omega3_mg: 2000 } }] }, status);
   assert.equal(partial.omega3_epa_dha_mg.coverage, 'partial');
-  assert.equal(partial.omega3_epa_dha_mg.percent_of_dach, null);
+  assert.equal(partial.omega3_epa_dha_mg.percent_of_dach, 120);
+  assert.equal(partial.omega3_epa_dha_mg.status, 'ok');
   const unknown = omega3Coverage({ day: [{ micros: { omega3_mg: 2000 } }] }, status);
   assert.equal(unknown.omega3_epa_dha_mg.avg_daily, null);
+  assert.equal(unknown.omega3_epa_dha_mg.percent_of_dach, null);
+  assert.equal(unknown.omega3_epa_dha_mg.status, 'unknown');
 });
 
 test('SQLite cache migrates new species as unknown and retains separate EPA/DHA', async () => {

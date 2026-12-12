@@ -10,8 +10,10 @@ export function nutrientCoverage(breakdown, comparison) {
     return [key, {
       ...comparison[key], known_entries: known, total_entries: entries.length,
       coverage: known === 0 ? 'unknown' : complete ? 'complete' : 'partial',
-      ...(known === 0 ? { avg_daily: null, total_week: null } : {}),
-      ...(!complete ? { percent_of_dach: null, status: 'unknown' } : {}),
+      // Partial Coverage bleibt relativ + bunt: percent_of_dach/status bleiben
+      // erhalten, damit die Tabellenzellen ihre Farbe behalten. Nur bei 'unknown'
+      // (keine bekannten Werte) fallen Mengen und Prozent auf null.
+      ...(known === 0 ? { avg_daily: null, total_week: null, percent_of_dach: null, status: 'unknown' } : {}),
     }];
   }));
 }
