@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T14:24:19+00:00",
+  "generated_at": "2026-12-12T14:49:21+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T14:23:56Z",
+   "pushed_at": "2026-12-12T14:48:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 184,
+   "dev_behind": 185,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "05e6b883 2026-12-12T15:23:52+01:00"
+   "master_head": "20c13e38 2026-12-12T15:48:03+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "05e6b883ecfd86b7f55eb743968dca898c56bfc3"
+   "sha": "20c13e383b9123adc432c46693840926710f5f1e"
   },
   "commits": [
+   {
+    "sha": "20c13e38",
+    "date": "2026-12-12T15:48:03+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(csuite): run Zentrale Vibe tasks via Kitty with --auto-approve (#223)"
+   },
    {
     "sha": "05e6b883",
     "date": "2026-12-12T15:23:52+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-12T02:22:32+01:00",
     "author": "nimmsel23",
     "subject": "test(coach): InquiriesPanel im unreadWiring-Fixture stubben"
-   },
-   {
-    "sha": "73bbffb4",
-    "date": "2026-12-12T00:34:08+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: THE-FIRE-BLUEPRINT-ROADMAP.md entfernen (nie vom Owner geschrieben, Draft-Artefakt aus #103)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-12",
-    "n": 24
+    "n": 25
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T14:23:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48985172107",
-    "sha": "05e6b88"
+    "created_at": "2026-12-12T14:49:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48987618997",
+    "sha": "20c13e3"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -253,9 +253,9 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-12T14:18:46Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984659693",
-    "sha": "621ba04"
+    "created_at": "2026-12-12T14:26:44Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48985445220",
+    "sha": "05e6b88"
    },
    {
     "name": "Deploy Coach",
@@ -435,7 +435,7 @@
     "number": 230,
     "title": "dev-kalenda-Buchung nach coach-dev spiegeln (Anfragen-Tab + Slot-Sperre)",
     "created_at": "2026-12-12T14:21:02Z",
-    "updated_at": "2026-12-12T14:21:02Z",
+    "updated_at": "2026-12-12T14:26:32Z",
     "labels": [
      "enhancement"
     ],
@@ -446,7 +446,7 @@
     "number": 229,
     "title": "EPIC: Klientenreise durchgängig — Anfrage → Buchung → Freischaltung → Plan → Client-App",
     "created_at": "2026-12-12T14:20:35Z",
-    "updated_at": "2026-12-12T14:22:29Z",
+    "updated_at": "2026-12-12T14:26:33Z",
     "labels": [
      "epic"
     ],
