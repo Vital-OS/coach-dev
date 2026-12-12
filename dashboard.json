@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T13:11:05+00:00",
+  "generated_at": "2026-12-12T13:11:55+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T13:10:46Z",
+   "pushed_at": "2026-12-12T13:11:39Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 169,
+   "dev_behind": 170,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "323b82c2 2026-12-12T14:10:44+01:00"
+   "master_head": "015c034d 2026-12-12T14:11:33+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "323b82c2b5372eb47052d4d06036c2989549aaa3"
+   "sha": "015c034da3529a07b98adc1337ab6c8797c458ad"
   },
   "commits": [
+   {
+    "sha": "015c034d",
+    "date": "2026-12-12T14:11:33+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "docs: Spec Programmverwaltung at scale (Issue #203, PR-Draft-Regel #188) (#212)"
+   },
    {
     "sha": "323b82c2",
     "date": "2026-12-12T14:10:44+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-11T21:54:53+01:00",
     "author": "nimmsel23",
     "subject": "feat(coach): Nav 'Anfragen' zeigt externe Klientenanfragen (Firestore inquiries)"
-   },
-   {
-    "sha": "dd858b28",
-    "date": "2026-12-11T21:54:40+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(video-control): Build nach public/videos (Root-public ist in public_dirs serviert)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-12",
-    "n": 9
+    "n": 10
    }
   ],
   "workflows": [
@@ -243,19 +243,89 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T13:10:47Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978192616",
-    "sha": "323b82c"
+    "created_at": "2026-12-12T13:11:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978274093",
+    "sha": "3a9de55"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-12T13:11:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978274056",
+    "sha": "3a9de55"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/hevy-coach-gap-matrix-doc",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-12T13:11:28Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978256131",
+    "sha": "f9eb500"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/programmverwaltung-spec",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-12T13:11:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978253515",
+    "sha": "4c102c1"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "vibe/programmverwaltung-spec",
+    "event": "pull_request",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T13:10:47Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978192582",
+    "created_at": "2026-12-12T13:11:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978242753",
+    "sha": "4c102c1"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "vibe/programmverwaltung-spec",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T13:11:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978242735",
+    "sha": "4c102c1"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T13:11:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978241604",
     "sha": "323b82c"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "vibe/hevy-coach-gap-matrix-doc",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T13:11:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978239616",
+    "sha": "f9eb500"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "vibe/hevy-coach-gap-matrix-doc",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T13:11:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978239569",
+    "sha": "f9eb500"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -288,16 +358,6 @@
     "sha": "097240d"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:08:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977981868",
-    "sha": "7bb799f"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "vibe/fix-crm-html-build",
     "event": "pull_request",
@@ -326,66 +386,6 @@
     "created_at": "2026-12-12T13:05:16Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977678780",
     "sha": "865b886"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "vibe/programmverwaltung-spec",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T12:55:37Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48976778181",
-    "sha": "2ebd933"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/programmverwaltung-spec",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-12T12:55:37Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48976778180",
-    "sha": "2ebd933"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "vibe/programmverwaltung-spec",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-12T12:55:37Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48976778143",
-    "sha": "2ebd933"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "vibe/hevy-coach-gap-matrix-doc",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T12:26:06Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48974021634",
-    "sha": "5156609"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "vibe/hevy-coach-gap-matrix-doc",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-12T12:26:06Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48974021613",
-    "sha": "5156609"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/hevy-coach-gap-matrix-doc",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-12T12:26:04Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48974019289",
-    "sha": "5156609"
    }
   ],
   "issues": [
@@ -491,15 +491,6 @@
     "author": "nimmdaniel"
    },
    {
-    "number": 203,
-    "title": "Programmverwaltung at scale (Hevy: Workout Builder + Training Plan Builder)",
-    "created_at": "2026-12-12T12:12:54Z",
-    "updated_at": "2026-12-12T12:55:43Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/203",
-    "author": "nimmdaniel"
-   },
-   {
     "number": 201,
     "title": "OSS-Grundlagen: LICENSE, Produkt-README, CONTRIBUTING/SECURITY, Repo-Metadaten",
     "created_at": "2026-12-12T12:12:35Z",
@@ -515,17 +506,6 @@
     "updated_at": "2026-12-12T12:12:35Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/200",
-    "author": "nimmdaniel"
-   },
-   {
-    "number": 199,
-    "title": "Feature-Gap-Matrix: Hevy Coach vs coach-dev (Doku als PR-Draft-Spezifikation)",
-    "created_at": "2026-12-12T12:12:17Z",
-    "updated_at": "2026-12-12T12:14:59Z",
-    "labels": [
-     "documentation"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/199",
     "author": "nimmdaniel"
    },
    {
@@ -840,34 +820,45 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/102",
     "author": "nimmsel23"
-   }
-  ],
-  "pulls": [
-   {
-    "number": 212,
-    "title": "Draft: Spec Programmverwaltung at scale (Issue #203)",
-    "created_at": "2026-12-12T12:55:34Z",
-    "updated_at": "2026-12-12T12:55:34Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/212",
-    "author": "nimmdaniel",
-    "head": "vibe/programmverwaltung-spec",
-    "base": "master",
-    "draft": true
    },
    {
-    "number": 210,
-    "title": "Draft: Hevy-Coach-Gap-Matrix (Spezifikation für Epic #198, refs #199)",
-    "created_at": "2026-12-12T12:14:57Z",
-    "updated_at": "2026-12-12T12:26:02Z",
+    "number": 101,
+    "title": "THE FIRE: Kauf, manuelle Freigabe und späteres Entitlement",
+    "created_at": "2026-12-04T03:51:18Z",
+    "updated_at": "2026-12-04T03:51:18Z",
     "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/210",
-    "author": "nimmdaniel",
-    "head": "vibe/hevy-coach-gap-matrix-doc",
-    "base": "master",
-    "draft": true
+    "url": "https://github.com/Vital-OS/coach-dev/issues/101",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 100,
+    "title": "THE FIRE: Fortschrittsansicht und Coach-Feedbackloop",
+    "created_at": "2026-12-04T03:51:16Z",
+    "updated_at": "2026-12-04T03:51:16Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/100",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 99,
+    "title": "THE FIRE: Mobile Blueprint-Ansicht und Trainingslogging",
+    "created_at": "2026-12-04T03:51:10Z",
+    "updated_at": "2026-12-04T03:51:10Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/99",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 98,
+    "title": "THE FIRE: Klientenzugang und Berechtigungsgrenze",
+    "created_at": "2026-12-04T03:51:09Z",
+    "updated_at": "2026-12-04T03:51:09Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/98",
+    "author": "nimmsel23"
    }
   ],
+  "pulls": [],
   "live_sites": [
    "https://vos-coach.web.app"
   ],
