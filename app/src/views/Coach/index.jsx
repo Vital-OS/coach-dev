@@ -5,6 +5,7 @@ import InboxCard from '../Inbox/InboxCard'
 import CatalogBrowser from './CatalogBrowser'
 import ClientsPanel from './ClientsPanel'
 import InquiriesPanel from './InquiriesPanel.jsx'
+import ProgramLibrary from './ProgramLibrary.jsx'
 import TractionPanel from './TractionPanel.jsx'
 import DashboardPanel from './DashboardPanel.jsx'
 
@@ -32,6 +33,7 @@ export default function Coach({ sub = 'dashboard', onInspectExercise, onInboxCou
       )}
       {sub === 'dashboard' && <DashboardPanel unread={unread} />}
       {sub === 'inquiries' && <InquiriesPanel onCount={onInboxCount} />}
+      {sub === 'library' && <ProgramLibrary />}
       {sub === 'catalog' && (
         <>
           <CatalogBrowser onInspectExercise={onInspectExercise} />
