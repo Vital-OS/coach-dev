@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T13:45:20+00:00",
+  "generated_at": "2026-12-12T13:47:12+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T13:44:56Z",
+   "pushed_at": "2026-12-12T13:46:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 178,
+   "dev_behind": 179,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "b4851417 2026-12-12T14:44:54+01:00"
+   "master_head": "ec3cdbb4 2026-12-12T14:46:47+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "b4851417283fa252eb940222c9f92df46028e65f"
+   "sha": "ec3cdbb40125c43f5c26ca637186ef8e7e91fb87"
   },
   "commits": [
+   {
+    "sha": "ec3cdbb4",
+    "date": "2026-12-12T14:46:47+01:00",
+    "author": "nimmsel23",
+    "subject": "Resume interrupted C-suite runs under the same ID"
+   },
    {
     "sha": "b4851417",
     "date": "2026-12-12T14:44:54+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-11T23:49:11+01:00",
     "author": "nimmsel23",
     "subject": "chore: plan-Pointer aktualisieren — training/6pack ist jetzt Submodule auf 6pack-dev master"
-   },
-   {
-    "sha": "74d102cd",
-    "date": "2026-12-11T23:48:07+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: plan-Submodule aktualisieren (training/6pack -> 6pack-dev master Submodule)"
    }
   ],
   "activity": [
@@ -233,36 +233,46 @@
    },
    {
     "day": "2026-12-12",
-    "n": 18
+    "n": 19
    }
   ],
   "workflows": [
    {
-    "name": "Deploy Coach",
+    "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-12-12T13:46:51Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981590428",
+    "sha": "ec3cdbb"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-12T13:46:01Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981513391",
+    "sha": "b485141"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-12T13:44:57Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981406706",
     "sha": "b485141"
    },
    {
     "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-12T13:44:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981406641",
-    "sha": "b485141"
-   },
-   {
-    "name": "Check (Coach)",
     "branch": "vibe/fortschritts-tracking-204",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-12T13:44:45Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981389436",
     "sha": "6f6ee09"
@@ -286,16 +296,6 @@
     "created_at": "2026-12-12T13:44:44Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981388445",
     "sha": "6f6ee09"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:44:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981385298",
-    "sha": "f3a9252"
    },
    {
     "name": "Check (Coach)",
