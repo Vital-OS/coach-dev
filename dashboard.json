@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T14:16:33+00:00",
+  "generated_at": "2026-12-12T14:24:19+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T14:16:15Z",
+   "pushed_at": "2026-12-12T14:23:56Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 183,
+   "dev_behind": 184,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "621ba04c 2026-12-12T15:16:12+01:00"
+   "master_head": "05e6b883 2026-12-12T15:23:52+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "621ba04cc859c3297a82836c18e1075ec60eb226"
+   "sha": "05e6b883ecfd86b7f55eb743968dca898c56bfc3"
   },
   "commits": [
+   {
+    "sha": "05e6b883",
+    "date": "2026-12-12T15:23:52+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(csuite): strip external MCP servers in isolated Vibe config (#223)"
+   },
    {
     "sha": "621ba04c",
     "date": "2026-12-12T15:16:12+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-12T00:34:08+01:00",
     "author": "nimmsel23",
     "subject": "docs: THE-FIRE-BLUEPRINT-ROADMAP.md entfernen (nie vom Owner geschrieben, Draft-Artefakt aus #103)"
-   },
-   {
-    "sha": "3e29bffb",
-    "date": "2026-12-12T00:16:13+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: video-control build aktualisieren"
    }
   ],
   "activity": [
@@ -233,36 +233,46 @@
    },
    {
     "day": "2026-12-12",
-    "n": 23
+    "n": 24
    }
   ],
   "workflows": [
    {
-    "name": "Deploy Coach",
+    "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-12-12T14:23:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48985172107",
+    "sha": "05e6b88"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-12T14:18:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984659693",
+    "sha": "621ba04"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-12T14:16:15Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984414115",
     "sha": "621ba04"
    },
    {
     "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-12T14:16:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984414025",
-    "sha": "621ba04"
-   },
-   {
-    "name": "Check (Coach)",
     "branch": "vibe/programmverwaltung-203",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-12T14:16:02Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984392053",
     "sha": "ce151e6"
@@ -286,16 +296,6 @@
     "created_at": "2026-12-12T14:16:02Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984391959",
     "sha": "ce151e6"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T14:15:52Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984376625",
-    "sha": "29035a7"
    },
    {
     "name": "Check (Coach)",
@@ -406,39 +406,53 @@
     "created_at": "2026-12-12T13:11:17Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978239569",
     "sha": "f9eb500"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/coach-dashboard-spec",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-12T13:10:43Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978186714",
-    "sha": "097240d"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "vibe/coach-dashboard-spec",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:08:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977981965",
-    "sha": "097240d"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "vibe/coach-dashboard-spec",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:08:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977981890",
-    "sha": "097240d"
    }
   ],
   "issues": [
+   {
+    "number": 232,
+    "title": "Klientenreise E2E-Smoke-Test: Anfrage → Buchung → Freischaltung → Plan → Client-App",
+    "created_at": "2026-12-12T14:21:09Z",
+    "updated_at": "2026-12-12T14:21:09Z",
+    "labels": [
+     "documentation"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/232",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 231,
+    "title": "Freischaltung: Zugangs-Anfrage → Klient (clientStatus, Rolle, Klientenliste)",
+    "created_at": "2026-12-12T14:21:06Z",
+    "updated_at": "2026-12-12T14:21:06Z",
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/231",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 230,
+    "title": "dev-kalenda-Buchung nach coach-dev spiegeln (Anfragen-Tab + Slot-Sperre)",
+    "created_at": "2026-12-12T14:21:02Z",
+    "updated_at": "2026-12-12T14:21:02Z",
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/230",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 229,
+    "title": "EPIC: Klientenreise durchgängig — Anfrage → Buchung → Freischaltung → Plan → Client-App",
+    "created_at": "2026-12-12T14:20:35Z",
+    "updated_at": "2026-12-12T14:22:29Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/229",
+    "author": "nimmdaniel"
+   },
    {
     "number": 227,
     "title": "coach-api als zentraler Connector-Hub (Stripe & externe APIs via coach-api-mcp)",
@@ -869,44 +883,6 @@
      "epic"
     ],
     "url": "https://github.com/Vital-OS/coach-dev/issues/119",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 118,
-    "title": "THE FIRE: Digitalprodukt (Epic)",
-    "created_at": "2026-12-05T15:14:15Z",
-    "updated_at": "2026-12-05T15:20:05Z",
-    "labels": [
-     "epic"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/118",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 115,
-    "title": "AGENTS.md-Refresh: veraltete Festlegungen einsammeln (Draft)",
-    "created_at": "2026-12-05T13:49:25Z",
-    "updated_at": "2026-12-05T13:49:25Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/115",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 111,
-    "title": "Agenten-Runde vom Coach aus: Vibe-CLI-Chat mit Klienten-Kontext über lokale API starten",
-    "created_at": "2026-12-05T12:26:08Z",
-    "updated_at": "2026-12-05T14:22:07Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/111",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 110,
-    "title": "Klienten-Kommunikation: Chat → Nachrichten + wacli/tuimessenger via lokaler API",
-    "created_at": "2026-12-05T12:26:06Z",
-    "updated_at": "2026-12-05T14:22:00Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/110",
     "author": "nimmsel23"
    }
   ],
