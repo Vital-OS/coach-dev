@@ -162,6 +162,7 @@ def attach_fitness_api(app: FastAPI) -> bool:
         from fitness.api.routers.workouts import router as workouts_router
         from fitness.api.routers.system import router as system_router
         from fitness.api.routers.coaching_notes import router as coaching_notes_router
+        from fitness.api.routers.bookings import router as bookings_router
         from fitness.anatomy.router import router as anatomy_router
         from fitness.api.routers.sixpack_photos import router as sixpack_photos_router
     except Exception:
@@ -174,6 +175,7 @@ def attach_fitness_api(app: FastAPI) -> bool:
         app.include_router(router)
     app.include_router(macrocycles_router, prefix="/api")
     app.include_router(workouts_router, prefix="/api")
+    app.include_router(bookings_router, prefix="/api")
     return True
 
 
