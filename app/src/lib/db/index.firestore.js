@@ -12,6 +12,7 @@ export * from './firestore/coach.js'
 export * from './firestore/assignedPlans.js'
 export * from './firestore/macrocycles.js'
 export * from './firestore/progress.js'
+export * from './firestore/coachPrograms.js'
 export {
   listRoutines,
   createRoutine,

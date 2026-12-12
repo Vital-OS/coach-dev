@@ -169,11 +169,13 @@ function CoachShellInner() {
           ? counts.catalog > 0
             ? `Inbox: ${counts.catalog} offen`
             : 'Katalog & Inbox'
-          : route.sub === 'traction'
-            ? 'Live-Nutzung'
-            : route.sub === 'clients'
-              ? 'Klienten & Betreuung'
-              : 'Verwaltung & Freigaben'
+          : route.sub === 'library'
+            ? 'Programme & Vorlagen'
+            : route.sub === 'traction'
+              ? 'Live-Nutzung'
+              : route.sub === 'clients'
+                ? 'Klienten & Betreuung'
+                : 'Verwaltung & Freigaben'
 
   return (
     <ErrorBoundary>
