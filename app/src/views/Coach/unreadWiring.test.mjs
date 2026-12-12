@@ -35,6 +35,7 @@ const nullViews = new Set([
   './CatalogBrowser',
   './TractionPanel.jsx',
   './InquiriesPanel.jsx',
+  './ProgramLibrary.jsx',
   './DashboardPanel.jsx',
 ])
 
