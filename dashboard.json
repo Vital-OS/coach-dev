@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T14:14:23+00:00",
+  "generated_at": "2026-12-12T14:16:33+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T14:14:02Z",
+   "pushed_at": "2026-12-12T14:16:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 182,
+   "dev_behind": 183,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "29035a7c 2026-12-12T15:13:34+01:00"
+   "master_head": "621ba04c 2026-12-12T15:16:12+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "29035a7c389b706a61b031e51e1f806c2600b3e2"
+   "sha": "621ba04cc859c3297a82836c18e1075ec60eb226"
   },
   "commits": [
+   {
+    "sha": "621ba04c",
+    "date": "2026-12-12T15:16:12+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(coach): Programm-Bibliothek mit Multi-Assign (#203) (#228)"
+   },
    {
     "sha": "29035a7c",
     "date": "2026-12-12T15:13:34+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-12T00:16:13+01:00",
     "author": "nimmsel23",
     "subject": "chore: video-control build aktualisieren"
-   },
-   {
-    "sha": "ebabf125",
-    "date": "2026-12-12T00:16:09+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(video-api): GET /videos/api/exercise-videos liest exerciseVideos serverseitig aus Firestore"
    }
   ],
   "activity": [
@@ -233,39 +233,69 @@
    },
    {
     "day": "2026-12-12",
-    "n": 22
+    "n": 23
    }
   ],
   "workflows": [
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T14:16:15Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984414115",
+    "sha": "621ba04"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T14:14:04Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984190600",
-    "sha": "29035a7"
+    "created_at": "2026-12-12T14:16:15Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984414025",
+    "sha": "621ba04"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "vibe/programmverwaltung-203",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T14:16:02Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984392053",
+    "sha": "ce151e6"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/programmverwaltung-203",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-12T14:16:02Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984392047",
+    "sha": "ce151e6"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "vibe/programmverwaltung-203",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T14:16:02Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984391959",
+    "sha": "ce151e6"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-12T13:53:54Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48982252092",
-    "sha": "7642814"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-12T13:44:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981406706",
-    "sha": "b485141"
+    "created_at": "2026-12-12T14:15:52Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984376625",
+    "sha": "29035a7"
    },
    {
     "name": "Check (Coach)",
@@ -406,39 +436,18 @@
     "created_at": "2026-12-12T13:08:31Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977981890",
     "sha": "097240d"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "vibe/fix-crm-html-build",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:05:16Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977678935",
-    "sha": "865b886"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "vibe/fix-crm-html-build",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:05:16Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977678791",
-    "sha": "865b886"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/fix-crm-html-build",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-12T13:05:16Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977678780",
-    "sha": "865b886"
    }
   ],
   "issues": [
+   {
+    "number": 227,
+    "title": "coach-api als zentraler Connector-Hub (Stripe & externe APIs via coach-api-mcp)",
+    "created_at": "2026-12-12T14:14:32Z",
+    "updated_at": "2026-12-12T14:14:32Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/227",
+    "author": "nimmdaniel"
+   },
    {
     "number": 226,
     "title": "Coach-Copilot: vorhandenen Coach-API-MCP im lokalen Runner nutzen",
@@ -898,15 +907,6 @@
     "updated_at": "2026-12-05T14:22:00Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/110",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 102,
-    "title": "THE FIRE: Pilotabnahme und eigenständiges Digitalprodukt",
-    "created_at": "2026-12-04T03:51:21Z",
-    "updated_at": "2026-12-04T03:51:21Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/102",
     "author": "nimmsel23"
    }
   ],
