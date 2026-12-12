@@ -386,22 +386,34 @@ COACH_MCP_SERVER_PATH = Path(__file__).resolve().parent / "mcp" / "server.py"
 ZENTRALE_MCP_TOOLS = ("coach-api_*",)
 
 
+def _strip_mcp_sections(text: str) -> str:
+    """Drop inherited MCP server/connector blocks so broken external MCPs do not stall headless runs."""
+    out: list[str] = []
+    skip = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("[[") or (stripped.startswith("[") and not stripped.startswith("[[")):
+            header = stripped.strip("[]").split(".", 1)[0].strip()
+            skip = header in {"mcp_servers", "connectors"}
+        if not skip:
+            out.append(line)
+    return "\n".join(out)
+
+
 def _ensure_coach_api_mcp(config_path: Path) -> None:
-    """Register the local coach-api MCP server in an isolated Vibe config."""
-    text = config_path.read_text(encoding="utf-8") if config_path.is_file() else ""
-    if 'name = "coach-api"' not in text and "name = 'coach-api'" not in text:
-        env_file = Path.home() / ".env" / "coach.env"
-        block = (
-            '\n[[mcp_servers]]\n'
-            'name = "coach-api"\n'
-            'transport = "stdio"\n'
-            'command = "python3"\n'
-            f'args = [{json.dumps(str(COACH_MCP_SERVER_PATH))}]\n'
-        )
-        if env_file.is_file():
-            block += f'\n[mcp_servers.env]\nCOACH_MCP_ENV_FILE = {json.dumps(str(env_file))}\n'
-        text = text.rstrip() + "\n" + block
-        config_path.write_text(text, encoding="utf-8")
+    """Register only the local coach-api MCP server in an isolated Vibe config."""
+    text = _strip_mcp_sections(config_path.read_text(encoding="utf-8")) if config_path.is_file() else ""
+    env_file = Path.home() / ".env" / "coach.env"
+    block = (
+        '\n[[mcp_servers]]\n'
+        'name = "coach-api"\n'
+        'transport = "stdio"\n'
+        'command = "python3"\n'
+        f'args = [{json.dumps(str(COACH_MCP_SERVER_PATH))}]\n'
+    )
+    if env_file.is_file():
+        block += f'\n[mcp_servers.env]\nCOACH_MCP_ENV_FILE = {json.dumps(str(env_file))}\n'
+    config_path.write_text(text.rstrip() + "\n" + block, encoding="utf-8")
     config_path.chmod(0o600)
 
 
@@ -435,7 +447,7 @@ def run_vibe(system: str, user: str, *, mcp_tools: tuple[str, ...] = ()) -> str:
             (vibe_home / ".env").chmod(0o600)
         cmd = [
             bin_path, "--prompt-file", str(prompt_path), "--system-prompt-file", str(system_path),
-            "--output", "text", "--max-turns", "4" if mcp_tools else "1",
+            "--output", "text", "--max-turns", "8" if mcp_tools else "1",
         ]
         if mcp_tools:
             for tool in mcp_tools:
