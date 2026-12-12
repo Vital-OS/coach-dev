@@ -21,12 +21,17 @@ function SheetRow({ Icon, label, hint, tone, onClick, active = false }) {
     >
       <span
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-        style={{ background: 'color-mix(in srgb, var(--ink) 7%, transparent)', color: tone || (active ? 'var(--accent)' : 'var(--ink)') }}
+        style={{
+          background: 'color-mix(in srgb, var(--ink) 7%, transparent)',
+          color: tone || (active ? 'var(--accent)' : 'var(--ink)'),
+        }}
       >
         <Icon size={17} strokeWidth={2} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className={`block truncate text-[15px] font-medium ${active ? 'text-fit-accent' : 'text-fit-ink'}`}>{label}</span>
+        <span className={`block truncate text-[15px] font-medium ${active ? 'text-fit-accent' : 'text-fit-ink'}`}>
+          {label}
+        </span>
         {hint ? <span className="block truncate text-[12px] text-fit-dim">{hint}</span> : null}
       </span>
     </button>
@@ -37,6 +42,7 @@ export default function CoachTabBar({
   active,
   onNavigate,
   counts = {},
+  items = NAV_ITEMS,
   expanded = true,
   onExpandedChange,
   user,
@@ -69,7 +75,10 @@ export default function CoachTabBar({
   const close = () => setMoreOpen(false)
   const closeClientSubs = () => setClientSubsOpen(false)
   const sheetRef = useSwipeToDismiss(close, { enabled: moreOpen, backdropRef })
-  const clientSubsRef = useSwipeToDismiss(closeClientSubs, { enabled: clientSubsOpen, backdropRef: clientSubsBackdropRef })
+  const clientSubsRef = useSwipeToDismiss(closeClientSubs, {
+    enabled: clientSubsOpen,
+    backdropRef: clientSubsBackdropRef,
+  })
 
   function clearLongPress() {
     if (longPressRef.current) {
@@ -116,7 +125,13 @@ export default function CoachTabBar({
   function startDrag(event) {
     if (!event.isPrimary || event.button !== 0) return
     suppressClickRef.current = false
-    gestureRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, dragging: false }
+    gestureRef.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      time: event.timeStamp,
+      dragging: false,
+    }
   }
 
   function moveDrag(event) {
@@ -153,32 +168,65 @@ export default function CoachTabBar({
     if (delta > tabsRef.current.offsetHeight / 2 || (delta > 10 && velocity > 0.5)) setExpanded(!expanded)
   }
 
-  const slots = [...NAV_ITEMS, { id: 'more', label: 'Mehr', Icon: MoreHorizontal }]
+  const slots = [...items, { id: 'more', label: 'Mehr', Icon: MoreHorizontal }]
 
   return (
     <>
       {moreOpen ? (
         <>
-          <button ref={backdropRef} aria-label="Menü schließen" className="vos-fade-in fixed inset-0 z-[55] bg-black/40 lg:hidden" onClick={close} />
+          <button
+            ref={backdropRef}
+            aria-label="Menü schließen"
+            className="vos-fade-in fixed inset-0 z-[55] bg-black/40 lg:hidden"
+            onClick={close}
+          />
           <div
             ref={sheetRef}
             className="vos-sheet vos-sheet-in fixed inset-x-2 z-[56] max-h-[70dvh] overflow-y-auto overscroll-contain rounded-[28px] px-3 pb-3 pt-2 shadow-2xl lg:hidden"
-            style={{ bottom: 'calc(var(--mobile-nav-height) + 8px)', border: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}
+            style={{
+              bottom: 'calc(var(--mobile-nav-height) + 8px)',
+              border: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)',
+            }}
           >
-            <div className="mx-auto mb-1 h-[5px] w-9 rounded-full" style={{ background: 'color-mix(in srgb, var(--ink) 20%, transparent)' }} />
+            <div
+              className="mx-auto mb-1 h-[5px] w-9 rounded-full"
+              style={{ background: 'color-mix(in srgb, var(--ink) 20%, transparent)' }}
+            />
             <div className="mb-1 flex items-center justify-between px-2 pb-1">
               <div className="min-w-0">
                 <div className="text-[17px] font-semibold text-fit-ink">Mehr</div>
                 {user?.email ? <div className="truncate text-[12px] text-fit-dim">{user.email}</div> : null}
               </div>
-              <button onClick={close} aria-label="Schließen" className="vos-press vos-fill flex h-8 w-8 items-center justify-center rounded-full text-fit-dim">
+              <button
+                onClick={close}
+                aria-label="Schließen"
+                className="vos-press vos-fill flex h-8 w-8 items-center justify-center rounded-full text-fit-dim"
+              >
                 <X size={16} />
               </button>
             </div>
             <div className="space-y-0.5">
-              <SheetRow Icon={Palette} label="Erscheinungsbild" hint="Theme wählen" onClick={() => { close(); onTheme() }} />
+              <SheetRow
+                Icon={Palette}
+                label="Erscheinungsbild"
+                hint="Theme wählen"
+                onClick={() => {
+                  close()
+                  onTheme()
+                }}
+              />
               <SheetRow Icon={RefreshCw} label="Neu laden" hint="App und Daten aktualisieren" onClick={onRefresh} />
-              {user ? <SheetRow Icon={LogOut} label="Abmelden" tone="var(--red)" onClick={() => { close(); onSignOut() }} /> : null}
+              {user ? (
+                <SheetRow
+                  Icon={LogOut}
+                  label="Abmelden"
+                  tone="var(--red)"
+                  onClick={() => {
+                    close()
+                    onSignOut()
+                  }}
+                />
+              ) : null}
             </div>
           </div>
         </>
@@ -186,16 +234,31 @@ export default function CoachTabBar({
 
       {clientSubsOpen ? (
         <>
-          <button ref={clientSubsBackdropRef} aria-label="SubTabs schließen" className="vos-fade-in fixed inset-0 z-[55] bg-black/40 lg:hidden" onClick={closeClientSubs} />
+          <button
+            ref={clientSubsBackdropRef}
+            aria-label="SubTabs schließen"
+            className="vos-fade-in fixed inset-0 z-[55] bg-black/40 lg:hidden"
+            onClick={closeClientSubs}
+          />
           <div
             ref={clientSubsRef}
             className="vos-sheet vos-sheet-in fixed inset-x-2 z-[56] max-h-[70dvh] overflow-y-auto overscroll-contain rounded-[28px] px-3 pb-3 pt-2 shadow-2xl lg:hidden"
-            style={{ bottom: 'calc(var(--mobile-nav-height) + 8px)', border: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)' }}
+            style={{
+              bottom: 'calc(var(--mobile-nav-height) + 8px)',
+              border: '1px solid color-mix(in srgb, var(--ink) 8%, transparent)',
+            }}
           >
-            <div className="mx-auto mb-1 h-[5px] w-9 rounded-full" style={{ background: 'color-mix(in srgb, var(--ink) 20%, transparent)' }} />
+            <div
+              className="mx-auto mb-1 h-[5px] w-9 rounded-full"
+              style={{ background: 'color-mix(in srgb, var(--ink) 20%, transparent)' }}
+            />
             <div className="mb-1 flex items-center justify-between px-2 pb-1">
               <div className="text-[17px] font-semibold text-fit-ink">Klient-Bereiche</div>
-              <button onClick={closeClientSubs} aria-label="Schließen" className="vos-press vos-fill flex h-8 w-8 items-center justify-center rounded-full text-fit-dim">
+              <button
+                onClick={closeClientSubs}
+                aria-label="Schließen"
+                className="vos-press vos-fill flex h-8 w-8 items-center justify-center rounded-full text-fit-dim"
+              >
                 <X size={16} />
               </button>
             </div>
@@ -230,18 +293,20 @@ export default function CoachTabBar({
                 />
               ))}
               <div className="my-2 border-t border-fit-line/30" />
-              {CLIENT_ALL_TABS.filter((tab) => !CLIENT_PRIMARY_TABS.some((primary) => primary.id === tab.id)).map((tab) => (
-                <SheetRow
-                  key={tab.id}
-                  Icon={tab.icon}
-                  label={tab.label}
-                  active={clientDetail === tab.id}
-                  onClick={() => {
-                    onSelectClientDetail?.(tab.id)
-                    closeClientSubs()
-                  }}
-                />
-              ))}
+              {CLIENT_ALL_TABS.filter((tab) => !CLIENT_PRIMARY_TABS.some((primary) => primary.id === tab.id)).map(
+                (tab) => (
+                  <SheetRow
+                    key={tab.id}
+                    Icon={tab.icon}
+                    label={tab.label}
+                    active={clientDetail === tab.id}
+                    onClick={() => {
+                      onSelectClientDetail?.(tab.id)
+                      closeClientSubs()
+                    }}
+                  />
+                ),
+              )}
               {onSelectClient && (
                 <>
                   <div className="my-2 border-t border-fit-line/30" />
@@ -266,7 +331,8 @@ export default function CoachTabBar({
         className="vos-nav-sheet vos-bar vos-hairline-t fixed inset-x-0 bottom-0 z-[60] rounded-t-2xl lg:hidden"
         style={{
           paddingBottom: 'var(--safe-bottom)',
-          transform: dragY === null ? (expanded ? 'translateY(0)' : 'translateY(var(--tabbar-h))') : `translateY(${dragY}px)`,
+          transform:
+            dragY === null ? (expanded ? 'translateY(0)' : 'translateY(var(--tabbar-h))') : `translateY(${dragY}px)`,
           transition: dragY === null ? undefined : 'none',
           touchAction: 'none',
         }}
@@ -295,7 +361,10 @@ export default function CoachTabBar({
           className="flex w-full items-center justify-center"
           style={{ height: 'var(--nav-grip-h)' }}
         >
-          <span className="h-[5px] w-9 rounded-full" style={{ background: 'color-mix(in srgb, var(--ink) 25%, transparent)' }} />
+          <span
+            className="h-[5px] w-9 rounded-full"
+            style={{ background: 'color-mix(in srgb, var(--ink) 25%, transparent)' }}
+          />
         </button>
         <div
           id={tabsId}
@@ -334,9 +403,15 @@ export default function CoachTabBar({
               >
                 <span
                   className="relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200"
-                  style={{ background: isActive ? 'color-mix(in srgb, var(--accent) 18%, transparent)' : 'transparent' }}
+                  style={{
+                    background: isActive ? 'color-mix(in srgb, var(--accent) 18%, transparent)' : 'transparent',
+                  }}
                 >
-                  <Icon size={21} strokeWidth={isActive ? 2.3 : 1.8} style={{ color: isActive ? 'var(--accent)' : 'var(--dim)' }} />
+                  <Icon
+                    size={21}
+                    strokeWidth={isActive ? 2.3 : 1.8}
+                    style={{ color: isActive ? 'var(--accent)' : 'var(--dim)' }}
+                  />
                   {count > 0 ? (
                     <span
                       className="absolute right-1.5 top-0 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold tabular-nums"
@@ -346,7 +421,10 @@ export default function CoachTabBar({
                     </span>
                   ) : null}
                 </span>
-                <span className="text-[10.5px] font-medium leading-none" style={{ color: isActive ? 'var(--ink)' : 'var(--dim)' }}>
+                <span
+                  className="text-[10.5px] font-medium leading-none"
+                  style={{ color: isActive ? 'var(--ink)' : 'var(--dim)' }}
+                >
                   {label}
                 </span>
               </button>
@@ -361,12 +439,7 @@ export default function CoachTabBar({
         onClose={() => setClientMenu(null)}
         onSelect={onSelectClient}
       />
-      <InboxQuickMenu
-        menu={inboxMenu}
-        items={inboxItems}
-        onClose={() => setInboxMenu(null)}
-        onSelect={onSelectInbox}
-      />
+      <InboxQuickMenu menu={inboxMenu} items={inboxItems} onClose={() => setInboxMenu(null)} onSelect={onSelectInbox} />
     </>
   )
 }

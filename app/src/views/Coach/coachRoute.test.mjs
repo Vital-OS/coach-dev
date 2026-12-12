@@ -4,12 +4,13 @@ import { buildCoachHash, parseCoachHash } from './coachRoute.js'
 
 const UID = 'WM4bgRvDGxXD7SJHo8yWqaKFRQo2'
 
-test('leerer Hash öffnet die Coaching-Übersicht', () => {
-  assert.deepEqual(parseCoachHash(''), { sub: 'clients', client: '', detail: 'workouts', date: '' })
+test('leerer Hash öffnet das Dashboard (Default)', () => {
+  assert.deepEqual(parseCoachHash(''), { sub: 'dashboard', client: '', detail: 'overview', date: '' })
   assert.deepEqual(parseCoachHash('#/unbekannt'), parseCoachHash(''))
 })
 
 test('Sub-Tabs', () => {
+  assert.equal(parseCoachHash('#/dashboard').sub, 'dashboard')
   assert.equal(parseCoachHash('#/catalog').sub, 'catalog')
   assert.equal(parseCoachHash('#/clients').sub, 'clients')
   assert.equal(parseCoachHash('#/clients').client, '')
@@ -22,8 +23,9 @@ test('Klient mit Detail-Tab und Datum', () => {
     detail: 'insights',
     date: '2026-10-15',
   })
-  assert.equal(parseCoachHash(`#/clients/${UID}`).detail, 'workouts')
-  assert.equal(parseCoachHash(`#/clients/${UID}/quatsch`).detail, 'workouts')
+  assert.equal(parseCoachHash(`#/clients/${UID}`).detail, 'overview')
+  assert.equal(parseCoachHash(`#/clients/${UID}/overview`).detail, 'overview')
+  assert.equal(parseCoachHash(`#/clients/${UID}/quatsch`).detail, 'overview')
   assert.equal(parseCoachHash(`#/clients/${UID}?date=kein-datum`).date, '')
 })
 
@@ -38,10 +40,11 @@ test('älterer Push-Link #/coach?client=… wird übersetzt', () => {
 
 test('build und parse sind zueinander invers', () => {
   const routes = [
-    { sub: 'inquiries', client: '', detail: 'workouts', date: '' },
-    { sub: 'catalog', client: '', detail: 'workouts', date: '' },
-    { sub: 'clients', client: '', detail: 'workouts', date: '' },
-    { sub: 'clients', client: UID, detail: 'workouts', date: '' },
+    { sub: 'inquiries', client: '', detail: 'overview', date: '' },
+    { sub: 'catalog', client: '', detail: 'overview', date: '' },
+    { sub: 'clients', client: '', detail: 'overview', date: '' },
+    { sub: 'dashboard', client: '', detail: 'overview', date: '' },
+    { sub: 'clients', client: UID, detail: 'overview', date: '' },
     { sub: 'clients', client: UID, detail: 'habits', date: '2026-10-15' },
     { sub: 'clients', client: 'uid mit/Sonderzeichen', detail: 'plan', date: '' },
   ]
@@ -51,7 +54,8 @@ test('build und parse sind zueinander invers', () => {
 test('Standard-Detail und Nicht-Klienten-Tabs bleiben kurz', () => {
   assert.equal(buildCoachHash({ sub: 'clients', client: UID }), `#/clients/${UID}`)
   assert.equal(buildCoachHash({ sub: 'catalog', client: UID, date: '2026-10-15' }), '#/catalog')
-  assert.equal(buildCoachHash({ sub: 'nix' }), '#/inquiries')
+  assert.equal(buildCoachHash({ sub: 'nix' }), '#/dashboard')
+  assert.equal(buildCoachHash({ sub: 'clients', client: UID, detail: 'overview' }), `#/clients/${UID}`)
 })
 
 test('Nachrichten sind pro Klient direkt verlinkbar', () => {

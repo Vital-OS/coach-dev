@@ -11,6 +11,7 @@ import './coachDashboard.css'
 import { getAllUserProfiles, updateUserProfile } from '@db'
 import ClientWorkoutsFeed from './ClientWorkoutsFeed'
 import ClientConsole from './ClientConsole'
+import ClientOverview from './ClientOverview.jsx'
 import AssignPlan from './AssignPlan'
 import ClientTrainingPlans from './ClientTrainingPlans'
 import ClientHabitCycle from './ClientHabitCycle'
@@ -45,7 +46,7 @@ export default function ClientsPanel({ unreadCounts = {} }) {
   selectedClient.current = selectedUid
   const detailTab = route.detail
 
-  const setSelectedUid = (uid) => navigate({ sub: 'clients', client: uid, detail: 'workouts', date: '', planId: '' })
+  const setSelectedUid = (uid) => navigate({ sub: 'clients', client: uid, detail: 'overview', date: '', planId: '' })
   const setDetailTab = (detail) => navigate({ sub: 'clients', detail, date: '', planId: '' })
 
   function applyProfiles(data) {
@@ -438,6 +439,15 @@ export default function ClientsPanel({ unreadCounts = {} }) {
           </nav>
           <div className="coach-client-workbench">
             <div className="min-w-0">
+              {detailTab === 'overview' && (
+                <ClientOverview
+                  key={selectedUid}
+                  clientUid={selectedUid}
+                  profile={profiles[selectedUid]}
+                  unread={unreadCounts[selectedUid] || 0}
+                  onNavigate={setDetailTab}
+                />
+              )}
               {detailTab === 'nutrition' && <ClientNutritionPlan key={selectedUid} clientUid={selectedUid} />}
               {detailTab === 'messages' && <ClientMessages key={selectedUid} clientUid={selectedUid} />}
               {detailTab === 'workouts' && (
