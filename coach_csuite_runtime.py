@@ -131,7 +131,7 @@ class Runtime:
             items = [json.loads(row[0]) for row in db.execute('SELECT data FROM runs')]
         return sorted((item for item in items if item['workspaceId'] == role), key=lambda x: x['createdAt'], reverse=True)
 
-    def create(self, body):
+    def create(self, body, *, zentrale_owner=None):
         from coach_csuite import load_workspace, skill_meta, build_user_prompt, default_title
         if body.engine not in ('claude', 'gemini', 'codex'):
             raise HTTPException(400, 'Engine wählen: claude, gemini oder codex. Keine Demo-Ergebnisse.')
@@ -165,6 +165,8 @@ class Runtime:
                     events=[], context=body.context, message=body.message,
                     workItemUrl=body.workItemUrl, acceptanceCriteria=body.acceptanceCriteria,
                     brain={'systemPrompt': system, 'skill': skill, 'sha256': hashlib.sha256((system + json.dumps(skill, sort_keys=True)).encode()).hexdigest()}, source='runtime')
+        if zentrale_owner is not None:
+            item['zentraleOwner'] = zentrale_owner
         return self._enqueue(item, body, system, user, skill)
 
     def resume(self, run_id, expected_revision):
@@ -273,7 +275,40 @@ class Runtime:
 
 
 def install_routes(router, runtime, guard):
-    from coach_csuite import RunBody, from_cloud, guard_cloud, limit_cloud_body
+    from coach_csuite import RunBody, ZentraleRun, from_cloud, guard_cloud, limit_cloud_body
+
+    from coach_zentrale_auth import require_zentrale_owner
+
+    def owned_run(run_id, owner):
+        item = runtime.get(run_id)
+        if item.get('zentraleOwner') != owner:
+            raise HTTPException(404, 'Auftrag nicht gefunden.')
+        return item
+
+    @router.post('/zentrale/runs', status_code=202)
+    def start_zentrale(request: Request, body: ZentraleRun):
+        owner = require_zentrale_owner(request)
+        limit_cloud_body(body)
+        if body.clientId or body.eventId or body.context:
+            raise HTTPException(422, 'Zentrale-Aufträge unterstützen nur den beschriebenen Auftrag.')
+        if not body.acceptanceCriteria.strip():
+            raise HTTPException(422, 'Bitte prüfbare Abnahmekriterien eingeben.')
+        return runtime.create(body, zentrale_owner=owner)
+
+    @router.get('/zentrale/runs')
+    def zentrale_runs(request: Request, workspaceId: str, workItemUrl: str):
+        owner = require_zentrale_owner(request)
+        return {'runs': [item for item in runtime.list(workspaceId)
+                         if item.get('zentraleOwner') == owner and item.get('workItemUrl') == workItemUrl]}
+
+    @router.get('/zentrale/runs/{run_id}')
+    def zentrale_run(request: Request, run_id: str):
+        return owned_run(run_id, require_zentrale_owner(request))
+
+    @router.post('/zentrale/runs/{run_id}/resume', status_code=202)
+    def resume_zentrale(request: Request, run_id: str, expectedRevision: int):
+        owned_run(run_id, require_zentrale_owner(request))
+        return runtime.resume(run_id, expectedRevision)
 
     @router.get('/coo/calendar')
     def coo_calendar(request: Request, refresh: bool = False):
