@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Dumbbell, Layers, MessageSquare, User } from 'lucide-react'
 import { getAssignedPlans } from '@db'
 import { useClientActivity } from './useClientActivity.js'
+import ClientProgress from './ClientProgress.jsx'
 import './coachDashboard.css'
 
 // Klientenübersicht (#/clients/<uid>/overview, Issue #202): bündelt Profil,
@@ -59,6 +60,8 @@ export default function ClientOverview({ clientUid, profile, unread = 0, onNavig
           <p className="text-xs text-fit-dim">Kein Programm zugewiesen.</p>
         )}
       </section>
+
+      <ClientProgress clientUid={clientUid} />
 
       <section className="card p-4">
         <h4 className="mb-3 text-sm font-semibold text-fit-ink">Schnellaktionen</h4>
