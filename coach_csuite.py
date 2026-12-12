@@ -58,6 +58,13 @@ def cli_path(engine: str) -> str | None:
     return None
 
 
+# References identify work; the runtime does not fetch or update arbitrary URLs.
+WORK_ITEM_PATTERN = (
+    r"^https://(?:github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(?:issues|pull)/[1-9][0-9]*"
+    r"|linear\.app/[A-Za-z0-9_-]+/issue/[A-Z][A-Z0-9]*-[1-9][0-9]*(?:/[A-Za-z0-9_-]+)?)$"
+)
+
+
 class RunBody(BaseModel):
     workspaceId: str = "coo"
     clientId: str | None = None
@@ -68,6 +75,8 @@ class RunBody(BaseModel):
     engine: str = "claude"
     context: dict[str, Any] = Field(default_factory=dict)
     message: str | None = None
+    workItemUrl: str | None = Field(default=None, max_length=300, pattern=WORK_ITEM_PATTERN)
+    acceptanceCriteria: str | None = Field(default=None, max_length=2000)
     # Optional: dashboard fetched Git-brain client-side (fetch ./system-prompt.md).
     systemPrompt: str | None = None
     skills: dict[str, Any] | None = None
@@ -265,6 +274,10 @@ def build_user_prompt(ws: dict[str, Any], skill: dict[str, Any] | None, body: Ru
     if body.context:
         parts.append("Kontext (JSON):")
         parts.append(json.dumps(body.context, ensure_ascii=False, indent=2))
+    if body.workItemUrl:
+        parts.append(f"Führender Vorgang: {body.workItemUrl}")
+    if body.acceptanceCriteria:
+        parts.append(f"Abnahmekriterien: {body.acceptanceCriteria}")
     if body.message:
         parts.append("Freie Nachricht vom CEO:")
         parts.append(body.message)
