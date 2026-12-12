@@ -37,6 +37,7 @@ export default function CoachTabBar({
   active,
   onNavigate,
   counts = {},
+  items = NAV_ITEMS,
   expanded = true,
   onExpandedChange,
   user,
@@ -153,7 +154,7 @@ export default function CoachTabBar({
     if (delta > tabsRef.current.offsetHeight / 2 || (delta > 10 && velocity > 0.5)) setExpanded(!expanded)
   }
 
-  const slots = [...NAV_ITEMS, { id: 'more', label: 'Mehr', Icon: MoreHorizontal }]
+  const slots = [...items, { id: 'more', label: 'Mehr', Icon: MoreHorizontal }]
 
   return (
     <>

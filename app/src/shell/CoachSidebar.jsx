@@ -23,6 +23,7 @@ export default function CoachSidebar({
   active,
   onNavigate,
   counts = {},
+  items = NAV_ITEMS,
   pinned,
   setPinned,
   user,
@@ -75,7 +76,7 @@ export default function CoachSidebar({
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto">
-          {NAV_ITEMS.map(({ id, label, Icon }) => {
+          {items.map(({ id, label, Icon }) => {
             const isActive = active === id
             const count = counts[id]
             return (

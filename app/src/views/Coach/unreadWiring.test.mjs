@@ -35,6 +35,7 @@ const nullViews = new Set([
   './CatalogBrowser',
   './TractionPanel.jsx',
   './InquiriesPanel.jsx',
+  './DashboardPanel.jsx',
 ])
 
 before(async () => {
