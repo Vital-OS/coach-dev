@@ -71,9 +71,7 @@ export default function DashboardPanel({ unread }) {
   return (
     <div className="space-y-6">
       <section>
-        <h3 className="mb-3 text-sm font-semibold text-fit-ink">
-          Neu ({feed.counts.fresh})
-        </h3>
+        <h3 className="mb-3 text-sm font-semibold text-fit-ink">Neu ({feed.counts.fresh})</h3>
         {feed.sections.fresh.length === 0 ? (
           <p className="card p-4 text-xs text-fit-dim">Keine neuen Aktivitäten.</p>
         ) : (
@@ -85,9 +83,7 @@ export default function DashboardPanel({ unread }) {
         )}
       </section>
       <section>
-        <h3 className="mb-3 text-sm font-semibold text-fit-ink">
-          Inaktiv ({feed.counts.inactive})
-        </h3>
+        <h3 className="mb-3 text-sm font-semibold text-fit-ink">Inaktiv ({feed.counts.inactive})</h3>
         {feed.sections.inactive.length === 0 ? (
           <p className="card p-4 text-xs text-fit-dim">Alle Klienten innerhalb der letzten 14 Tage aktiv.</p>
         ) : (

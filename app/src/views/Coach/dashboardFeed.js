@@ -21,7 +21,13 @@ function ts(value) {
  *
  * Rückgabe: Items sortiert nach Zeit absteigend, plus Sektions-Buckets.
  */
-export function buildDashboardFeed({ unreadClients = [], inquiries = [], activityByUid = {}, profiles = {}, now = Date.now() }) {
+export function buildDashboardFeed({
+  unreadClients = [],
+  inquiries = [],
+  activityByUid = {},
+  profiles = {},
+  now = Date.now(),
+}) {
   const items = []
 
   for (const entry of unreadClients) {

@@ -64,12 +64,7 @@ export default function ClientOverview({ clientUid, profile, unread = 0, onNavig
         <h4 className="mb-3 text-sm font-semibold text-fit-ink">Schnellaktionen</h4>
         <div className="flex flex-wrap gap-2">
           {actions.map(({ id, label, Icon, badge }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onNavigate?.(id)}
-              className="vos-btn flex items-center gap-2"
-            >
+            <button key={id} type="button" onClick={() => onNavigate?.(id)} className="vos-btn flex items-center gap-2">
               <Icon size={15} />
               {label}
               {badge > 0 ? ` · ${badge}` : ''}

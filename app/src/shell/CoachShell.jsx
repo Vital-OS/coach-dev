@@ -162,18 +162,18 @@ function CoachShellInner() {
     route.sub === 'dashboard'
       ? 'Aktivität & Überblick'
       : route.sub === 'inquiries'
-      ? counts.inquiries > 0
-        ? `${counts.inquiries} neu`
-        : 'Keine neuen Anfragen'
-      : route.sub === 'catalog'
-        ? counts.catalog > 0
-          ? `Inbox: ${counts.catalog} offen`
-          : 'Katalog & Inbox'
-        : route.sub === 'traction'
-          ? 'Live-Nutzung'
-          : route.sub === 'clients'
-            ? 'Klienten & Betreuung'
-            : 'Verwaltung & Freigaben'
+        ? counts.inquiries > 0
+          ? `${counts.inquiries} neu`
+          : 'Keine neuen Anfragen'
+        : route.sub === 'catalog'
+          ? counts.catalog > 0
+            ? `Inbox: ${counts.catalog} offen`
+            : 'Katalog & Inbox'
+          : route.sub === 'traction'
+            ? 'Live-Nutzung'
+            : route.sub === 'clients'
+              ? 'Klienten & Betreuung'
+              : 'Verwaltung & Freigaben'
 
   return (
     <ErrorBoundary>
@@ -186,33 +186,42 @@ function CoachShellInner() {
         {allowed ? (
           <>
             {!uiModeConfig.sidebar ? null : (
-            <CoachSidebar
-              items={navItems}
-              active={route.sub}
-              onNavigate={goTo}
-              counts={navCounts}
-              pinned={pinned}
-              setPinned={setSidebarPinned}
-              user={user}
-              onTheme={() => setThemeOpen(true)}
-              onRefresh={refresh}
-              onSignOut={signOut}
-              onSelectClient={selectClient}
-              onSelectClientChat={selectClientChat}
-              unreadByClient={unread.byClient}
-              unreadClients={unread.unreadClients}
-              onSelectInbox={selectInbox}
-              inboxItems={inboxItems}
-              activeInboxId={inspectorExercise?.file_id || inspectorExercise?.id || null}
-              clientDetail={route.detail || 'overview'}
-              onSelectClientDetail={selectClientDetail}
-              activeClient={route.client || ''}
-            />
+              <CoachSidebar
+                items={navItems}
+                active={route.sub}
+                onNavigate={goTo}
+                counts={navCounts}
+                pinned={pinned}
+                setPinned={setSidebarPinned}
+                user={user}
+                onTheme={() => setThemeOpen(true)}
+                onRefresh={refresh}
+                onSignOut={signOut}
+                onSelectClient={selectClient}
+                onSelectClientChat={selectClientChat}
+                unreadByClient={unread.byClient}
+                unreadClients={unread.unreadClients}
+                onSelectInbox={selectInbox}
+                inboxItems={inboxItems}
+                activeInboxId={inspectorExercise?.file_id || inspectorExercise?.id || null}
+                clientDetail={route.detail || 'overview'}
+                onSelectClientDetail={selectClientDetail}
+                activeClient={route.client || ''}
+              />
             )}
             <div
               className={`min-w-0 transition-all duration-500 ease-in-out ${uiModeConfig.sidebar ? (pinned ? 'lg:ml-[304px]' : 'lg:ml-[108px]') : ''}`}
             >
-              <CoachHeader title={current.title} subtitle={uiModeConfig.compact ? '' : subtitle} actions={<><UiModeToggle /><WorkerChip /></>} />
+              <CoachHeader
+                title={current.title}
+                subtitle={uiModeConfig.compact ? '' : subtitle}
+                actions={
+                  <>
+                    <UiModeToggle />
+                    <WorkerChip />
+                  </>
+                }
+              />
               <main
                 className="mx-auto max-w-[1920px] pb-[calc(var(--mobile-nav-height)+12px)] lg:pb-6"
                 style={{ paddingLeft: 'var(--safe-left)', paddingRight: 'var(--safe-right)' }}
