@@ -71,3 +71,4 @@ dist-coach.pre-*/
 
 /dist-workspace-cloud/
 .vercel
+/app/crm.html
