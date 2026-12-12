@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T13:51:26+00:00",
+  "generated_at": "2026-12-12T14:14:23+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T13:51:05Z",
+   "pushed_at": "2026-12-12T14:14:02Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 181,
+   "dev_behind": 182,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "7642814a 2026-12-12T14:51:03+01:00"
+   "master_head": "29035a7c 2026-12-12T15:13:34+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "7642814af87cd1b94938fc9d403b0fe68bbd99c3"
+   "sha": "29035a7c389b706a61b031e51e1f806c2600b3e2"
   },
   "commits": [
+   {
+    "sha": "29035a7c",
+    "date": "2026-12-12T15:13:34+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(csuite): register coach-api MCP tools for Zentrale runs (#223)"
+   },
    {
     "sha": "7642814a",
     "date": "2026-12-12T14:51:03+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-12T00:16:09+01:00",
     "author": "nimmsel23",
     "subject": "feat(video-api): GET /videos/api/exercise-videos liest exerciseVideos serverseitig aus Firestore"
-   },
-   {
-    "sha": "1fdf36ca",
-    "date": "2026-12-12T00:05:28+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: video-control build aktualisieren (lokaler Video-Cache)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-12",
-    "n": 21
+    "n": 22
    }
   ],
   "workflows": [
@@ -243,19 +243,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T13:51:07Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981992559",
-    "sha": "7642814"
+    "created_at": "2026-12-12T14:14:04Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984190600",
+    "sha": "29035a7"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-12T13:51:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981980782",
-    "sha": "9bd5f2b"
+    "created_at": "2026-12-12T13:53:54Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48982252092",
+    "sha": "7642814"
    },
    {
     "name": "Deploy Coach",
@@ -439,6 +439,44 @@
    }
   ],
   "issues": [
+   {
+    "number": 226,
+    "title": "Coach-Copilot: vorhandenen Coach-API-MCP im lokalen Runner nutzen",
+    "created_at": "2026-12-12T14:07:22Z",
+    "updated_at": "2026-12-12T14:07:22Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/226",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 225,
+    "title": "EPIC: Hermes-artiger Coach-Copilot in der VOS-Zentrale",
+    "created_at": "2026-12-12T14:06:25Z",
+    "updated_at": "2026-12-12T14:06:25Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/225",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 224,
+    "title": "Coach-Copilot: Claude-Mem beim Fortsetzen eines Auftrags anbinden",
+    "created_at": "2026-12-12T14:00:11Z",
+    "updated_at": "2026-12-12T14:00:11Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/224",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 223,
+    "title": "Coach-Copilot: Auftragsfluss in der Zentrale live abnehmen",
+    "created_at": "2026-12-12T13:58:18Z",
+    "updated_at": "2026-12-12T13:58:18Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/223",
+    "author": "nimmdaniel"
+   },
    {
     "number": 219,
     "title": "Coach-Copilot: konkrete Aufträge über Sitzungen hinweg abschließen",
@@ -869,42 +907,6 @@
     "updated_at": "2026-12-04T03:51:21Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/102",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 101,
-    "title": "THE FIRE: Kauf, manuelle Freigabe und späteres Entitlement",
-    "created_at": "2026-12-04T03:51:18Z",
-    "updated_at": "2026-12-04T03:51:18Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/101",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 100,
-    "title": "THE FIRE: Fortschrittsansicht und Coach-Feedbackloop",
-    "created_at": "2026-12-04T03:51:16Z",
-    "updated_at": "2026-12-04T03:51:16Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/100",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 99,
-    "title": "THE FIRE: Mobile Blueprint-Ansicht und Trainingslogging",
-    "created_at": "2026-12-04T03:51:10Z",
-    "updated_at": "2026-12-04T03:51:10Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/99",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 98,
-    "title": "THE FIRE: Klientenzugang und Berechtigungsgrenze",
-    "created_at": "2026-12-04T03:51:09Z",
-    "updated_at": "2026-12-04T03:51:09Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/98",
     "author": "nimmsel23"
    }
   ],
