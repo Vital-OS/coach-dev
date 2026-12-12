@@ -382,8 +382,31 @@ def run_claude(system: str, user: str) -> str:
         Path(sys_path).unlink(missing_ok=True)
 
 
-def run_vibe(system: str, user: str) -> str:
-    """Run Vibe as a one-shot text model with all agent tools disabled."""
+COACH_MCP_SERVER_PATH = Path(__file__).resolve().parent / "mcp" / "server.py"
+ZENTRALE_MCP_TOOLS = ("coach-api_*",)
+
+
+def _ensure_coach_api_mcp(config_path: Path) -> None:
+    """Register the local coach-api MCP server in an isolated Vibe config."""
+    text = config_path.read_text(encoding="utf-8") if config_path.is_file() else ""
+    if 'name = "coach-api"' not in text and "name = 'coach-api'" not in text:
+        env_file = Path.home() / ".env" / "coach.env"
+        block = (
+            '\n[[mcp_servers]]\n'
+            'name = "coach-api"\n'
+            'transport = "stdio"\n'
+            'command = "python3"\n'
+            f'args = [{json.dumps(str(COACH_MCP_SERVER_PATH))}]\n'
+        )
+        if env_file.is_file():
+            block += f'\n[mcp_servers.env]\nCOACH_MCP_ENV_FILE = {json.dumps(str(env_file))}\n'
+        text = text.rstrip() + "\n" + block
+        config_path.write_text(text, encoding="utf-8")
+    config_path.chmod(0o600)
+
+
+def run_vibe(system: str, user: str, *, mcp_tools: tuple[str, ...] = ()) -> str:
+    """Run Vibe as a one-shot text model, optionally with specific MCP tools."""
     bin_path = cli_path("vibe")
     if not bin_path:
         raise HTTPException(503, "vibe CLI nicht gefunden")
@@ -402,15 +425,26 @@ def run_vibe(system: str, user: str) -> str:
         if config.is_file():
             shutil.copyfile(config, vibe_home / "config.toml")
             (vibe_home / "config.toml").chmod(0o600)
+        if mcp_tools:
+            _ensure_coach_api_mcp(vibe_home / "config.toml")
         # Keys liegen oft in ~/.vibe/.env; ohne Kopie scheitert der Lauf unter
         # isoliertem VIBE_HOME mit Missing MISTRAL_API_KEY / Keyring-Hinweis.
         dotenv = owner_vibe / ".env"
         if dotenv.is_file():
             shutil.copyfile(dotenv, vibe_home / ".env")
             (vibe_home / ".env").chmod(0o600)
+        cmd = [
+            bin_path, "--prompt-file", str(prompt_path), "--system-prompt-file", str(system_path),
+            "--output", "text", "--max-turns", "4" if mcp_tools else "1",
+        ]
+        if mcp_tools:
+            for tool in mcp_tools:
+                cmd.extend(["--enabled-tools", tool])
+        else:
+            cmd.extend(["--enabled-tools", ""])
+        cmd.append("--trust")
         return _run_cmd(
-            [bin_path, "--prompt-file", str(prompt_path), "--system-prompt-file", str(system_path),
-             "--output", "text", "--max-turns", "1", "--enabled-tools", "", "--trust"],
+            cmd,
             timeout=DEFAULT_TIMEOUT,
             cwd=root,
             env={**os.environ, "VIBE_HOME": str(vibe_home)},
@@ -568,7 +602,8 @@ def run_engine(engine: str, system: str, user: str, skill: dict[str, Any] | None
     if engine == "claude":
         return run_claude(system, user), "claude"
     if engine == "vibe":
-        return run_vibe(system, user), "vibe"
+        mcp_tools = ZENTRALE_MCP_TOOLS if isinstance(body, ZentraleRun) else ()
+        return run_vibe(system, user, mcp_tools=mcp_tools), "vibe"
     if engine == "kimi":
         return run_kimi(system, user), "kimi"
     if engine == "agy":

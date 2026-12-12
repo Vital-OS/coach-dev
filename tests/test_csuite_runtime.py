@@ -334,5 +334,33 @@ class CloudAccessTests(unittest.TestCase):
         self.assertEqual(too_long.status_code, 413)
 
 
+    def test_zentrale_run_registers_coach_api_mcp(self):
+        from unittest.mock import patch
+        import coach_csuite
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "config.toml"
+            coach_csuite._ensure_coach_api_mcp(cfg)
+            text = cfg.read_text(encoding="utf-8")
+            self.assertIn('name = "coach-api"', text)
+            self.assertIn("mcp/server.py", text)
+            coach_csuite._ensure_coach_api_mcp(cfg)
+            self.assertEqual(cfg.read_text(encoding="utf-8").count('name = "coach-api"'), 1)
+
+        with patch.object(coach_csuite, "run_vibe", return_value="ok") as mock_vibe:
+            coach_csuite.run_engine(
+                "vibe", "sys", "usr", None,
+                coach_csuite.ZentraleRun(
+                    workspaceId="coo", engine="vibe",
+                    workItemUrl="https://github.com/Vital-OS/coach-dev/issues/223",
+                    acceptanceCriteria="Tool-Aufruf",
+                ),
+            )
+            self.assertEqual(mock_vibe.call_args.kwargs["mcp_tools"], coach_csuite.ZENTRALE_MCP_TOOLS)
+
+            coach_csuite.run_engine("vibe", "sys", "usr", None, coach_csuite.RunBody(engine="vibe"))
+            self.assertEqual(mock_vibe.call_args.kwargs["mcp_tools"], ())
+
+
 if __name__ == '__main__':
     unittest.main()
