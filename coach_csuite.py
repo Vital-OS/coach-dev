@@ -450,17 +450,46 @@ def run_vibe(system: str, user: str, *, mcp_tools: tuple[str, ...] = ()) -> str:
             "--output", "text", "--max-turns", "8" if mcp_tools else "1",
         ]
         if mcp_tools:
-            for tool in mcp_tools:
-                cmd.extend(["--enabled-tools", tool])
+            cmd.append("--auto-approve")
         else:
             cmd.extend(["--enabled-tools", ""])
         cmd.append("--trust")
-        return _run_cmd(
-            cmd,
-            timeout=DEFAULT_TIMEOUT,
-            cwd=root,
-            env={**os.environ, "VIBE_HOME": str(vibe_home)},
+        kitty_launch = shutil.which("aos-kitty-launch")
+        if not kitty_launch:
+            return _run_cmd(
+                cmd,
+                timeout=DEFAULT_TIMEOUT,
+                cwd=root,
+                env={**os.environ, "VIBE_HOME": str(vibe_home)},
+            )
+        out_path = root / "stdout.txt"
+        err_path = root / "stderr.txt"
+        done_path = root / "done.rc"
+        import shlex
+        import time
+        shell_cmd = (
+            f"cd {shlex.quote(str(root))} && "
+            f"VIBE_HOME={shlex.quote(str(vibe_home))} "
+            f"{' '.join(shlex.quote(part) for part in cmd)} "
+            f"> >(tee {shlex.quote(str(out_path))}) "
+            f"2> >(tee {shlex.quote(str(err_path))} >&2); "
+            f"echo $? > {shlex.quote(str(done_path))}"
         )
+        subprocess.run(
+            [kitty_launch, "-w", "-t", "Coach Vibe", shell_cmd],
+            capture_output=True, text=True, check=False,
+        )
+        deadline = time.monotonic() + DEFAULT_TIMEOUT
+        while not done_path.is_file():
+            if time.monotonic() > deadline:
+                raise HTTPException(504, "vibe Zeitüberschreitung im Kitty-Fenster")
+            time.sleep(0.5)
+        rc = int((done_path.read_text(encoding="utf-8").strip() or "1"))
+        out = out_path.read_text(encoding="utf-8", errors="replace") if out_path.is_file() else ""
+        err = err_path.read_text(encoding="utf-8", errors="replace") if err_path.is_file() else ""
+        if rc != 0:
+            raise HTTPException(502, f"Engine fehlgeschlagen ({rc}): {err[:800] or 'ohne stderr'}")
+        return out.strip()
 
 
 def run_kimi(system: str, user: str) -> str:
