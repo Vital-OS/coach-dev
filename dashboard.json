@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T13:05:47+00:00",
+  "generated_at": "2026-12-12T13:11:05+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T13:05:29Z",
+   "pushed_at": "2026-12-12T13:10:46Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 168,
+   "dev_behind": 169,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "7bb799f3 2026-12-12T14:05:27+01:00"
+   "master_head": "323b82c2 2026-12-12T14:10:44+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "7bb799f32c169e6e340b8dc91456224a7d5bfd10"
+   "sha": "323b82c2b5372eb47052d4d06036c2989549aaa3"
   },
   "commits": [
+   {
+    "sha": "323b82c2",
+    "date": "2026-12-12T14:10:44+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Draft: Spec Coach-Dashboard & Klientenübersicht (Issue #202) (#211)"
+   },
    {
     "sha": "7bb799f3",
     "date": "2026-12-12T14:05:27+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-11T21:54:40+01:00",
     "author": "nimmsel23",
     "subject": "fix(video-control): Build nach public/videos (Root-public ist in public_dirs serviert)"
-   },
-   {
-    "sha": "d2ecc112",
-    "date": "2026-12-11T21:52:58+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(video-control): Build nach resources/public/videos kopieren (public_dirs serviert /videos)"
    }
   ],
   "activity": [
@@ -233,19 +233,19 @@
    },
    {
     "day": "2026-12-12",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Check (Coach)",
     "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-12T13:05:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977718270",
-    "sha": "7bb799f"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T13:10:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978192616",
+    "sha": "323b82c"
    },
    {
     "name": "Deploy Coach",
@@ -253,26 +253,56 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T13:05:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977703019",
-    "sha": "7bb799f"
+    "created_at": "2026-12-12T13:10:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978192582",
+    "sha": "323b82c"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/coach-dashboard-spec",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-12T13:10:43Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978186714",
+    "sha": "097240d"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "vibe/coach-dashboard-spec",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T13:08:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977981965",
+    "sha": "097240d"
    },
    {
     "name": "Check (Coach)",
+    "branch": "vibe/coach-dashboard-spec",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T13:08:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977981890",
+    "sha": "097240d"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-12T13:05:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977702954",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T13:08:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977981868",
     "sha": "7bb799f"
    },
    {
     "name": "Check (Coach)",
     "branch": "vibe/fix-crm-html-build",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-12T13:05:16Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977678935",
     "sha": "865b886"
@@ -328,36 +358,6 @@
     "sha": "2ebd933"
    },
    {
-    "name": "Check (Coach)",
-    "branch": "vibe/coach-dashboard-spec",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-12T12:50:01Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48976249705",
-    "sha": "63a08ff"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "vibe/coach-dashboard-spec",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T12:50:01Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48976249687",
-    "sha": "63a08ff"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/coach-dashboard-spec",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-12T12:49:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48976246158",
-    "sha": "63a08ff"
-   },
-   {
     "name": "Merge-Agent",
     "branch": "vibe/hevy-coach-gap-matrix-doc",
     "event": "pull_request",
@@ -386,26 +386,6 @@
     "created_at": "2026-12-12T12:26:04Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48974019289",
     "sha": "5156609"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T11:28:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48968757704",
-    "sha": "73bbffb"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T00:50:53Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48908730808",
-    "sha": "73bbffb"
    }
   ],
   "issues": [
@@ -517,15 +497,6 @@
     "updated_at": "2026-12-12T12:55:43Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/203",
-    "author": "nimmdaniel"
-   },
-   {
-    "number": 202,
-    "title": "Coach-Dashboard & Klientenübersicht (Hevy: Dashboard + Client Management)",
-    "created_at": "2026-12-12T12:12:54Z",
-    "updated_at": "2026-12-12T12:29:31Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/202",
     "author": "nimmdaniel"
    },
    {
@@ -749,17 +720,6 @@
     "author": "nimmdaniel"
    },
    {
-    "number": 173,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-10T20:09:20Z",
-    "updated_at": "2026-12-12T13:03:25Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/173",
-    "author": "github-actions[bot]"
-   },
-   {
     "number": 172,
     "title": "THE FIRE: Live-Checks als Skript (Stripe-Link, noindex, Preis-Strings, vos-training-Status)",
     "created_at": "2026-12-10T10:47:03Z",
@@ -853,6 +813,33 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/115",
     "author": "nimmsel23"
+   },
+   {
+    "number": 111,
+    "title": "Agenten-Runde vom Coach aus: Vibe-CLI-Chat mit Klienten-Kontext über lokale API starten",
+    "created_at": "2026-12-05T12:26:08Z",
+    "updated_at": "2026-12-05T14:22:07Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/111",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 110,
+    "title": "Klienten-Kommunikation: Chat → Nachrichten + wacli/tuimessenger via lokaler API",
+    "created_at": "2026-12-05T12:26:06Z",
+    "updated_at": "2026-12-05T14:22:00Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/110",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 102,
+    "title": "THE FIRE: Pilotabnahme und eigenständiges Digitalprodukt",
+    "created_at": "2026-12-04T03:51:21Z",
+    "updated_at": "2026-12-04T03:51:21Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/102",
+    "author": "nimmsel23"
    }
   ],
   "pulls": [
@@ -865,18 +852,6 @@
     "url": "https://github.com/Vital-OS/coach-dev/pull/212",
     "author": "nimmdaniel",
     "head": "vibe/programmverwaltung-spec",
-    "base": "master",
-    "draft": true
-   },
-   {
-    "number": 211,
-    "title": "Draft: Spec Coach-Dashboard & Klientenübersicht (Issue #202)",
-    "created_at": "2026-12-12T12:27:50Z",
-    "updated_at": "2026-12-12T12:49:57Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/211",
-    "author": "nimmdaniel",
-    "head": "vibe/coach-dashboard-spec",
     "base": "master",
     "draft": true
    },
