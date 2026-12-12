@@ -59,6 +59,10 @@ Status: **gedeckt** / **teilweise** / **fehlt**
 - OSS heißt **nicht** Klientendaten öffentlich: Firestore-Regeln und
   Supabase-RLS bleiben coach-only / owner-only.
 - Hevy Coach bleibt reine Referenz — keine Integration, keine Migration.
+- **Frontend/Design:** Der Hevy-Vergleich gilt ausschließlich für Features
+  (was geht), nicht für die Ausführung (wie es aussieht/fühlt). Das bestehende
+  VitalOS-Design (ui-design/impeccable-Standard) ist der Maßstab — die App darf
+  durch den Hevy-Vergleich nicht schlechter werden. Owner-Festlegung 2026-12-12.
 
 ## 5. Umsetzungsreihenfolge (Vorschlag)
 
