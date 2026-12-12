@@ -22,6 +22,10 @@ Sie aggregiert App-Öffnungen, Bereichsaufrufe und Aktivitätszeitpunkte aus
 Coach-`collectionGroup`-Read auf `tractionDaily` erlauben; Fitness pflegt
 dafür den entsprechenden Rules-Fragment.
 
+## Update 2026-12-12: Dashboard als Default (#202)
+
+Leerer Hash öffnet `#/dashboard` (Feed: ungelesene Nachrichten, offene Anfragen/Buchungen, inaktive Klienten >14d). Klienten-Detail defaultet auf `overview` (Profil/Programm/Schnellaktionen). Push-Links `#/coach?client=…` zeigen weiterhin auf `workouts` (Rückwärtskompatibilität). UI-Mode Zen ist Wrapper + Config (`uiModes.js`), kein verstreutes Ausblenden.
+
 ## Komponenten
 | Datei | Zweck | Zeilen |
 |-------|-------|--------|
