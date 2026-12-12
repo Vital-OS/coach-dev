@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T13:01:09+00:00",
+  "generated_at": "2026-12-12T13:03:17+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T13:00:47Z",
+   "pushed_at": "2026-12-12T13:02:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 166,
+   "dev_behind": 167,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "d6448791 2026-12-12T14:00:45+01:00"
+   "master_head": "a02e9dcb 2026-12-12T14:02:56+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "d644879145bf8c5e3379245864f3f3e74568d20e"
+   "sha": "a02e9dcb5820ba0b4e9663c192f76f53f64b24f8"
   },
   "commits": [
+   {
+    "sha": "a02e9dcb",
+    "date": "2026-12-12T14:02:56+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(ci): Supabase-Migrationen 0003/0005 entfernt (Duplikate der 14-stelligen Versionen) (#214)"
+   },
    {
     "sha": "d6448791",
     "date": "2026-12-12T14:00:45+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-11T21:43:54+01:00",
     "author": "nimmsel23",
     "subject": "fix(video-control): Build nach app/public/videos kopieren (dort serviert :9150 /videos)"
-   },
-   {
-    "sha": "5ee82a37",
-    "date": "2026-12-11T21:19:19+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: vibe/kb-paths-fix (leerer gitlink-Pin nicht als KB)"
    }
   ],
   "activity": [
@@ -233,38 +233,28 @@
    },
    {
     "day": "2026-12-12",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-12T13:00:54Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977264852",
-    "sha": "d644879"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-12T13:00:48Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977253209",
-    "sha": "d644879"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T13:02:59Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977465520",
+    "sha": "a02e9dc"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
     "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-12T13:00:48Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977253202",
+    "conclusion": "success",
+    "created_at": "2026-12-12T13:02:50Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977452299",
     "sha": "d644879"
    },
    {
@@ -273,19 +263,9 @@
     "event": "pull_request_target",
     "status": "completed",
     "conclusion": "startup_failure",
-    "created_at": "2026-12-12T13:00:37Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977233221",
-    "sha": "b225679"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "vibe/fix-crm-html-build",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-12T13:00:37Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977233154",
-    "sha": "b225679"
+    "created_at": "2026-12-12T13:02:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977448561",
+    "sha": "4b61f9e"
    },
    {
     "name": "Merge-Agent",
@@ -293,9 +273,29 @@
     "event": "pull_request",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-12T13:00:37Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977233150",
-    "sha": "b225679"
+    "created_at": "2026-12-12T13:02:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977448542",
+    "sha": "4b61f9e"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "vibe/fix-crm-html-build",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T13:02:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977448483",
+    "sha": "4b61f9e"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-12T13:00:48Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977253209",
+    "sha": "d644879"
    },
    {
     "name": "Merge-Agent",
@@ -409,6 +409,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 215,
+    "title": "EPIC: Zentrale Lagebrief/Leitstand/Tisch — Entscheidungs-UI mit Details & Kommentaren",
+    "created_at": "2026-12-12T13:03:05Z",
+    "updated_at": "2026-12-12T13:03:05Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/215",
+    "author": "nimmdaniel"
+   },
    {
     "number": 208,
     "title": "Übungsbibliothek mit Demo/Videos + eigene Übungen (Hevy: Exercise Library)",
@@ -705,7 +716,7 @@
     "number": 173,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-10T20:09:20Z",
-    "updated_at": "2026-12-11T23:34:43Z",
+    "updated_at": "2026-12-12T13:01:18Z",
     "labels": [
      "dashboard"
     ],
@@ -842,15 +853,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/101",
     "author": "nimmsel23"
-   },
-   {
-    "number": 100,
-    "title": "THE FIRE: Fortschrittsansicht und Coach-Feedbackloop",
-    "created_at": "2026-12-04T03:51:16Z",
-    "updated_at": "2026-12-04T03:51:16Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/100",
-    "author": "nimmsel23"
    }
   ],
   "pulls": [
@@ -906,9 +908,9 @@
   "signals": [
    {
     "level": "red",
-    "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, d644879)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977253202"
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, d644879)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48977253209"
    }
   ],
   "ai": null,
