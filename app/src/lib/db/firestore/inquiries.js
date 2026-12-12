@@ -31,6 +31,9 @@ export function normalizeInquiry(id, data = {}) {
     phone: String(data.phone || data.contact_phone || '').trim(),
     message: String(data.message || data.text || '').trim(),
     source: String(data.source || 'website').trim(),
+    type: String(data.type || '').trim(),
+    slotId: String(data.slotId || '').trim(),
+    slotStart: String(data.slotStart || '').trim(),
     status: String(data.status || 'new').trim(),
     createdAt: toMillis(data.createdAt || data.created_at || data.timestamp),
   }

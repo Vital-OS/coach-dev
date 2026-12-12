@@ -64,7 +64,9 @@ export default function InquiriesPanel({ onCount }) {
         <div className="card flex flex-col items-center justify-center py-16 text-center">
           <Mailbox size={40} className="mb-3 text-fit-green" />
           <h3 className="text-base font-semibold text-fit-ink">Keine neuen Anfragen</h3>
-          <p className="mt-1 text-xs text-fit-dim">Klientenanfragen über das Website-Kontaktformular erscheinen hier</p>
+          <p className="mt-1 text-xs text-fit-dim">
+            Klientenanfragen (Website-Formular, Terminbuchung) erscheinen hier
+          </p>
         </div>
       )}
       {inquiries.map((inq) => (
@@ -109,6 +111,11 @@ export default function InquiriesPanel({ onCount }) {
               </button>
             </div>
           </div>
+          {inq.slotStart && (
+            <p className="mt-2 text-xs font-semibold text-fit-accent">
+              Wunschtermin: {new Date(inq.slotStart).toLocaleString('de-AT')}
+            </p>
+          )}
           {inq.message && <p className="mt-2 whitespace-pre-wrap text-sm text-fit-ink/90">{inq.message}</p>}
         </div>
       ))}
