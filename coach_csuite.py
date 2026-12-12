@@ -82,6 +82,11 @@ class RunBody(BaseModel):
     skills: dict[str, Any] | None = None
 
 
+class ZentraleRun(RunBody):
+    workItemUrl: str = Field(max_length=300, pattern=WORK_ITEM_PATTERN)
+    acceptanceCriteria: str = Field(min_length=1, max_length=2000)
+
+
 class IssueBody(BaseModel):
     title: str
     body: str

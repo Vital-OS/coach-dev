@@ -3,6 +3,7 @@ import sqlite3
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -126,6 +127,35 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual([row['id'] for row in rows], [item['id']])
         finally:
             restored.pool.shutdown()
+
+    def test_zentrale_routes_keep_runs_bound_to_the_owner(self):
+        path = '/api/csuite/zentrale/runs'
+        payload = {'message': 'Testauftrag', 'engine': 'gemini', 'workspaceId': 'coo',
+                   'workItemUrl': 'https://github.com/example/example/issues/42',
+                   'acceptanceCriteria': 'Drei Stichpunkte'}
+        self.assertEqual(self.client.post(path, json=payload).status_code, 403)
+        local = self.start()
+        headers = {'Origin': 'https://vos-zentrale.web.app', 'Authorization': 'Bearer fixture'}
+        app = FastAPI()
+        app.include_router(create_router(self.runtime))
+        client = TestClient(app, client=('127.0.0.1', 12345), headers=headers)
+        claims = {'sub': 'owner-a', 'iss': 'https://securetoken.google.com/vitalos-prod',
+                  'email': 'nimmdaniel@gmail.com', 'email_verified': True,
+                  'firebase': {'sign_in_provider': 'google.com'}}
+        with patch('google.oauth2.id_token.verify_firebase_token', return_value=claims):
+            response = client.post(path, json=payload)
+            self.assertEqual(response.status_code, 202, response.text)
+            item = self.runtime.wait(response.json()['id'])
+            self.assertEqual(client.get(f"{path}/{local['id']}").status_code, 404)
+            params = {key: payload[key] for key in ('workspaceId', 'workItemUrl')}
+            self.assertEqual([row['id'] for row in client.get(path, params=params).json()['runs']], [item['id']])
+            self.assertEqual(client.post(path, json={**payload, 'context': {'clientId': 'hidden'}}).status_code, 422)
+            self.assertEqual(client.get(path, params=params, headers={'Tailscale-Funnel-Request': 'true'}).status_code, 403)
+        with patch('google.oauth2.id_token.verify_firebase_token', return_value={**claims, 'sub': 'owner-b'}):
+            self.assertEqual(client.get(f"{path}/{item['id']}").status_code, 404)
+            self.assertEqual(client.get(path, params=params).json()['runs'], [])
+        with patch('google.oauth2.id_token.verify_firebase_token', return_value={**claims, 'email_verified': False}):
+            self.assertEqual(client.get(path, params=params).status_code, 403)
 
     def test_invalid_inputs_and_remote_origin_cannot_start_jobs(self):
         for body in ({'message': 'x', 'engine': 'stub'}, {'workspaceId': '../', 'message': 'x', 'engine': 'gemini'}, {'engine': 'gemini'}):
