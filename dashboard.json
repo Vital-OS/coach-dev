@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T13:25:32+00:00",
+  "generated_at": "2026-12-12T13:45:20+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-12T13:25:10Z",
+   "pushed_at": "2026-12-12T13:44:56Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 177,
+   "dev_behind": 178,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
    "dev_head": "544928b9 2026-12-07T17:12:10Z",
-   "master_head": "f3a92523 2026-12-12T14:25:04+01:00"
+   "master_head": "b4851417 2026-12-12T14:44:54+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "f3a925234cad49b132566c6ce937494bf678ed30"
+   "sha": "b4851417283fa252eb940222c9f92df46028e65f"
   },
   "commits": [
+   {
+    "sha": "b4851417",
+    "date": "2026-12-12T14:44:54+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "feat(coach): Fortschritts-Tracking in Klientenübersicht (#204) (#222)"
+   },
    {
     "sha": "f3a92523",
     "date": "2026-12-12T14:25:04+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-11T23:48:07+01:00",
     "author": "nimmsel23",
     "subject": "chore: plan-Submodule aktualisieren (training/6pack -> 6pack-dev master Submodule)"
-   },
-   {
-    "sha": "1e433600",
-    "date": "2026-12-11T23:45:56+01:00",
-    "author": "nimmsel23",
-    "subject": "fix: video-control build aus 6pack-dev/dist übernehmen (neuester Hash)"
    }
   ],
   "activity": [
@@ -233,18 +233,68 @@
    },
    {
     "day": "2026-12-12",
-    "n": 17
+    "n": 18
    }
   ],
   "workflows": [
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T13:44:57Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981406706",
+    "sha": "b485141"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-12T13:25:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48979552138",
+    "created_at": "2026-12-12T13:44:57Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981406641",
+    "sha": "b485141"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "vibe/fortschritts-tracking-204",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-12T13:44:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981389436",
+    "sha": "6f6ee09"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/fortschritts-tracking-204",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-12T13:44:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981388488",
+    "sha": "6f6ee09"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "vibe/fortschritts-tracking-204",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T13:44:44Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981388445",
+    "sha": "6f6ee09"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T13:44:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981385298",
     "sha": "f3a9252"
    },
    {
@@ -259,16 +309,6 @@
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:15:11Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978604040",
-    "sha": "3a9de55"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "vibe/inquiries-bookings-backend",
     "event": "pull_request_target",
     "status": "completed",
@@ -276,16 +316,6 @@
     "created_at": "2026-12-12T13:15:08Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978598731",
     "sha": "837073a"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:11:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48978274056",
-    "sha": "3a9de55"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -411,9 +441,9 @@
   "issues": [
    {
     "number": 219,
-    "title": "Copilot als Langläufer + proaktive Cron-Checks (Hermes-Benchmark-Restlücken)",
+    "title": "Coach-Copilot: konkrete Aufträge über Sitzungen hinweg abschließen",
     "created_at": "2026-12-12T13:03:26Z",
-    "updated_at": "2026-12-12T13:24:56Z",
+    "updated_at": "2026-12-12T13:35:17Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/219",
     "author": "nimmdaniel"
@@ -449,7 +479,7 @@
     "number": 215,
     "title": "EPIC: Zentrale Lagebrief/Leitstand/Tisch — Entscheidungs-UI mit Details & Kommentaren",
     "created_at": "2026-12-12T13:03:05Z",
-    "updated_at": "2026-12-12T13:24:59Z",
+    "updated_at": "2026-12-12T13:35:19Z",
     "labels": [
      "epic"
     ],
