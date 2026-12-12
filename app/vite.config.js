@@ -3,6 +3,7 @@ import { sharedFitnessRoot } from '../scripts/shared-fitness-root.mjs'
 import { fitnessOverlay } from '../modules/plan/vite-fitness-overlay.mjs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { copyFileSync } from 'fs'
 import { resolve } from 'path'
 
 const BACKEND = 'http://localhost:9150'
@@ -45,6 +46,15 @@ export default defineConfig(async ({ mode }) => {
       fitnessOverlay({ planRoot: sharedPlanRoot(), fitnessRoot: sharedFitnessRoot() }),
       react(),
       fixVitePreloadMarkers(),
+      // crm.html liegt im Repo-Root; als Build-Input darf es nicht außerhalb des
+      // Vite-Roots liegen (Rolldown: emitted fileName "../crm.html" ist unzulässig).
+      // Kopie innerhalb von app/ stellen — Ausgabe bleibt dist-coach/crm.html.
+      {
+        name: 'copy-crm-html-into-root',
+        buildStart() {
+          copyFileSync(resolve(repoRoot, 'crm.html'), resolve(__dirname, 'crm.html'))
+        },
+      },
     ],
     resolve: {
       // Resolve pnpm packages from their real directory so transitive Vue imports work.
@@ -136,7 +146,7 @@ export default defineConfig(async ({ mode }) => {
               shell: resolve(__dirname, 'coach-shell.html'),
               index: resolve(__dirname, 'index.html'),
               coach: resolve(__dirname, 'coach.html'),
-              crm: resolve(__dirname, '../crm.html'),
+              crm: resolve(__dirname, 'crm.html'),
             }
           : undefined,
         output: {

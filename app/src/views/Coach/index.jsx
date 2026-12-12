@@ -6,11 +6,12 @@ import CatalogBrowser from './CatalogBrowser'
 import ClientsPanel from './ClientsPanel'
 import InquiriesPanel from './InquiriesPanel.jsx'
 import TractionPanel from './TractionPanel.jsx'
+import DashboardPanel from './DashboardPanel.jsx'
 
 // Inhalt der Coach-Konsole. Navigation (Sidebar/Tab-Bar) und Titel liegen in
 // der Shell (src/shell/CoachShell.jsx); `sub` kommt aus der Hash-Route.
 // #/inquiries = externe Klientenanfragen; die Übungs-Inbox liegt im Katalog-Tab.
-export default function Coach({ sub = 'inquiries', onInspectExercise, onInboxCount, unread }) {
+export default function Coach({ sub = 'dashboard', onInspectExercise, onInboxCount, unread }) {
   const { exercises, mergeCandidates, loading, actioning, toast, approve, remove, reenrich } = useInbox({
     global: true,
   })
@@ -29,6 +30,7 @@ export default function Coach({ sub = 'inquiries', onInspectExercise, onInboxCou
           Ungelesen-Status ist derzeit nicht verfügbar.
         </p>
       )}
+      {sub === 'dashboard' && <DashboardPanel unread={unread} />}
       {sub === 'inquiries' && <InquiriesPanel onCount={onInboxCount} />}
       {sub === 'catalog' && (
         <>

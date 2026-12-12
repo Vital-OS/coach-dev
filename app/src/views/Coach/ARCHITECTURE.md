@@ -14,9 +14,14 @@ neue Views nur mit Theme-Variablen (`var(--accent)`, `fit-*`) und `vos-*`
 bauen, keine festen Farben.
 
 `src/shell/` (Forks der VitalOS-Shell, bewusst entkoppelt, nicht synchron gehalten):
-- `CoachShell.jsx` — Layout + Auth-Gate + Hash-Route (`useCoachRoute`), hält die Zähl-Badge der Übungsanfragen
-- `CoachSidebar.jsx` — Desktop-Glas-Leiste (einklappbar, `sidebarPinned` im Settings-Store)
-- `CoachTabBar.jsx` — Mobile Tab-Bar (einklappbar per Griff) + „Mehr"-Sheet (Theme, Neu laden, Abmelden)
+- `CoachShell.jsx` — Layout + Auth-Gate + Hash-Route (`useCoachRoute`), hält die Zähl-Badge der Übungsanfragen; seit 2026-12-12 mit `UiModeProvider` (Zen/Standard-Wrapper, Config in `uiModes.js`) und zentral gefilterter Nav (`visibleNavItems`)
+
+## Update 2026-12-12: Dashboard & Klientenübersicht (#202)
+- Neuer Sub-Tab `#/dashboard` (Default): `DashboardPanel.jsx` mit klientenübergreifendem Feed (`dashboardFeed.js`, reine Aggregation: Nachrichten/Inquiries/Buchungen/Inaktive — nur lesend aus bestehenden Collections)
+- Neuer Detail-Tab `overview` (Default in `#/clients/<uid>`): `ClientOverview.jsx` bündelt Profil, aktives Programm, Aktivität, Schnellaktionen
+- UI-Modus: `uiModeContext.jsx` + `uiModes.js` — `standard`/`zen` als Daten-Config, Shell rendert danach (kein hartkodiertes Ausblenden); Toggle im Header; Zen blendet Sidebar aus und filtert Nav zentral
+- `CoachSidebar.jsx` — Desktop-Glas-Leiste (einklappbar, `sidebarPinned` im Settings-Store); optionaler `items`-Prop (Default `NAV_ITEMS`) für UI-Mode-Filter
+- `CoachTabBar.jsx` — Mobile Tab-Bar (einklappbar per Griff) + „Mehr"-Sheet (Theme, Neu laden, Abmelden); optionaler `items`-Prop wie Sidebar
 - `CoachHeader.jsx` — Sticky `vos-bar`-Kopfleiste
 - `ThemeSheet.jsx`, `themes.js`, `NavigationItems.js` — Theme-Picker, Registry, die drei Bereiche
 Der Content reserviert unten Platz über `--mobile-nav-height` (auf dem Shell-Wrapper gesetzt).

@@ -1,7 +1,8 @@
-import { Dumbbell, Layers, MessageSquare, Flame, RotateCw, Sparkles, Utensils } from 'lucide-react'
+import { Dumbbell, Home, Layers, MessageSquare, Flame, RotateCw, Sparkles, Utensils } from 'lucide-react'
 
 /** Primäre Klienten-Bereiche — in Sidebar + Bottom-Nav SubTabs. */
 export const CLIENT_PRIMARY_TABS = [
+  { id: 'overview', label: 'Übersicht', icon: Home },
   { id: 'workouts', label: 'Verlauf', icon: Dumbbell },
   { id: 'trainingplan', label: 'Plan', icon: Layers },
   { id: 'nutrition', label: 'Ernährung', icon: Utensils },
