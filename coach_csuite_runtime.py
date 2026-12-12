@@ -163,6 +163,7 @@ class Runtime:
                     engine=body.engine, title=default_title(skill, body), preview='', error=None,
                     requiresApproval=True, status='queued', createdAt=now(), revision=0,
                     events=[], context=body.context, message=body.message,
+                    workItemUrl=body.workItemUrl, acceptanceCriteria=body.acceptanceCriteria,
                     brain={'systemPrompt': system, 'skill': skill, 'sha256': hashlib.sha256((system + json.dumps(skill, sort_keys=True)).encode()).hexdigest()}, source='runtime')
         return self._enqueue(item, body, system, user, skill)
 
@@ -175,7 +176,8 @@ class Runtime:
         if context.get('clientId') or context.get('clientContext'):
             raise HTTPException(409, 'Klientenkontext muss vor einem neuen Lauf aktuell geprüft werden.')
         body = RunBody(workspaceId=item['workspaceId'], skillId=item['skillId'],
-                       engine=item['engine'], context=context, message=item.get('message'))
+                       engine=item['engine'], context=context, message=item.get('message'),
+                       workItemUrl=item.get('workItemUrl'), acceptanceCriteria=item.get('acceptanceCriteria'))
         brain = item['brain']
         workspace = load_workspace(body.workspaceId)
         user = build_user_prompt(workspace, brain['skill'], body)
@@ -313,13 +315,16 @@ def install_routes(router, runtime, guard):
         return stand_payload(workspaceId, runtime.list(workspaceId), client)
 
     @router.get('/runs')
-    def runs(request: Request, workspaceId: str = 'coo'):
+    def runs(request: Request, workspaceId: str = 'coo', workItemUrl: str | None = None):
         guard_cloud(request)
         from coach_workspace_stand import configured_client, maybe_sync_linear
         client = configured_client()
         if client is not None:
             maybe_sync_linear(client)
-        return {'ok': True, 'runs': runtime.list(workspaceId)}
+        runs = runtime.list(workspaceId)
+        if workItemUrl is not None:
+            runs = [run for run in runs if run.get('workItemUrl') == workItemUrl]
+        return {'ok': True, 'runs': runs}
 
     @router.post('/runs', status_code=202)
     def start(request: Request, body: RunBody):

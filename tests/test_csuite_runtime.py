@@ -96,7 +96,8 @@ class RuntimeTests(unittest.TestCase):
             restored.pool.shutdown()
 
     def test_interrupted_run_resumes_with_same_id_and_checkpoint(self):
-        item = self.start()
+        source = 'https://github.com/example/example/issues/42'
+        item = self.start(workItemUrl=source, acceptanceCriteria='Agenda mit drei Punkten')
         with self.runtime.db() as db:
             self.runtime._change(db, item, status='running')
         seen = []
@@ -119,6 +120,10 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(result['status'], 'pending_approval')
             self.assertEqual(result['preview'], 'Fortgesetzter Entwurf')
             self.assertIn('Originaler Entwurf', seen[0])
+            self.assertIn('Agenda mit drei Punkten', seen[0])
+            self.assertEqual(result['workItemUrl'], source)
+            rows = self.client.get('/api/csuite/runs', params={'workItemUrl': source}).json()['runs']
+            self.assertEqual([row['id'] for row in rows], [item['id']])
         finally:
             restored.pool.shutdown()
 
