@@ -67,7 +67,7 @@
     match /inquiries/{id} {
       allow read: if isCoach();
       allow create: if request.resource.data.keys().hasAll(['name', 'email', 'source', 'status', 'createdAt'])
-        && request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'message', 'source', 'type', 'status', 'createdAt', 'slotId', 'slotStart'])
+        && request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'message', 'source', 'type', 'status', 'createdAt', 'slotId', 'slotStart', 'signupUserId'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
         && request.resource.data.email is string
@@ -83,7 +83,9 @@
         && (!('type' in request.resource.data)
           || (request.resource.data.type is string && request.resource.data.type.size() <= 40))
         && (!('slotId' in request.resource.data)
-          || (request.resource.data.slotId is string && request.resource.data.slotId.size() <= 128));
+          || (request.resource.data.slotId is string && request.resource.data.slotId.size() <= 128))
+        && (!('signupUserId' in request.resource.data)
+          || (request.resource.data.signupUserId is string && request.resource.data.signupUserId.size() <= 128));
       allow update: if isCoach();
       allow delete: if isCoach();
     }
