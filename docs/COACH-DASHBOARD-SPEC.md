@@ -86,6 +86,23 @@ Bestehender `ClientConsole` wird um einen Tab `overview` ergänzt (Default):
   sichtbar sind, nicht wie.
 - Dark Theme und bestehende Typografie bleiben.
 
+### 3.5 Zen-Modus (Owner-Wunsch 2026-12-12)
+
+Ein optionaler „Zen"-Modus (reduzierte Chrome, Fokus auf Inhalt) — als
+**zentraler Wrapper, nicht als hartkodiertes Ausblenden**:
+
+- Eigener UI-Mode-Layer: `UiModeProvider` mit `mode: 'standard' | 'zen'`,
+  umschaltbar per Toggle in der Navigation.
+- Sichtbarkeit liegt als **reine Daten** in einer zentralen Config
+  (z. B. `app/src/views/Coach/uiModes.js`:
+  `zen: { nav: ['dashboard', 'clients'], hidePanels: [...], compact: true }`).
+  Der Wrapper (Nav + Content-Shell) liest diese Config und rendert danach —
+  kein `if (zen) hide()` verstreut in Komponenten.
+- Anpassbar **zur Laufzeit vom Code her**: Config editieren genügt, kein
+  Code-Patch nötig. Neue Modi sind weitere Einträge in derselben Config.
+- Zen reduziert nur Chrome (Sidebar-Dichte, Sekundär-Panels, Quickactions),
+  nie Inhalt oder Design-Qualität. Standard bleibt VitalOS-Design.
+
 ## 4. Umsetzungsschritte (nach Freigabe)
 
 1. `coachRoute.js`: `dashboard` + `overview` ergänzen, Defaults setzen;
