@@ -54,7 +54,7 @@ class Runtime:
                 for (raw,) in db.execute('SELECT data FROM runs').fetchall():
                     item = json.loads(raw)
                     if item['status'] in ('queued', 'running'):
-                        self._change(db, item, status='failed', error='Server wurde unterbrochen. Auftrag erneut starten.')
+                        self._change(db, item, status='failed', error='Server wurde unterbrochen. Auftrag kann fortgesetzt werden.')
         self.path.chmod(0o600)
 
     def coo(self):
@@ -164,13 +164,39 @@ class Runtime:
                     requiresApproval=True, status='queued', createdAt=now(), revision=0,
                     events=[], context=body.context, message=body.message,
                     brain={'systemPrompt': system, 'skill': skill, 'sha256': hashlib.sha256((system + json.dumps(skill, sort_keys=True)).encode()).hexdigest()}, source='runtime')
+        return self._enqueue(item, body, system, user, skill)
+
+    def resume(self, run_id, expected_revision):
+        from coach_csuite import RunBody, build_user_prompt, load_workspace
+        item = self.get(run_id)
+        if item['revision'] != expected_revision or item['status'] != 'failed':
+            raise HTTPException(409, 'Nur ein fehlgeschlagener Auftrag im aktuellen Stand kann fortgesetzt werden.')
+        context = item.get('context') or {}
+        if context.get('clientId') or context.get('clientContext'):
+            raise HTTPException(409, 'Klientenkontext muss vor einem neuen Lauf aktuell geprüft werden.')
+        body = RunBody(workspaceId=item['workspaceId'], skillId=item['skillId'],
+                       engine=item['engine'], context=context, message=item.get('message'))
+        brain = item['brain']
+        workspace = load_workspace(body.workspaceId)
+        user = build_user_prompt(workspace, brain['skill'], body)
+        if item.get('preview'):
+            user += '\n\nVorheriger Entwurf als Arbeitsstand:\n' + item['preview']
+        return self._enqueue(item, body, brain['systemPrompt'], user, brain['skill'],
+                             expected_revision=expected_revision)
+
+    def _enqueue(self, item, body, system, user, skill, *, expected_revision=None):
         publish_after = []
         with self.publish_lock:
             with self.lock:
                 if sum(not f.done() for f in self.futures.values()) >= 8:
                     raise HTTPException(429, 'Die Warteschlange ist voll. Bitte später erneut versuchen.')
                 with self.db(publish_after=publish_after) as db:
-                    self._change(db, item)
+                    if expected_revision is not None:
+                        db.execute('BEGIN IMMEDIATE')
+                        item = self.get(item['id'], db)
+                        if item['revision'] != expected_revision or item['status'] != 'failed':
+                            raise HTTPException(409, 'Auftrag wurde geändert. Bitte neu laden.')
+                    self._change(db, item, status='queued', error=None)
                 # Keep the queue slot while Supabase runs outside this lock.
                 self.futures[item['id']] = _InFlight()
             for snapshot in publish_after:
@@ -306,6 +332,11 @@ def install_routes(router, runtime, guard):
     def get(request: Request, run_id: str):
         guard_cloud(request)
         return runtime.get(run_id)
+
+    @router.post('/runs/{run_id}/resume', status_code=202)
+    def resume(request: Request, run_id: str, expectedRevision: int):
+        guard(request)
+        return runtime.resume(run_id, expectedRevision)
 
     @router.post('/runs/{run_id}/decision')
     def decide(request: Request, run_id: str, body: Decision):
