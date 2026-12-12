@@ -102,10 +102,12 @@ def get_weekly_micros(year: int, week: int, db: Session = Depends(get_db)):
         complete = known > 0 and known == len(omega_entries)
         status[key].update(known_entries=known, total_entries=len(omega_entries),
                            coverage="complete" if complete else "partial" if known else "unknown")
+        # Partial Coverage bleibt relativ + bunt: percent_of_dach/status bleiben
+        # erhalten, damit Tabellenzellen ihre Farbe behalten. Nur bei 'unknown'
+        # (keine bekannten Werte) fallen Mengen und Prozent auf null.
         if not known:
-            status[key].update(avg_daily=None, total_week=None)
-        if not complete:
-            status[key].update(percent_of_dach=None, status="unknown")
+            status[key].update(avg_daily=None, total_week=None,
+                               percent_of_dach=None, status="unknown")
 
     return {
         "ok": True,
