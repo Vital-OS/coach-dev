@@ -383,7 +383,7 @@ def run_claude(system: str, user: str) -> str:
 
 
 COACH_MCP_SERVER_PATH = Path(__file__).resolve().parent / "bin" / "coach-api-mcp"
-ZENTRALE_MCP_TOOLS = ("*coach_*",)
+ZENTRALE_MCP_TOOLS = ("*coach_*", "*espocrm*")
 
 
 def _strip_mcp_sections(text: str) -> str:
@@ -401,7 +401,7 @@ def _strip_mcp_sections(text: str) -> str:
 
 
 def _ensure_coach_api_mcp(config_path: Path) -> None:
-    """Register only the local coach-api MCP server in an isolated Vibe config."""
+    """Register local MCP servers in an isolated Vibe config."""
     text = _strip_mcp_sections(config_path.read_text(encoding="utf-8")) if config_path.is_file() else ""
     env_file = Path.home() / ".env" / "coach.env"
     block = (
@@ -413,6 +413,16 @@ def _ensure_coach_api_mcp(config_path: Path) -> None:
     )
     if env_file.is_file():
         block += f'\n[mcp_servers.env]\nCOACH_MCP_ENV_FILE = {json.dumps(str(env_file))}\n'
+    espo_key = Path.home() / ".local/share/espocrm-local/api-key.txt"
+    if espo_key.is_file():
+        espo_mcp = COACH_MCP_SERVER_PATH.parent.parent / "mcp" / "espocrm.py"
+        block += (
+            '\n[[mcp_servers]]\n'
+            'name = "espocrm"\n'
+            'transport = "stdio"\n'
+            'command = "python3"\n'
+            f'args = [{json.dumps(str(espo_mcp))}, {json.dumps(str(espo_key))}]\n'
+        )
     config_path.write_text(text.rstrip() + "\n" + block, encoding="utf-8")
     config_path.chmod(0o600)
 
