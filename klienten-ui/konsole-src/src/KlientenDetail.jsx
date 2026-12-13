@@ -319,7 +319,11 @@ function Rhythmus({ clientId }) {
               style={{ gridTemplateColumns: `1fr repeat(${(task.days || []).length}, 28px) 28px`, gap: '4px' }}>
               <div className="min-w-0 pr-2">
                 <div className="text-sm text-gray-200 font-medium truncate">{task.name}</div>
-                <div className="text-xs text-gray-500 truncate">{task.sourceLabel} · {rhythmLine(task.streak)}</div>
+                <div className="text-xs text-gray-500 truncate">
+                  {task.sourceLabel}
+                  {task.source === "fuel" ? (task.goal?.kcal ? ` · Ziel ${Math.round(task.goal.kcal)} kcal` : " · Ziel fehlt") : ""}
+                  {" · "}{rhythmLine(task.streak)}
+                </div>
               </div>
               {(task.days || []).map(day => (
                 <div key={day.date} className="flex justify-center">

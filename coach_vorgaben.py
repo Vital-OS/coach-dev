@@ -81,7 +81,7 @@ def streak_for(days: set[date], cadence: str, every: int, today: date) -> dict:
     return {"current": length, "longest": longest, "unit": unit, "status": status, "lastActive": last}
 
 
-def project(tasks: list[dict], evidence: dict, today: date) -> list[dict]:
+def project(tasks: list[dict], evidence: dict, today: date, fuel_goal: dict | None = None) -> list[dict]:
     rows = []
     for task in tasks:
         source = task.get("source")
@@ -113,6 +113,7 @@ def project(tasks: list[dict], evidence: dict, today: date) -> list[dict]:
             "match": match,
             "streak": streak_for(days, cadence, every, today),
             "days": window,
+            **({"goal": fuel_goal} if source == "fuel" else {}),
         })
     return rows
 
@@ -179,8 +180,50 @@ def fitness_evidence(uid: str, start: date) -> list[dict]:
     return hits
 
 
-def fuel_evidence(uid: str, start: date) -> list[dict]:
-    # shortcut: eine Mahlzeit mit Makros zählt, ein Tagesziel kommt erst wenn der Plan eins speichert
+def fuel_targets(uid: str) -> dict | None:
+    """Ziele aus users/{uid}/meta/settings, gesetzt im Fuel-Setup."""
+    try:
+        from fitness.sync.source import _client
+        snap = _client().collection("users").document(uid).collection("meta").document("settings").get()
+        data = snap.to_dict() if snap.exists else None
+    except Exception:
+        return None
+    if not isinstance(data, dict):
+        return None
+    kcal = _num(data.get("kcal_goal"))
+    protein = _num(data.get("protein_goal"))
+    if kcal <= 0 and protein <= 0:
+        return None
+    return {"kcal_goal": kcal, "protein_goal": protein}
+
+
+def day_meets_goal(meals, targets) -> tuple[bool, str]:
+    if not isinstance(targets, dict):
+        return False, ""
+    kcal_goal = _num(targets.get("kcal_goal"))
+    protein_goal = _num(targets.get("protein_goal"))
+    if kcal_goal <= 0 and protein_goal <= 0:
+        return False, ""
+    totals = {"kcal": 0.0, "protein": 0.0}
+    texts = []
+    for meal in meals or []:
+        if not isinstance(meal, dict):
+            continue
+        totals["kcal"] += _num(meal.get("kcal"))
+        totals["protein"] += _num(meal.get("protein"))
+        if max(_num(meal.get(key)) for key in ("kcal", "protein", "carbs", "fat")) <= 0:
+            continue
+        texts.append(" ".join(str(meal.get(key) or "") for key in ("description", "notes", "name", "type")))
+    if kcal_goal > 0 and totals["kcal"] < kcal_goal:
+        return False, ""
+    if protein_goal > 0 and totals["protein"] < protein_goal:
+        return False, ""
+    return True, " ".join(texts)
+
+
+def fuel_evidence(uid: str, start: date, targets: dict | None = None) -> list[dict]:
+    if targets is None:
+        targets = fuel_targets(uid)
     folder = fuel_root() / "users" / uid / "nutrition"
     if not folder.is_dir():
         return []
@@ -194,15 +237,9 @@ def fuel_evidence(uid: str, start: date) -> list[dict]:
         except (OSError, ValueError):
             continue
         meals = payload.get("meals") if isinstance(payload, dict) else None
-        texts = []
-        for meal in meals or []:
-            if not isinstance(meal, dict):
-                continue
-            if max(_num(meal.get(key)) for key in ("kcal", "protein", "carbs", "fat")) <= 0:
-                continue
-            texts.append(" ".join(str(meal.get(key) or "") for key in ("description", "notes", "name", "type")))
-        if texts:
-            hits.append({"date": day, "text": " ".join(texts)})
+        met, text = day_meets_goal(meals, targets)
+        if met:
+            hits.append({"date": day, "text": text})
     return hits
 
 
@@ -242,13 +279,13 @@ def journal_evidence(uid: str, start: date) -> list[dict]:
     return hits
 
 
-def collect_evidence(uid: str | None, today: date) -> dict:
+def collect_evidence(uid: str | None, today: date, fuel_goal: dict | None = None) -> dict:
     if not uid:
         return {"fitness": [], "fuel": [], "journal": []}
     start = today - timedelta(days=LOOKBACK_DAYS)
     return {
         "fitness": fitness_evidence(uid, start),
-        "fuel": fuel_evidence(uid, start),
+        "fuel": fuel_evidence(uid, start, fuel_goal),
         "journal": journal_evidence(uid, start),
     }
 
@@ -269,10 +306,11 @@ def create_router(root=None):
         folder = folder_for(client)
         uid = client_uid(folder)
         today = date.today()
+        goal = fuel_targets(uid) if uid else None
         return {
             "ok": True,
             "uid": uid,
-            "tasks": project(load_tasks(folder), collect_evidence(uid, today), today),
+            "tasks": project(load_tasks(folder), collect_evidence(uid, today, goal), today, goal),
         }
 
     @router.post("/api/client/{client}/vorgaben")
@@ -292,7 +330,8 @@ def create_router(root=None):
         plans_module.atomic(folder / "vorgaben.json", {"tasks": tasks})
         uid = client_uid(folder)
         today = date.today()
-        rows = project(tasks, collect_evidence(uid, today), today)
+        goal = fuel_targets(uid) if uid else None
+        rows = project(tasks, collect_evidence(uid, today, goal), today, goal)
         return {"ok": True, "task": next(row for row in rows if row["id"] == task["id"])}
 
     @router.delete("/api/client/{client}/vorgaben/{task_id}")
