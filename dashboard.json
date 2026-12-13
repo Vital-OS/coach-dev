@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T15:50:18+00:00",
+  "generated_at": "2026-12-13T16:08:14+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-13T15:49:58Z",
+   "pushed_at": "2026-12-13T16:07:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 200,
+   "dev_behind": 201,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "e21f0399 2026-12-13T16:49:56+01:00"
+   "master_head": "407c263e 2026-12-13T17:07:51+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e21f03993483c60ff15a0cd501da0501b803f5de"
+   "sha": "407c263e6f5ab4cfd5a64ac3114e06d82c50e6b9"
   },
   "commits": [
+   {
+    "sha": "407c263e",
+    "date": "2026-12-13T17:07:51+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Prefer Codex for Zentrale jobs with ordered agent fallbacks (#241)"
+   },
    {
     "sha": "e21f0399",
     "date": "2026-12-13T16:49:56+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-12T15:13:34+01:00",
     "author": "nimmsel23",
     "subject": "feat(csuite): register coach-api MCP tools for Zentrale runs (#223)"
-   },
-   {
-    "sha": "7642814a",
-    "date": "2026-12-12T14:51:03+01:00",
-    "author": "nimmsel23",
-    "subject": "Expose owner-scoped Zentrale task routes over Tailnet"
    }
   ],
   "activity": [
@@ -233,36 +233,66 @@
    },
    {
     "day": "2026-12-13",
-    "n": 14
+    "n": 15
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-13T16:08:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132080663",
+    "sha": "407c263"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/zentrale-runner-fallback",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-13T16:08:05Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132073604",
+    "sha": "736ea27"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T15:49:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49130147466",
-    "sha": "e21f039"
+    "created_at": "2026-12-13T16:07:54Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132054431",
+    "sha": "407c263"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
+    "name": "Merge-Agent",
+    "branch": "codex/zentrale-runner-fallback",
+    "event": "pull_request",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-13T15:49:55Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49130141048",
-    "sha": "47477bb"
+    "created_at": "2026-12-13T16:07:43Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132034092",
+    "sha": "ba72dc4"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/zentrale-runner-fallback",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T16:07:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132034065",
+    "sha": "ba72dc4"
    },
    {
     "name": "Check (Coach)",
     "branch": "codex/zentrale-espocrm-mcp",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T15:49:51Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49130134679",
     "sha": "7112b57"
@@ -436,36 +466,6 @@
     "created_at": "2026-12-13T14:12:48Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119979498",
     "sha": "2495ce1"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/coach-mcp-226",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-13T14:11:52Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119883002",
-    "sha": "a55c0a5"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/coach-mcp-226",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-13T14:11:52Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119882907",
-    "sha": "a55c0a5"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/coach-mcp-226",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T14:11:52Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119882853",
-    "sha": "a55c0a5"
    }
   ],
   "issues": [
@@ -473,7 +473,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-13T14:48:22Z",
+    "updated_at": "2026-12-13T15:50:26Z",
     "labels": [
      "dashboard"
     ],
@@ -935,18 +935,22 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/131",
     "author": "nimmsel23"
-   },
-   {
-    "number": 126,
-    "title": "Klientenplan: KI-Smart-Vorschlag als editierbaren Entwurf",
-    "created_at": "2026-12-05T23:36:55Z",
-    "updated_at": "2026-12-06T01:12:07Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/126",
-    "author": "nimmsel23"
    }
   ],
-  "pulls": [],
+  "pulls": [
+   {
+    "number": 242,
+    "title": "Make provider probe ask for an explicit acknowledgement",
+    "created_at": "2026-12-13T16:08:02Z",
+    "updated_at": "2026-12-13T16:08:02Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/pull/242",
+    "author": "vitalos-org-bot[bot]",
+    "head": "codex/zentrale-runner-fallback",
+    "base": "master",
+    "draft": false
+   }
+  ],
   "live_sites": [
    "https://vos-coach.web.app"
   ],
@@ -963,7 +967,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 200 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 201 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
