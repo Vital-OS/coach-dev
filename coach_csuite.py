@@ -735,7 +735,7 @@ def _run_zentrale_fallback(system: str, user: str) -> tuple[str, str]:
         try:
             # Probe with a public prompt and no MCP servers before giving a
             # runner the actual task. A write must never be replayed automatically.
-            probe = _run_zentrale_agent(engine, "Antworte nur mit OK.", "Verfügbarkeit prüfen.", probe=True)
+            probe = _run_zentrale_agent(engine, "Antworte nur mit OK.", "Gib exakt OK aus.", probe=True)
             if probe.strip().rstrip(".").lower() != "ok":
                 unavailable.append(engine)
                 continue
