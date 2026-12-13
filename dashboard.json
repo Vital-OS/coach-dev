@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T19:23:57+00:00",
+  "generated_at": "2026-12-13T19:35:23+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-13T19:23:28Z",
+   "pushed_at": "2026-12-13T19:24:08Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -238,11 +238,21 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-13T19:26:20Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49153191888",
+    "sha": "954e559"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T19:23:31Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49152889635",
     "sha": "954e559"
@@ -255,16 +265,6 @@
     "conclusion": "success",
     "created_at": "2026-12-13T18:22:30Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49146392081",
-    "sha": "3d73a6f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-13T17:33:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49141226646",
     "sha": "3d73a6f"
    },
    {
@@ -453,7 +453,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-13T17:31:05Z",
+    "updated_at": "2026-12-13T19:24:06Z",
     "labels": [
      "dashboard"
     ],
