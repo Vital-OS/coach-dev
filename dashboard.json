@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T14:27:48+00:00",
+  "generated_at": "2026-12-13T14:48:15+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-13T14:27:24Z",
+   "pushed_at": "2026-12-13T14:47:50Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 196,
+   "dev_behind": 198,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "26c66253 2026-12-13T15:27:22+01:00"
+   "master_head": "47477bb4 2026-12-13T15:47:48+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "26c662533c2100dcd35ad3c16401cc6192361463"
+   "sha": "47477bb4a6d64980d367fb28c071ac7e1e03e9cc"
   },
   "commits": [
+   {
+    "sha": "47477bb4",
+    "date": "2026-12-13T15:47:48+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #239 from Vital-OS/codex/coach-mcp-writes"
+   },
+   {
+    "sha": "5ab8ea2a",
+    "date": "2026-12-13T15:47:32+01:00",
+    "author": "nimmsel23",
+    "subject": "Expose coaching plan and check-in writes via MCP"
+   },
    {
     "sha": "26c66253",
     "date": "2026-12-13T15:27:22+01:00",
@@ -136,18 +148,6 @@
     "date": "2026-12-12T14:46:47+01:00",
     "author": "nimmsel23",
     "subject": "Resume interrupted C-suite runs under the same ID"
-   },
-   {
-    "sha": "b4851417",
-    "date": "2026-12-12T14:44:54+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "feat(coach): Fortschritts-Tracking in Klientenübersicht (#204) (#222)"
-   },
-   {
-    "sha": "f3a92523",
-    "date": "2026-12-12T14:25:04+01:00",
-    "author": "nimmsel23",
-    "subject": "merge origin/master (#210/#212)"
    }
   ],
   "activity": [
@@ -233,29 +233,59 @@
    },
    {
     "day": "2026-12-13",
-    "n": 10
+    "n": 12
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T14:48:05Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49123659295",
+    "sha": "47477bb"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T14:27:25Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49121508847",
-    "sha": "26c6625"
+    "created_at": "2026-12-13T14:47:51Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49123635136",
+    "sha": "47477bb"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "codex/coach-mcp-writes",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T14:47:41Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49123618461",
+    "sha": "5ab8ea2"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/coach-mcp-writes",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T14:47:41Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49123618435",
+    "sha": "5ab8ea2"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
+    "branch": "codex/coach-mcp-writes",
+    "event": "pull_request_target",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T14:27:19Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49121497833",
-    "sha": "2a84239"
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-13T14:47:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49123617729",
+    "sha": "5ab8ea2"
    },
    {
     "name": "Merge-Agent",
@@ -271,8 +301,8 @@
     "name": "Check (Coach)",
     "branch": "codex/ci-fix-coach-dev-yuhonas",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T14:27:15Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49121490988",
     "sha": "5f49781"
@@ -443,7 +473,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-13T14:22:17Z",
+    "updated_at": "2026-12-13T14:27:53Z",
     "labels": [
      "dashboard"
     ],
@@ -939,7 +969,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 196 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 198 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
