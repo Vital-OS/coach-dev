@@ -213,3 +213,9 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 ## Linear-CLIs & Workspace-Keys (2026-12-12)
 - `linear` v4.1.0 (offiziell) vs. `lin` v3.0.0 (alt, nur new/checkout). Keys pro Workspace: `~/.env/linear-eld.env` (eldanioo), `~/.env/linear-vit.env` (vos-vitalos, chmod 600).
 - Shell-Wrapper: `linear-vit issue query --team VIT …` / `linear-eld …` (Definition in `~/.config/shell/linear.sh`, via `paths.sh` geladen). vos-vitalos = Team VIT, Projekt „VitalOS Coach" (VIT-41..46, gespiegelt als GitHub-Epic Vital-OS/coach-dev#187); eldanioo = Team ELD (ELD-263 Hevy-Benchmark, gespiegelt als Epic #186).
+
+## Commit-Nachrichten für das VOS-Changelog
+
+- Formuliere den Titel so, dass Nutzer die sichtbare Änderung ohne Commit-Diff verstehen. Nenne die betroffene Ansicht oder Aktion und das konkrete Ergebnis, etwa `fix(workout): Trainingsentwurf nach Reload wiederherstellen`.
+- Verwende `feat` für neue Funktionen und `fix` für Fehlerkorrekturen. Kennzeichne reine Technik- oder Doku-Änderungen entsprechend, damit sie aus dem Changelog herausgefiltert werden können.
+- Prüfe bei einem Squash den endgültigen Commit-Titel auf `master`. Der Changelog übernimmt die Titel der dort veröffentlichten Änderungen.
