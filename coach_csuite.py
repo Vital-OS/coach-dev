@@ -383,7 +383,7 @@ def run_claude(system: str, user: str) -> str:
 
 
 COACH_MCP_SERVER_PATH = Path(__file__).resolve().parent / "bin" / "coach-api-mcp"
-ZENTRALE_MCP_TOOLS = ("coach_api.coach_health", "coach_api.coach_exercise_search")
+ZENTRALE_MCP_TOOLS = ("*coach_health", "*coach_exercise_search")
 
 
 def _strip_mcp_sections(text: str) -> str:
