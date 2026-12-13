@@ -152,7 +152,9 @@ Plan before pushing a Coach commit referencing it. Since 2026-11-05 `modules/pla
 only Plan-specific files; everything shared comes from `fitness-dev/src` via
 `modules/plan/vite-fitness-overlay.mjs` (path: `FITNESS_ROOT`, else sibling `../fitness-dev` or
 `../fitness-app`; CI checks it out per `modules/plan/fitness.ref`). Coach retains access control,
-client selection, navigation and Hosting ownership.
+client selection, navigation and Hosting ownership. `modules/plan` bleibt immer auf dem
+`master`-HEAD von Plan — Checkout und gespeicherter Gitlink zeigen jederzeit auf genau
+diesen Commit; der Gitlink wird nie auf einen anderen Commit verschoben.
 
 ## Local planning
 
