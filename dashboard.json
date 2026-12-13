@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T16:09:11+00:00",
+  "generated_at": "2026-12-13T17:30:55+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-13T16:08:35Z",
+   "pushed_at": "2026-12-13T17:30:30Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 203,
+   "dev_behind": 208,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "d6752122 2026-12-13T17:08:33+01:00"
+   "master_head": "3d73a6f0 2026-12-13T18:30:27+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "d6752122de76ba9f6eb65ecadf166e3029abfea2"
+   "sha": "3d73a6f078de39d5a31773939220f3f3bfe6ea03"
   },
   "commits": [
+   {
+    "sha": "3d73a6f0",
+    "date": "2026-12-13T18:30:27+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge remote-tracking branch 'origin/master'"
+   },
+   {
+    "sha": "c3b29a27",
+    "date": "2026-12-13T18:29:45+01:00",
+    "author": "nimmsel23",
+    "subject": "feat: Vorgaben in der Konsole aus dem vorhandenen Log"
+   },
    {
     "sha": "d6752122",
     "date": "2026-12-13T17:08:33+01:00",
@@ -48,6 +60,12 @@
     "subject": "Prefer Codex for Zentrale jobs with ordered agent fallbacks (#241)"
    },
    {
+    "sha": "f8a93571",
+    "date": "2026-12-13T17:01:30+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: write user-facing commit titles for the VOS changelog"
+   },
+   {
     "sha": "e21f0399",
     "date": "2026-12-13T16:49:56+01:00",
     "author": "Daniel Nimmrichter",
@@ -58,6 +76,18 @@
     "date": "2026-12-13T16:49:41+01:00",
     "author": "nimmsel23",
     "subject": "Connect Zentrale runner to local EspoCRM MCP"
+   },
+   {
+    "sha": "d2c44e19",
+    "date": "2026-12-13T15:50:05+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(AGENTS.md): EspoCRM in use — Verweis auf docs/CRM-DOCKER.md"
+   },
+   {
+    "sha": "616f2e85",
+    "date": "2026-12-13T15:49:22+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: CRM-DOCKER.md — EspoCRM self-hosted (espocrm-local) Kurzfassung fürs Repo, Verweis auf SOT AGENTS.md"
    },
    {
     "sha": "47477bb4",
@@ -118,36 +148,6 @@
     "date": "2026-12-13T12:43:56+01:00",
     "author": "nimmsel23",
     "subject": "chore(plan): gitlink auf plan master HEAD (0f8fb0d)"
-   },
-   {
-    "sha": "e7843100",
-    "date": "2026-12-13T12:43:18+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge branch 'vibe/programmverwaltung-203'"
-   },
-   {
-    "sha": "44a01dbb",
-    "date": "2026-12-13T12:42:46+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(agents): modules/plan bleibt immer auf master"
-   },
-   {
-    "sha": "20c13e38",
-    "date": "2026-12-12T15:48:03+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(csuite): run Zentrale Vibe tasks via Kitty with --auto-approve (#223)"
-   },
-   {
-    "sha": "05e6b883",
-    "date": "2026-12-12T15:23:52+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(csuite): strip external MCP servers in isolated Vibe config (#223)"
-   },
-   {
-    "sha": "621ba04c",
-    "date": "2026-12-12T15:16:12+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(coach): Programm-Bibliothek mit Multi-Assign (#203) (#228)"
    }
   ],
   "activity": [
@@ -233,28 +233,28 @@
    },
    {
     "day": "2026-12-13",
-    "n": 17
+    "n": 22
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-13T16:08:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132163005",
-    "sha": "d675212"
-   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T16:08:36Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132128252",
+    "created_at": "2026-12-13T17:30:33Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49140858315",
+    "sha": "3d73a6f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-13T16:11:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132433429",
     "sha": "d675212"
    },
    {
@@ -281,8 +281,8 @@
     "name": "Check (Coach)",
     "branch": "codex/zentrale-runner-probe",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T16:08:26Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132112553",
     "sha": "599d1ff"
@@ -446,26 +446,6 @@
     "created_at": "2026-12-13T14:15:31Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120268570",
     "sha": "f99f87a"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/zentrale-coach-mcp-full",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-13T14:15:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120268559",
-    "sha": "f99f87a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/zentrale-coach-mcp-full",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-13T14:15:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120268433",
-    "sha": "f99f87a"
    }
   ],
   "issues": [
@@ -473,7 +453,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-13T16:08:22Z",
+    "updated_at": "2026-12-13T16:09:19Z",
     "labels": [
      "dashboard"
     ],
@@ -967,7 +947,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 203 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 208 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
