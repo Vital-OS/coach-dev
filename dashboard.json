@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T16:08:14+00:00",
+  "generated_at": "2026-12-13T16:09:11+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-13T16:07:52Z",
+   "pushed_at": "2026-12-13T16:08:35Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 201,
+   "dev_behind": 203,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "407c263e 2026-12-13T17:07:51+01:00"
+   "master_head": "d6752122 2026-12-13T17:08:33+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "407c263e6f5ab4cfd5a64ac3114e06d82c50e6b9"
+   "sha": "d6752122de76ba9f6eb65ecadf166e3029abfea2"
   },
   "commits": [
+   {
+    "sha": "d6752122",
+    "date": "2026-12-13T17:08:33+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #243 from Vital-OS/codex/zentrale-runner-probe"
+   },
+   {
+    "sha": "599d1ffd",
+    "date": "2026-12-13T17:08:17+01:00",
+    "author": "nimmsel23",
+    "subject": "Make provider probe ask for an explicit acknowledgement"
+   },
    {
     "sha": "407c263e",
     "date": "2026-12-13T17:07:51+01:00",
@@ -136,18 +148,6 @@
     "date": "2026-12-12T15:16:12+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "feat(coach): Programm-Bibliothek mit Multi-Assign (#203) (#228)"
-   },
-   {
-    "sha": "ce151e62",
-    "date": "2026-12-12T15:15:45+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(coach): Programm-Bibliothek mit Multi-Assign (#203)"
-   },
-   {
-    "sha": "29035a7c",
-    "date": "2026-12-12T15:13:34+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(csuite): register coach-api MCP tools for Zentrale runs (#223)"
    }
   ],
   "activity": [
@@ -233,19 +233,59 @@
    },
    {
     "day": "2026-12-13",
-    "n": 15
+    "n": 17
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
-    "status": "pending",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-13T16:08:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132163005",
+    "sha": "d675212"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T16:08:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132080663",
-    "sha": "407c263"
+    "created_at": "2026-12-13T16:08:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132128252",
+    "sha": "d675212"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "codex/zentrale-runner-probe",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T16:08:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132112672",
+    "sha": "599d1ff"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/zentrale-runner-probe",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-13T16:08:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132112573",
+    "sha": "599d1ff"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/zentrale-runner-probe",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T16:08:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132112553",
+    "sha": "599d1ff"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -256,16 +296,6 @@
     "created_at": "2026-12-13T16:08:05Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132073604",
     "sha": "736ea27"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-13T16:07:54Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132054431",
-    "sha": "407c263"
    },
    {
     "name": "Merge-Agent",
@@ -281,8 +311,8 @@
     "name": "Check (Coach)",
     "branch": "codex/zentrale-runner-fallback",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-13T16:07:42Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132034065",
     "sha": "ba72dc4"
@@ -436,36 +466,6 @@
     "created_at": "2026-12-13T14:15:31Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120268433",
     "sha": "f99f87a"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/coach-mcp-226-vibe-match",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-13T14:12:48Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119979550",
-    "sha": "2495ce1"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/coach-mcp-226-vibe-match",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-13T14:12:48Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119979500",
-    "sha": "2495ce1"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/coach-mcp-226-vibe-match",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T14:12:48Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119979498",
-    "sha": "2495ce1"
    }
   ],
   "issues": [
@@ -473,7 +473,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-13T15:50:26Z",
+    "updated_at": "2026-12-13T16:08:22Z",
     "labels": [
      "dashboard"
     ],
@@ -942,7 +942,7 @@
     "number": 242,
     "title": "Make provider probe ask for an explicit acknowledgement",
     "created_at": "2026-12-13T16:08:02Z",
-    "updated_at": "2026-12-13T16:08:02Z",
+    "updated_at": "2026-12-13T16:08:36Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/242",
     "author": "vitalos-org-bot[bot]",
@@ -967,7 +967,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 201 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 203 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
