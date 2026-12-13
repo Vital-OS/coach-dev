@@ -133,7 +133,9 @@ class Runtime:
 
     def create(self, body, *, zentrale_owner=None):
         from coach_csuite import load_workspace, skill_meta, build_user_prompt, default_title
-        if body.engine not in ('claude', 'gemini', 'codex'):
+        if zentrale_owner is not None:
+            body = body.model_copy(update={'engine': 'auto'})
+        elif body.engine not in ('claude', 'gemini', 'codex'):
             raise HTTPException(400, 'Engine wählen: claude, gemini oder codex. Keine Demo-Ergebnisse.')
         if not (body.message or '').strip() and not body.context:
             raise HTTPException(400, 'Bitte einen Auftrag mit Kontext eingeben.')
@@ -170,15 +172,17 @@ class Runtime:
         return self._enqueue(item, body, system, user, skill)
 
     def resume(self, run_id, expected_revision):
-        from coach_csuite import RunBody, build_user_prompt, load_workspace
+        from coach_csuite import RunBody, ZentraleRun, build_user_prompt, load_workspace
         item = self.get(run_id)
         if item['revision'] != expected_revision or item['status'] != 'failed':
             raise HTTPException(409, 'Nur ein fehlgeschlagener Auftrag im aktuellen Stand kann fortgesetzt werden.')
         context = item.get('context') or {}
         if context.get('clientId') or context.get('clientContext'):
             raise HTTPException(409, 'Klientenkontext muss vor einem neuen Lauf aktuell geprüft werden.')
-        body = RunBody(workspaceId=item['workspaceId'], skillId=item['skillId'],
-                       engine=item['engine'], context=context, message=item.get('message'),
+        owner_run = bool(item.get('zentraleOwner'))
+        body_type = ZentraleRun if owner_run else RunBody
+        body = body_type(workspaceId=item['workspaceId'], skillId=item['skillId'],
+                       engine='auto' if owner_run else item['engine'], context=context, message=item.get('message'),
                        workItemUrl=item.get('workItemUrl'), acceptanceCriteria=item.get('acceptanceCriteria'))
         brain = item['brain']
         workspace = load_workspace(body.workspaceId)
