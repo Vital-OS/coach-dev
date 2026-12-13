@@ -10,7 +10,7 @@ from unittest.mock import patch
 import httpx
 from fastapi import FastAPI
 
-from coach_vorgaben import PERIOD_ANCHOR, create_router, period_index, project, streak_for
+from coach_vorgaben import PERIOD_ANCHOR, create_router, day_meets_goal, period_index, project, streak_for
 
 
 TODAY = date(2026, 12, 13)  # Sonntag
@@ -68,6 +68,13 @@ class StreakTest(unittest.TestCase):
         self.assertEqual(row["streak"]["status"], "met")
         self.assertEqual(row["streak"]["unit"], "10 Tage")
 
+    def test_fuel_day_needs_the_setup_goal(self):
+        meals = [{"description": "Reis", "kcal": 600, "protein": 30, "carbs": 70, "fat": 10}]
+        self.assertFalse(day_meets_goal(meals, None)[0])
+        self.assertFalse(day_meets_goal(meals, {"kcal_goal": 2200, "protein_goal": 140})[0])
+        self.assertTrue(day_meets_goal(meals, {"kcal_goal": 500, "protein_goal": 20})[0])
+        self.assertFalse(day_meets_goal([{"description": "Wasser"}], {"kcal_goal": 500, "protein_goal": 0})[0])
+
     def test_fuel_needs_macros_and_journal_needs_text(self):
         evidence = {
             "fitness": [],
@@ -120,8 +127,9 @@ class VorgabenHTTPTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_post_and_read_derived_rows(self):
         env = {"FITNESS_AGENT_HOME": str(self.root / "fitness"), "AOS_FUEL_DATA_DIR": str(self.root / "fuel")}
+        goal = {"kcal_goal": 500, "protein_goal": 20}
         async with httpx.AsyncClient(transport=httpx.ASGITransport(self.app), base_url="http://localhost") as client:
-            with patch.dict(os.environ, env):
+            with patch.dict(os.environ, env), patch("coach_vorgaben.fuel_targets", return_value=goal):
                 created = await client.post("/api/client/test-client/vorgaben", json={
                     "name": "Push", "cadence": "weekly", "source": "fitness", "match": "Push",
                 })
