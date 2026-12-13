@@ -321,7 +321,7 @@ function Rhythmus({ clientId }) {
                 <div className="text-sm text-gray-200 font-medium truncate">{task.name}</div>
                 <div className="text-xs text-gray-500 truncate">
                   {task.sourceLabel}
-                  {task.source === "fuel" ? (task.goal?.kcal ? ` · Ziel ${Math.round(task.goal.kcal)} kcal` : " · Ziel fehlt") : ""}
+                  {task.source === "fuel" ? (task.goal?.kcal_goal ? ` · Ziel ${Math.round(task.goal.kcal_goal)} kcal` : " · Ziel fehlt") : ""}
                   {" · "}{rhythmLine(task.streak)}
                 </div>
               </div>
