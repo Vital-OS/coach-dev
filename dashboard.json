@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T11:43:47+00:00",
+  "generated_at": "2026-12-13T11:44:42+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-13T11:43:23Z",
+   "pushed_at": "2026-12-13T11:43:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 188,
+   "dev_behind": 189,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "e7843100 2026-12-13T12:43:18+01:00"
+   "master_head": "76454ab0 2026-12-13T12:43:56+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e784310040d6064e8669ee7189733c86f65f3432"
+   "sha": "76454ab02b8cbf7d9a4b8e8941403d4b51b31da3"
   },
   "commits": [
+   {
+    "sha": "76454ab0",
+    "date": "2026-12-13T12:43:56+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(plan): gitlink auf plan master HEAD (0f8fb0d)"
+   },
    {
     "sha": "e7843100",
     "date": "2026-12-13T12:43:18+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-12T14:00:45+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "fix(build): crm.html als Build-Input innerhalb des Vite-Roots (pre-existing RolldownError) (#213)"
-   },
-   {
-    "sha": "837073a1",
-    "date": "2026-12-12T13:08:49+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(agents): Linear-CLIs und Workspace-Keys dokumentieren (linear v4 vs lin v3, env-Files, Wrapper)"
    }
   ],
   "activity": [
@@ -233,29 +233,39 @@
    },
    {
     "day": "2026-12-13",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-13T11:44:35Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49105430016",
+    "sha": "76454ab"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T11:43:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49105327727",
-    "sha": "e784310"
+    "created_at": "2026-12-13T11:44:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49105378832",
+    "sha": "76454ab"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Deploy Coach",
     "branch": "master",
-    "event": "schedule",
+    "event": "push",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T07:58:21Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49084551069",
-    "sha": "20c13e3"
+    "conclusion": "failure",
+    "created_at": "2026-12-13T11:44:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49105378814",
+    "sha": "76454ab"
    },
    {
     "name": "Merge-Agent",
@@ -276,16 +286,6 @@
     "created_at": "2026-12-13T03:15:28Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49060581025",
     "sha": "20c13e3"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T14:16:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984414115",
-    "sha": "621ba04"
    },
    {
     "name": "Check (Coach)",
@@ -373,7 +373,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-12T20:02:47Z",
+    "updated_at": "2026-12-13T11:43:56Z",
     "labels": [
      "dashboard"
     ],
@@ -862,8 +862,14 @@
   "signals": [
    {
     "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 76454ab)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49105378814"
+   },
+   {
+    "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 188 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 189 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
