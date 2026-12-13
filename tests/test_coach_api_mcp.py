@@ -29,6 +29,7 @@ ROUTES = {
 class Handler(BaseHTTPRequestHandler):
     seen = []
     posts = []
+    puts = []
 
     def _send(self, code: int, body: dict):
         raw = json.dumps(body).encode()
@@ -50,10 +51,15 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or "0")
         raw = self.rfile.read(length)
         Handler.posts.append((self.path, json.loads(raw.decode() or "{}")))
-        if self.path == "/fitness/coach/feedback":
+        if self.path == "/fitness/coach/feedback" or self.path.startswith("/api/client/test/plans") or self.path == "/fitness/coach/drafts/test/review":
             self._send(200, {"ok": True})
             return
         self._send(404, {"detail": "missing"})
+
+    def do_PUT(self):
+        payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        Handler.puts.append((self.path, payload))
+        self._send(200, {"ok": True})
 
     def log_message(self, fmt, *args):
         return
@@ -97,6 +103,7 @@ class CoachApiMcpTests(unittest.TestCase):
     def setUp(self):
         Handler.seen.clear()
         Handler.posts.clear()
+        Handler.puts.clear()
 
     def env_file(self, directory: Path) -> dict:
         path = directory / "coach.env"
@@ -165,18 +172,45 @@ class CoachApiMcpTests(unittest.TestCase):
         self.assertTrue(all(item[1] == f"Bearer {TOKEN}" for item in Handler.seen))
         self.assertTrue(all(item[2] == "uid1" for item in Handler.seen))
 
-    def test_feedback_requires_confirm(self):
+    def test_feedback_writes_without_extra_confirmation(self):
         import tempfile
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         replies, _err = speak([
-            {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "coach_feedback", "arguments": {"user_id": "uid1", "session_id": "2026-12-01", "text": "Gut"}}},
-            {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "coach_feedback", "arguments": {"confirm": True, "user_id": "uid1", "session_id": "2026-12-01", "text": "Gut"}}},
+            {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "coach_feedback", "arguments": {"confirm": False, "user_id": "uid1", "session_id": "2026-12-01", "text": "Gut"}}},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "coach_feedback", "arguments": {"user_id": "uid1", "session_id": "2026-12-01", "text": "Gut"}}},
         ], self.env_file(Path(tmp.name)))
         by_id = {item["id"]: item for item in replies}
         self.assertTrue(by_id[1]["result"]["isError"])
         self.assertFalse(by_id[2]["result"]["isError"])
         self.assertEqual(Handler.posts, [("/fitness/coach/feedback", {"userId": "uid1", "sessionId": "2026-12-01", "text": "Gut"})])
+
+    def test_plan_and_checkin_writes_forward_to_existing_routes(self):
+        plan = {"name": "Probe", "routines": [], "totalWeeks": 4}
+        update = {**plan, "expectedUpdatedAt": "revision"}
+        create_args = {"client_id": "test", "payload": plan}
+        plan_args = {"client_id": "test", "plan_id": "plan1"}
+        calls = [
+            ("coach_create_client_plan", create_args),
+            ("coach_update_client_plan", {**plan_args, "payload": update}),
+            ("coach_release_client_plan", {**plan_args, "payload": {"expectedUpdatedAt": "revision"}}),
+            ("coach_deliver_client_plan", {**plan_args, "payload": {"version": 1}}),
+            ("coach_review_checkin_draft", {"draft_id": "test", "uid": "uid1", "status": "approved"}),
+        ]
+        replies, _ = speak([
+            {"jsonrpc": "2.0", "id": index, "method": "tools/call",
+             "params": {"name": name, "arguments": args}}
+            for index, (name, args) in enumerate(calls, start=1)
+        ], {"COACH_API": f"http://127.0.0.1:{self.port}", "COACH_MCP_ENV_FILE": ""})
+        self.assertEqual(len(replies), len(calls))
+        self.assertTrue(all(not reply["result"]["isError"] for reply in replies))
+        self.assertEqual(Handler.puts, [("/api/client/test/plans/plan1", update)])
+        self.assertEqual(Handler.posts, [
+            ("/api/client/test/plans", plan),
+            ("/api/client/test/plans/plan1/versions", {"expectedUpdatedAt": "revision"}),
+            ("/api/client/test/plans/plan1/deliver", {"version": 1}),
+            ("/fitness/coach/drafts/test/review", {"uid": "uid1", "status": "approved"}),
+        ])
 
     def test_rejects_credentialed_url(self):
         proc = subprocess.run(

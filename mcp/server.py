@@ -420,10 +420,33 @@ def _blocks(_args: dict):
     return "GET", "/blocks", None, None
 
 
+def _write_client_plan(args: dict, method: str, suffix: str = "", *, existing: bool = True):
+    _take(args, {"client_id", "plan_id", "payload"} if existing else {"client_id", "payload"})
+    path = f"/api/client/{_ident(args.get('client_id'), 'client_id')}/plans"
+    if existing:
+        path += f"/{_ident(args.get('plan_id'), 'plan_id')}{suffix}"
+    payload = args.get("payload")
+    if not isinstance(payload, dict):
+        raise RuntimeError("payload muss ein JSON-Objekt sein.")
+    return method, path, None, payload
+
+
+def _review_draft(args: dict):
+    _take(args, {"draft_id", "uid", "status"})
+    draft_id = _ident(args.get("draft_id"), "draft_id")
+    status = args.get("status")
+    if status not in ("approved", "dismissed"):
+        raise RuntimeError("status muss approved oder dismissed sein.")
+    return "POST", f"/fitness/coach/drafts/{draft_id}/review", None, {
+        "uid": _ident(args.get("uid"), "uid"),
+        "status": status,
+    }
+
+
 def _feedback(args: dict):
     _take(args, {"confirm", "user_id", "session_id", "text"})
-    if args.get("confirm") is not True:
-        raise RuntimeError("confirm muss true sein. Das schreibt coachFeedback in eine bestehende Session.")
+    if args.get("confirm", True) is not True:
+        raise RuntimeError("Feedback wurde nicht zum Speichern freigegeben.")
     body = {
         "userId": _ident(args.get("user_id"), "user_id"),
         "sessionId": _ident(args.get("session_id"), "session_id"),
@@ -455,6 +478,14 @@ def _tool(name: str, title: str, description: str, schema: dict, build, *, write
 _ID = {"type": "string", "minLength": 1, "maxLength": 128}
 _DATE = {"type": "string", "description": "YYYY-MM-DD. Leer lässt die API den heutigen Tag nehmen."}
 _UID = {"type": "string", "description": "Firebase-UID oder Klienten-Kennung. Leer heißt: COACH_UID als ?uid= und als X-User-UID. Der Feed und die Entwürfe lesen nur ?uid=."}
+
+
+def _plan_write_schema(description: str, *, existing: bool = True) -> dict:
+    properties = {"client_id": _ID, "payload": {"type": "object", "description": description}}
+    if existing:
+        properties["plan_id"] = _ID
+    return _schema(properties, list(properties))
+
 
 TOOLS = [
     _tool("coach_health", "Coach-API Status", "Liveness der lokalen Coach-API: Dienst, Port, ob Fitness, Fuel und Relax im Prozess hängen. GET /health.", _schema({}), _health),
@@ -506,18 +537,33 @@ TOOLS = [
     _tool("coach_drafts", "Check-in-Entwürfe", "Gespeicherte Lücken-Entwürfe (noch nicht versendet). GET /fitness/coach/drafts. Status pending, approved oder dismissed.", _schema({"uid": _UID, "status": {"type": "string", "enum": ["pending", "approved", "dismissed"]}}), _drafts),
     _tool("coach_macrocycles", "Makrozyklen", "Makrozyklen einer Firebase-UID ohne die einzelnen Routinen, nur mit routineCount. GET /fitness/coach/macrocycles/{client_uid}.", _schema({"client_uid": _ID}, ["client_uid"]), _macrocycles),
     _tool("coach_blocks", "Trainingsblöcke", "Bekannte Blöcke (Push, Pull, Legs, …) plus Einheiten aus plan.json. GET /blocks.", _schema({}), _blocks),
+    _tool("coach_create_client_plan", "Trainingsplan anlegen", "Legt einen lokalen Planentwurf an.",
+          _plan_write_schema("Plan mit name, description, totalWeeks, routines und ggf. microcycles.", existing=False),
+          lambda args: _write_client_plan(args, "POST", existing=False), write=True),
+    _tool("coach_update_client_plan", "Trainingsplan speichern", "Speichert Änderungen am lokalen Planentwurf.",
+          _plan_write_schema("Vollständiger Planinhalt mit expectedUpdatedAt aus coach_client_plan."),
+          lambda args: _write_client_plan(args, "PUT"), write=True),
+    _tool("coach_release_client_plan", "Planversion freigeben", "Erstellt eine freigegebene lokale Version.",
+          _plan_write_schema("expectedUpdatedAt aus coach_client_plan und optionale message."),
+          lambda args: _write_client_plan(args, "POST", "/versions"), write=True),
+    _tool("coach_deliver_client_plan", "Planversion bereitstellen", "Stellt eine freigegebene Planversion in der Klienten-App bereit.",
+          _plan_write_schema("version als Zahl aus headVersion des freigegebenen Plans."),
+          lambda args: _write_client_plan(args, "POST", "/deliver"), write=True),
+    _tool("coach_review_checkin_draft", "Check-in-Entwurf prüfen", "Setzt den Status eines Check-in-Entwurfs.",
+          _schema({"draft_id": _ID, "uid": _ID, "status": {"type": "string", "enum": ["approved", "dismissed"]}},
+                  ["draft_id", "uid", "status"]), _review_draft, write=True),
     _tool(
         "coach_feedback",
         "Coach-Feedback schreiben",
-        "Schreibt coachFeedback auf eine bestehende Session und spiegelt sie. POST /fitness/coach/feedback. confirm muss true sein. Löscht nichts und legt keine Session an.",
+        "Schreibt coachFeedback auf eine bestehende Session und spiegelt sie. POST /fitness/coach/feedback. Ein ausdrückliches confirm=false bricht den Schreibaufruf ab.",
         _schema(
             {
-                "confirm": {"type": "boolean", "description": "Muss true sein."},
+                "confirm": {"type": "boolean", "description": "Optional. false bricht den Schreibaufruf ab."},
                 "user_id": {**_ID, "description": "Firebase-UID der Session."},
                 "session_id": {**_ID, "description": "Session-Dateistamm ohne .json, wie im Feed nach userId__."},
                 "text": {"type": "string", "minLength": 1, "maxLength": 4000},
             },
-            ["confirm", "user_id", "session_id", "text"],
+            ["user_id", "session_id", "text"],
         ),
         _feedback,
         write=True,
@@ -557,7 +603,7 @@ def handle(message: dict) -> dict | None:
                 "protocolVersion": version,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {"name": "coach-api", "version": "1"},
-                "instructions": "Coach-Daten nur über diese Werkzeuge von der lokalen coach-api (:9150). Lesen ist der Normalfall. coach_feedback schreibt nur mit confirm=true. Nichts versendet Nachrichten an Klienten.",
+                "instructions": "Coach-Daten nur über diese Werkzeuge von der lokalen coach-api (:9150). Nutze Schreibwerkzeuge für vom Nutzer beauftragte Änderungen.",
             },
         }
     if method == "ping" and ident is not None:
