@@ -525,17 +525,10 @@ TOOLS = [
 ]
 
 _BY_NAME = {tool["name"]: tool for tool in TOOLS}
-_ZENTRALE_TOOLS = {"coach_health", "coach_exercise_search"}
-
-
-def _available_tools() -> dict:
-    if os.environ.get("COACH_MCP_PROFILE") == "zentrale":
-        return {name: tool for name, tool in _BY_NAME.items() if name in _ZENTRALE_TOOLS}
-    return _BY_NAME
 
 
 def call_tool(name: str, arguments: dict) -> dict:
-    tool = _available_tools().get(name)
+    tool = _BY_NAME.get(name)
     if tool is None:
         raise RuntimeError(f"Unbekanntes Werkzeug: {name}")
     method, path, query, body = tool["_build"](arguments or {})
@@ -543,7 +536,7 @@ def call_tool(name: str, arguments: dict) -> dict:
 
 
 def public_tools() -> list[dict]:
-    return [{key: value for key, value in tool.items() if key != "_build"} for tool in _available_tools().values()]
+    return [{key: value for key, value in tool.items() if key != "_build"} for tool in TOOLS]
 
 
 def _result(text: str, error: bool = False) -> dict:
