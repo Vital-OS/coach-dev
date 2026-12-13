@@ -1,5 +1,8 @@
 # Coach repository
 
+## EspoCRM in use (2026-12-13)
+- Self-hosted EspoCRM 10.1.6 läuft als Docker-Stack `espocrm-local` (`~/.local/share/espocrm-local/`, Compose `~/espocrm-local`), Web :8082, Realtime `wss://ideapad.tail7a15d6.ts.net/espocrm-ws`, MCP-Endpoint `vitalos`. Kanonisch; das kalenda-Profil `espocrm` in dev-kalenda bleibt gestoppt. Doku: [`docs/CRM-DOCKER.md`](docs/CRM-DOCKER.md) + SOT `~/.local/share/espocrm-local/AGENTS.md`.
+
 ## VitalOS-Architektur (nur dieses Repo, Stand 2026-12-09)
 - **coach-dev = Backend-SOT** (gesamtes Backend inkl. `backend/fitness`, fuel-Backend-Paket). coach-api = einzige Laptop-Service, auch als Cloud Run.
 - `~/coach-dev` = Coach-Workspace (Symlink auf `~/coach`); dieses Repo = `~/dev/coach-dev`.
