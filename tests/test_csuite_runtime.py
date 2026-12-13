@@ -343,7 +343,8 @@ class CloudAccessTests(unittest.TestCase):
             coach_csuite._ensure_coach_api_mcp(cfg)
             text = cfg.read_text(encoding="utf-8")
             self.assertIn('name = "coach-api"', text)
-            self.assertIn("mcp/server.py", text)
+            self.assertIn("bin/coach-api-mcp", text)
+            self.assertIn('COACH_MCP_PROFILE = "zentrale"', text)
             coach_csuite._ensure_coach_api_mcp(cfg)
             self.assertEqual(cfg.read_text(encoding="utf-8").count('name = "coach-api"'), 1)
 
