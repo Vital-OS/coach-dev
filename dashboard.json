@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T14:13:16+00:00",
+  "generated_at": "2026-12-13T14:15:59+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-13T14:12:56Z",
+   "pushed_at": "2026-12-13T14:15:41Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 192,
+   "dev_behind": 194,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "5388d65d 2026-12-13T15:12:53+01:00"
+   "master_head": "139ec295 2026-12-13T15:15:38+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5388d65d83fa9f2fd421980709a7e228529f4cdd"
+   "sha": "139ec2959e7d5a6de33d53c1e42663d3a6c1731c"
   },
   "commits": [
+   {
+    "sha": "139ec295",
+    "date": "2026-12-13T15:15:38+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #236 from Vital-OS/codex/zentrale-coach-mcp-full"
+   },
+   {
+    "sha": "f99f87aa",
+    "date": "2026-12-13T15:15:22+01:00",
+    "author": "nimmsel23",
+    "subject": "Expose full Coach MCP to owner Zentrale runs"
+   },
    {
     "sha": "5388d65d",
     "date": "2026-12-13T15:12:53+01:00",
@@ -136,18 +148,6 @@
     "date": "2026-12-12T14:11:37+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "Draft: Hevy-Coach-Gap-Matrix (Spezifikation für Epic #198, refs #199) (#210)"
-   },
-   {
-    "sha": "015c034d",
-    "date": "2026-12-12T14:11:33+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "docs: Spec Programmverwaltung at scale (Issue #203, PR-Draft-Regel #188) (#212)"
-   },
-   {
-    "sha": "323b82c2",
-    "date": "2026-12-12T14:10:44+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Draft: Spec Coach-Dashboard & Klientenübersicht (Issue #202) (#211)"
    }
   ],
   "activity": [
@@ -233,36 +233,66 @@
    },
    {
     "day": "2026-12-13",
-    "n": 6
+    "n": 8
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-13T14:12:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119998741",
-    "sha": "5388d65"
-   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T14:12:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119994254",
-    "sha": "5388d65"
+    "created_at": "2026-12-13T14:15:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120287149",
+    "sha": "139ec29"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-13T14:15:41Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120286379",
+    "sha": "139ec29"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "codex/zentrale-coach-mcp-full",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T14:15:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120268570",
+    "sha": "f99f87a"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/zentrale-coach-mcp-full",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T14:15:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120268559",
+    "sha": "f99f87a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/zentrale-coach-mcp-full",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-13T14:15:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120268433",
+    "sha": "f99f87a"
    },
    {
     "name": "Check (Coach)",
     "branch": "codex/coach-mcp-226-vibe-match",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-13T14:12:48Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49119979550",
     "sha": "2495ce1"
@@ -376,16 +406,6 @@
     "created_at": "2026-12-12T14:16:02Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48984391959",
     "sha": "ce151e6"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "vibe/fortschritts-tracking-204",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-12T13:44:45Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/48981389436",
-    "sha": "6f6ee09"
    }
   ],
   "issues": [
@@ -393,7 +413,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-13T14:12:34Z",
+    "updated_at": "2026-12-13T14:13:21Z",
     "labels": [
      "dashboard"
     ],
@@ -486,7 +506,7 @@
     "number": 223,
     "title": "Coach-Copilot: Auftragsfluss in der Zentrale live abnehmen",
     "created_at": "2026-12-12T13:58:18Z",
-    "updated_at": "2026-12-13T14:12:21Z",
+    "updated_at": "2026-12-13T14:15:56Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/223",
     "author": "nimmdaniel"
@@ -889,7 +909,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 192 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 194 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
