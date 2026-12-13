@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T14:15:59+00:00",
+  "generated_at": "2026-12-13T14:22:09+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-13T14:15:41Z",
+   "pushed_at": "2026-12-13T14:21:51Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 194,
+   "dev_behind": 195,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "139ec295 2026-12-13T15:15:38+01:00"
+   "master_head": "2a84239a 2026-12-13T15:21:49+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "139ec2959e7d5a6de33d53c1e42663d3a6c1731c"
+   "sha": "2a84239a15881c2319cbae6571a3cf3c95cb5e3d"
   },
   "commits": [
+   {
+    "sha": "2a84239a",
+    "date": "2026-12-13T15:21:49+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(ci): google-auth für die Workspace-Runtime-Tests mitziehen (#237)"
+   },
    {
     "sha": "139ec295",
     "date": "2026-12-13T15:15:38+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-12T14:23:49+01:00",
     "author": "nimmsel23",
     "subject": "merge origin/master (PRs #210-#221) in lokalen master"
-   },
-   {
-    "sha": "3a9de553",
-    "date": "2026-12-12T14:11:37+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Draft: Hevy-Coach-Gap-Matrix (Spezifikation für Epic #198, refs #199) (#210)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-13",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
@@ -243,19 +243,49 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-13T14:15:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120287149",
-    "sha": "139ec29"
+    "created_at": "2026-12-13T14:21:52Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120929895",
+    "sha": "2a84239"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-13T14:15:41Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120286379",
+    "conclusion": "success",
+    "created_at": "2026-12-13T14:21:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120917393",
     "sha": "139ec29"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/ci-fix-coach-dev-google-auth",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T14:21:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120912102",
+    "sha": "60baa42"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "codex/ci-fix-coach-dev-google-auth",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T14:21:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120912023",
+    "sha": "60baa42"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-coach-dev-google-auth",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-13T14:21:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120912018",
+    "sha": "60baa42"
    },
    {
     "name": "Merge-Agent",
@@ -271,8 +301,8 @@
     "name": "Check (Coach)",
     "branch": "codex/zentrale-coach-mcp-full",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-13T14:15:31Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120268559",
     "sha": "f99f87a"
@@ -413,7 +443,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-13T14:13:21Z",
+    "updated_at": "2026-12-13T14:16:06Z",
     "labels": [
      "dashboard"
     ],
@@ -909,7 +939,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 194 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 195 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
