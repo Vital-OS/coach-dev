@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T19:35:23+00:00",
+  "generated_at": "2026-12-13T20:55:11+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-13T19:24:08Z",
+   "pushed_at": "2026-12-13T20:54:44Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 210,
+   "dev_behind": 211,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "954e559f 2026-12-13T20:23:15+01:00"
+   "master_head": "90bfaa43 2026-12-13T21:54:41+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "954e559fb157d6b8e1e08f5b724371bf415c89ac"
+   "sha": "90bfaa43db86cddc7073aeaba4d4e0b9dc27e612"
   },
   "commits": [
+   {
+    "sha": "90bfaa43",
+    "date": "2026-12-13T21:54:41+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: vitalos-Submodul auf origin/master 67fab60"
+   },
    {
     "sha": "954e559f",
     "date": "2026-12-13T20:23:15+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T15:12:53+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "Merge pull request #235 from Vital-OS/codex/coach-mcp-226-vibe-match"
-   },
-   {
-    "sha": "2495ce11",
-    "date": "2026-12-13T15:12:40+01:00",
-    "author": "nimmsel23",
-    "subject": "Match Coach MCP tools across Vibe name forms"
    }
   ],
   "activity": [
@@ -233,10 +233,20 @@
    },
    {
     "day": "2026-12-13",
-    "n": 24
+    "n": 25
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-13T20:54:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49162601333",
+    "sha": "90bfaa4"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
@@ -245,16 +255,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-13T19:26:20Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49153191888",
-    "sha": "954e559"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T19:23:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49152889635",
     "sha": "954e559"
    },
    {
@@ -435,16 +435,6 @@
     "conclusion": "success",
     "created_at": "2026-12-13T14:21:42Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120912023",
-    "sha": "60baa42"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-coach-dev-google-auth",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-13T14:21:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49120912018",
     "sha": "60baa42"
    }
   ],
@@ -947,7 +937,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 210 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 211 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
