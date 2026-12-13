@@ -6,7 +6,7 @@ const TABS = [
   { id: 'crm',        label: 'CRM' },
   { id: 'zahlung',    label: 'Zahlung' },
   { id: 'notizen',    label: 'Notizen' },
-  { id: 'habitsync',  label: 'HabitSync' },
+  { id: 'rhythmus',   label: 'Rhythmus' },
   { id: 'training',   label: '→ ClientForge' },
 ]
 
@@ -165,6 +165,178 @@ function PlanEditor({ clientId }) {
   )
 }
 
+function rhythmLine(streak) {
+  if (!streak || streak.status === 'never') return 'noch nichts'
+  const n = streak.current
+  const unit = streak.unit === 'Tage'
+    ? (n === 1 ? 'Tag' : 'Tage')
+    : streak.unit === 'Wochen'
+      ? (n === 1 ? 'Woche' : 'Wochen')
+      : `× ${streak.unit}`
+  const serie = n > 0 ? `Serie ${n} ${unit}` : 'Serie gerissen'
+  if (streak.status === 'met') return `${serie}, erfüllt`
+  if (streak.status === 'open') return `${serie}, noch offen`
+  return streak.lastActive ? `gerissen, zuletzt ${streak.lastActive}` : 'gerissen'
+}
+
+function Rhythmus({ clientId }) {
+  const [tasks, setTasks] = useState([])
+  const [error, setError] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const [name, setName] = useState('')
+  const [cadence, setCadence] = useState('weekly')
+  const [every, setEvery] = useState(10)
+  const [source, setSource] = useState('fitness')
+  const [match, setMatch] = useState('')
+
+  const load = async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const response = await fetch(`/api/client/${clientId}/vorgaben`)
+      const body = await response.json().catch(() => null)
+      if (!response.ok || !body?.ok) throw new Error(body?.detail || `HTTP ${response.status}`)
+      setTasks(body.tasks || [])
+    } catch (err) {
+      setError(String(err?.message || err))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => { if (clientId) load() }, [clientId])
+
+  const add = async (event) => {
+    event.preventDefault()
+    if (!name.trim()) return
+    setBusy(true)
+    setError(null)
+    try {
+      const response = await fetch(`/api/client/${clientId}/vorgaben`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          cadence,
+          every: cadence === 'every' ? Number(every) : undefined,
+          source,
+          match: match.trim(),
+        }),
+      })
+      const body = await response.json().catch(() => null)
+      if (!response.ok || !body?.ok) throw new Error(body?.detail || `HTTP ${response.status}`)
+      setName('')
+      setMatch('')
+      await load()
+    } catch (err) {
+      setError(String(err?.message || err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const remove = async (id) => {
+    setBusy(true)
+    try {
+      const response = await fetch(`/api/client/${clientId}/vorgaben/${id}`, { method: 'DELETE' })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      await load()
+    } catch (err) {
+      setError(String(err?.message || err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const span = Math.max(7, ...tasks.map(task => (task.days || []).length), 0)
+  const headerDays = (tasks[0]?.days || []).map(day => day.date)
+
+  return (
+    <div className="space-y-4">
+      <form onSubmit={add} className="bg-gray-900 border border-gray-800 rounded-lg p-4 space-y-3">
+        <h2 className="text-lg font-semibold text-gray-200">Vorgabe</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Name, z.B. Push"
+            className="bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder:text-gray-600 focus:outline-none focus:border-indigo-500"
+          />
+          <input
+            value={match}
+            onChange={(event) => setMatch(event.target.value)}
+            placeholder={source === 'fitness' ? 'Filter, z.B. Push' : 'Filter, optional'}
+            className="bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder:text-gray-600 focus:outline-none focus:border-indigo-500"
+          />
+          <select value={cadence} onChange={(event) => setCadence(event.target.value)}
+            className="bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200">
+            <option value="daily">Täglich</option>
+            <option value="weekly">Wöchentlich</option>
+            <option value="every">Alle N Tage</option>
+          </select>
+          <select value={source} onChange={(event) => setSource(event.target.value)}
+            className="bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200">
+            <option value="fitness">Training</option>
+            <option value="fuel">Ernährung</option>
+            <option value="journal">Journal</option>
+          </select>
+          {cadence === 'every' && (
+            <input
+              type="number"
+              min="2"
+              max="30"
+              value={every}
+              onChange={(event) => setEvery(event.target.value)}
+              className="bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200"
+            />
+          )}
+        </div>
+        <button disabled={busy || !name.trim()}
+          className="bg-indigo-600 hover:bg-indigo-500 disabled:bg-gray-800 disabled:text-gray-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+          Setzen
+        </button>
+      </form>
+
+      {error && (
+        <div className="bg-rose-950/30 border border-rose-900/50 text-rose-300 rounded-lg p-3 text-sm">{error}</div>
+      )}
+      {loading && <div className="text-gray-500 text-sm py-4">Lade Vorgaben…</div>}
+      {!loading && tasks.length === 0 && (
+        <div className="text-gray-500 text-sm py-4">Noch keine Vorgabe. Zum Beispiel Push einmal pro Woche, oder täglich die Kalorien.</div>
+      )}
+      {!loading && tasks.length > 0 && (
+        <div className="bg-gray-900 border border-gray-800 rounded-lg overflow-x-auto">
+          <div className="grid text-xs text-gray-500 uppercase tracking-wider px-4 py-2 border-b border-gray-800 min-w-[520px]"
+            style={{ gridTemplateColumns: `1fr repeat(${headerDays.length || span}, 28px) 28px`, gap: '4px' }}>
+            <span>Vorgabe</span>
+            {headerDays.map(day => <span key={day} className="text-center">{day.slice(8)}</span>)}
+            <span />
+          </div>
+          {tasks.map(task => (
+            <div key={task.id}
+              className="grid items-center px-4 py-2.5 border-b border-gray-800/60 last:border-b-0 min-w-[520px]"
+              style={{ gridTemplateColumns: `1fr repeat(${(task.days || []).length}, 28px) 28px`, gap: '4px' }}>
+              <div className="min-w-0 pr-2">
+                <div className="text-sm text-gray-200 font-medium truncate">{task.name}</div>
+                <div className="text-xs text-gray-500 truncate">{task.sourceLabel} · {rhythmLine(task.streak)}</div>
+              </div>
+              {(task.days || []).map(day => (
+                <div key={day.date} className="flex justify-center">
+                  <div className={`w-5 h-5 rounded-full border-2 ${day.done ? 'bg-emerald-500 border-emerald-500' : 'bg-transparent border-gray-700'}`} />
+                </div>
+              ))}
+              <button onClick={() => remove(task.id)} disabled={busy} className="text-gray-600 hover:text-rose-400 justify-self-center">
+                <TrashIcon className="w-4 h-4" />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function KlientenDetail({ clientId, onClose }) {
   const [tab, setTab] = useState('uebersicht')
   const [sessions, setSessions] = useState([])
@@ -188,11 +360,6 @@ export default function KlientenDetail({ clientId, onClose }) {
   const [crmResults, setCrmResults] = useState([])
   const [crmSearchBusy, setCrmSearchBusy] = useState(false)
   const crmSearchTimer = useRef(null)
-
-  const [habits, setHabits] = useState([])
-  const [habitRecords, setHabitRecords] = useState([])
-  const [habitsError, setHabitsError] = useState(null)
-  const [habitsLoading, setHabitsLoading] = useState(false)
 
   const reloadBilling = async () => {
     try {
@@ -241,30 +408,7 @@ export default function KlientenDetail({ clientId, onClose }) {
   useEffect(() => {
     if (!clientId) return
     reloadCrm()
-    loadHabits()
   }, [clientId])
-
-  const loadHabits = async () => {
-    setHabitsLoading(true)
-    setHabitsError(null)
-    try {
-      const [hRes, rRes] = await Promise.all([
-        fetch(`/api/client/${clientId}/habitsync/api/habit/list`),
-        fetch(`/api/client/${clientId}/habitsync/api/record/list`),
-      ])
-      if (!hRes.ok) throw new Error(`Habits HTTP ${hRes.status}`)
-      const hData = await hRes.json()
-      setHabits(Array.isArray(hData.data) ? hData.data : Array.isArray(hData) ? hData : [])
-      if (rRes.ok) {
-        const rData = await rRes.json()
-        setHabitRecords(Array.isArray(rData.data) ? rData.data : Array.isArray(rData) ? rData : [])
-      }
-    } catch (err) {
-      setHabitsError(String(err?.message || err))
-    } finally {
-      setHabitsLoading(false)
-    }
-  }
 
   const searchCrmContacts = async (q) => {
     if (!q.trim()) { setCrmResults([]); return }
@@ -543,63 +687,7 @@ export default function KlientenDetail({ clientId, onClose }) {
         </div>
       )}
 
-      {tab === 'habitsync' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-gray-200">HabitSync</h2>
-            <button onClick={loadHabits} disabled={habitsLoading}
-              className="text-xs text-gray-300 hover:text-white bg-gray-800 hover:bg-gray-700 px-3 py-1.5 rounded-lg transition">
-              Refresh
-            </button>
-          </div>
-
-          {habitsError && (
-            <div className="bg-rose-950/30 border border-rose-900/50 text-rose-300 rounded-lg p-3 text-sm">
-              {habitsError}
-            </div>
-          )}
-
-          {habitsLoading && <div className="text-gray-500 text-sm py-4">Lade Habits…</div>}
-
-          {!habitsLoading && !habitsError && habits.length === 0 && (
-            <div className="text-gray-500 text-sm py-4">Keine Habits konfiguriert oder kein HabitSync-Token.</div>
-          )}
-
-          {!habitsLoading && habits.length > 0 && (() => {
-            const today = new Date()
-            const days = Array.from({ length: 7 }, (_, i) => {
-              const d = new Date(today)
-              d.setDate(today.getDate() - (6 - i))
-              return d.toISOString().slice(0, 10)
-            })
-            return (
-              <div className="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden">
-                <div className="grid text-xs text-gray-500 uppercase tracking-wider px-4 py-2 border-b border-gray-800"
-                  style={{ gridTemplateColumns: '1fr repeat(7, 28px)', gap: '4px' }}>
-                  <span>Habit</span>
-                  {days.map(d => <span key={d} className="text-center">{d.slice(8)}</span>)}
-                </div>
-                {habits.map(habit => (
-                  <div key={habit.id} className="grid items-center px-4 py-2.5 border-b border-gray-800/60 last:border-b-0 hover:bg-gray-800/40 transition"
-                    style={{ gridTemplateColumns: '1fr repeat(7, 28px)', gap: '4px' }}>
-                    <span className="text-sm text-gray-200 font-medium truncate pr-2">{habit.name}</span>
-                    {days.map(d => {
-                      const done = habitRecords.some(r => r.habitId === habit.id && r.date === d && r.value)
-                      return (
-                        <div key={d} className="flex justify-center">
-                          <div className={`w-5 h-5 rounded-full border-2 ${done
-                            ? 'bg-emerald-500 border-emerald-500'
-                            : 'bg-transparent border-gray-700'}`} />
-                        </div>
-                      )
-                    })}
-                  </div>
-                ))}
-              </div>
-            )
-          })()}
-        </div>
-      )}
+      {tab === 'rhythmus' && <Rhythmus clientId={clientId} />}
 
       {tab === 'crm' && (
         <div className="space-y-4">

@@ -461,6 +461,8 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     app.include_router(sixpack_router)
     from coach_local_plans import create_router
     app.include_router(create_router())
+    from coach_vorgaben import create_router as create_vorgaben_router
+    app.include_router(create_vorgaben_router())
     from coach_local_traction import router as local_traction_router
     app.include_router(local_traction_router)
     from coach_workspace_api import router as workspace_router

@@ -422,7 +422,6 @@ function IntegrationHealth({ clients = [], onSelectClient }) {
   const issues = clients.map(c => {
     const flags = []
     if (!c.has_plan)            flags.push('kein Plan')
-    if (!c.has_habitsync_token) flags.push('kein HabitSync-Token')
     if (!c.has_wger_token)      flags.push('kein wger-Token')
     if (!c.has_crm_id)          flags.push('kein CRM-Link')
     return flags.length ? { ...c, flags } : null
