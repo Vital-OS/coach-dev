@@ -83,6 +83,22 @@ def speak(messages: list[dict], env: dict) -> tuple[list[dict], str]:
 
 
 class CoachApiMcpTests(unittest.TestCase):
+    def test_zentrale_profile_blocks_unlisted_tools_even_on_direct_call(self):
+        replies, _ = speak([
+            {"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+             "params": {"name": "coach_practice_clients", "arguments": {}}},
+            {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+             "params": {"name": "coach_feedback", "arguments": {"confirm": True}}},
+        ], {"COACH_MCP_PROFILE": "zentrale", "COACH_MCP_ENV_FILE": ""})
+        self.assertEqual(
+            {tool["name"] for tool in replies[0]["result"]["tools"]},
+            {"coach_health", "coach_exercise_search"},
+        )
+        for reply in replies[1:]:
+            self.assertTrue(reply["result"]["isError"])
+            self.assertIn("Unbekanntes Werkzeug", reply["result"]["content"][0]["text"])
+
     @classmethod
     def setUpClass(cls):
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
