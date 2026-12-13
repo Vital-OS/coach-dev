@@ -130,7 +130,7 @@ class RuntimeTests(unittest.TestCase):
 
     def test_zentrale_routes_keep_runs_bound_to_the_owner(self):
         path = '/api/csuite/zentrale/runs'
-        payload = {'message': 'Testauftrag', 'engine': 'gemini', 'workspaceId': 'coo',
+        payload = {'message': 'Testauftrag', 'engine': 'vibe', 'workspaceId': 'coo',
                    'workItemUrl': 'https://github.com/example/example/issues/42',
                    'acceptanceCriteria': 'Drei Stichpunkte'}
         self.assertEqual(self.client.post(path, json=payload).status_code, 403)
@@ -145,6 +145,7 @@ class RuntimeTests(unittest.TestCase):
         with patch('google.oauth2.id_token.verify_firebase_token', return_value=claims):
             response = client.post(path, json=payload)
             self.assertEqual(response.status_code, 202, response.text)
+            self.assertEqual(response.json()["engine"], "auto")
             item = self.runtime.wait(response.json()['id'])
             self.assertEqual(client.get(f"{path}/{local['id']}").status_code, 404)
             params = {key: payload[key] for key in ('workspaceId', 'workItemUrl')}
@@ -347,17 +348,28 @@ class CloudAccessTests(unittest.TestCase):
             coach_csuite._ensure_coach_api_mcp(cfg)
             self.assertEqual(cfg.read_text(encoding="utf-8").count('name = "coach-api"'), 1)
 
-        with patch.object(coach_csuite, "run_vibe", return_value="ok") as mock_vibe:
-            coach_csuite.run_engine(
-                "vibe", "sys", "usr", None,
-                coach_csuite.ZentraleRun(
-                    workspaceId="coo", engine="vibe",
-                    workItemUrl="https://github.com/Vital-OS/coach-dev/issues/223",
-                    acceptanceCriteria="Tool-Aufruf",
-                ),
-            )
-            self.assertEqual(mock_vibe.call_args.kwargs["mcp_tools"], coach_csuite.ZENTRALE_MCP_TOOLS)
+        body = coach_csuite.ZentraleRun(
+            workspaceId="coo", engine="vibe",
+            workItemUrl="https://github.com/Vital-OS/coach-dev/issues/223",
+            acceptanceCriteria="Tool-Aufruf",
+        )
+        with patch.object(coach_csuite, "_run_zentrale_agent", side_effect=[
+            coach_csuite.HTTPException(503), coach_csuite.HTTPException(502), "OK", "Ergebnis",
+        ]) as runner:
+            self.assertEqual(coach_csuite.run_engine("vibe", "sys", "usr", None, body), ("Ergebnis", "kimi"))
+            self.assertEqual([call.args[0] for call in runner.call_args_list],
+                             ["codex", "cursor-agent", "kimi", "kimi"])
+            self.assertTrue(all(call.kwargs["probe"] for call in runner.call_args_list[:3]))
+            self.assertEqual(runner.call_args.args, ("kimi", "sys", "usr"))
 
+        with patch.object(coach_csuite, "_run_zentrale_agent", side_effect=[
+            "OK", coach_csuite.HTTPException(504),
+        ]) as runner:
+            with self.assertRaises(coach_csuite.HTTPException):
+                coach_csuite.run_engine("auto", "sys", "usr", None, body)
+            self.assertEqual(runner.call_count, 2)
+
+        with patch.object(coach_csuite, "run_vibe", return_value="ok") as mock_vibe:
             coach_csuite.run_engine("vibe", "sys", "usr", None, coach_csuite.RunBody(engine="vibe"))
             self.assertEqual(mock_vibe.call_args.kwargs["mcp_tools"], ())
 
