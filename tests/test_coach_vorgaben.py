@@ -142,6 +142,7 @@ class VorgabenHTTPTest(unittest.IsolatedAsyncioTestCase):
                 listing = await client.get("/api/client/test-client/vorgaben")
                 rows = {row["name"]: row for row in listing.json()["tasks"]}
                 self.assertEqual(rows["Kalorien"]["streak"]["status"], "met")
+                self.assertEqual(rows["Kalorien"]["goal"], goal)
                 self.assertTrue(rows["Kalorien"]["days"][-1]["done"])
                 self.assertFalse(rows["Kalorien"]["days"][-2]["done"])
                 gone = await client.delete(f"/api/client/test-client/vorgaben/{rows['Push']['id']}")
