@@ -82,7 +82,12 @@ gekürzt und mit `truncated: true` markiert.
 | `coach_drafts` | `GET /fitness/coach/drafts` | Lücken-Entwürfe, optional `uid`, `status` |
 | `coach_macrocycles` | `GET /fitness/coach/macrocycles/{client_uid}` | Zyklen mit `routineCount` |
 | `coach_blocks` | `GET /blocks` | Push/Pull/Legs und Einheiten aus `plan.json` |
-| `coach_feedback` | `POST /fitness/coach/feedback` | Einziger Schreibweg. `confirm` muss `true` sein. Setzt `coachFeedback` auf eine bestehende Session, löscht nichts, versendet nichts |
+| `coach_feedback` | `POST /fitness/coach/feedback` | Speichert Feedback zur bestehenden Einheit. Optionales `confirm=false` bricht ab |
+| `coach_create_client_plan` | `POST /api/client/{client}/plans` | Legt einen Planentwurf an |
+| `coach_update_client_plan` | `PUT /api/client/{client}/plans/{plan}` | Speichert Planänderungen anhand von `expectedUpdatedAt` |
+| `coach_release_client_plan` | `POST /api/client/{client}/plans/{plan}/versions` | Gibt eine Version anhand von `expectedUpdatedAt` frei |
+| `coach_deliver_client_plan` | `POST /api/client/{client}/plans/{plan}/deliver` | Stellt die angegebene freigegebene Version in der Klienten-App bereit |
+| `coach_review_checkin_draft` | `POST /fitness/coach/drafts/{draft_id}/review` | Markiert den Entwurf als freigegeben oder verworfen |
 
 ## Cursor / Grok Build
 
