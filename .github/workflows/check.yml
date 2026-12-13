@@ -50,7 +50,10 @@ jobs:
           PY
 
       - name: Initialize pinned Plan source
-        run: git submodule update --init modules/plan
+        run: |
+          git submodule update --init modules/plan
+          # Plan-Build liest den Yuhonas-Katalog aus diesem verschachtelten Submodul.
+          git -C modules/plan submodule update --init --depth 1 vendor/free-exercise-db
 
       - name: fitness-dev-Stand lesen
         id: fitref
