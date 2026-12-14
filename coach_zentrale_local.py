@@ -15,6 +15,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
+from coach_eingang import LIVE_PAGES, render_page
 from coach_local_plans import local_only
 
 MOUNT = "/lagezelt"
@@ -339,6 +340,8 @@ def lagezelt_registry(request: Request):
 @router.api_route("/lagezelt/docs/{doc_id}", methods=["GET", "HEAD"])
 def lagezelt_doc(request: Request, doc_id: str):
     local_only(request)
+    if doc_id in LIVE_PAGES:
+        return HTMLResponse(render_page(LIVE_PAGES[doc_id]), headers={**HTML_HEADERS, "Cache-Control": "no-store"})
     path = doc_file(doc_id)
     return HTMLResponse(path.read_text(encoding="utf-8"), headers={**HTML_HEADERS, "Cache-Control": "no-store"})
 
