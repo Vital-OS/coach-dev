@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T10:24:45+00:00",
+  "generated_at": "2026-12-14T10:27:59+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-14T10:24:15Z",
+   "pushed_at": "2026-12-14T10:27:35Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 216,
+   "dev_behind": 217,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "8a7efcf6 2026-12-14T11:24:12+01:00"
+   "master_head": "849ae235 2026-12-14T11:27:32+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "8a7efcf68ea21ce19749bc2526fcf3e360c9632c"
+   "sha": "849ae2358cd16f50831f3c4794543410b352f359"
   },
   "commits": [
+   {
+    "sha": "849ae235",
+    "date": "2026-12-14T11:27:32+01:00",
+    "author": "nimmsel23",
+    "subject": "feat: Fenster-Routen in desktop/routes.yaml"
+   },
    {
     "sha": "8a7efcf6",
     "date": "2026-12-14T11:24:12+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T15:47:48+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "Merge pull request #239 from Vital-OS/codex/coach-mcp-writes"
-   },
-   {
-    "sha": "5ab8ea2a",
-    "date": "2026-12-13T15:47:32+01:00",
-    "author": "nimmsel23",
-    "subject": "Expose coaching plan and check-in writes via MCP"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-14",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
@@ -243,19 +243,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-14T10:24:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49264541262",
-    "sha": "8a7efcf"
+    "created_at": "2026-12-14T10:27:37Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49265127938",
+    "sha": "849ae23"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-14T10:22:05Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49264154169",
-    "sha": "3bfa360"
+    "created_at": "2026-12-14T10:27:12Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49265058200",
+    "sha": "8a7efcf"
    },
    {
     "name": "Merge-Agent",
@@ -413,7 +413,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-14T10:19:33Z",
+    "updated_at": "2026-12-14T10:24:53Z",
     "labels": [
      "dashboard"
     ],
@@ -903,7 +903,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 216 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 217 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
