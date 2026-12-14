@@ -27,7 +27,7 @@ tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 ### Oberflächen — nicht vermischen (Owner 2026-12-01)
 
 - **`coach-dev`** = Coach-Workspace (alles).
-- **`app/` = vos-coach.web.app** = mobiles Firebase-Portal darin (ex-`src/`). Nicht der ganze Workspace.
+- **`app/` = PWA, exklusiv (Owner 2026-12-14).** Nur der Teil für Vercel und/oder Firebase (`vos-coach`, Build `dist-coach/`, früher mobiles Portal, ex-`src/`). Kein Backend, kein `server.py`, kein Desktop-Fenster. Die liegen in anderen Trees: `server.py`, `backend/`, `desktop/`, `workspace-ui/`, `klienten-ui/`.
 - **Hub** = mögliche Laptop-Startseite. Nicht das mobile Portal.
 - Als Coach: **keine mythischen Akten** — Notizen/Daten und Pläne in lokalen Klienten-Workspaces → **Supabase** (nicht Google).
 - **App-/User-Daten** der klientenseitigen Apps (Firebase-Hosting) dürfen in **Firestore** liegen.
@@ -41,7 +41,7 @@ Use npm (package-lock.json). Commit scoped completed changes and open a PR again
 
 Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` and `bin/coach-release`. Rules are owned by VitalOS. Coach owns `firestore.rules.part`; VitalOS imports a committed copy through `scripts/import-coach-rules.mjs` and composes/deploys the shared ruleset. Do not deploy Firestore rules from Coach.
 
-The Firebase portal lives under `app/` and builds to `dist-coach/`.
+`app/` is only the PWA for Vercel and/or Firebase and builds to `dist-coach/`. Backend, `server.py`, and other trees stay outside it.
 Workspace surfaces (Hub, local planning, practice, C-Suite entries) live under
 `workspace-ui/` and build separately to `dist-workspace/`. Do not copy prompts,
 knowledge or local configuration into a public build. Historical downloads live
