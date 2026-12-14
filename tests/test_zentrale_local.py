@@ -133,16 +133,20 @@ class ZentraleLocalTests(unittest.TestCase):
         doc = self.client.get("/lagezelt/docs/rolle-ceo")
         self.assertEqual(doc.status_code, 200)
         self.assertIn("Führung lokal", doc.text)
+        (Path(self.tmp.name) / "docs" / "chatgpt-ceo.html").write_text("<h1>CEO lokal</h1>", encoding="utf-8")
+        alias = self.client.get("/lagezelt/docs/ceo")
+        self.assertEqual(alias.status_code, 200)
+        self.assertIn("CEO lokal", alias.text)
         self.assertEqual(self.client.get("/lagezelt/docs/Nope").status_code, 404)
 
         role = self.client.get("/lagezelt/ceo/", follow_redirects=False)
         self.assertEqual(role.status_code, 200)
-        self.assertIn("/lagezelt/#/chatgpt-ceo", role.text)
+        self.assertIn("/lagezelt/#/ceo", role.text)
         self.assertNotIn("role-gate.mjs", role.text)
 
         old = self.client.get("/zentrale/ceo/", follow_redirects=False)
         self.assertEqual(old.status_code, 307)
-        self.assertEqual(old.headers["location"], "/lagezelt/#/chatgpt-ceo")
+        self.assertEqual(old.headers["location"], "/lagezelt/#/ceo")
 
         init = self.client.get("/__/firebase/init.json")
         self.assertEqual(init.status_code, 404)

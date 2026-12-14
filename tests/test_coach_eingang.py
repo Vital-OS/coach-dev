@@ -67,8 +67,10 @@ class EingangTests(unittest.TestCase):
             client = TestClient(create_app(
                 coach_directory=coach, include_fitness_api=False, include_fuel_api=False,
             ), base_url="http://127.0.0.1:9150")
-            page = client.get("/lagezelt/docs/zwischen-lagebrief")
+            page = client.get("/lagezelt/docs/lagebrief")
+            old = client.get("/lagezelt/docs/zwischen-lagebrief")
         self.assertEqual(page.status_code, 200)
+        self.assertEqual(old.status_code, 200)
         self.assertIn("VIT-9 live", page.text)
         self.assertEqual(render.call_args.args[0], "lagebrief")
         self.assertEqual(page.headers["cache-control"], "no-store")
