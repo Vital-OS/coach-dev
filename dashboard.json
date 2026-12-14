@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T10:57:28+00:00",
+  "generated_at": "2026-12-14T11:32:18+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-14T10:57:07Z",
+   "pushed_at": "2026-12-14T11:31:53Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 219,
+   "dev_behind": 220,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "8a4adae2 2026-12-14T11:54:51+01:00"
+   "master_head": "c24aaacb 2026-12-14T12:31:32+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "8a4adae218b4140edda47d7552888a5ad1dbf976"
+   "sha": "c24aaacb70e848ffd7adc003e7a29b865db1416f"
   },
   "commits": [
+   {
+    "sha": "c24aaacb",
+    "date": "2026-12-14T12:31:32+01:00",
+    "author": "nimmsel23",
+    "subject": "feat: Lagezelt lokal ohne Google-Login"
+   },
    {
     "sha": "8a4adae2",
     "date": "2026-12-14T11:54:51+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T16:49:41+01:00",
     "author": "nimmsel23",
     "subject": "Connect Zentrale runner to local EspoCRM MCP"
-   },
-   {
-    "sha": "d2c44e19",
-    "date": "2026-12-13T15:50:05+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(AGENTS.md): EspoCRM in use — Verweis auf docs/CRM-DOCKER.md"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-14",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-14T10:57:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49270310098",
-    "sha": "8a4adae"
+    "created_at": "2026-12-14T11:31:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49276431459",
+    "sha": "c24aaac"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -253,9 +253,9 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-14T10:31:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49265906993",
-    "sha": "69466a3"
+    "created_at": "2026-12-14T10:59:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49270742394",
+    "sha": "8a4adae"
    },
    {
     "name": "Merge-Agent",
@@ -356,26 +356,6 @@
     "created_at": "2026-12-13T16:08:05Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132073604",
     "sha": "736ea27"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/zentrale-runner-fallback",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T16:07:43Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132034092",
-    "sha": "ba72dc4"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/zentrale-runner-fallback",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T16:07:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132034065",
-    "sha": "ba72dc4"
    }
   ],
   "issues": [
@@ -383,7 +363,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-14T10:29:19Z",
+    "updated_at": "2026-12-14T10:57:36Z",
     "labels": [
      "dashboard"
     ],
@@ -873,7 +853,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 219 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 220 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
