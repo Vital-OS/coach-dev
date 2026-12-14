@@ -343,23 +343,36 @@ test('Mail-Schutz: ungültige oder fehlende DANIEL_EMAIL verschickt nichts', () 
   assert.equal(f.mails.length, 0)
 })
 
-test('Trigger: sechs Trigger in Europe/Vienna zu den richtigen Zeiten, Entfernen räumt auf', () => {
+test('Trigger: vier Trigger in Europe/Vienna zu den richtigen Zeiten, kein Journal-Trigger, Entfernen räumt auf', () => {
   const e = umgebung({ props: { DANIEL_EMAIL: 'd@example.org' } })
   e.ctx.triggerEinrichten()
   const t = e.ctx.ScriptApp.__t
   const wann = Object.fromEntries(t.map((x) => [x.fn, `${x.tag || 'täglich'} ${x.h}:${String(x.m).padStart(2, '0')} ${x.zone}`]))
   assert.deepEqual(wann, {
-    runJournalCheck: 'täglich 19:30 Europe/Vienna',
-    runJournalImpuls: 'täglich 7:30 Europe/Vienna',
     runMontagWochenkurs: 'MONDAY 7:05 Europe/Vienna',
     runMittwochPipeline: 'WEDNESDAY 9:00 Europe/Vienna',
     runDonnerstagKursCheck: 'THURSDAY 16:00 Europe/Vienna',
     runFreitagWochenbilanz: 'FRIDAY 7:05 Europe/Vienna',
   })
   e.ctx.triggerEinrichten() // idempotent
-  assert.equal(e.ctx.ScriptApp.__t.length, 6)
+  assert.equal(e.ctx.ScriptApp.__t.length, 4)
   e.ctx.triggerEntfernen()
   assert.equal(e.ctx.ScriptApp.__t.length, 0)
+})
+
+test('Trigger: vorhandene Journal-Trigger werden von triggerEinrichten und triggerEntfernen gelöscht', () => {
+  const alt = (fn) => ({ fn, getHandlerFunction: () => fn })
+  const e = umgebung({ props: { DANIEL_EMAIL: 'd@example.org' } })
+  e.ctx.ScriptApp.__t = [alt('runJournalCheck'), alt('runJournalImpuls'), alt('fremdeFunktion')]
+  e.ctx.triggerEinrichten()
+  const namen = e.ctx.ScriptApp.__t.map((x) => x.fn).sort()
+  assert.deepEqual(namen, ['fremdeFunktion', 'runDonnerstagKursCheck', 'runFreitagWochenbilanz', 'runMittwochPipeline', 'runMontagWochenkurs'])
+
+  e.ctx.ScriptApp.__t.push(alt('runJournalImpuls'))
+  e.ctx.einrichtungPruefen()
+  assert.match(e.logs.join('\n'), /Vorhandene Journal-Trigger noch aktiv: runJournalImpuls/)
+  e.ctx.triggerEntfernen()
+  assert.deepEqual(e.ctx.ScriptApp.__t.map((x) => x.fn), ['fremdeFunktion'])
 })
 
 test('einrichtungPruefen: GITHUB_TOKEN_VITAL_OS fehlt nur, wenn Vital-OS in GITHUB_OWNERS steht', () => {
