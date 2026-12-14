@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T14:08:40+00:00",
+  "generated_at": "2026-12-14T15:32:40+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-14T14:08:16Z",
+   "pushed_at": "2026-12-14T15:32:16Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 221,
+   "dev_behind": 222,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "a8a65ec0 2026-12-14T15:08:03+01:00"
+   "master_head": "bc685b78 2026-12-14T16:32:00+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a8a65ec00f546f5c80cf922c1eda2b94583db24b"
+   "sha": "bc685b78e9aac579a355551583511967695f224c"
   },
   "commits": [
+   {
+    "sha": "bc685b78",
+    "date": "2026-12-14T16:32:00+01:00",
+    "author": "nimmsel23",
+    "subject": "Lagezelt öffnet die normalen Kennungen"
+   },
    {
     "sha": "a8a65ec0",
     "date": "2026-12-14T15:08:03+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T17:01:30+01:00",
     "author": "nimmsel23",
     "subject": "docs: write user-facing commit titles for the VOS changelog"
-   },
-   {
-    "sha": "e21f0399",
-    "date": "2026-12-13T16:49:56+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Merge pull request #240 from Vital-OS/codex/zentrale-espocrm-mcp"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-14",
-    "n": 10
+    "n": 11
    }
   ],
   "workflows": [
@@ -243,19 +243,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-14T14:08:19Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49305097377",
-    "sha": "a8a65ec"
+    "created_at": "2026-12-14T15:32:20Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49322934150",
+    "sha": "bc685b7"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "check_run",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T14:06:35Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49304743391",
-    "sha": "c24aaac"
+    "conclusion": "skipped",
+    "created_at": "2026-12-14T14:11:28Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49305746201",
+    "sha": "a8a65ec"
    },
    {
     "name": "Merge-Agent",
@@ -316,36 +316,6 @@
     "created_at": "2026-12-14T06:25:28Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49226873483",
     "sha": "966b1c2"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/zentrale-runner-probe",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T16:08:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132112672",
-    "sha": "599d1ff"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/zentrale-runner-probe",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-13T16:08:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132112573",
-    "sha": "599d1ff"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/zentrale-runner-probe",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T16:08:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49132112553",
-    "sha": "599d1ff"
    }
   ],
   "issues": [
@@ -353,7 +323,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-14T11:32:30Z",
+    "updated_at": "2026-12-14T14:08:50Z",
     "labels": [
      "dashboard"
     ],
@@ -843,7 +813,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 221 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 222 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
