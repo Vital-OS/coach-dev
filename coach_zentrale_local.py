@@ -1,28 +1,36 @@
-"""Lokale Zentrale auf der Coach-API.
+"""Lagezelt auf der Coach-API.
 
-Die Shell in ~/.local/vos/zentrale/shell ist für die Origin-Wurzel gebaut
-(vos-zentrale.web.app). / auf der Coach-API ist das Vital Centre, deshalb
-liegt dieselbe Shell unter /zentrale. /__/firebase/init.json ist die öffentliche
-Web-Konfiguration von vitalos-prod; die setzt sonst nur Firebase Hosting.
+Die Shell in ~/.local/vos/zentrale/shell ist die Oberfläche, aus der die
+Cloud-Zentrale wurde. Auf diesem Rechner heißt sie Lagezelt und liest das
+Verzeichnis und die Seiten von der Platte. Firebase-Login bleibt bei
+vos-zentrale.web.app, dem Zugang von außen.
 """
 from __future__ import annotations
 
 import json
 import os
 import re
-import urllib.request
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from coach_local_plans import local_only
 
-MOUNT = "/zentrale"
-INIT_URL = "https://vos-zentrale.web.app/__/firebase/init.json"
+MOUNT = "/lagezelt"
 VIEWS = frozenset({"lagebrief", "leitstand", "tisch"})
-ROLES = frozenset({"ceo", "coo", "cmo", "cso", "cpo", "cto", "cfo", "cro", "research"})
-# Privates Rollen-HTML aus Firestore lädt diese Dateien absolut von der Origin.
+ROLE_ENTRY = {
+    "ceo": "chatgpt-ceo",
+    "coo": "vitalos-coo-dashboard",
+    "cmo": "role-cmo",
+    "cso": "role-cso",
+    "cpo": "chatgpt-cpo",
+    "cto": "chatgpt-cto",
+    "cfo": "role-cfo",
+    "cro": "role-cro",
+    "research": "role-research",
+}
+# Privates Rollen-HTML lädt diese Dateien absolut von der Origin.
 ROOT_MODULES = frozenset({
     "role-session.mjs",
     "calendar-widget.mjs",
@@ -34,8 +42,7 @@ ROOT_MODULES = frozenset({
 })
 SHIM_FILES = frozenset({"app.js", "role-gate.mjs", "role-session.mjs", "gate.js"})
 _HREF = re.compile(r"""href=(["'])/(?=["'#?])""")
-_INIT: dict | None = None
-_GATES: dict[str, str] = {}
+_DOC_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
 
 SHIM = """\
 const __zbase = "/zentrale";
@@ -66,6 +73,54 @@ document.addEventListener("click", (event) => {
 }, true);
 """
 
+_PRIVATE_DOC = """\
+async function privateDoc(id) {
+  if (id === "coach-backend") {
+    const live = await liveCoachPulse();
+    if (live) return live;
+  }
+  if (cache.has(id)) return cache.get(id);
+  const user = auth.currentUser;
+  const snap = await getDocFromServer(doc(db, "docs", id));
+  if (!user || user !== auth.currentUser) throw new Error("Anmeldung geändert");
+  const html = snap.exists() ? snap.data().html : "<p>Inhalt fehlt.</p>";
+  cache.set(id, html);
+  return html;
+}"""
+
+_PRIVATE_DOC_LOCAL = """\
+async function privateDoc(id) {
+  if (cache.has(id)) return cache.get(id);
+  const response = await fetch(__zbase + "/docs/" + encodeURIComponent(id), {cache:"no-store"});
+  if (!response.ok) throw new Error("nicht auf diesem Rechner");
+  const html = await response.text();
+  cache.set(id, html);
+  return html;
+}"""
+
+_BOOT_CALL = 'boot().catch((e) => gate("Start fehlgeschlagen: " + e.message));'
+_BOOT_LOCAL = """\
+async function bootLocal() {
+  auth = {currentUser:{email:"dieser Rechner", getIdToken: async () => ""}};
+  db = null;
+  const response = await fetch(__zbase + "/registry.json", {cache:"no-store"});
+  if (!response.ok) throw new Error("Verzeichnis liegt nicht auf diesem Rechner.");
+  registry = await response.json();
+  const who = $("#who");
+  if (who) who.textContent = "dieser Rechner";
+  const logout = $("#btn-logout");
+  if (logout) logout.hidden = true;
+  const startup = $("#startup");
+  if (startup) startup.hidden = true;
+  const gate = $("#gate");
+  if (gate) gate.hidden = true;
+  const shell = $("#shell");
+  if (shell) shell.hidden = false;
+  renderNav();
+  route();
+}
+"""
+
 HTML_HEADERS = {
     "Cache-Control": "no-cache",
     "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
@@ -75,9 +130,24 @@ HTML_HEADERS = {
 
 
 def reset_caches() -> None:
-    global _INIT
-    _INIT = None
-    _GATES.clear()
+    return None
+
+
+def vos_root() -> Path:
+    raw = os.environ.get("COACH_LAGEZELT_VOS", "").strip()
+    return Path(raw).expanduser() if raw else Path.home() / ".local/vos"
+
+
+def registry_path() -> Path | None:
+    raw = os.environ.get("COACH_LAGEZELT_REGISTRY", "").strip()
+    path = Path(raw).expanduser() if raw else vos_root() / "org" / "dashboards.json"
+    return path if path.is_file() else None
+
+
+def docs_dir() -> Path | None:
+    raw = os.environ.get("COACH_LAGEZELT_DOCS", "").strip()
+    path = Path(raw).expanduser() if raw else vos_root() / "zbuild-run" / "private" / "docs"
+    return path if path.is_dir() else None
 
 
 def shell_dir() -> Path | None:
@@ -88,51 +158,46 @@ def shell_dir() -> Path | None:
     return None
 
 
-def public_init() -> dict:
-    global _INIT
-    if _INIT is not None:
-        return _INIT
-    raw = os.environ.get("COACH_ZENTRALE_INIT_JSON", "").strip()
-    if raw:
-        data = json.loads(raw)
-    else:
-        with urllib.request.urlopen(INIT_URL, timeout=8) as response:
-            data = json.load(response)
-    if data.get("projectId") != "vitalos-prod" or not data.get("apiKey") or not data.get("authDomain"):
-        raise ValueError("unexpected firebase config")
-    _INIT = dict(data)
-    return _INIT
-
-
-def public_gate(role: str) -> str:
-    if role not in ROLES:
-        raise HTTPException(404, "Unbekannte Arbeitsfläche.")
-    cached = _GATES.get(role)
-    if cached is not None:
-        return cached
-    override = os.environ.get("COACH_ZENTRALE_GATE_HTML", "")
-    if override:
-        text = override
-    else:
-        # shortcut: die Versionszeile muss zum Firestore-Paket passen, das der letzte Hosting-Deploy geschrieben hat.
-        with urllib.request.urlopen(f"https://vos-zentrale.web.app/{role}/", timeout=8) as response:
-            text = response.read().decode("utf-8")
-    if f'name="role" content="{role}"' not in text or "role-gate.mjs" not in text:
-        raise ValueError("unexpected role gate")
-    _GATES[role] = text
-    return text
-
-
 def rewrite_html(text: str) -> str:
-    text = text.replace('href="/style.css"', 'href="/zentrale/style.css"')
-    text = text.replace("href='/style.css'", "href='/zentrale/style.css'")
-    text = text.replace('src="/app.js"', 'src="/zentrale/app.js"')
-    text = text.replace('src="/role-gate.mjs"', 'src="/zentrale/role-gate.mjs"')
-    return _HREF.sub(r"href=\1/zentrale/", text)
+    text = text.replace('href="/style.css"', f'href="{MOUNT}/style.css"')
+    text = text.replace("href='/style.css'", f"href='{MOUNT}/style.css'")
+    text = text.replace('src="/app.js"', f'src="{MOUNT}/app.js"')
+    text = text.replace('src="/role-gate.mjs"', f'src="{MOUNT}/role-gate.mjs"')
+    text = text.replace("<title>VitalOS Zentrale</title>", "<title>VitalOS Lagezelt</title>")
+    text = text.replace("<h1>VitalOS Zentrale</h1>", "<h1>VitalOS Lagezelt</h1>")
+    text = text.replace("<strong>Zentrale</strong>", "<strong>Lagezelt</strong>")
+    text = text.replace("Zentrale wird geladen", "Lagezelt wird geladen")
+    text = text.replace('aria-label="Zentrale, Übersicht"', 'aria-label="Lagezelt, Übersicht"')
+    text = text.replace(">Zentrale</a>", ">Lagezelt</a>")
+    text = text.replace("Mit Google anmelden", "")
+    return _HREF.sub(rf"href=\1{MOUNT}/", text)
 
 
 def rewrite_module(name: str, text: str) -> str:
-    text = _HREF.sub(r"href=\1/zentrale/", text)
+    text = _HREF.sub(rf"href=\1{MOUNT}/", text)
+    if name == "app.js":
+        text = text.replace(_PRIVATE_DOC, _PRIVATE_DOC_LOCAL)
+        text = text.replace(
+            "const e = registry.eintraege.find((x) => x.id === id);",
+            "let e = registry.eintraege.find((x) => x.id === id);",
+        )
+        text = text.replace(
+            'if (e?.darstellung==="role-runtime" || e?.darstellung==="site") { location.replace(e.route); return; }',
+            'if (e?.darstellung==="role-runtime") e = Object.assign({}, e, {darstellung:"privat-html"});',
+        )
+        text = text.replace("if (!writable) return;", "if (!writable || !db) return;")
+        text = text.replace("<h1>Zentrale</h1>", "<h1>Lagezelt</h1>")
+        text = text.replace('title="Zentrale"', 'title="Lagezelt"')
+        text = text.replace('aria-label="Zentrale"', 'aria-label="Lagezelt"')
+        text = text.replace("Zur Zentrale", "Zum Lagezelt")
+        if _BOOT_CALL in text:
+            text = text.replace(
+                _BOOT_CALL,
+                'bootLocal().catch((e) => {\n'
+                '  const startup = $("#startup");\n'
+                '  if (startup) { startup.hidden = false; startup.textContent = "Lagezelt nicht geladen: " + e.message; }\n'
+                '});\n' + _BOOT_LOCAL,
+            )
     if name not in SHIM_FILES:
         return text
     lines = text.splitlines(keepends=True)
@@ -141,7 +206,7 @@ def rewrite_module(name: str, text: str) -> str:
         stripped = line.strip()
         if stripped.startswith("import ") or stripped.startswith("export "):
             last = index
-    lines.insert(last + 1, SHIM)
+    lines.insert(last + 1, SHIM.replace("/zentrale", MOUNT))
     return "".join(lines)
 
 
@@ -188,30 +253,72 @@ def _module(name: str, path: Path) -> Response:
     return Response(text, media_type=_media(path), headers={"Cache-Control": "no-cache"})
 
 
+def registry_payload() -> dict:
+    path = registry_path()
+    if path is None:
+        raise HTTPException(404, "Lagezelt-Verzeichnis liegt nicht auf diesem Rechner.")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or "eintraege" not in data:
+        raise HTTPException(404, "Lagezelt-Verzeichnis ist unvollständig.")
+    return data
+
+
+def doc_file(doc_id: str) -> Path:
+    if not _DOC_ID.fullmatch(doc_id):
+        raise HTTPException(404, "Unbekannte Seite.")
+    folder = docs_dir()
+    if folder is None:
+        raise HTTPException(404, "Lokale Seiten liegen nicht auf diesem Rechner.")
+    path = (folder / f"{doc_id}.html").resolve()
+    root = folder.resolve()
+    if not path.is_relative_to(root) or not path.is_file():
+        raise HTTPException(404, "Diese Seite liegt auf diesem Rechner nicht.")
+    return path
+
+
+def role_page(role: str) -> HTMLResponse:
+    entry = ROLE_ENTRY[role]
+    target = f"{MOUNT}/#/{entry}"
+    body = (
+        "<!doctype html><html lang=de><head><meta charset=utf-8>"
+        f'<meta http-equiv="refresh" content="0;url={target}">'
+        "<title>Lagezelt</title></head><body>"
+        f'<p><a href="{target}">Lagezelt</a></p>'
+        f"<script>location.replace({json.dumps(target)})</script>"
+        "</body></html>"
+    )
+    return _html(body)
+
+
 def serve(relative: str) -> Response:
     shell = shell_dir()
     if shell is None:
-        raise HTTPException(404, "Zentrale-Shell liegt nicht auf diesem Rechner.")
+        raise HTTPException(404, "Lagezelt-Shell liegt nicht auf diesem Rechner.")
     name = _page_name(relative)
+    if name in ROLE_ENTRY:
+        return role_page(name)
     if name in {"", "index.html"} or name in VIEWS:
         page = _safe(shell, "index.html")
         if page is None:
-            raise HTTPException(404, "Zentrale-Shell unvollständig.")
+            raise HTTPException(404, "Lagezelt-Shell unvollständig.")
         return _html(rewrite_html(page.read_text(encoding="utf-8")))
-    if name in ROLES:
-        try:
-            gate = public_gate(name)
-        except HTTPException:
-            raise
-        except Exception as exc:
-            raise HTTPException(503, "Rollen-Gate der Zentrale ist nicht erreichbar.") from exc
-        return _html(rewrite_html(gate))
     target = _safe(shell, relative.strip("/"))
     if target is None and "." not in Path(name).name:
         target = _safe(shell, f"{name}/index.html")
     if target is None:
-        raise HTTPException(404, "Nicht in der lokalen Zentrale.")
+        raise HTTPException(404, "Nicht im lokalen Lagezelt.")
     return _module(target.name, target)
+
+
+def redirect_target(relative: str) -> str:
+    name = _page_name(relative)
+    if name in ROLE_ENTRY:
+        return f"{MOUNT}/#/{ROLE_ENTRY[name]}"
+    if not name or name == "index.html":
+        return f"{MOUNT}/"
+    if "." not in Path(name).name:
+        return f"{MOUNT}/{name}/"
+    return f"{MOUNT}/{name}"
 
 
 router = APIRouter()
@@ -220,24 +327,46 @@ router = APIRouter()
 @router.api_route("/__/firebase/init.json", methods=["GET", "HEAD"])
 def firebase_init(request: Request):
     local_only(request)
-    try:
-        payload = public_init()
-    except Exception as exc:
-        raise HTTPException(503, "Firebase-Konfiguration der Zentrale ist nicht erreichbar.") from exc
-    return JSONResponse(payload, headers={"Cache-Control": "no-store"})
+    raise HTTPException(404, "Auf diesem Rechner gibt es kein Firebase-Login.")
+
+
+@router.api_route("/lagezelt/registry.json", methods=["GET", "HEAD"])
+def lagezelt_registry(request: Request):
+    local_only(request)
+    return JSONResponse(registry_payload(), headers={"Cache-Control": "no-store"})
+
+
+@router.api_route("/lagezelt/docs/{doc_id}", methods=["GET", "HEAD"])
+def lagezelt_doc(request: Request, doc_id: str):
+    local_only(request)
+    path = doc_file(doc_id)
+    return HTMLResponse(path.read_text(encoding="utf-8"), headers={**HTML_HEADERS, "Cache-Control": "no-store"})
+
+
+@router.api_route("/lagezelt", methods=["GET", "HEAD"])
+@router.api_route("/lagezelt/", methods=["GET", "HEAD"])
+def lagezelt_root(request: Request):
+    local_only(request)
+    return serve("")
+
+
+@router.api_route("/lagezelt/{path:path}", methods=["GET", "HEAD"])
+def lagezelt_path(request: Request, path: str):
+    local_only(request)
+    return serve(path)
 
 
 @router.api_route("/zentrale", methods=["GET", "HEAD"])
 @router.api_route("/zentrale/", methods=["GET", "HEAD"])
 def zentrale_root(request: Request):
     local_only(request)
-    return serve("")
+    return RedirectResponse(redirect_target(""), status_code=307)
 
 
 @router.api_route("/zentrale/{path:path}", methods=["GET", "HEAD"])
 def zentrale_path(request: Request, path: str):
     local_only(request)
-    return serve(path)
+    return RedirectResponse(redirect_target(path), status_code=307)
 
 
 def _root_module(name: str):
@@ -245,10 +374,10 @@ def _root_module(name: str):
         local_only(request)
         shell = shell_dir()
         if shell is None:
-            raise HTTPException(404, "Zentrale-Shell liegt nicht auf diesem Rechner.")
+            raise HTTPException(404, "Lagezelt-Shell liegt nicht auf diesem Rechner.")
         target = _safe(shell, name)
         if target is None:
-            raise HTTPException(404, "Nicht in der lokalen Zentrale.")
+            raise HTTPException(404, "Nicht im lokalen Lagezelt.")
         return _module(name, target)
 
     return handler
