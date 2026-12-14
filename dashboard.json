@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T10:19:27+00:00",
+  "generated_at": "2026-12-14T10:24:45+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-14T10:19:06Z",
+   "pushed_at": "2026-12-14T10:24:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 215,
+   "dev_behind": 216,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "3bfa3608 2026-12-14T11:18:49+01:00"
+   "master_head": "8a7efcf6 2026-12-14T11:24:12+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3bfa3608b5c3a0b294c86840af9a674fbaf15c9a"
+   "sha": "8a7efcf68ea21ce19749bc2526fcf3e360c9632c"
   },
   "commits": [
+   {
+    "sha": "8a7efcf6",
+    "date": "2026-12-14T11:24:12+01:00",
+    "author": "nimmsel23",
+    "subject": "feat: coach hub öffnet dasselbe Fenster wie desktop"
+   },
    {
     "sha": "3bfa3608",
     "date": "2026-12-14T11:18:49+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T15:47:32+01:00",
     "author": "nimmsel23",
     "subject": "Expose coaching plan and check-in writes via MCP"
-   },
-   {
-    "sha": "26c66253",
-    "date": "2026-12-13T15:27:22+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(ci): Yuhonas-Submodul für den Plan-Build im Check auschecken (#238)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-14",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
@@ -243,8 +243,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-14T10:19:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49263632309",
+    "created_at": "2026-12-14T10:24:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49264541262",
+    "sha": "8a7efcf"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-14T10:22:05Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49264154169",
     "sha": "3bfa360"
    },
    {
@@ -265,16 +275,6 @@
     "conclusion": "success",
     "created_at": "2026-12-14T08:14:05Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49242181530",
-    "sha": "06b062f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-14T06:29:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49227337818",
     "sha": "06b062f"
    },
    {
@@ -406,36 +406,6 @@
     "created_at": "2026-12-13T15:49:51Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49130134541",
     "sha": "7112b57"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/coach-mcp-writes",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T14:47:41Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49123618461",
-    "sha": "5ab8ea2"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/coach-mcp-writes",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T14:47:41Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49123618435",
-    "sha": "5ab8ea2"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/coach-mcp-writes",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-13T14:47:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49123617729",
-    "sha": "5ab8ea2"
    }
   ],
   "issues": [
@@ -443,7 +413,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-14T06:26:58Z",
+    "updated_at": "2026-12-14T10:19:33Z",
     "labels": [
      "dashboard"
     ],
@@ -933,7 +903,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 215 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 216 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
