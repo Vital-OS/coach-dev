@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T06:26:00+00:00",
+  "generated_at": "2026-12-14T06:26:53+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-14T06:25:44Z",
+   "pushed_at": "2026-12-14T06:26:11Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 212,
+   "dev_behind": 213,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "7a65f42a 2026-12-14T07:25:38+01:00"
+   "master_head": "06b062f9 2026-12-14T07:25:42+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "7a65f42a3fce630b7a7e52695d337b1500d94bf4"
+   "sha": "06b062f96b0cc1c0f9cd766a168970676d29be41"
   },
   "commits": [
+   {
+    "sha": "06b062f9",
+    "date": "2026-12-14T07:25:42+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "Make provider probe ask for an explicit acknowledgement (#242)"
+   },
    {
     "sha": "7a65f42a",
     "date": "2026-12-14T07:25:38+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T15:15:38+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "Merge pull request #236 from Vital-OS/codex/zentrale-coach-mcp-full"
-   },
-   {
-    "sha": "f99f87aa",
-    "date": "2026-12-13T15:15:22+01:00",
-    "author": "nimmsel23",
-    "subject": "Expose full Coach MCP to owner Zentrale runs"
    }
   ],
   "activity": [
@@ -233,16 +233,26 @@
    },
    {
     "day": "2026-12-14",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T06:26:44Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49227041042",
+    "sha": "06b062f"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-14T06:25:45Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49226912021",
     "sha": "06b062f"
@@ -251,20 +261,10 @@
     "name": "Clasp push",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T06:25:41Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49226901885",
-    "sha": "7a65f42"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-14T06:25:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49226899885",
+    "created_at": "2026-12-14T06:25:41Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49226901885",
     "sha": "7a65f42"
    },
    {
@@ -281,8 +281,8 @@
     "name": "Check (Coach)",
     "branch": "ceo-wache-ohne-journal",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-14T06:25:28Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49226873656",
     "sha": "966b1c2"
@@ -436,16 +436,6 @@
     "created_at": "2026-12-13T14:47:40Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49123617729",
     "sha": "5ab8ea2"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/ci-fix-coach-dev-yuhonas",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T14:27:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49121491070",
-    "sha": "5f49781"
    }
   ],
   "issues": [
@@ -453,7 +443,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-13T20:55:19Z",
+    "updated_at": "2026-12-14T06:26:08Z",
     "labels": [
      "dashboard"
     ],
@@ -943,7 +933,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 212 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 213 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
