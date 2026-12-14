@@ -756,6 +756,10 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
             return website_static("index.html")
         return website_static(path)
 
+    # Zentrale-Shell (vos) auf diesem Rechner, vor dem Datei-Catch-all.
+    from coach_zentrale_local import router as zentrale_router
+    app.include_router(zentrale_router)
+
     # Klienten-UI nur unter /k/<slug>/ — nie als Root-Slug (sonst /fuel/ → „Klient nicht gefunden").
     @app.api_route("/k/{client_id}", methods=["GET", "HEAD"])
     @app.api_route("/k/{client_id}/", methods=["GET", "HEAD"])

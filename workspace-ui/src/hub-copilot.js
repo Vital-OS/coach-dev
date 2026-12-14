@@ -164,7 +164,7 @@ export function mountHubCopilot(host, source, { ask = askHub, store = sessionSto
       const empty = document.createElement('p')
       empty.className = 'copilot-msg status'
       empty.textContent =
-        'Frag etwas zum Hub. Antwort vom Laptop (Tailnet). Führung/C-Suite: vos-zentrale.web.app — anderes Firebase-Login.'
+        'Frag etwas zum Hub. Antwort vom Laptop. Führung liegt hier unter /zentrale — Google-Login von vitalos-prod.'
       log.append(empty)
     }
     for (const row of turns) {
