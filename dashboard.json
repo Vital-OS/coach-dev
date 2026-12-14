@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T06:26:53+00:00",
+  "generated_at": "2026-12-14T10:19:27+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-14T06:26:11Z",
+   "pushed_at": "2026-12-14T10:19:06Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,29 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 213,
+   "dev_behind": 215,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "06b062f9 2026-12-14T07:25:42+01:00"
+   "master_head": "3bfa3608 2026-12-14T11:18:49+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "06b062f96b0cc1c0f9cd766a168970676d29be41"
+   "sha": "3bfa3608b5c3a0b294c86840af9a674fbaf15c9a"
   },
   "commits": [
+   {
+    "sha": "3bfa3608",
+    "date": "2026-12-14T11:18:49+01:00",
+    "author": "nimmsel23",
+    "subject": "merge: origin/master in das lokale Hub-Fenster"
+   },
+   {
+    "sha": "07b0bf13",
+    "date": "2026-12-14T11:18:09+01:00",
+    "author": "nimmsel23",
+    "subject": "feat: lokales Fenster auf den Coach-Hub"
+   },
    {
     "sha": "06b062f9",
     "date": "2026-12-14T07:25:42+01:00",
@@ -136,24 +148,12 @@
     "date": "2026-12-13T15:27:22+01:00",
     "author": "nimmsel23",
     "subject": "fix(ci): Yuhonas-Submodul für den Plan-Build im Check auschecken (#238)"
-   },
-   {
-    "sha": "2a84239a",
-    "date": "2026-12-13T15:21:49+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(ci): google-auth für die Workspace-Runtime-Tests mitziehen (#237)"
-   },
-   {
-    "sha": "139ec295",
-    "date": "2026-12-13T15:15:38+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Merge pull request #236 from Vital-OS/codex/zentrale-coach-mcp-full"
    }
   ],
   "activity": [
    {
     "day": "2026-11-24",
-    "n": 33
+    "n": 25
    },
    {
     "day": "2026-11-25",
@@ -233,28 +233,48 @@
    },
    {
     "day": "2026-12-14",
-    "n": 2
+    "n": 4
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T06:26:44Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49227041042",
-    "sha": "06b062f"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T10:19:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49263632309",
+    "sha": "3bfa360"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-14T06:25:45Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49226912021",
+    "created_at": "2026-12-14T09:42:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49257084471",
+    "sha": "06b062f"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T08:14:05Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49242181530",
+    "sha": "06b062f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-14T06:29:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49227337818",
     "sha": "06b062f"
    },
    {
@@ -296,26 +316,6 @@
     "created_at": "2026-12-14T06:25:28Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49226873483",
     "sha": "966b1c2"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T21:35:45Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49167021592",
-    "sha": "90bfaa4"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T18:22:30Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49146392081",
-    "sha": "3d73a6f"
    },
    {
     "name": "Merge-Agent",
@@ -443,7 +443,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-14T06:26:08Z",
+    "updated_at": "2026-12-14T06:26:58Z",
     "labels": [
      "dashboard"
     ],
@@ -933,7 +933,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 213 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 215 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
