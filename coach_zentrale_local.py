@@ -21,13 +21,25 @@ from coach_local_plans import local_only
 MOUNT = "/lagezelt"
 VIEWS = frozenset({"lagebrief", "leitstand", "tisch"})
 ROLE_ENTRY = {
+    "ceo": "ceo",
+    "coo": "coo",
+    "cmo": "cmo",
+    "cso": "cso",
+    "cpo": "cpo",
+    "cto": "cto",
+    "cfo": "cfo",
+    "cro": "cro",
+    "research": "research",
+}
+# Die HTML-Dateien heißen noch wie der erste Export. Die Kennung ist der Rollenname.
+DOC_ALIAS = {
     "ceo": "chatgpt-ceo",
     "coo": "vitalos-coo-dashboard",
-    "cmo": "role-cmo",
-    "cso": "role-cso",
     "cpo": "chatgpt-cpo",
     "cto": "chatgpt-cto",
     "cfo": "role-cfo",
+    "cmo": "role-cmo",
+    "cso": "role-cso",
     "cro": "role-cro",
     "research": "role-research",
 }
@@ -270,11 +282,15 @@ def doc_file(doc_id: str) -> Path:
     folder = docs_dir()
     if folder is None:
         raise HTTPException(404, "Lokale Seiten liegen nicht auf diesem Rechner.")
-    path = (folder / f"{doc_id}.html").resolve()
     root = folder.resolve()
-    if not path.is_relative_to(root) or not path.is_file():
-        raise HTTPException(404, "Diese Seite liegt auf diesem Rechner nicht.")
-    return path
+    names = [doc_id]
+    if doc_id in DOC_ALIAS:
+        names.append(DOC_ALIAS[doc_id])
+    for name in names:
+        path = (folder / f"{name}.html").resolve()
+        if path.is_relative_to(root) and path.is_file():
+            return path
+    raise HTTPException(404, "Diese Seite liegt auf diesem Rechner nicht.")
 
 
 def role_page(role: str) -> HTMLResponse:

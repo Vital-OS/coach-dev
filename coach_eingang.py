@@ -13,6 +13,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LIVE_PAGES = {
+    "lagebrief": "lagebrief",
+    "leitstand": "leitstand",
+    "tisch": "tisch",
     "zwischen-lagebrief": "lagebrief",
     "zwischen-leitstand": "leitstand",
     "zwischen-tisch": "tisch",
