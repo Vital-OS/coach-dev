@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Lokales Tauri-Fenster auf die Coach-API. Startet den Dienst nicht.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  printf '%s\n' \
+    'Usage: coach desktop [pfad]' \
+    'Fenster auf den Coach-Hub (http://127.0.0.1:9150/coach/hub).' \
+    'Beispiel: coach desktop /coach/practice'
+  exit 0
+fi
+cd "$ROOT/desktop/src-tauri"
+exec cargo run --release -- "$@"

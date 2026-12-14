@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Lokales Fenster. Die Coach-Seite ruft keine Tauri-Befehle auf.",
+  "windows": ["main"],
+  "permissions": []
+}

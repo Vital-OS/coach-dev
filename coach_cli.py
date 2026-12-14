@@ -87,10 +87,18 @@ ALIASES = {
     'klienten': 'klientenctl', 'konsole': 'konsolectl', 'praxisctl': 'praxis',
     'clientctl': 'client', 'stammdaten': 'client',
 }
-LOCAL = {'server': 'coach-server', 'api': 'coach-server', 'release': 'coach-release'}
+LOCAL = {
+    'server': 'coach-server', 'api': 'coach-server', 'release': 'coach-release',
+    'desktop': 'coach-desktop',
+}
 HELP_OVERRIDES = {
     'server': 'Usage: coach server install|start|stop|restart|status|logs|health|open',
     'api': 'Usage: coach api install|start|stop|restart|status|logs|health|open',
+    'desktop': (
+        'Usage: coach desktop [pfad]\n'
+        'Fenster auf den Coach-Hub (http://127.0.0.1:9150/coach/hub).\n'
+        'Beispiel: coach desktop /coach/practice'
+    ),
     'tui': 'Usage: coach tui\nInteraktives Session-/Klienten-Dashboard. Keine weiteren Optionen.',
     'firestore': 'Usage: coach firestore pull|push|sync|watch [UID]\nBestehender Firestore-Sync für Fitness und Fuel; watch beobachtet lokale Fuel-Dateien.',
 }
@@ -141,6 +149,7 @@ def help_text() -> str:
     lines += [f'  {name:<16} {spec.description}' for name, spec in klienten]
     lines += [
         '  server / api     Coach-API: status, start, stop, restart, logs, health, open',
+        '  desktop          Fenster auf den Coach-Hub (127.0.0.1:9150)',
         '  restart          Kurzform für server restart',
         '  status / open    Kurzformen für server status / server open',
         '  release          Bestehender Coach-Release-Befehl', '',
@@ -150,7 +159,7 @@ def help_text() -> str:
         '  coach client list', '  coach client rename felix-schmidt felix',
         '  coach praxis', '  coach klientenctl list', '  coach konsolectl --help',
         '  coach catalog --help', '  coach sync status', '  coach restart',
-        '  coach api restart', '',
+        '  coach api restart', '  coach desktop', '',
         'Hilfe pro Werkzeug: coach <command> --help',
         'Aliase: clientctl/stammdaten→client, klienten→klientenctl,',
         'konsole→konsolectl, praxisctl→praxis;',
