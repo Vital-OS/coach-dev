@@ -89,22 +89,11 @@ ALIASES = {
 }
 LOCAL = {
     'server': 'coach-server', 'api': 'coach-server', 'release': 'coach-release',
-    'desktop': 'coach-desktop', 'hub': 'coach-desktop',
 }
+ROUTES_FILE = ROOT / 'desktop' / 'routes.yaml'
 HELP_OVERRIDES = {
     'server': 'Usage: coach server install|start|stop|restart|status|logs|health|open',
     'api': 'Usage: coach api install|start|stop|restart|status|logs|health|open',
-    'desktop': (
-        'Usage: coach desktop [pfad]\n'
-        'Fenster auf den Coach-Hub (http://127.0.0.1:9150/coach/hub).\n'
-        'coach hub öffnet dasselbe Fenster.\n'
-        'Beispiel: coach desktop /coach/practice'
-    ),
-    'hub': (
-        'Usage: coach hub [pfad]\n'
-        'Dasselbe Fenster wie coach desktop. Standard: http://127.0.0.1:9150/coach/hub.\n'
-        'Beispiel: coach hub /coach/practice'
-    ),
     'tui': 'Usage: coach tui\nInteraktives Session-/Klienten-Dashboard. Keine weiteren Optionen.',
     'firestore': 'Usage: coach firestore pull|push|sync|watch [UID]\nBestehender Firestore-Sync für Fitness und Fuel; watch beobachtet lokale Fuel-Dateien.',
 }
@@ -142,6 +131,84 @@ getattr(importlib.import_module(module), entry)()
 '''
 
 
+def _yaml_value(raw: str) -> str:
+    value = raw.strip()
+    if ' #' in value:
+        value = value.split(' #', 1)[0].rstrip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+        value = value[1:-1]
+    return value
+
+
+def load_window_routes(path: Path | None = None) -> dict:
+    """commands und routes aus desktop/routes.yaml. Bewusst ohne PyYAML."""
+    file = path or ROUTES_FILE
+    spec = {'origin': '', 'default': '', 'commands': {}, 'routes': {}}
+    section = None
+    try:
+        lines = file.read_text(encoding='utf-8').splitlines()
+    except OSError as exc:
+        raise ValueError(f'Fenster-Routen fehlen: {file}') from exc
+    for raw in lines:
+        if not raw.strip() or raw.lstrip().startswith('#'):
+            continue
+        if raw.startswith((' ', '\t')):
+            if section not in {'commands', 'routes'}:
+                raise ValueError(f'Einrückung ohne commands/routes in {file}')
+            key, sep, rest = raw.strip().partition(':')
+            if not sep or not key:
+                raise ValueError(f'Ungültige Zeile in {file}: {raw}')
+            spec[section][key] = _yaml_value(rest)
+            continue
+        key, sep, rest = raw.partition(':')
+        if not sep:
+            raise ValueError(f'Ungültige Zeile in {file}: {raw}')
+        key = key.strip()
+        if key in {'commands', 'routes'} and not rest.strip():
+            section = key
+            continue
+        section = None
+        if key in {'origin', 'default'}:
+            spec[key] = _yaml_value(rest)
+    origin = spec['origin'].rstrip('/')
+    if not origin.startswith('http://'):
+        raise ValueError(f'origin in {file} muss http:// sein')
+    routes = spec['routes']
+    if spec['default'] not in routes:
+        raise ValueError(f'default {spec["default"]!r} fehlt in routes')
+    for name, target in spec['commands'].items():
+        if target not in routes:
+            raise ValueError(f'Befehl {name} zeigt auf unbekannte Route {target}')
+        if name in COMMANDS or name in ALIASES or name in SHORTCUTS or name in LOCAL:
+            raise ValueError(f'Fenster-Befehl {name} kollidiert mit einem Coach-Befehl')
+    for path in routes.values():
+        if not path.startswith('/') or path.startswith('//') or any(c.isspace() for c in path):
+            raise ValueError(f'Route muss ein lokaler Pfad sein: {path}')
+    spec['origin'] = origin
+    return spec
+
+
+def window_path(spec: dict, command: str, arg: str | None) -> str:
+    if arg is None:
+        return spec['routes'][spec['commands'][command]]
+    if arg.startswith('/') and not arg.startswith('//'):
+        return arg
+    if arg in spec['routes']:
+        return spec['routes'][arg]
+    known = ', '.join(sorted(spec['routes']))
+    raise ValueError(f'Unbekannte Route {arg!r}. Bekannt: {known}')
+
+
+def window_help(spec: dict, command: str) -> str:
+    path = spec['routes'][spec['commands'][command]]
+    names = ', '.join(sorted(spec['routes']))
+    return (
+        f'Usage: coach {command} [route|pfad]\n'
+        f'Standard: {spec["origin"]}{path}\n'
+        f'Routen aus desktop/routes.yaml: {names}'
+    )
+
+
 def help_text() -> str:
     fitness = [(n, s) for n, s in COMMANDS.items() if s.owner == 'fitness']
     clientctl = [(n, s) for n, s in COMMANDS.items() if s.owner == 'clientctl']
@@ -155,7 +222,7 @@ def help_text() -> str:
     lines += [f'  {name:<16} {spec.description}' for name, spec in klienten]
     lines += [
         '  server / api     Coach-API: status, start, stop, restart, logs, health, open',
-        '  desktop / hub    Fenster auf den Coach-Hub (127.0.0.1:9150)',
+        '  desktop / hub    Fenster. Routen in desktop/routes.yaml',
         '  restart          Kurzform für server restart',
         '  status / open    Kurzformen für server status / server open',
         '  release          Bestehender Coach-Release-Befehl', '',
@@ -198,6 +265,12 @@ def command_argv(args: list[str]) -> list[str]:
     name = ALIASES.get(name, name)
     if name in LOCAL:
         return [str(ROOT / 'bin' / LOCAL[name]), *rest]
+    spec = load_window_routes()
+    if name in spec['commands']:
+        if len(rest) > 1:
+            raise ValueError(f'coach {name} nimmt höchstens eine Route. Siehe coach {name} --help.')
+        path = window_path(spec, name, rest[0] if rest else None)
+        return [str(ROOT / 'bin' / 'coach-desktop'), path]
     if name not in COMMANDS:
         raise ValueError(f'Unbekannter Coach-Befehl: {name}. Siehe coach --help.')
     spec = COMMANDS[name]
@@ -239,6 +312,14 @@ def main(argv: list[str] | None = None) -> int:
     if args[0] == 'help':
         args = [*args[1:], '--help']
     name = ALIASES.get(args[0], args[0])
+    if args[1:] in (['--help'], ['-h'], ['-help']):
+        try:
+            spec = load_window_routes()
+        except ValueError:
+            spec = None
+        if spec and name in spec['commands']:
+            print(window_help(spec, name))
+            return 0
     if name in HELP_OVERRIDES and (
         args[1:] in (['--help'], ['-h'], ['-help']) or (name == 'firestore' and len(args) == 1)
     ):
