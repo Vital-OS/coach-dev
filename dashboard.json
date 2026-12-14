@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T10:29:09+00:00",
+  "generated_at": "2026-12-14T10:57:28+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-14T10:28:47Z",
+   "pushed_at": "2026-12-14T10:57:07Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 218,
+   "dev_behind": 219,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "69466a33 2026-12-14T11:28:44+01:00"
+   "master_head": "8a4adae2 2026-12-14T11:54:51+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "69466a33c239af2d03fa6149127cc0be218b0b89"
+   "sha": "8a4adae218b4140edda47d7552888a5ad1dbf976"
   },
   "commits": [
+   {
+    "sha": "8a4adae2",
+    "date": "2026-12-14T11:54:51+01:00",
+    "author": "nimmsel23",
+    "subject": "feat: Zentrale lokal über die Coach-API"
+   },
    {
     "sha": "69466a33",
     "date": "2026-12-14T11:28:44+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T15:50:05+01:00",
     "author": "nimmsel23",
     "subject": "docs(AGENTS.md): EspoCRM in use — Verweis auf docs/CRM-DOCKER.md"
-   },
-   {
-    "sha": "616f2e85",
-    "date": "2026-12-13T15:49:22+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: CRM-DOCKER.md — EspoCRM self-hosted (espocrm-local) Kurzfassung fürs Repo, Verweis auf SOT AGENTS.md"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-14",
-    "n": 7
+    "n": 8
    }
   ],
   "workflows": [
@@ -243,19 +243,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-14T10:28:50Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49265338592",
-    "sha": "69466a3"
+    "created_at": "2026-12-14T10:57:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49270310098",
+    "sha": "8a4adae"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-14T10:28:37Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49265303451",
-    "sha": "849ae23"
+    "created_at": "2026-12-14T10:31:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49265906993",
+    "sha": "69466a3"
    },
    {
     "name": "Merge-Agent",
@@ -383,7 +383,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-14T10:28:09Z",
+    "updated_at": "2026-12-14T10:29:19Z",
     "labels": [
      "dashboard"
     ],
@@ -873,7 +873,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 218 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 219 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
