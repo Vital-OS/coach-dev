@@ -1,15 +1,20 @@
 /**
  * Trigger einmalig per Hand anlegen: im Editor `triggerEinrichten` ausführen.
  * Entfernen: `triggerEntfernen`. Zeiten gelten in Europe/Vienna (Google löst „nearMinute“ auf ±15 Minuten genau aus).
+ *
+ * Journal-Check und Journal-Impuls sind abgeschaltet (Daniel, 06.12.2026: die Journal-Video-Impulse bringen nichts).
+ * `triggerEinrichten` legt für sie keinen Trigger an und löscht vorhandene Journal-Trigger.
+ * Der Code in Journal.js bleibt, läuft aber nur, wenn man ihn von Hand startet.
  */
 var TRIGGER_ = [
-  { fn: 'runJournalCheck', art: 'taeglich', stunde: 19, minute: 30 },
-  { fn: 'runJournalImpuls', art: 'taeglich', stunde: 7, minute: 30 },
   { fn: 'runMontagWochenkurs', art: 'woche', tag: 'MONDAY', stunde: 7, minute: 5 },
   { fn: 'runMittwochPipeline', art: 'woche', tag: 'WEDNESDAY', stunde: 9, minute: 0 },
   { fn: 'runDonnerstagKursCheck', art: 'woche', tag: 'THURSDAY', stunde: 16, minute: 0 },
   { fn: 'runFreitagWochenbilanz', art: 'woche', tag: 'FRIDAY', stunde: 7, minute: 5 },
 ];
+
+/** Abgeschaltet, werden nicht angelegt, vorhandene werden gelöscht. */
+var JOURNAL_TRIGGER_AUS_ = ['runJournalCheck', 'runJournalImpuls'];
 
 function triggerEinrichten() {
   danielEmail_(); // bricht ab, wenn DANIEL_EMAIL fehlt
@@ -21,11 +26,12 @@ function triggerEinrichten() {
     b.atHour(t.stunde).nearMinute(t.minute).create();
   });
   console.log('Trigger angelegt: ' + TRIGGER_.map(function (t) { return t.fn; }).join(', '));
+  console.log('Journal-Check und Journal-Impuls: abgeschaltet, kein Trigger angelegt.');
   console.log('Modus: ' + (istTestlauf_() ? 'TESTLAUF (DRY_RUN nicht „false“): es wird nichts verschickt oder geschrieben.' : 'SCHARF'));
 }
 
 function triggerEntfernen() {
-  var namen = TRIGGER_.map(function (t) { return t.fn; });
+  var namen = TRIGGER_.map(function (t) { return t.fn; }).concat(JOURNAL_TRIGGER_AUS_);
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (namen.indexOf(t.getHandlerFunction()) !== -1) ScriptApp.deleteTrigger(t);
   });
@@ -35,7 +41,7 @@ function triggerEntfernen() {
 function einrichtungPruefen() {
   var quellen = {
     'Empfänger (Pflicht)': ['DANIEL_EMAIL'],
-    'Journal-Check': ['BUFFER_API_KEY', 'LINEAR_API_KEY'],
+    'Freitag (Buffer)': ['BUFFER_API_KEY'],
     'Montag/Donnerstag/Freitag (GitHub)': ['GITHUB_TOKEN'],
     'Montag/Mittwoch/Freitag (Linear)': ['LINEAR_API_KEY'],
     'Mittwoch/Freitag (Calendly)': ['CALENDLY_TOKEN'],
@@ -55,6 +61,9 @@ function einrichtungPruefen() {
   console.log('GitHub-Owner: ' + githubOwners_().join(', ') + (prop_('GITHUB_TOKEN') ? '' : ' (ohne Token nur öffentliche Repos)'));
   console.log('Modus: ' + (istTestlauf_() ? 'TESTLAUF (DRY_RUN nicht „false“)' : 'SCHARF'));
   console.log('Trigger: ' + (ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); }).join(', ') || 'keine'));
+  console.log('Journal-Check und Journal-Impuls: abgeschaltet (Daniel, 06.12.2026)');
+  var journal = ScriptApp.getProjectTriggers().filter(function (t) { return JOURNAL_TRIGGER_AUS_.indexOf(t.getHandlerFunction()) !== -1; });
+  if (journal.length) console.log('Vorhandene Journal-Trigger noch aktiv: ' + journal.map(function (t) { return t.getHandlerFunction(); }).join(', ') + '. triggerEinrichten löscht sie.');
 }
 
 /** Schickt Daniel eine Testmail, auch im Testlauf. Der einzige Versand, der nicht von DRY_RUN abhängt. */
