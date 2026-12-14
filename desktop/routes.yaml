@@ -1,0 +1,17 @@
+# Lokales Fenster. commands sind Coach-Befehle, routes sind Pfade auf der Coach-API.
+# Ein späterer Befehl ist eine Zeile unter commands, die auf einen Schlüssel in routes zeigt.
+origin: http://127.0.0.1:9150
+default: hub
+commands:
+  desktop: hub
+  hub: hub
+routes:
+  hub: /coach/hub
+  schmiede: /schmiede/
+  konsole: /konsole/
+  akten: /coach/crm.html
+  heute: "/coach/crm.html#/heute"
+  practice: /coach/practice.html
+  local: /coach/local.html
+  coo: /coach/coo/react
+  shell: /coach/shell

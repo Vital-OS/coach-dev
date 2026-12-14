@@ -4,9 +4,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   printf '%s\n' \
-    'Usage: coach desktop [pfad] | coach hub [pfad]' \
-    'Fenster auf den Coach-Hub (http://127.0.0.1:9150/coach/hub).' \
-    'Beispiel: coach desktop /coach/practice'
+    'Usage: coach desktop [route|pfad] | coach hub [route|pfad]' \
+    'Routen stehen in desktop/routes.yaml. Standard ist die Route default.' \
+    'Beispiel: coach desktop konsole'
   exit 0
 fi
 cd "$ROOT/desktop/src-tauri"
