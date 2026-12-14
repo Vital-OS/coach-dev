@@ -89,7 +89,7 @@ ALIASES = {
 }
 LOCAL = {
     'server': 'coach-server', 'api': 'coach-server', 'release': 'coach-release',
-    'desktop': 'coach-desktop',
+    'desktop': 'coach-desktop', 'hub': 'coach-desktop',
 }
 HELP_OVERRIDES = {
     'server': 'Usage: coach server install|start|stop|restart|status|logs|health|open',
@@ -97,7 +97,13 @@ HELP_OVERRIDES = {
     'desktop': (
         'Usage: coach desktop [pfad]\n'
         'Fenster auf den Coach-Hub (http://127.0.0.1:9150/coach/hub).\n'
+        'coach hub öffnet dasselbe Fenster.\n'
         'Beispiel: coach desktop /coach/practice'
+    ),
+    'hub': (
+        'Usage: coach hub [pfad]\n'
+        'Dasselbe Fenster wie coach desktop. Standard: http://127.0.0.1:9150/coach/hub.\n'
+        'Beispiel: coach hub /coach/practice'
     ),
     'tui': 'Usage: coach tui\nInteraktives Session-/Klienten-Dashboard. Keine weiteren Optionen.',
     'firestore': 'Usage: coach firestore pull|push|sync|watch [UID]\nBestehender Firestore-Sync für Fitness und Fuel; watch beobachtet lokale Fuel-Dateien.',
@@ -149,7 +155,7 @@ def help_text() -> str:
     lines += [f'  {name:<16} {spec.description}' for name, spec in klienten]
     lines += [
         '  server / api     Coach-API: status, start, stop, restart, logs, health, open',
-        '  desktop          Fenster auf den Coach-Hub (127.0.0.1:9150)',
+        '  desktop / hub    Fenster auf den Coach-Hub (127.0.0.1:9150)',
         '  restart          Kurzform für server restart',
         '  status / open    Kurzformen für server status / server open',
         '  release          Bestehender Coach-Release-Befehl', '',
@@ -159,7 +165,7 @@ def help_text() -> str:
         '  coach client list', '  coach client rename felix-schmidt felix',
         '  coach praxis', '  coach klientenctl list', '  coach konsolectl --help',
         '  coach catalog --help', '  coach sync status', '  coach restart',
-        '  coach api restart', '  coach desktop', '',
+        '  coach api restart', '  coach desktop', '  coach hub', '',
         'Hilfe pro Werkzeug: coach <command> --help',
         'Aliase: clientctl/stammdaten→client, klienten→klientenctl,',
         'konsole→konsolectl, praxisctl→praxis;',
