@@ -7,10 +7,11 @@ commands:
   hub: hub
 routes:
   hub: /coach/hub
-  zentrale: /zentrale/
-  lagebrief: /zentrale/lagebrief/
-  leitstand: /zentrale/leitstand/
-  tisch: /zentrale/tisch/
+  zentrale: /lagezelt/
+  lagezelt: /lagezelt/
+  lagebrief: /lagezelt/lagebrief/
+  leitstand: /lagezelt/leitstand/
+  tisch: /lagezelt/tisch/
   schmiede: /schmiede/
   konsole: /konsole/
   akten: /coach/crm.html
