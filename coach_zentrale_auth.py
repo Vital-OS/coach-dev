@@ -1,4 +1,4 @@
-"""Owner authentication for the Zentrale's Tailnet task routes."""
+"""Owner authentication for requests from the Zentrale web application."""
 from fastapi import HTTPException, Request
 
 ORIGINS = {"https://vos-zentrale.web.app", "https://vos-zentrale.firebaseapp.com"}
@@ -6,14 +6,14 @@ OWNER_EMAILS = {"nimmdaniel@gmail.com", "nimmsel23@gmail.com"}
 PROJECT = "vitalos-prod"
 
 
-def require_zentrale_owner(request: Request) -> str:
+def require_zentrale_owner(request: Request, *, allow_remote: bool = False) -> str:
     from coach_local_plans import _is_tailnet_ip
 
     peer = request.client.host if request.client else ""
     if (
         "tailscale-funnel-request" in request.headers
         or request.headers.get("origin") not in ORIGINS
-        or (peer not in {"127.0.0.1", "::1", "localhost"} and not _is_tailnet_ip(peer))
+        or (not allow_remote and peer not in {"127.0.0.1", "::1", "localhost"} and not _is_tailnet_ip(peer))
     ):
         raise HTTPException(403, "Zentrale-Aufträge sind nur aus dem Tailnet erreichbar.")
     scheme, _, token = request.headers.get("authorization", "").partition(" ")

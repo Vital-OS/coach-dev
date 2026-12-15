@@ -1,0 +1,116 @@
+"""Linear operations used by the authenticated Zentrale routes on coach-api."""
+from __future__ import annotations
+
+import json
+import urllib.error
+import urllib.request
+
+from fastapi import HTTPException
+
+ISSUE_FIELDS = """id identifier title description url priority dueDate updatedAt
+  state { id name type } team { id name key } project { id name }"""
+ALLOWED_UPDATE_FIELDS = {
+    "title", "description", "stateId", "projectId", "assigneeId", "dueDate", "priority"
+}
+
+
+def _linear(query: str, variables: dict | None = None):
+    from coach_workspace_stand import linear_key
+    key = linear_key()
+    if not key:
+        raise HTTPException(503, "LINEAR_API_KEY ist für coach-api nicht konfiguriert.")
+    request = urllib.request.Request(
+        "https://api.linear.app/graphql",
+        data=json.dumps({"query": query, "variables": variables or {}}).encode(),
+        headers={"Authorization": key, "Content-Type": "application/json", "Accept": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = json.loads(response.read())
+    except urllib.error.HTTPError as error:
+        if error.code == 429:
+            raise HTTPException(429, "Linear-Limit erreicht. Gleich erneut versuchen.") from error
+        raise HTTPException(502, "Linear ist gerade nicht erreichbar.") from error
+    except (OSError, TimeoutError, ValueError) as error:
+        raise HTTPException(502, "Linear ist gerade nicht erreichbar.") from error
+    if payload.get("errors") or not payload.get("data"):
+        raise HTTPException(502, "Linear hat die Anfrage abgelehnt.")
+    return payload["data"]
+
+
+def _valid_string(value, maximum, required=False):
+    return isinstance(value, str) and len(value) <= maximum and (not required or bool(value.strip()))
+
+
+def _valid_priority(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value in (0, 1, 2, 3, 4)
+
+
+def read_workspace():
+    data = _linear("query { teams(first: 50) { nodes { id name key states { nodes { id name type } } projects(first: 100) { nodes { id name state } } } } }")
+    teams = [
+        {
+            "id": team["id"], "name": team["name"], "key": team["key"],
+            "states": team.get("states", {}).get("nodes", []),
+            "projects": team.get("projects", {}).get("nodes", []),
+        }
+        for team in data.get("teams", {}).get("nodes", [])
+    ]
+    issues, cursor = [], None
+    for _ in range(5):
+        data = _linear(
+            f"query($after: String) {{ issues(first: 100, after: $after, orderBy: updatedAt) "
+            f"{{ nodes {{ {ISSUE_FIELDS} }} pageInfo {{ hasNextPage endCursor }} }} }}",
+            {"after": cursor},
+        )
+        connection = data.get("issues", {})
+        issues.extend(connection.get("nodes", []))
+        page = connection.get("pageInfo", {})
+        if not page.get("hasNextPage"):
+            break
+        cursor = page.get("endCursor")
+    return {"ok": True, "teams": teams, "issues": issues, "truncated": len(issues) >= 500}
+
+
+def mutate(body):
+    if not isinstance(body, dict) or len(json.dumps(body).encode()) > 16_384:
+        raise HTTPException(413, "Eingabe ungültig oder zu groß.")
+    operation = body.get("operation")
+    value = body.get("input")
+    if operation == "create":
+        if not isinstance(value, dict) or not _valid_string(value.get("teamId"), 100, True) or not _valid_string(value.get("title"), 250, True):
+            raise HTTPException(400, "Titel oder Team fehlt; Eingabe prüfen.")
+        if any(not _valid_string(value.get(field), limit) for field, limit in (("description", 10_000), ("projectId", 100)) if field in value):
+            raise HTTPException(400, "Ungültige Linear-Eingabe.")
+        if "priority" in value and not _valid_priority(value["priority"]):
+            raise HTTPException(400, "Ungültige Priorität.")
+        create = {field: value[field] for field in ("teamId", "title", "description", "projectId", "priority") if field in value}
+        data = _linear(
+            f"mutation($input: IssueCreateInput!) {{ issueCreate(input: $input) {{ success issue {{ {ISSUE_FIELDS} }} }} }}",
+            {"input": create},
+        )
+        result = data.get("issueCreate", {})
+        if not result.get("success"):
+            raise HTTPException(502, "Linear konnte den Vorgang nicht anlegen.")
+        return {"ok": True, "issue": result.get("issue")}
+    if operation == "update":
+        issue_id = body.get("issueId")
+        if not _valid_string(issue_id, 100, True) or not isinstance(value, dict) or not value or set(value) - ALLOWED_UPDATE_FIELDS:
+            raise HTTPException(400, "Ungültige Änderung.")
+        if ("title" in value and not _valid_string(value["title"], 250, True)) or ("description" in value and not _valid_string(value["description"], 10_000)):
+            raise HTTPException(400, "Ungültige Änderung.")
+        for field in ("stateId", "projectId", "assigneeId", "dueDate"):
+            if field in value and not _valid_string(value[field], 100):
+                raise HTTPException(400, "Ungültige Änderung.")
+        if "priority" in value and not _valid_priority(value["priority"]):
+            raise HTTPException(400, "Ungültige Priorität.")
+        data = _linear(
+            f"mutation($input: IssueUpdateInput!) {{ issueUpdate(input: $input) {{ success issue {{ {ISSUE_FIELDS} }} }} }}",
+            {"input": {"id": issue_id, **value}},
+        )
+        result = data.get("issueUpdate", {})
+        if not result.get("success"):
+            raise HTTPException(502, "Linear konnte den Vorgang nicht ändern.")
+        return {"ok": True, "issue": result.get("issue")}
+    raise HTTPException(400, "Unbekannte Aktion.")

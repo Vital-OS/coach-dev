@@ -95,6 +95,7 @@ def issue_row(issue):
 
 def _file_key(name):
     for path in (
+        Path.home() / '.env' / 'linear.env',
         Path.home() / '.env' / 'coach.env',
         Path.home() / '.env' / 'fitness.env',
         Path.home() / '.env' / 'aos.env',
