@@ -6,13 +6,15 @@ OWNER_EMAILS = {"nimmdaniel@gmail.com", "nimmsel23@gmail.com"}
 PROJECT = "vitalos-prod"
 
 
-def require_zentrale_owner(request: Request, *, allow_remote: bool = False) -> str:
+def require_zentrale_owner(
+    request: Request, *, allow_remote: bool = False, extra_origins: frozenset[str] = frozenset()
+) -> str:
     from coach_local_plans import _is_tailnet_ip
 
     peer = request.client.host if request.client else ""
     if (
         "tailscale-funnel-request" in request.headers
-        or request.headers.get("origin") not in ORIGINS
+        or request.headers.get("origin") not in (ORIGINS | extra_origins)
         or (not allow_remote and peer not in {"127.0.0.1", "::1", "localhost"} and not _is_tailnet_ip(peer))
     ):
         raise HTTPException(403, "Zentrale-Aufträge sind nur aus dem Tailnet erreichbar.")
