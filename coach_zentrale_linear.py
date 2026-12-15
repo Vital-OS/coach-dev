@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 
 from fastapi import HTTPException
 
@@ -114,3 +115,68 @@ def mutate(body):
             raise HTTPException(502, "Linear konnte den Vorgang nicht ändern.")
         return {"ok": True, "issue": result.get("issue")}
     raise HTTPException(400, "Unbekannte Aktion.")
+
+
+CMO_PROJECTS = (
+    "2f7d3115-f1d8-4470-9a77-6285b9d4ab54",  # Content
+    "d94cff0d-1b88-413a-81e9-77c022d80d19",  # Website & Recht
+)
+_CMO_FILTER = """
+team: {key: {eq: "ELD"}}, project: {id: {in: $projects}}
+"""
+
+
+def _eld_team():
+    result = _linear(
+        'query { teams(filter: {key: {eq: "ELD"}}) { nodes { id states { nodes { id name type } } } } }'
+    )
+    teams = result["teams"]["nodes"]
+    if len(teams) != 1:
+        raise HTTPException(502, "Linear-Team ELD fehlt oder ist nicht eindeutig.")
+    return teams[0]
+
+
+def read_cmo_workspace():
+    team = _eld_team()
+    after, issues = None, []
+    query = (
+        "query($after: String, $projects: [ID!]!) { issues("
+        f"first: 100, after: $after, orderBy: updatedAt, filter: {{ {_CMO_FILTER} }}"
+        f") {{ nodes {{ {ISSUE_FIELDS} }} pageInfo {{ hasNextPage endCursor }} }} }}"
+    )
+    for _ in range(8):
+        result = _linear(query, {"after": after, "projects": list(CMO_PROJECTS)})["issues"]
+        issues.extend(result["nodes"])
+        page = result["pageInfo"]
+        if not page["hasNextPage"]:
+            break
+        after = page["endCursor"]
+        if not after:
+            raise HTTPException(502, "Linear lieferte keinen Cursor für weitere CMO-Aufträge.")
+    return {
+        "ok": True, "source": "linear", "role": "cmo", "teamId": team["id"],
+        "states": team["states"]["nodes"], "issues": issues, "truncated": page["hasNextPage"],
+        "fetchedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+
+
+def set_cmo_state(identifier, state_id):
+    if not identifier.startswith("ELD-") or not identifier[4:].isascii() or not identifier[4:].isdigit():
+        raise HTTPException(400, "Ungültige Linear-Kennung.")
+    result = _linear(
+        "query($id: String!) { issue(id: $id) { id identifier team { id key } project { id } } }",
+        {"id": identifier},
+    )
+    issue = result.get("issue") or {}
+    if (
+        issue.get("identifier") != identifier
+        or (issue.get("team") or {}).get("key") != "ELD"
+        or (issue.get("project") or {}).get("id") not in CMO_PROJECTS
+    ):
+        raise HTTPException(404, "Vorgang gehört nicht zu den CMO-Projekten.")
+    team = _eld_team()
+    state = next((state for state in team["states"]["nodes"] if state["id"] == state_id), None)
+    if team["id"] != issue["team"]["id"] or not state:
+        raise HTTPException(400, "Status gehört nicht zum Linear-Team ELD.")
+    mutate({"operation": "update", "issueId": issue["id"], "input": {"stateId": state_id}})
+    return {"ok": True, "source": "linear", "identifier": identifier, "state": state}
