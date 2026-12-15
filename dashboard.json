@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T21:31:51+00:00",
+  "generated_at": "2026-12-15T11:39:09+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-14T15:32:50Z",
+   "pushed_at": "2026-12-15T11:38:46Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 222,
+   "dev_behind": 223,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "bc685b78 2026-12-14T16:32:00+01:00"
+   "master_head": "4353e156 2026-12-15T12:38:44+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "bc685b78e9aac579a355551583511967695f224c"
+   "sha": "4353e156c57d9ac9c45b5de13b22706ac866f45a"
   },
   "commits": [
+   {
+    "sha": "4353e156",
+    "date": "2026-12-15T12:38:44+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(gas): Wachen von Linear auf GitHub-Issues umgestellt (PR-, CTO-, CEO-Wache) (#245)"
+   },
    {
     "sha": "bc685b78",
     "date": "2026-12-14T16:32:00+01:00",
@@ -142,22 +148,12 @@
     "date": "2026-12-13T17:07:51+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "Prefer Codex for Zentrale jobs with ordered agent fallbacks (#241)"
-   },
-   {
-    "sha": "f8a93571",
-    "date": "2026-12-13T17:01:30+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: write user-facing commit titles for the VOS changelog"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-24",
-    "n": 2
-   },
-   {
     "day": "2026-11-25",
-    "n": 7
+    "n": 0
    },
    {
     "day": "2026-11-26",
@@ -234,28 +230,72 @@
    {
     "day": "2026-12-14",
     "n": 11
+   },
+   {
+    "day": "2026-12-15",
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-15T11:38:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49531367955",
+    "sha": "4353e15"
+   },
+   {
+    "name": "Clasp push",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-15T11:38:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49531367918",
+    "sha": "4353e15"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-14T15:35:05Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49323540200",
+    "conclusion": "success",
+    "created_at": "2026-12-15T11:38:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49531362043",
     "sha": "bc685b7"
    },
    {
-    "name": "Check (Coach)",
-    "branch": "master",
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/gas-wachen-github-issues",
     "event": "push",
     "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-15T11:38:39Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49531345010",
+    "sha": "2720703"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "codex/gas-wachen-github-issues",
+    "event": "pull_request",
+    "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-14T15:32:20Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49322934150",
-    "sha": "bc685b7"
+    "created_at": "2026-12-15T11:38:32Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49531325354",
+    "sha": "2720703"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/gas-wachen-github-issues",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-15T11:38:32Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49531325192",
+    "sha": "2720703"
    },
    {
     "name": "Merge-Agent",
@@ -263,9 +303,9 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-14T09:42:45Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49257084471",
-    "sha": "06b062f"
+    "created_at": "2026-12-15T07:07:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49485097283",
+    "sha": "bc685b7"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -273,19 +313,9 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-14T08:14:05Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49242181530",
-    "sha": "06b062f"
-   },
-   {
-    "name": "Clasp push",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T06:25:41Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49226901885",
-    "sha": "7a65f42"
+    "created_at": "2026-12-15T05:36:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49472388932",
+    "sha": "bc685b7"
    },
    {
     "name": "Merge-Agent",
@@ -813,7 +843,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 222 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 223 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
