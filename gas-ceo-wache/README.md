@@ -10,6 +10,14 @@ und keinen Server. Gleiche Bauart wie [`gas-klienten-wache/`](../gas-klienten-wa
 
 > **Live seit 2026-12-07** (Account nimmsel23@gmail.com): https://script.google.com/d/1X_7R3QNLTnsl-YwQt0HhHrD5HUBGvemwCVIkLj9yUPtTQilg_nFNu5Lk/edit — Script-ID `1X_7R3QNLTnsl-YwQt0HhHrD5HUBGvemwCVIkLj9yUPtTQilg_nFNu5Lk`
 
+## Journal-Check abgeschaltet
+
+Daniel hat am 06.12.2026 gesagt, dass die Journal-Video-Impulse nichts bringen. Darum legt
+`triggerEinrichten` für `runJournalCheck` (täglich ~19:30) und `runJournalImpuls` (täglich ~07:30)
+keinen Trigger mehr an. Findet es vorhandene Journal-Trigger, löscht es sie. Erst nach einem
+erneuten `triggerEinrichten` sind sie also sicher weg. Der Code in `Journal.js` bleibt erhalten,
+läuft aber nur noch bei einem Start von Hand. Alle anderen Teile bleiben unverändert.
+
 ## Harte Regeln (im Code verankert, durch Tests abgesichert)
 
 - **Einziger Empfänger ist Daniel** (`DANIEL_EMAIL`, siehe `Notify.js`). Keine Mail an Klienten,
@@ -20,7 +28,7 @@ und keinen Server. Gleiche Bauart wie [`gas-klienten-wache/`](../gas-klienten-wa
   „nicht eingerichtet“ oder „nicht lesbar“, nie eine Schätzung. Keine Zielgruppen, keine Prioritäten:
   die Zusammenstellungen sortieren nur nach Nummer oder Alter, die Priorität legt der CEO-Bot fest.
 - **Keine tägliche Statusmail.** Mails gibt es nur beim Montag-, Mittwoch-, Donnerstag- und
-  Freitag-Digest, beim Journal-Impuls (nur wenn fällig) und bei einem technischen Fehler
+  Freitag-Digest und bei einem technischen Fehler
   (höchstens alle 3 Tage je Funktion, damit ein abgelaufener Schlüssel nicht täglich mailt).
 - Keine Klientendaten: Zahlungen und Leads erscheinen nur als Zählung und Summe, ohne Namen und Adressen.
   Die Skripte lesen nur. Einziger Schreibzugriff: ein optionaler Kommentar auf ein GitHub-Issue (siehe 1).
@@ -31,8 +39,8 @@ und keinen Server. Gleiche Bauart wie [`gas-klienten-wache/`](../gas-klienten-wa
 
 | Funktion | Trigger (Europe/Vienna) | Quellen | Ausgang |
 |---|---|---|---|
-| `runJournalCheck` | täglich ~19:30 | Buffer | merkt sich, wenn heute kein Video raus ging; optional einzeiliger Kommentar auf ein GitHub-Issue |
-| `runJournalImpuls` | täglich ~07:30 | Buffer (Nachprüfung) | Mail „Journal-Impuls“, nur wenn am Vortag kein Video raus ging |
+| `runJournalCheck` | **abgeschaltet**, kein Trigger | Buffer | merkt sich, wenn heute kein Video raus ging; optional einzeiliger Kommentar auf ein GitHub-Issue |
+| `runJournalImpuls` | **abgeschaltet**, kein Trigger | Buffer (Nachprüfung) | Mail „Journal-Impuls“, nur wenn am Vortag kein Video raus ging |
 | `runMontagWochenkurs` | Montag ~07:05 | GitHub | Mail: offene GitHub-Issues |
 | `runMittwochPipeline` | Mittwoch ~09:00 | Calendly, Stripe, PayPal, GitHub (Lead-Label) | Mail: Lead-Zahlen der letzten 7 Tage, ohne Namen |
 | `runDonnerstagKursCheck` | Donnerstag ~16:00 | GitHub | Mail: offene PRs mit Alter, offene Issues der Woche |
@@ -40,7 +48,7 @@ und keinen Server. Gleiche Bauart wie [`gas-klienten-wache/`](../gas-klienten-wa
 
 Google löst `nearMinute` auf ±15 Minuten genau aus, die Zeiten sind also „ungefähr“.
 
-### 1 · Journal-Check und Impuls
+### 1 · Journal-Check und Impuls (abgeschaltet, siehe oben)
 
 - Buffer-Kanäle: Instagram mit dem Handle `daniel.nimm` (`BUFFER_IG_HANDLE`) und LinkedIn
   (alle LinkedIn-Kanäle, oder nur der mit `BUFFER_LINKEDIN_NAME` im Namen). Gibt es genau einen
@@ -94,7 +102,7 @@ Dann im Apps-Script-Editor, Projekteinstellungen, **Script Properties** (nur Nam
 |---|---|---|
 | `DANIEL_EMAIL` | ja | dieselbe Adresse wie in der Klienten-Wache (einziger Empfänger) |
 | `DRY_RUN` | nein | **nicht setzen = Testlauf.** Erst `false` schaltet scharf |
-| `BUFFER_API_KEY` | für 1, Freitag | Buffer → Settings → API → Personal API Key (im Free-Plan enthalten, 1 Key) |
+| `BUFFER_API_KEY` | für Freitag | Buffer → Settings → API → Personal API Key (im Free-Plan enthalten, 1 Key) |
 | `GITHUB_ISSUES_TOKEN` | nein | nur für den Journal-Kommentar: Fine-grained Token mit „Issues: Lesen und Schreiben“ auf dem Ziel-Repo. Fehlt er, wird nicht kommentiert |
 | `GITHUB_TOKEN` | für 2, 4, 5 | Fine-grained Token, nur lesen: Metadata, Issues, Pull requests. Ohne Token nur öffentliche Repos |
 | `GITHUB_TOKEN_<OWNER>` | nein | Token je Owner, z. B. `GITHUB_TOKEN_VITAL_OS`. Fine-grained Tokens gelten nur für einen Owner, darum zwei |

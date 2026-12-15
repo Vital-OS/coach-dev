@@ -88,7 +88,27 @@ Vitaltrainer Issue #31) — getrennt von der Plan-Generierung:
 ## Migrationen (Projekt vos)
 
 Jede Migration am Projekt vos wird mit exakt der Remote-Version als Datei in
-`coach-dev/supabase/migrations` committet; nie nur per MCP/Dashboard.
-Dateiname: `<version>_<name>.sql` mit der Version aus
+`coach-dev/supabase/migrations` committet. Dateiname:
+`<YYYYMMDDHHMMSS>_<name>.sql`, Version aus
 `supabase_migrations.schema_migrations`. Keine lokale Datei ohne dieses
 Remote-Gegenstück.
+
+`apply_migration` und der SQL-Editor schreiben sofort und vergeben die
+Version erst auf der Remote-DB. Die Datei dazu entsteht nicht von selbst;
+ohne sie wird Supabase Preview auf `master` rot. Schemaänderung als Datei
+im PR anfangen und Remote nur mit dieser Version nachziehen. Steht die
+Fassung schon nur remote, die gespeicherten Statements committen und nicht
+noch einmal anwenden. Dieselbe Regel: [AGENTS.md](../AGENTS.md).
+
+## Klientenschmiede-CRM
+
+Die CRM-Seite (`crm.html`, `src/crm/crm-main.js`, `src/lib/supabase/crm.js`)
+liegt in master. Cloud-SOT für die CRM-UI ist Firebase Hosting `vos-coach`
+(`https://vos-coach.web.app/crm.html`, Aliase `/coach/crm` und `/coach/heute`) —
+nicht Laptop/coach-api; Auth Site URL und Redirect-Allow-List im
+Supabase-Dashboard zeigen auf die CRM-URL, nicht auf `127.0.0.1`.
+`getMyProfile()` filtert explizit auf die eigene User-ID, weil ein Coach per
+RLS auch Profile aktiver Klienten lesen darf. Die Tabellen `crm_clients`,
+`crm_anamnesis` und `crm_notes` (Migration 0003) sind nur für
+`profiles.role = 'coach'` les- und schreibbar. Die Praxisansicht unter
+`workspace-ui/` verwendet sie nicht; die Datensätze bleiben.

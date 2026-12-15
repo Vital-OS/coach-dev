@@ -18,7 +18,7 @@ import subprocess
 from pathlib import Path
 
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
@@ -150,6 +150,30 @@ class CutRequest(BaseModel):
     exact: bool = True
 
 
+@router.get("/videos/api/exercise-videos")
+def list_exercise_videos(authorization: str = Header(default="")):
+    """Alle exerciseVideos-Dokumente aus Firestore (Service-Account), für den
+    App-Client auf localhost/Tailnet — statt Direkt-Subscription auf Firestore."""
+    token = authorization.removeprefix("Bearer ").strip()
+    if not token:
+        raise HTTPException(status_code=401, detail="Bearer-Token fehlt.")
+    try:
+        from firebase_admin import auth as admin_auth
+        from backend.fitness.firestore._db import get_db, ts
+        admin_auth.verify_id_token(token)
+        docs = get_db().collection("exerciseVideos").stream()
+        videos = []
+        for item in docs:
+            data = item.to_dict() or {}
+            created = data.pop("createdAt", None)
+            videos.append({"id": item.id, **data, "createdAt": ts(created) or ""})
+        return {"videos": videos}
+    except HTTPException:
+        raise
+    except Exception as error:
+        raise HTTPException(status_code=401, detail=f"Token ungültig: {error}") from error
+
+
 @router.get("/videos/api/health")
 def health() -> dict:
     root = cache_root()
@@ -170,7 +194,7 @@ def cache_video(body: CacheRequest) -> dict:
 
 @router.get("/videos/api/cache/{file_id}")
 def cached_video(file_id: str) -> FileResponse:
-    return FileResponse(cached_path(file_id), media_type="video/mp4", headers={"Cache-Control": "no-store"})
+    return FileResponse(cached_path(file_id), media_type="video/mp4", headers={"Cache-Control": "public, max-age=86400"})
 
 
 @router.delete("/videos/api/cache/{file_id}")

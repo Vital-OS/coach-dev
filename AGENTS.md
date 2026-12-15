@@ -1,6 +1,20 @@
 # Coach repository
 
+## EspoCRM in use (2026-12-13)
+- Self-hosted EspoCRM 10.1.6 läuft als Docker-Stack `espocrm-local` (`~/.local/share/espocrm-local/`, Compose `~/espocrm-local`), Web :8082, Realtime `wss://ideapad.tail7a15d6.ts.net/espocrm-ws`, MCP-Endpoint `vitalos`. Kanonisch; das kalenda-Profil `espocrm` in dev-kalenda bleibt gestoppt. Doku: [`docs/CRM-DOCKER.md`](docs/CRM-DOCKER.md) + SOT `~/.local/share/espocrm-local/AGENTS.md`.
+
+## VitalOS-Architektur (nur dieses Repo, Stand 2026-12-09)
+- **coach-dev = Backend-SOT** (gesamtes Backend inkl. `backend/fitness`, fuel-Backend-Paket). coach-api = einzige Laptop-Service, auch als Cloud Run.
+- `~/coach-dev` = Coach-Workspace (Symlink auf `~/coach`); dieses Repo = `~/dev/coach-dev`.
+- Remote-Konvention: `upstream` = Vital-OS/fitness-dev.git, `origin` = dieses Repo. Vollständige Linie/Rollen siehe `~/.vibe/AGENTS.md` bzw. Epic vitalos#161.
+
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: PR gegen `master`, Check auf dem PR und auf `master`, Org-Bot mergt bei Grün. Kein Promote `dev` → `master`.
+
+**Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
+konkreten Klienten → Substanz in `~/.local/Klienten/<slug>/`, **nicht nur**
+`KLIENT.md` (auch `ANAMNESE.md`, `NOTES-*`/`STRATEGIE-*`, Maps, `client.json`/
+`client.env` je Thema). Coach-Muster → `~/.local/Klienten/COACH.md`. SOT:
+`~/.local/Klienten/AGENTS.md` / `~/AGENTS.md` §5. Nicht nur Chat.
 
 Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ warten).
 
@@ -13,7 +27,7 @@ tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 ### Oberflächen — nicht vermischen (Owner 2026-12-01)
 
 - **`coach-dev`** = Coach-Workspace (alles).
-- **`app/` = vos-coach.web.app** = mobiles Firebase-Portal darin (ex-`src/`). Nicht der ganze Workspace.
+- **`app/` = PWA, exklusiv (Owner 2026-12-14).** Nur der Teil für Vercel und/oder Firebase (`vos-coach`, Build `dist-coach/`, früher mobiles Portal, ex-`src/`). Kein Backend, kein `server.py`, kein Desktop-Fenster. Die liegen in anderen Trees: `server.py`, `backend/`, `desktop/`, `workspace-ui/`, `klienten-ui/`.
 - **Hub** = mögliche Laptop-Startseite. Nicht das mobile Portal.
 - Als Coach: **keine mythischen Akten** — Notizen/Daten und Pläne in lokalen Klienten-Workspaces → **Supabase** (nicht Google).
 - **App-/User-Daten** der klientenseitigen Apps (Firebase-Hosting) dürfen in **Firestore** liegen.
@@ -27,7 +41,7 @@ Use npm (package-lock.json). Commit scoped completed changes and open a PR again
 
 Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` and `bin/coach-release`. Rules are owned by VitalOS. Coach owns `firestore.rules.part`; VitalOS imports a committed copy through `scripts/import-coach-rules.mjs` and composes/deploys the shared ruleset. Do not deploy Firestore rules from Coach.
 
-The Firebase portal lives under `app/` and builds to `dist-coach/`.
+`app/` is only the PWA for Vercel and/or Firebase and builds to `dist-coach/`. Backend, `server.py`, and other trees stay outside it.
 Workspace surfaces (Hub, local planning, practice, C-Suite entries) live under
 `workspace-ui/` and build separately to `dist-workspace/`. Do not copy prompts,
 knowledge or local configuration into a public build. Historical downloads live
@@ -39,10 +53,23 @@ edits are cloud-owned; do not restore blind disk-to-cloud mirror commands.
 
 Schema-Änderungen an der Supabase-DB nur als Datei in
 `supabase/migrations/<version>_<name>.sql` per PR, mit exakt der
-Remote-Version. Wer eine Migration direkt auf Remote anwendet (MCP
-`apply_migration` o. ä.), muss im selben Zug die Datei mit identischer
-Version committen, sonst wird Supabase Preview auf `master` rot. Nie nur
-per MCP oder Dashboard.
+Remote-Version. Die Version sind 14 Ziffern (`YYYYMMDDHHMMSS`); Check (Coach)
+lehnt andere Dateinamen und doppelte Versionen ab.
+
+Nicht `apply_migration` und nicht den SQL-Editor auf Projekt vos
+(`flujtgatnpqhfgxfdzxx`) benutzen. Der Aufruf schreibt die Remote-DB sofort
+und vergibt die Version erst dabei. Die passende Datei ist ein zweiter
+Schritt, den die laufende Session nicht mehr committet hat — dreimal
+dieselbe Lücke: der Abgleich in PR #134, `advent_seats` in PR #158, und am
+09.12.2026 `vos_workflow_schema`, `accept_verified_stripe_event`,
+`project_stripe_checkout`. Supabase Preview sieht das erst danach und wird
+auf `master` rot. `nimmsel23/vos` AGENTS.md enthält diese Regel nicht; sie
+gilt trotzdem für jedes MCP- oder Dashboard-Schreiben auf dieses Projekt.
+
+Datei im PR anfangen (`<14 Ziffern>_<name>.sql`), Remote nur mit genau
+dieser Version nachziehen. Ist eine Migration schon nur remote angewendet,
+die gespeicherten Statements unter derselben Version committen und nichts
+erneut anwenden.
 
 Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
 `server.py` on port 9150 (`coach-api.service`) — one process for catalog/
@@ -111,8 +138,10 @@ Praxis-/Klienten-CLIs über den Coach-Dispatcher (nicht mehr nur als lose Binari
 
 ## Catalog / former fitness-agent (2026-11-09)
 
-YAML-KB-Daten-SOT: `~/dev/fitness`. Python catalog + FastAPI live under
-`fitness/` in this repo (`catalog/kb/` = Live-Spiegel). Entry: `coach catalog`
+YAML-KB-Daten-SOT: `~/.local/fitness` (Spiegel von nimmsel23/fitness). Python
+catalog + FastAPI live under `fitness/` in this repo; `catalog/kb/` ist nur ein
+Submodul-Pin (gitlink, nicht ausgecheckt) — keine physische KB-Kopie im
+Checkout. Entry: `coach catalog`
 (Alias `coach agent`). Node under `~/dev/backend` is **not** the catalog.
 Ownership: [docs/OWNERSHIP-MAP.md](docs/OWNERSHIP-MAP.md).
 
@@ -126,7 +155,9 @@ Plan before pushing a Coach commit referencing it. Since 2026-11-05 `modules/pla
 only Plan-specific files; everything shared comes from `fitness-dev/src` via
 `modules/plan/vite-fitness-overlay.mjs` (path: `FITNESS_ROOT`, else sibling `../fitness-dev` or
 `../fitness-app`; CI checks it out per `modules/plan/fitness.ref`). Coach retains access control,
-client selection, navigation and Hosting ownership.
+client selection, navigation and Hosting ownership. `modules/plan` bleibt immer auf dem
+`master`-HEAD von Plan — Checkout und gespeicherter Gitlink zeigen jederzeit auf genau
+diesen Commit; der Gitlink wird nie auf einen anderen Commit verschoben.
 
 ## Local planning
 
@@ -178,3 +209,13 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 8. Uebersicht/Rang: `TASKRC=~/.local/state/vitalos-org/taskrc \
    ~/.org/venv/bin/python ~/aos/bin/aos door plan quadrants --json`
    (Eisenhower-Sicht Q1–Q4).
+
+## Linear-CLIs & Workspace-Keys (2026-12-12)
+- `linear` v4.1.0 (offiziell) vs. `lin` v3.0.0 (alt, nur new/checkout). Keys pro Workspace: `~/.env/linear-eld.env` (eldanioo), `~/.env/linear-vit.env` (vos-vitalos, chmod 600).
+- Shell-Wrapper: `linear-vit issue query --team VIT …` / `linear-eld …` (Definition in `~/.config/shell/linear.sh`, via `paths.sh` geladen). vos-vitalos = Team VIT, Projekt „VitalOS Coach" (VIT-41..46, gespiegelt als GitHub-Epic Vital-OS/coach-dev#187); eldanioo = Team ELD (ELD-263 Hevy-Benchmark, gespiegelt als Epic #186).
+
+## Commit-Nachrichten für das VOS-Changelog
+
+- Formuliere den Titel so, dass Nutzer die sichtbare Änderung ohne Commit-Diff verstehen. Nenne die betroffene Ansicht oder Aktion und das konkrete Ergebnis, etwa `fix(workout): Trainingsentwurf nach Reload wiederherstellen`.
+- Verwende `feat` für neue Funktionen und `fix` für Fehlerkorrekturen. Kennzeichne reine Technik- oder Doku-Änderungen entsprechend, damit sie aus dem Changelog herausgefiltert werden können.
+- Prüfe bei einem Squash den endgültigen Commit-Titel auf `master`. Der Changelog übernimmt die Titel der dort veröffentlichten Änderungen.

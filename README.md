@@ -1,5 +1,10 @@
 # Coach (`coach-dev`)
 
+Entwicklungsworkspace als Coach: Coaching-Apps, gemeinsame Backends und
+Arbeitswerkzeuge gehören fachlich hierher. Weniger Quell-Repos bei weiterhin
+getrennten App-Veröffentlichungen: [Konsolidierungsplan](docs/COACH-WORKSPACE-CONSOLIDATION.md).
+
+
 Eigenständiges Coach-Produkt: HTTP-Server, Katalog/Inbox, Anbindung des
 Plan-Editors und Firebase-Hosting für die Coach-Oberfläche. Zielbild:
 [FREEDOM.md](./FREEDOM.md). Quartalsfokus: [FOCUS.md](./FOCUS.md).
@@ -58,6 +63,14 @@ der Branch-Eintrag `master` benennt nur die Quelllinie. `website` ist das
 Vitaltrainer-Portal. `vitalos` ist ein optionales, historisches Checkout; der
 Deploy-Workflow [`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
 initialisiert es nicht.
+
+Alle vier Einträge setzen `ignore = dirty`. `git status` und `git diff` melden
+dann nur noch einen anderen Gitlink-Commit, nicht uncommitteten Inhalt im
+Submodul-Worktree. Dependabot klont mit `--recurse-submodules`. Scheitert ein
+verschachteltes Submodul (SSH-URL, für den Updater nicht klonbar), bleibt der
+Worktree dirty. Ohne `ignore = dirty` sieht der Updater darin eine Änderung,
+`git add` stagt sie nicht, und `git commit` bricht die Gruppe ab. Ein
+verschobener Pin bleibt sichtbar.
 
 ```sh
 git submodule update --init modules/plan fitness/catalog/kb website
@@ -142,6 +155,49 @@ CI ([`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
 - `bin/coach-release` stößt denselben Production-Lauf für den bereits
   veröffentlichten `origin/dev` an und prüft `release.json` auf
   `https://vos-coach.web.app`.
+
+## MCP für die Coach-API
+
+`mcp/server.py` ist ein stdio-MCP (nur Python-Standardbibliothek) auf die
+lokale Coach-API `:9150`: Klienten, Sessions, Journal, Pläne, Inbox,
+Check-in-Rhythmus. `bin/coach-mcp` bleibt der schmale Rollenstand.
+Details und die Werkzeugtabelle: [mcp/README.md](./mcp/README.md).
+
+Geheimnisse stehen in `~/.env/coach.env` (`COACH_API`, optional
+`COACH_API_TOKEN`, `COACH_UID`), nicht in der Client-Konfiguration.
+`/home/daniel` durch das echte Home ersetzen.
+
+`~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "coach-api": {
+      "command": "python3",
+      "args": ["/home/daniel/dev/coach-dev/mcp/server.py"],
+      "env": {
+        "COACH_MCP_ENV_FILE": "/home/daniel/.env/coach.env"
+      }
+    }
+  }
+}
+```
+
+`~/.codex/config.toml`:
+
+```toml
+[mcp_servers.coach-api]
+command = "python3"
+args = ["/home/daniel/dev/coach-dev/mcp/server.py"]
+
+[mcp_servers.coach-api.env]
+COACH_MCP_ENV_FILE = "/home/daniel/.env/coach.env"
+```
+
+```sh
+python3 mcp/smoke.py
+python3 -m unittest tests.test_coach_api_mcp -v
+```
 
 ## Dokumentation
 

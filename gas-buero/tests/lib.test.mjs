@@ -97,3 +97,69 @@ test('Euro-Format', () => {
   assert.equal(g.formatEuro_(1234.5), '1.234,50 €');
   assert.equal(g.formatEuro_(90), '90,00 €');
 });
+
+test('Gewerbe-Hinweis: nur einmal, ausgeschaltet, ohne bezahlte Rechnung', () => {
+  assert.equal(g.gewerbeHinweisSollSenden_({ aus: '', gesendet: '' }, true), true);
+  assert.equal(g.gewerbeHinweisSollSenden_({ aus: 'true', gesendet: '' }, true), false);
+  assert.equal(g.gewerbeHinweisSollSenden_({ aus: 'TRUE', gesendet: '' }, true), false);
+  assert.equal(g.gewerbeHinweisSollSenden_({ aus: '', gesendet: 'true' }, true), false);
+  assert.equal(g.gewerbeHinweisSollSenden_({ aus: '', gesendet: '2026-12-06' }, true), false);
+  assert.equal(g.gewerbeHinweisSollSenden_({ aus: 'false', gesendet: '' }, true), true);
+  assert.equal(g.gewerbeHinweisSollSenden_({ aus: '', gesendet: '' }, false), false);
+  assert.equal(g.gewerbeHinweisSollSenden_({}, false), false);
+});
+
+test('Gewerbe-Hinweis: Text und erste bezahlte Rechnung', () => {
+  assert.equal(
+    g.gewerbeHinweisText_('2026-001', '06.12.2026'),
+    'Gewerbe jetzt anmelden\nErste bezahlte Rechnung: 2026-001, 06.12.2026',
+  );
+  const rows = [
+    { nummer: '2026-003', status: 'offen', datum: new Date(2026, 10, 1) },
+    { nummer: '2026-002', status: 'bezahlt', datum: new Date(2026, 11, 6) },
+    { nummer: '2026-001', status: 'bezahlt', datum: new Date(2026, 11, 1) },
+    { nummer: '2026-004', status: 'storniert', datum: new Date(2026, 9, 1) },
+  ];
+  const erste = g.ersteBezahlteAusRows_(rows);
+  assert.equal(erste.nummer, '2026-001');
+  assert.equal(g.gewerbeHinweisDatumText_(erste), '01.12.2026');
+  assert.equal(g.ersteBezahlteAusRows_([{ nummer: '2026-001', status: 'offen' }]), null);
+});
+
+test('Erste bezahlte Rechnung ohne Datum zählt nicht als früheste', () => {
+  const rows = [
+    { nummer: '2026-001', status: 'bezahlt' },
+    { nummer: '2026-004', status: 'bezahlt', datum: 'kein Datum' },
+    { nummer: '2026-003', status: 'bezahlt', datum: new Date(2026, 11, 6) },
+    { nummer: '2026-002', status: 'bezahlt', bezahltAm: new Date(2026, 11, 1) },
+  ];
+  assert.equal(g.ersteBezahlteAusRows_(rows).nummer, '2026-002');
+  const nurOhne = [
+    { nummer: '2026-010', status: 'bezahlt' },
+    { nummer: '2026-002', status: 'bezahlt' },
+  ];
+  assert.equal(g.ersteBezahlteAusRows_(nurOhne).nummer, '2026-002');
+});
+
+test('Ausgabenliste: Spalten, Zeile, keine Duplikate', () => {
+  assert.deepEqual(Array.from(g.AUSGABEN_SPALTEN), ['Datum', 'Absender', 'Dateiname', 'Link', 'Betrag', 'Kategorie', 'Notiz']);
+  assert.equal(g.ausgabenlisteName_(2026), 'Ausgabenliste 2026');
+  const zeile = g.ausgabenZeileWerte_({
+    datum: new Date(2026, 10, 30),
+    absender: 'Shop GmbH',
+    dateiname: '2026-11-30_Shop GmbH_rechnung.pdf',
+    link: 'https://drive.google.com/file/d/abc123/view',
+  });
+  assert.equal(zeile.length, 7);
+  assert.equal(zeile[1], 'Shop GmbH');
+  assert.equal(zeile[3], 'https://drive.google.com/file/d/abc123/view');
+  assert.equal(zeile[4], '');
+  assert.equal(zeile[5], '');
+  assert.equal(zeile[6], '');
+  const rows = [{ link: 'https://drive.google.com/file/d/abc123/view?usp=sharing' }];
+  assert.equal(g.ausgabenlisteIstDuplikat_(rows, 'https://drive.google.com/file/d/abc123/view'), true);
+  assert.equal(g.dateiIdAusLink_('https://drive.google.com/file/d/abc123/view'), 'abc123');
+  assert.equal(g.ausgabenlisteIstDuplikat_(rows, 'https://drive.google.com/file/d/anders/view'), false);
+  assert.equal(g.ausgabenlisteIstDuplikat_([], 'https://drive.google.com/file/d/abc123/view'), false);
+  assert.equal(g.ausgabenlisteIstDuplikat_(rows, ''), false);
+});

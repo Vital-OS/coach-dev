@@ -21,7 +21,7 @@ from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse, HTMLResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse, HTMLResponse
 from starlette.background import BackgroundTask
 
 from coach_sixpack import router as sixpack_router
@@ -162,6 +162,8 @@ def attach_fitness_api(app: FastAPI) -> bool:
         from fitness.api.routers.workouts import router as workouts_router
         from fitness.api.routers.system import router as system_router
         from fitness.api.routers.coaching_notes import router as coaching_notes_router
+        from fitness.api.routers.bookings import router as bookings_router
+        from fitness.api.routers.webhooks import router as webhooks_router
         from fitness.anatomy.router import router as anatomy_router
         from fitness.api.routers.sixpack_photos import router as sixpack_photos_router
     except Exception:
@@ -174,6 +176,8 @@ def attach_fitness_api(app: FastAPI) -> bool:
         app.include_router(router)
     app.include_router(macrocycles_router, prefix="/api")
     app.include_router(workouts_router, prefix="/api")
+    app.include_router(bookings_router, prefix="/api")
+    app.include_router(webhooks_router, prefix="/api")
     return True
 
 
@@ -286,12 +290,18 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     # Firebase Hosting (fitness-aos / vos-coach) → Funnel `:9150` braucht CORS;
     # attach_fitness_api mountet Router ohne die CORSMiddleware aus fitness.api.main.
     from fastapi.middleware.cors import CORSMiddleware
+    # Chrome Private Network Access: öffentliche Seiten (vos-zentrale.web.app)
+    # schicken Access-Control-Request-Private-Network an das Tailnet. Ohne
+    # allow_private_network antwortet Starlette mit 400 „Disallowed CORS private-network“.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
         allow_methods=["*"],
         allow_headers=["*"],
+        allow_private_network=True,
     )
+    from coach_client_copilot import PrivateNetworkHeader
+    app.add_middleware(PrivateNetworkHeader)
 
     app.state.backends = backends
     app.state.fitness_api_local = False
@@ -325,14 +335,20 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     @app.middleware("http")
     async def local_plan_cache_control(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith(("/api/coach/local/", "/api/client/", "/k/")) or request.url.path == "/api/clients":
+        if request.url.path.startswith(("/api/coach/local/", "/api/client/", "/api/stammdaten", "/api/buchhaltung", "/api/billing", "/api/hledger", "/k/")) or request.url.path == "/api/clients":
             response.headers["Cache-Control"] = "no-store"
         return response
 
     @app.get("/sw.js")
     async def retire_root_worker():
-        return FileResponse(ROOT / "website/coach/retire-root-sw.js", media_type="application/javascript",
-                            headers={"Cache-Control": "no-store", "Service-Worker-Allowed": "/"})
+        # Root-SW-Retirement: Datei liegt nicht mehr im Repo (website-Submodul entfernt).
+        for candidate in (ROOT / "app" / "public" / "retire-root-sw.js",
+                          ROOT / "resources" / "public" / "retire-root-sw.js"):
+            if candidate.is_file():
+                return FileResponse(candidate, media_type="application/javascript",
+                                    headers={"Cache-Control": "no-store", "Service-Worker-Allowed": "/"})
+        return Response("// root service worker retired\n", media_type="application/javascript",
+                        headers={"Cache-Control": "no-store", "Service-Worker-Allowed": "/"})
 
     # Coach /health vor fitness.api system_router — sonst überschattet dessen /health die Coach-Identität.
     @app.get("/health")
@@ -445,6 +461,8 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     app.include_router(sixpack_router)
     from coach_local_plans import create_router
     app.include_router(create_router())
+    from coach_vorgaben import create_router as create_vorgaben_router
+    app.include_router(create_vorgaben_router())
     from coach_local_traction import router as local_traction_router
     app.include_router(local_traction_router)
     from coach_workspace_api import router as workspace_router
@@ -465,6 +483,12 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         include_legacy_clients, legacy_ui, schmiede_dir, konsole_dir, spa_document,
     )
     include_legacy_clients(app)
+    from coach_buchhaltung import create_router as create_buchhaltung_router
+    from coach_buchhaltung import mount_buchhaltung_ui
+    app.include_router(create_buchhaltung_router())
+    mount_buchhaltung_ui(app)
+    from coach_stammdaten import create_router as create_stammdaten_router
+    app.include_router(create_stammdaten_router())
     from coach_client_copilot import router as client_copilot_router
     app.include_router(client_copilot_router)
     from coach_yuhonas import create_router as create_yuhonas_router
@@ -614,12 +638,15 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         )
 
     @app.api_route("/coach/practice", methods=["GET", "HEAD"])
+    async def coach_practice_ui():
+        return frontend(workspace_ui, "practice.html")
+
     @app.api_route("/coach/crm", methods=["GET", "HEAD"])
     @app.api_route("/coach/crm/", methods=["GET", "HEAD"])
     @app.api_route("/coach/heute", methods=["GET", "HEAD"])
     @app.api_route("/coach/heute/", methods=["GET", "HEAD"])
     async def coach_crm_ui():
-        return frontend(workspace_ui, "practice.html")
+        return frontend(coach, "crm.html")
 
     @app.api_route("/coach/shell", methods=["GET", "HEAD"])
     @app.api_route("/coach/shell/", methods=["GET", "HEAD"])
@@ -641,14 +668,16 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     async def catalog_ui(path: str):
         return frontend(catalog, path)
 
-    # Statische Coach-Dateien unter :9150 — früher lag Website-Kram in public-coach/,
-    # damit man ihn lokal ohne Firebase erreicht. Seit dem Submodul gilt:
-    # resources/public = APKs/Entwürfe; website/coach = Portal/Icons; website/src =
-    # Vitaltrainer-Seiten (index/vitalos/6pack/…); optional gebautes Dashboard.
+    # Statische Coach-Dateien unter :9150. Seit dem website-Submodul-Rauswurf gilt:
+    # public/ (neben server.py) = Website-HTMLs (daniel-vitaltrainer-firebase-Stand);
+    # resources/public = APKs/Entwürfe; app/public = Portal-Statics der Firebase-App
+    # (Icons, manifest, SWs); website/… = nur noch optional bei separatem Checkout.
     # Root = Vital Centre (ehem. vital-hub :8788 public/); Catalog bleibt /catalog-ui/.
     # Root-Dateien (/vitalos.html) UND Prefix /website/… zeigen auf denselben Stand.
     public_dirs = [
+        ROOT / "public",
         ROOT / "resources" / "public",
+        ROOT / "app" / "public",
         ROOT / "website" / "coach",
         ROOT / "website" / "src",
         ROOT / "website" / "vitalos-dashboard" / "dist",
@@ -657,6 +686,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     if hub.is_dir():
         public_dirs.insert(0, hub)
     website_dirs = [
+        ROOT / "public",
         ROOT / "website" / "src",
         ROOT / "website" / "coach",
         ROOT / "website" / "vitalos-dashboard" / "dist",
@@ -710,7 +740,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         return JSONResponse({
             "detail": "Website asset missing",
             "path": relative or "/",
-            "hint": "Submodul website/ (daniel-vitaltrainer-firebase) auschecken; Homepage unter /website/",
+            "hint": "website/ ist kein Submodul mehr — Repo nimmsel23/daniel-vitaltrainer-firebase separat nach website/ auschecken, wenn die Homepage lokal gebraucht wird",
         }, status_code=404)
 
     @app.api_route("/website", methods=["GET", "HEAD"])
@@ -725,6 +755,10 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         if path.strip("/") in {"vitaltrainer", "vitaltrainer/index.html"}:
             return website_static("index.html")
         return website_static(path)
+
+    # Zentrale-Shell (vos) auf diesem Rechner, vor dem Datei-Catch-all.
+    from coach_zentrale_local import router as zentrale_router
+    app.include_router(zentrale_router)
 
     # Klienten-UI nur unter /k/<slug>/ — nie als Root-Slug (sonst /fuel/ → „Klient nicht gefunden").
     @app.api_route("/k/{client_id}", methods=["GET", "HEAD"])
@@ -772,7 +806,7 @@ if __name__ == "__main__":
     parser.add_argument("--host", default=os.environ.get("COACH_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("COACH_PORT", "9150")))
     # Alias-Ports (Komma-Liste), default 8788 (ehem. vital-hub) und 5200 (ehem. klienten-dev); COACH_ALIAS_PORT=0 schaltet ab.
-    parser.add_argument("--alias-port", default=os.environ.get("COACH_ALIAS_PORT", "8788,5200"))
+    parser.add_argument("--alias-port", default=os.environ.get("COACH_ALIAS_PORT", "8788,5200,9100"))
     parser.add_argument("--reload", action="store_true")
     args = parser.parse_args()
     os.environ["COACH_PORT"] = str(args.port)

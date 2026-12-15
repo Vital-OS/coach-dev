@@ -70,3 +70,9 @@ dist-coach.pre-*/
 /workspaces/_shared/supabase.js
 
 /dist-workspace-cloud/
+.vercel
+/app/crm.html
+
+# Lokales Tauri-Fenster (cargo)
+/desktop/src-tauri/target/
+/desktop/src-tauri/gen/

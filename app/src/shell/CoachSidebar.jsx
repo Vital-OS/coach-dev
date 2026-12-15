@@ -23,6 +23,7 @@ export default function CoachSidebar({
   active,
   onNavigate,
   counts = {},
+  items = NAV_ITEMS,
   pinned,
   setPinned,
   user,
@@ -75,7 +76,7 @@ export default function CoachSidebar({
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto">
-          {NAV_ITEMS.map(({ id, label, Icon }) => {
+          {items.map(({ id, label, Icon }) => {
             const isActive = active === id
             const count = counts[id]
             return (
@@ -194,7 +195,7 @@ export default function CoachSidebar({
                         onClick={() => onNavigate('clients')}
                         className="w-full rounded-xl px-3 py-2 text-left text-xs text-fit-dim hover:bg-white/5 hover:text-fit-ink"
                       >
-                        +{messageOverflow} weitere Nachrichten…
+                        +{messageOverflow} weitere Chats…
                       </button>
                     )}
                   </div>

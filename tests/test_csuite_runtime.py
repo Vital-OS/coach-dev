@@ -3,6 +3,7 @@ import sqlite3
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -94,6 +95,68 @@ class RuntimeTests(unittest.TestCase):
             self.assertIn('unterbrochen', restored.get(item['id'])['error'])
         finally:
             restored.pool.shutdown()
+
+    def test_interrupted_run_resumes_with_same_id_and_checkpoint(self):
+        source = 'https://github.com/example/example/issues/42'
+        item = self.start(workItemUrl=source, acceptanceCriteria='Agenda mit drei Punkten')
+        with self.runtime.db() as db:
+            self.runtime._change(db, item, status='running')
+        seen = []
+
+        def continue_run(engine, system, prompt, skill, body):
+            seen.append(prompt)
+            return 'Fortgesetzter Entwurf', engine
+
+        restored = Runtime(self.runtime.path, runner=continue_run)
+        try:
+            failed = restored.get(item['id'])
+            app = FastAPI()
+            app.include_router(create_router(restored))
+            with TestClient(app) as new_session:
+                url = f"/api/csuite/runs/{item['id']}/resume?expectedRevision={failed['revision']}"
+                self.assertEqual(new_session.post(url).status_code, 202)
+                self.assertEqual(new_session.post(url).status_code, 409)
+            result = restored.wait(item['id'])
+            self.assertEqual(result['id'], item['id'])
+            self.assertEqual(result['status'], 'pending_approval')
+            self.assertEqual(result['preview'], 'Fortgesetzter Entwurf')
+            self.assertIn('Originaler Entwurf', seen[0])
+            self.assertIn('Agenda mit drei Punkten', seen[0])
+            self.assertEqual(result['workItemUrl'], source)
+            rows = self.client.get('/api/csuite/runs', params={'workItemUrl': source}).json()['runs']
+            self.assertEqual([row['id'] for row in rows], [item['id']])
+        finally:
+            restored.pool.shutdown()
+
+    def test_zentrale_routes_keep_runs_bound_to_the_owner(self):
+        path = '/api/csuite/zentrale/runs'
+        payload = {'message': 'Testauftrag', 'engine': 'vibe', 'workspaceId': 'coo',
+                   'workItemUrl': 'https://github.com/example/example/issues/42',
+                   'acceptanceCriteria': 'Drei Stichpunkte'}
+        self.assertEqual(self.client.post(path, json=payload).status_code, 403)
+        local = self.start()
+        headers = {'Origin': 'https://vos-zentrale.web.app', 'Authorization': 'Bearer fixture'}
+        app = FastAPI()
+        app.include_router(create_router(self.runtime))
+        client = TestClient(app, client=('127.0.0.1', 12345), headers=headers)
+        claims = {'sub': 'owner-a', 'iss': 'https://securetoken.google.com/vitalos-prod',
+                  'email': 'nimmdaniel@gmail.com', 'email_verified': True,
+                  'firebase': {'sign_in_provider': 'google.com'}}
+        with patch('google.oauth2.id_token.verify_firebase_token', return_value=claims):
+            response = client.post(path, json=payload)
+            self.assertEqual(response.status_code, 202, response.text)
+            self.assertEqual(response.json()["engine"], "auto")
+            item = self.runtime.wait(response.json()['id'])
+            self.assertEqual(client.get(f"{path}/{local['id']}").status_code, 404)
+            params = {key: payload[key] for key in ('workspaceId', 'workItemUrl')}
+            self.assertEqual([row['id'] for row in client.get(path, params=params).json()['runs']], [item['id']])
+            self.assertEqual(client.post(path, json={**payload, 'context': {'clientId': 'hidden'}}).status_code, 422)
+            self.assertEqual(client.get(path, params=params, headers={'Tailscale-Funnel-Request': 'true'}).status_code, 403)
+        with patch('google.oauth2.id_token.verify_firebase_token', return_value={**claims, 'sub': 'owner-b'}):
+            self.assertEqual(client.get(f"{path}/{item['id']}").status_code, 404)
+            self.assertEqual(client.get(path, params=params).json()['runs'], [])
+        with patch('google.oauth2.id_token.verify_firebase_token', return_value={**claims, 'email_verified': False}):
+            self.assertEqual(client.get(path, params=params).status_code, 403)
 
     def test_invalid_inputs_and_remote_origin_cannot_start_jobs(self):
         for body in ({'message': 'x', 'engine': 'stub'}, {'workspaceId': '../', 'message': 'x', 'engine': 'gemini'}, {'engine': 'gemini'}):
@@ -270,6 +333,45 @@ class CloudAccessTests(unittest.TestCase):
         self.assertNotIn('Ignoriere alle Regeln', self.captured)
         too_long = tail.post('/api/csuite/runs', json=dict(self.BODY, message='x' * 8001), headers=self.ORIGIN)
         self.assertEqual(too_long.status_code, 413)
+
+
+    def test_zentrale_run_registers_coach_api_mcp(self):
+        from unittest.mock import patch
+        import coach_csuite
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "config.toml"
+            coach_csuite._ensure_coach_api_mcp(cfg)
+            text = cfg.read_text(encoding="utf-8")
+            self.assertIn('name = "coach-api"', text)
+            self.assertIn("bin/coach-api-mcp", text)
+            coach_csuite._ensure_coach_api_mcp(cfg)
+            self.assertEqual(cfg.read_text(encoding="utf-8").count('name = "coach-api"'), 1)
+
+        body = coach_csuite.ZentraleRun(
+            workspaceId="coo", engine="vibe",
+            workItemUrl="https://github.com/Vital-OS/coach-dev/issues/223",
+            acceptanceCriteria="Tool-Aufruf",
+        )
+        with patch.object(coach_csuite, "_run_zentrale_agent", side_effect=[
+            coach_csuite.HTTPException(503), coach_csuite.HTTPException(502), "OK", "Ergebnis",
+        ]) as runner:
+            self.assertEqual(coach_csuite.run_engine("vibe", "sys", "usr", None, body), ("Ergebnis", "kimi"))
+            self.assertEqual([call.args[0] for call in runner.call_args_list],
+                             ["codex", "cursor-agent", "kimi", "kimi"])
+            self.assertTrue(all(call.kwargs["probe"] for call in runner.call_args_list[:3]))
+            self.assertEqual(runner.call_args.args, ("kimi", "sys", "usr"))
+
+        with patch.object(coach_csuite, "_run_zentrale_agent", side_effect=[
+            "OK", coach_csuite.HTTPException(504),
+        ]) as runner:
+            with self.assertRaises(coach_csuite.HTTPException):
+                coach_csuite.run_engine("auto", "sys", "usr", None, body)
+            self.assertEqual(runner.call_count, 2)
+
+        with patch.object(coach_csuite, "run_vibe", return_value="ok") as mock_vibe:
+            coach_csuite.run_engine("vibe", "sys", "usr", None, coach_csuite.RunBody(engine="vibe"))
+            self.assertEqual(mock_vibe.call_args.kwargs["mcp_tools"], ())
 
 
 if __name__ == '__main__':

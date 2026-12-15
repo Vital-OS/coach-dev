@@ -23,19 +23,44 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
+      - name: Supabase migration filenames
+        run: |
+          python3 - << 'PY'
+          import re, sys
+          from pathlib import Path
+          root = Path("supabase/migrations")
+          pat = re.compile(r"^[0-9]{14}_[a-z0-9_]+\.sql$")
+          versions = []
+          errors = []
+          for path in sorted(root.glob("*.sql")):
+              if not pat.match(path.name):
+                  errors.append(f"bad name: {path.name}")
+                  continue
+              versions.append(path.name.split("_", 1)[0])
+          for version in sorted({v for v in versions if versions.count(v) > 1}):
+              errors.append(f"duplicate version: {version}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"{len(versions)} migration files, unique 14-digit versions")
+          PY
+
       - name: Initialize pinned Plan source
-        run: git submodule update --init modules/plan
+        run: |
+          git submodule update --init modules/plan
+          # Plan-Build liest den Yuhonas-Katalog aus diesem verschachtelten Submodul.
+          git -C modules/plan submodule update --init --depth 1 vendor/free-exercise-db
 
       - name: fitness-dev-Stand lesen
         id: fitref
         run: echo "ref=$(tr -d '[:space:]' < modules/plan/fitness.ref)" >> "$GITHUB_OUTPUT"
 
       - name: fitness-dev auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Vital-OS/fitness-dev
           ref: ${{ steps.fitref.outputs.ref }}
@@ -46,7 +71,7 @@ jobs:
         run: echo "FITNESS_ROOT=$GITHUB_WORKSPACE/.fitness-dev" >> "$GITHUB_ENV"
 
       - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: nimmsel23/fitness
           ref: main
@@ -62,7 +87,7 @@ jobs:
           echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/fitness/catalog/kb" >> "$GITHUB_ENV"
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -97,7 +122,7 @@ jobs:
 
 
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -108,8 +133,8 @@ jobs:
 
       - name: Workspace runtime tests
         run: |
-          python -m pip install 'fastapi>=0.115,<1' 'httpx>=0.27,<1'
-          python -m unittest tests.test_csuite_runtime tests.test_coo_operations tests.test_coo_calendar tests.test_coo_approvals tests.test_coo_tools
+          python -m pip install -r requirements-check.txt
+          python -m unittest tests.test_csuite_runtime tests.test_coo_operations tests.test_coo_calendar tests.test_coo_approvals tests.test_coo_tools tests.test_coach_api_mcp
 
       - name: Coach functional tests
         run: npm run test:coach:functional

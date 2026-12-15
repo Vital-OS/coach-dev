@@ -54,7 +54,7 @@ class Runtime:
                 for (raw,) in db.execute('SELECT data FROM runs').fetchall():
                     item = json.loads(raw)
                     if item['status'] in ('queued', 'running'):
-                        self._change(db, item, status='failed', error='Server wurde unterbrochen. Auftrag erneut starten.')
+                        self._change(db, item, status='failed', error='Server wurde unterbrochen. Auftrag kann fortgesetzt werden.')
         self.path.chmod(0o600)
 
     def coo(self):
@@ -131,9 +131,11 @@ class Runtime:
             items = [json.loads(row[0]) for row in db.execute('SELECT data FROM runs')]
         return sorted((item for item in items if item['workspaceId'] == role), key=lambda x: x['createdAt'], reverse=True)
 
-    def create(self, body):
+    def create(self, body, *, zentrale_owner=None):
         from coach_csuite import load_workspace, skill_meta, build_user_prompt, default_title
-        if body.engine not in ('claude', 'gemini', 'codex'):
+        if zentrale_owner is not None:
+            body = body.model_copy(update={'engine': 'auto'})
+        elif body.engine not in ('claude', 'gemini', 'codex'):
             raise HTTPException(400, 'Engine wählen: claude, gemini oder codex. Keine Demo-Ergebnisse.')
         if not (body.message or '').strip() and not body.context:
             raise HTTPException(400, 'Bitte einen Auftrag mit Kontext eingeben.')
@@ -163,14 +165,46 @@ class Runtime:
                     engine=body.engine, title=default_title(skill, body), preview='', error=None,
                     requiresApproval=True, status='queued', createdAt=now(), revision=0,
                     events=[], context=body.context, message=body.message,
+                    workItemUrl=body.workItemUrl, acceptanceCriteria=body.acceptanceCriteria,
                     brain={'systemPrompt': system, 'skill': skill, 'sha256': hashlib.sha256((system + json.dumps(skill, sort_keys=True)).encode()).hexdigest()}, source='runtime')
+        if zentrale_owner is not None:
+            item['zentraleOwner'] = zentrale_owner
+        return self._enqueue(item, body, system, user, skill)
+
+    def resume(self, run_id, expected_revision):
+        from coach_csuite import RunBody, ZentraleRun, build_user_prompt, load_workspace
+        item = self.get(run_id)
+        if item['revision'] != expected_revision or item['status'] != 'failed':
+            raise HTTPException(409, 'Nur ein fehlgeschlagener Auftrag im aktuellen Stand kann fortgesetzt werden.')
+        context = item.get('context') or {}
+        if context.get('clientId') or context.get('clientContext'):
+            raise HTTPException(409, 'Klientenkontext muss vor einem neuen Lauf aktuell geprüft werden.')
+        owner_run = bool(item.get('zentraleOwner'))
+        body_type = ZentraleRun if owner_run else RunBody
+        body = body_type(workspaceId=item['workspaceId'], skillId=item['skillId'],
+                       engine='auto' if owner_run else item['engine'], context=context, message=item.get('message'),
+                       workItemUrl=item.get('workItemUrl'), acceptanceCriteria=item.get('acceptanceCriteria'))
+        brain = item['brain']
+        workspace = load_workspace(body.workspaceId)
+        user = build_user_prompt(workspace, brain['skill'], body)
+        if item.get('preview'):
+            user += '\n\nVorheriger Entwurf als Arbeitsstand:\n' + item['preview']
+        return self._enqueue(item, body, brain['systemPrompt'], user, brain['skill'],
+                             expected_revision=expected_revision)
+
+    def _enqueue(self, item, body, system, user, skill, *, expected_revision=None):
         publish_after = []
         with self.publish_lock:
             with self.lock:
                 if sum(not f.done() for f in self.futures.values()) >= 8:
                     raise HTTPException(429, 'Die Warteschlange ist voll. Bitte später erneut versuchen.')
                 with self.db(publish_after=publish_after) as db:
-                    self._change(db, item)
+                    if expected_revision is not None:
+                        db.execute('BEGIN IMMEDIATE')
+                        item = self.get(item['id'], db)
+                        if item['revision'] != expected_revision or item['status'] != 'failed':
+                            raise HTTPException(409, 'Auftrag wurde geändert. Bitte neu laden.')
+                    self._change(db, item, status='queued', error=None)
                 # Keep the queue slot while Supabase runs outside this lock.
                 self.futures[item['id']] = _InFlight()
             for snapshot in publish_after:
@@ -245,7 +279,40 @@ class Runtime:
 
 
 def install_routes(router, runtime, guard):
-    from coach_csuite import RunBody, from_cloud, guard_cloud, limit_cloud_body
+    from coach_csuite import RunBody, ZentraleRun, from_cloud, guard_cloud, limit_cloud_body
+
+    from coach_zentrale_auth import require_zentrale_owner
+
+    def owned_run(run_id, owner):
+        item = runtime.get(run_id)
+        if item.get('zentraleOwner') != owner:
+            raise HTTPException(404, 'Auftrag nicht gefunden.')
+        return item
+
+    @router.post('/zentrale/runs', status_code=202)
+    def start_zentrale(request: Request, body: ZentraleRun):
+        owner = require_zentrale_owner(request)
+        limit_cloud_body(body)
+        if body.clientId or body.eventId or body.context:
+            raise HTTPException(422, 'Zentrale-Aufträge unterstützen nur den beschriebenen Auftrag.')
+        if not body.acceptanceCriteria.strip():
+            raise HTTPException(422, 'Bitte prüfbare Abnahmekriterien eingeben.')
+        return runtime.create(body, zentrale_owner=owner)
+
+    @router.get('/zentrale/runs')
+    def zentrale_runs(request: Request, workspaceId: str, workItemUrl: str):
+        owner = require_zentrale_owner(request)
+        return {'runs': [item for item in runtime.list(workspaceId)
+                         if item.get('zentraleOwner') == owner and item.get('workItemUrl') == workItemUrl]}
+
+    @router.get('/zentrale/runs/{run_id}')
+    def zentrale_run(request: Request, run_id: str):
+        return owned_run(run_id, require_zentrale_owner(request))
+
+    @router.post('/zentrale/runs/{run_id}/resume', status_code=202)
+    def resume_zentrale(request: Request, run_id: str, expectedRevision: int):
+        owned_run(run_id, require_zentrale_owner(request))
+        return runtime.resume(run_id, expectedRevision)
 
     @router.get('/coo/calendar')
     def coo_calendar(request: Request, refresh: bool = False):
@@ -287,13 +354,16 @@ def install_routes(router, runtime, guard):
         return stand_payload(workspaceId, runtime.list(workspaceId), client)
 
     @router.get('/runs')
-    def runs(request: Request, workspaceId: str = 'coo'):
+    def runs(request: Request, workspaceId: str = 'coo', workItemUrl: str | None = None):
         guard_cloud(request)
         from coach_workspace_stand import configured_client, maybe_sync_linear
         client = configured_client()
         if client is not None:
             maybe_sync_linear(client)
-        return {'ok': True, 'runs': runtime.list(workspaceId)}
+        runs = runtime.list(workspaceId)
+        if workItemUrl is not None:
+            runs = [run for run in runs if run.get('workItemUrl') == workItemUrl]
+        return {'ok': True, 'runs': runs}
 
     @router.post('/runs', status_code=202)
     def start(request: Request, body: RunBody):
@@ -306,6 +376,11 @@ def install_routes(router, runtime, guard):
     def get(request: Request, run_id: str):
         guard_cloud(request)
         return runtime.get(run_id)
+
+    @router.post('/runs/{run_id}/resume', status_code=202)
+    def resume(request: Request, run_id: str, expectedRevision: int):
+        guard(request)
+        return runtime.resume(run_id, expectedRevision)
 
     @router.post('/runs/{run_id}/decision')
     def decide(request: Request, run_id: str, body: Decision):

@@ -37,6 +37,9 @@ updates:
       update-types:
       - minor
       - patch
+# Dirty submodule worktrees are ignored in .gitmodules (`ignore = dirty`).
+# exclude-paths only skips manifest discovery; it does not change `git status`
+# during the pip commit, which is what failed the group update.
 - package-ecosystem: pip
   schedule:
     interval: monthly

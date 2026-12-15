@@ -58,6 +58,13 @@ def cli_path(engine: str) -> str | None:
     return None
 
 
+# References identify work; the runtime does not fetch or update arbitrary URLs.
+WORK_ITEM_PATTERN = (
+    r"^https://(?:github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(?:issues|pull)/[1-9][0-9]*"
+    r"|linear\.app/[A-Za-z0-9_-]+/issue/[A-Z][A-Z0-9]*-[1-9][0-9]*(?:/[A-Za-z0-9_-]+)?)$"
+)
+
+
 class RunBody(BaseModel):
     workspaceId: str = "coo"
     clientId: str | None = None
@@ -68,9 +75,17 @@ class RunBody(BaseModel):
     engine: str = "claude"
     context: dict[str, Any] = Field(default_factory=dict)
     message: str | None = None
+    workItemUrl: str | None = Field(default=None, max_length=300, pattern=WORK_ITEM_PATTERN)
+    acceptanceCriteria: str | None = Field(default=None, max_length=2000)
     # Optional: dashboard fetched Git-brain client-side (fetch ./system-prompt.md).
     systemPrompt: str | None = None
     skills: dict[str, Any] | None = None
+
+
+class ZentraleRun(RunBody):
+    engine: str = "auto"
+    workItemUrl: str = Field(max_length=300, pattern=WORK_ITEM_PATTERN)
+    acceptanceCriteria: str = Field(min_length=1, max_length=2000)
 
 
 class IssueBody(BaseModel):
@@ -265,6 +280,10 @@ def build_user_prompt(ws: dict[str, Any], skill: dict[str, Any] | None, body: Ru
     if body.context:
         parts.append("Kontext (JSON):")
         parts.append(json.dumps(body.context, ensure_ascii=False, indent=2))
+    if body.workItemUrl:
+        parts.append(f"Führender Vorgang: {body.workItemUrl}")
+    if body.acceptanceCriteria:
+        parts.append(f"Abnahmekriterien: {body.acceptanceCriteria}")
     if body.message:
         parts.append("Freie Nachricht vom CEO:")
         parts.append(body.message)
@@ -364,8 +383,51 @@ def run_claude(system: str, user: str) -> str:
         Path(sys_path).unlink(missing_ok=True)
 
 
-def run_vibe(system: str, user: str) -> str:
-    """Run Vibe as a one-shot text model with all agent tools disabled."""
+COACH_MCP_SERVER_PATH = Path(__file__).resolve().parent / "bin" / "coach-api-mcp"
+ZENTRALE_MCP_TOOLS = ("*coach_*", "*espocrm*")
+
+
+def _strip_mcp_sections(text: str) -> str:
+    """Drop inherited MCP server/connector blocks so broken external MCPs do not stall headless runs."""
+    out: list[str] = []
+    skip = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("[[") or (stripped.startswith("[") and not stripped.startswith("[[")):
+            header = stripped.strip("[]").split(".", 1)[0].strip()
+            skip = header in {"mcp_servers", "connectors"}
+        if not skip:
+            out.append(line)
+    return "\n".join(out)
+
+
+def _zentrale_mcp_servers() -> dict:
+    servers = {"coach-api": {"command": "python3", "args": [str(COACH_MCP_SERVER_PATH)]}}
+    env_file = Path.home() / ".env/coach.env"
+    if env_file.is_file():
+        servers["coach-api"]["env"] = {"COACH_MCP_ENV_FILE": str(env_file)}
+    espo_key = Path.home() / ".local/share/espocrm-local/api-key.txt"
+    if espo_key.is_file():
+        espo_mcp = COACH_MCP_SERVER_PATH.parent.parent / "mcp/espocrm.py"
+        servers["espocrm"] = {"command": "python3", "args": [str(espo_mcp), str(espo_key)]}
+    return servers
+
+
+def _ensure_coach_api_mcp(config_path: Path) -> None:
+    text = _strip_mcp_sections(config_path.read_text(encoding="utf-8")) if config_path.is_file() else ""
+    for name, server in _zentrale_mcp_servers().items():
+        text += (
+            f'\n[[mcp_servers]]\nname = {json.dumps(name)}\ntransport = "stdio"\n'
+            f'command = {json.dumps(server["command"])}\nargs = {json.dumps(server["args"])}\n'
+        )
+        if env := server.get("env"):
+            text += "[mcp_servers.env]\n" + "\n".join(f"{key} = {json.dumps(value)}" for key, value in env.items()) + "\n"
+    config_path.write_text(text, encoding="utf-8")
+    config_path.chmod(0o600)
+
+
+def run_vibe(system: str, user: str, *, mcp_tools: tuple[str, ...] = (), provider: str | None = None, timeout: int = DEFAULT_TIMEOUT) -> str:
+    """Run Vibe as a one-shot text model, optionally with specific MCP tools."""
     bin_path = cli_path("vibe")
     if not bin_path:
         raise HTTPException(503, "vibe CLI nicht gefunden")
@@ -379,17 +441,82 @@ def run_vibe(system: str, user: str) -> str:
         # this temporary directory while reusing the owner's provider config.
         vibe_home = root / "vibe-home"
         vibe_home.mkdir(mode=0o700)
-        config = Path.home() / ".vibe/config.toml"
-        if config.is_file():
+        owner_vibe = Path.home() / ".vibe"
+        config = owner_vibe / "config.toml"
+        if provider == "gemini":
+            (vibe_home / "config.toml").write_text(_gemini_vibe_config(), encoding="utf-8")
+        elif config.is_file():
             shutil.copyfile(config, vibe_home / "config.toml")
             (vibe_home / "config.toml").chmod(0o600)
-        return _run_cmd(
-            [bin_path, "--prompt-file", str(prompt_path), "--system-prompt-file", str(system_path),
-             "--output", "text", "--max-turns", "1", "--enabled-tools", "", "--trust"],
-            timeout=DEFAULT_TIMEOUT,
-            cwd=root,
-            env={**os.environ, "VIBE_HOME": str(vibe_home)},
+        isolated_config = vibe_home / "config.toml"
+        if mcp_tools:
+            _ensure_coach_api_mcp(isolated_config)
+        elif provider and isolated_config.is_file():
+            isolated_config.write_text(_strip_mcp_sections(isolated_config.read_text(encoding="utf-8")), encoding="utf-8")
+        # Keys liegen oft in ~/.vibe/.env; ohne Kopie scheitert der Lauf unter
+        # isoliertem VIBE_HOME mit Missing MISTRAL_API_KEY / Keyring-Hinweis.
+        dotenv = owner_vibe / ".env"
+        if dotenv.is_file():
+            shutil.copyfile(dotenv, vibe_home / ".env")
+            (vibe_home / ".env").chmod(0o600)
+        cmd = [
+            bin_path, "--prompt-file", str(prompt_path), "--system-prompt-file", str(system_path),
+            "--output", "text", "--max-turns", "8" if mcp_tools else "1",
+        ]
+        if mcp_tools:
+            cmd.append("--auto-approve")
+            for pattern in mcp_tools:
+                cmd.extend(["--enabled-tools", pattern])
+        else:
+            cmd.extend(["--enabled-tools", ""])
+        cmd.append("--trust")
+        env = {**os.environ, "VIBE_HOME": str(vibe_home)}
+        if provider == "gemini":
+            env["COACH_VIBE_GEMINI_KEY"] = gemini_key()
+            cmd.extend(["--model", "coach-gemini"])
+        elif provider == "mistral":
+            key_file = Path.home() / ".env/mistral.key"
+            if key_file.is_file():
+                env.setdefault("MISTRAL_API_KEY", key_file.read_text(encoding="utf-8").strip())
+            cmd.extend(["--model", "mistral-large-4-0"])
+        if provider:
+            return _run_cmd(cmd, timeout=timeout, cwd=root, env=env)
+        kitty_launch = shutil.which("aos-kitty-launch")
+        if not kitty_launch:
+            return _run_cmd(
+                cmd,
+                timeout=DEFAULT_TIMEOUT,
+                cwd=root,
+                env={**os.environ, "VIBE_HOME": str(vibe_home)},
+            )
+        out_path = root / "stdout.txt"
+        err_path = root / "stderr.txt"
+        done_path = root / "done.rc"
+        import shlex
+        import time
+        shell_cmd = (
+            f"cd {shlex.quote(str(root))} && "
+            f"VIBE_HOME={shlex.quote(str(vibe_home))} "
+            f"{' '.join(shlex.quote(part) for part in cmd)} "
+            f"> >(tee {shlex.quote(str(out_path))}) "
+            f"2> >(tee {shlex.quote(str(err_path))} >&2); "
+            f"echo $? > {shlex.quote(str(done_path))}"
         )
+        subprocess.run(
+            [kitty_launch, "-w", "-t", "Coach Vibe", shell_cmd],
+            capture_output=True, text=True, check=False,
+        )
+        deadline = time.monotonic() + DEFAULT_TIMEOUT
+        while not done_path.is_file():
+            if time.monotonic() > deadline:
+                raise HTTPException(504, "vibe Zeitüberschreitung im Kitty-Fenster")
+            time.sleep(0.5)
+        rc = int((done_path.read_text(encoding="utf-8").strip() or "1"))
+        out = out_path.read_text(encoding="utf-8", errors="replace") if out_path.is_file() else ""
+        err = err_path.read_text(encoding="utf-8", errors="replace") if err_path.is_file() else ""
+        if rc != 0:
+            raise HTTPException(502, f"Engine fehlgeschlagen ({rc}): {err[:800] or 'ohne stderr'}")
+        return out.strip()
 
 
 def run_kimi(system: str, user: str) -> str:
@@ -523,6 +650,102 @@ def create_github_issue(title: str, body: str, labels: list[str]) -> dict[str, A
     return {"ok": True, "url": url, "repo": GH_REPO}
 
 
+def _gemini_vibe_config() -> str:
+    return (
+        '[[providers]]\nname = "coach-gemini"\n'
+        'api_base = "https://generativelanguage.googleapis.com/v1beta/openai"\n'
+        'api_key_env_var = "COACH_VIBE_GEMINI_KEY"\n'
+        '[[models]]\nalias = "coach-gemini"\nprovider = "coach-gemini"\n'
+        f'name = {json.dumps(gemini_model())}\n'
+    )
+
+
+def _write_mcp_json(path: Path, servers: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"mcpServers": servers}), encoding="utf-8")
+
+
+def _run_zentrale_agent(engine: str, system: str, user: str, *, probe: bool = False) -> str:
+    timeout = min(DEFAULT_TIMEOUT, 30) if probe else DEFAULT_TIMEOUT
+    if engine.startswith("vibe-"):
+        return run_vibe(system, user, provider=engine.removeprefix("vibe-"),
+                        mcp_tools=() if probe else ZENTRALE_MCP_TOOLS, timeout=timeout)
+
+    binary = cli_path(engine)
+    if not binary:
+        raise HTTPException(503, f"{engine} CLI fehlt")
+    servers = {} if probe else _zentrale_mcp_servers()
+    prompt = f"{system.strip()}\n\n{user}"
+    with tempfile.TemporaryDirectory(prefix=f"coach-{engine}-") as tmp:
+        root = Path(tmp)
+        env = dict(os.environ)
+        if engine == "codex":
+            codex_home = root / "codex"
+            codex_home.mkdir(mode=0o700)
+            source = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+            if (source / "auth.json").is_file():
+                shutil.copyfile(source / "auth.json", codex_home / "auth.json")
+                (codex_home / "auth.json").chmod(0o600)
+            env["CODEX_HOME"] = str(codex_home)
+            cmd = [binary, "exec", "--ignore-user-config", "--ephemeral", "--sandbox", "read-only",
+                   "--skip-git-repo-check", "--disable", "shell_tool", "-c", 'web_search="disabled"']
+            for name, server in servers.items():
+                prefix = f"mcp_servers.{name}"
+                cmd.extend(["-c", f'{prefix}.command={json.dumps(server["command"])}',
+                            "-c", f'{prefix}.args={json.dumps(server["args"])}'])
+                for key, value in server.get("env", {}).items():
+                    cmd.extend(["-c", f"{prefix}.env.{key}={json.dumps(value)}"])
+            return _run_cmd([*cmd, "-"], timeout=timeout, cwd=root, env=env, input_text=prompt)
+        if engine == "cursor-agent":
+            config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "cursor"
+            isolated_home = root / "home"
+            isolated_config = isolated_home / ".config/cursor"
+            isolated_config.mkdir(parents=True, mode=0o700)
+            if (config / "auth.json").is_file():
+                shutil.copyfile(config / "auth.json", isolated_config / "auth.json")
+                (isolated_config / "auth.json").chmod(0o600)
+            env.update(HOME=str(isolated_home), XDG_CONFIG_HOME=str(isolated_home / ".config"))
+            _write_mcp_json(root / ".cursor/mcp.json", servers)
+            return _run_cmd([binary, "-p", "--trust", "--approve-mcps", "--sandbox", "enabled",
+                             "--output-format", "text", prompt], timeout=timeout, cwd=root, env=env)
+        kimi_home = root / "kimi"
+        kimi_home.mkdir(mode=0o700)
+        source = Path(os.environ.get("KIMI_CODE_HOME") or Path.home() / ".kimi-code")
+        for name in ("config.toml", "device_id"):
+            if (source / name).is_file():
+                shutil.copy2(source / name, kimi_home / name)
+        for name in ("credentials", "oauth"):
+            if (source / name).is_dir():
+                shutil.copytree(source / name, kimi_home / name)
+        _write_mcp_json(kimi_home / "mcp.json", servers)
+        env["KIMI_CODE_HOME"] = str(kimi_home)
+        return _run_cmd([binary, "--prompt", prompt, "--output-format", "text"],
+                        timeout=timeout, cwd=root, env=env)
+
+
+ZENTRALE_ENGINES = ("codex", "cursor-agent", "kimi", "vibe-mistral", "vibe-gemini")
+
+
+def _run_zentrale_fallback(system: str, user: str) -> tuple[str, str]:
+    unavailable = []
+    for engine in ZENTRALE_ENGINES:
+        if engine == "vibe-gemini" and not gemini_key():
+            unavailable.append(engine)
+            continue
+        try:
+            # Probe with a public prompt and no MCP servers before giving a
+            # runner the actual task. A write must never be replayed automatically.
+            probe = _run_zentrale_agent(engine, "Antworte nur mit OK.", "Gib exakt OK aus.", probe=True)
+            if probe.strip().rstrip(".").lower() != "ok":
+                unavailable.append(engine)
+                continue
+        except (HTTPException, OSError):
+            unavailable.append(engine)
+            continue
+        return _run_zentrale_agent(engine, system, user), engine
+    raise HTTPException(503, "Kein Zentrale-Runner verfügbar: " + ", ".join(unavailable))
+
+
 def engine_status() -> list[dict[str, Any]]:
     rows = []
     for engine, binary in ENGINES_CLI.items():
@@ -540,10 +763,12 @@ def run_engine(engine: str, system: str, user: str, skill: dict[str, Any] | None
     engine = (engine or "claude").strip().lower()
     if engine == "stub":
         return run_stub(skill, body), "stub"
+    if isinstance(body, ZentraleRun) and engine in {"auto", "vibe", *ZENTRALE_ENGINES}:
+        return _run_zentrale_fallback(system, user)
     if engine == "claude":
         return run_claude(system, user), "claude"
     if engine == "vibe":
-        return run_vibe(system, user), "vibe"
+        return run_vibe(system, user, mcp_tools=()), "vibe"
     if engine == "kimi":
         return run_kimi(system, user), "kimi"
     if engine == "agy":

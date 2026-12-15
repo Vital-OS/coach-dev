@@ -17,15 +17,28 @@ import WorkerChip from './WorkerChip.jsx'
 import ThemeSheet from './ThemeSheet.jsx'
 import { findNavItem } from './NavigationItems.js'
 import { useCoachUnreadCounts } from '../views/Coach/useCoachUnreadCounts.js'
+import { UiModeProvider, UiModeToggle, useUiMode } from '../views/Coach/uiModeContext.jsx'
+import { visibleNavItems } from '../views/Coach/uiModes.js'
+import { NAV_ITEMS } from './NavigationItems.js'
 import { tailnetLoginAvailable } from '../views/Coach/tailnetLogin.js'
 
 export default function CoachShell() {
+  return (
+    <UiModeProvider>
+      <CoachShellInner />
+    </UiModeProvider>
+  )
+}
+
+function CoachShellInner() {
   const { user, authLoading, signIn, signInEmail, signUpEmail, signOut } = useUser()
   const allowed = useCoachAccess(user)
   const { sidebarPinned, setSidebarPinned } = useSettingsStore()
   const pinned = sidebarPinned !== false && sidebarPinned !== 'false'
   const [route, navigateRoute] = useCoachRoute()
   const unread = useCoachUnreadCounts(allowed && !authLoading ? user?.uid : null)
+  const { mode: uiMode, config: uiModeConfig } = useUiMode()
+  const navItems = visibleNavItems(NAV_ITEMS, uiMode)
 
   const [navExpanded, setNavExpanded] = useState(true)
   const [themeOpen, setThemeOpen] = useState(false)
@@ -52,14 +65,14 @@ export default function CoachShell() {
     }
   }, [allowed])
 
-  const reportExerciseCount = useCallback(
-    (n) => setCounts((prev) => (prev.exercises === n ? prev : { ...prev, exercises: n })),
+  const reportInquiryCount = useCallback(
+    (n) => setCounts((prev) => (prev.inquiries === n ? prev : { ...prev, inquiries: n })),
     [],
   )
   const goTo = (sub) => navigateRoute({ sub, client: '', date: '' })
   const selectClient = useCallback(
     (uid) => {
-      navigateRoute({ sub: 'clients', client: uid, detail: 'workouts', date: '', planId: '' })
+      navigateRoute({ sub: 'clients', client: uid, detail: 'overview', date: '', planId: '' })
     },
     [navigateRoute],
   )
@@ -94,7 +107,7 @@ export default function CoachShell() {
       const list = Array.isArray(items) ? items : []
       const sig = list.map((item) => item.file_id || item.id || '').join('|')
       setInboxItems(list)
-      setCounts((prev) => (prev.exercises === list.length ? prev : { ...prev, exercises: list.length }))
+      setCounts((prev) => (prev.catalog === list.length ? prev : { ...prev, catalog: list.length }))
       if (primed && sig !== prevSig) window.dispatchEvent(new CustomEvent('fitness-inbox-updated'))
       primed = true
       prevSig = sig
@@ -107,7 +120,7 @@ export default function CoachShell() {
 
   const selectInbox = useCallback(
     (exercise) => {
-      navigateRoute({ sub: 'exercises', client: '', date: '' })
+      navigateRoute({ sub: 'catalog', client: '', date: '' })
       if (!exercise) return
       const githubUrl =
         typeof exercise.html_url === 'string' && exercise.html_url.startsWith('https://') ? exercise.html_url : null
@@ -146,15 +159,23 @@ export default function CoachShell() {
   const navCounts = { ...counts, clients: unread.total }
   const current = findNavItem(route.sub)
   const subtitle =
-    route.sub === 'exercises'
-      ? counts.exercises > 0
-        ? `${counts.exercises} offen`
-        : 'Alles freigegeben'
-      : route.sub === 'traction'
-        ? 'Live-Nutzung'
-        : route.sub === 'clients'
-          ? 'Klienten & Betreuung'
-          : 'Verwaltung & Freigaben'
+    route.sub === 'dashboard'
+      ? 'Aktivität & Überblick'
+      : route.sub === 'inquiries'
+        ? counts.inquiries > 0
+          ? `${counts.inquiries} neu`
+          : 'Keine neuen Anfragen'
+        : route.sub === 'catalog'
+          ? counts.catalog > 0
+            ? `Inbox: ${counts.catalog} offen`
+            : 'Katalog & Inbox'
+          : route.sub === 'library'
+            ? 'Programme & Vorlagen'
+            : route.sub === 'traction'
+              ? 'Live-Nutzung'
+              : route.sub === 'clients'
+                ? 'Klienten & Betreuung'
+                : 'Verwaltung & Freigaben'
 
   return (
     <ErrorBoundary>
@@ -166,31 +187,43 @@ export default function CoachShell() {
       >
         {allowed ? (
           <>
-            <CoachSidebar
-              active={route.sub}
-              onNavigate={goTo}
-              counts={navCounts}
-              pinned={pinned}
-              setPinned={setSidebarPinned}
-              user={user}
-              onTheme={() => setThemeOpen(true)}
-              onRefresh={refresh}
-              onSignOut={signOut}
-              onSelectClient={selectClient}
-              onSelectClientChat={selectClientChat}
-              unreadByClient={unread.byClient}
-              unreadClients={unread.unreadClients}
-              onSelectInbox={selectInbox}
-              inboxItems={inboxItems}
-              activeInboxId={inspectorExercise?.file_id || inspectorExercise?.id || null}
-              clientDetail={route.detail || 'workouts'}
-              onSelectClientDetail={selectClientDetail}
-              activeClient={route.client || ''}
-            />
+            {!uiModeConfig.sidebar ? null : (
+              <CoachSidebar
+                items={navItems}
+                active={route.sub}
+                onNavigate={goTo}
+                counts={navCounts}
+                pinned={pinned}
+                setPinned={setSidebarPinned}
+                user={user}
+                onTheme={() => setThemeOpen(true)}
+                onRefresh={refresh}
+                onSignOut={signOut}
+                onSelectClient={selectClient}
+                onSelectClientChat={selectClientChat}
+                unreadByClient={unread.byClient}
+                unreadClients={unread.unreadClients}
+                onSelectInbox={selectInbox}
+                inboxItems={inboxItems}
+                activeInboxId={inspectorExercise?.file_id || inspectorExercise?.id || null}
+                clientDetail={route.detail || 'overview'}
+                onSelectClientDetail={selectClientDetail}
+                activeClient={route.client || ''}
+              />
+            )}
             <div
-              className={`min-w-0 transition-all duration-500 ease-in-out ${pinned ? 'lg:ml-[304px]' : 'lg:ml-[108px]'}`}
+              className={`min-w-0 transition-all duration-500 ease-in-out ${uiModeConfig.sidebar ? (pinned ? 'lg:ml-[304px]' : 'lg:ml-[108px]') : ''}`}
             >
-              <CoachHeader title={current.title} subtitle={subtitle} actions={<WorkerChip />} />
+              <CoachHeader
+                title={current.title}
+                subtitle={uiModeConfig.compact ? '' : subtitle}
+                actions={
+                  <>
+                    <UiModeToggle />
+                    <WorkerChip />
+                  </>
+                }
+              />
               <main
                 className="mx-auto max-w-[1920px] pb-[calc(var(--mobile-nav-height)+12px)] lg:pb-6"
                 style={{ paddingLeft: 'var(--safe-left)', paddingRight: 'var(--safe-right)' }}
@@ -198,12 +231,13 @@ export default function CoachShell() {
                 <Coach
                   sub={route.sub}
                   onInspectExercise={inspectExercise}
-                  onInboxCount={reportExerciseCount}
+                  onInboxCount={reportInquiryCount}
                   unread={unread}
                 />
               </main>
             </div>
             <CoachTabBar
+              items={navItems}
               active={route.sub}
               onNavigate={goTo}
               counts={navCounts}
@@ -219,7 +253,7 @@ export default function CoachShell() {
               unreadClients={unread.unreadClients}
               onSelectInbox={selectInbox}
               inboxItems={inboxItems}
-              clientDetail={route.detail || 'workouts'}
+              clientDetail={route.detail || 'overview'}
               onSelectClientDetail={selectClientDetail}
             />
           </>

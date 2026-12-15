@@ -9,10 +9,11 @@ Catalog/`fitness.api`, Fuel und Relax **in-process**, Coach domains, Catalog UI
 Quartals-FOCUS (3 Monatsmissionen): [FOCUS.md](../FOCUS.md). Ownership: [OWNERSHIP-MAP.md](OWNERSHIP-MAP.md).
 
 Domain **data** (DBs, client files, YAML-KB repo) stay with their owners. No
-second catalog implementation and no mandatory tree-move of `~/dev/backend`
-into this repo.
+second catalog implementation. Gemeinsamer Backend-Code liegt bereits unter
+`coach-dev/backend/`; Restrepo-Abgleich und App-Zusammenführung siehe
+[Coach-Workspace-Konsolidierung](COACH-WORKSPACE-CONSOLIDATION.md).
 
-## Domain APIs (Keeper-Audit 2026-11-09)
+## Domain APIs (Quellprüfung 2026-12-01; laufende Unit separat prüfen)
 
 | Coach route | Mode | Notes |
 | --- | --- | --- |
@@ -45,6 +46,12 @@ returns 502 without taking down other domains or static UI.
 `coach-backends.json` ist absichtlich leer (`{}`). Nur wenn ein Domain-Worker
 bewusst wieder ausgelagert wird, kommt ein Eintrag hinzu — nie auf Coachs
 eigenes `:9150` zeigen.
+
+### Verbleibende Quellabhängigkeit
+
+- **Relax** läuft in-process, aber `relax_api.py` lädt weiterhin
+  `~/dev/relax-dev/server.py` (oder `COACH_RELAX_API_FILE`). Physischer
+  Source-Umzug und Laufzeit-Cutover sind getrennte Abnahmen.
 
 ## Start and manage
 
@@ -136,8 +143,10 @@ historische alternative App-Komposition, kein zusätzlicher Laufzeitdienst.
 | `GET /api/client/<id>/copilot/engines` | verfügbare lokale CLI-Engines; Vibe ist Standard |
 | `GET /api/client/<id>/copilot/chats` | WACLI-Direktchats lesend suchen, exakte Telefonnummer bevorzugen |
 | `POST /api/client/<id>/copilot/draft` | Nachrichten seit der letzten Notiz und Rohnotiz lokal analysieren; liefert nur einen bearbeitbaren Entwurf |
+| `POST /api/copilot/chat` | Sidechat von Lagebrief, Leitstand und Tisch. Loopback oder Tailnet `:8443` (Owner-Login, Host `*.ts.net`), nie Funnel. Herkunft `vos-zentrale.web.app` (plus localhost). Vibe, eine Antwort, kein Chat-Protokoll auf der Platte. |
 
-Alle Routen sind loopback-only. WACLI läuft mit `--read-only`; die Coach-API
+Alle Routen sind loopback-only. Der Seitenchat lässt zusätzlich die Herkunft der
+VOS-Zentrale zu, direkt vom Laptop oder über `https://ideapad.tail7a15d6.ts.net:8443/api/copilot`. Der Funnel bleibt ohne diesen Pfad. WACLI läuft mit `--read-only`; die Coach-API
 persistiert keinen Chatdump. Vibe läuft mit temporärem `VIBE_HOME`, damit auch
 sein lokales Sitzungsprotokoll nach dem Lauf entfernt wird. Andere ausgewählte
 CLIs können eigene Verlaufsregeln haben. Die Praxisansicht speichert nur den
@@ -145,7 +154,31 @@ bearbeiteten Entwurf über die angemeldete Coach-Supabase-Session. Der
 Altbestand-Import verwendet stabile Pfade und überschreibt abweichende
 Supabase-Dokumente nicht.
 
-`bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand` und `coach_clients`. Zurück kommen Titel, Status, Linear-Kennung und Klientenname. Entwurf, Notiz und Plan bleiben auf der API. Kein Funnel, kein eigener Port.
+`bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand`, `coach_clients`, `coach_pulse` sowie Stammdaten `klienten_*` (Surface aus `~/.local/Klienten/lib/clientctl/registry.py`) gegen `/api/stammdaten` (`coach_stammdaten.py` → clientctl). Rename/Delete brauchen `apply=true`. Entwurf, Notiz und Plan bleiben auf der API. Kein Funnel, kein eigener Port. Bootstrap `klienten-mcp` spricht clientctl noch direkt; langfristig reicht coach-mcp.
+
+`mcp/server.py` (`bin/coach-api-mcp`) ist der zweite stdio-MCP für Coding-Agenten und spricht die fachlichen Routen derselben API an: Praxis-Klienten, Sessions, Journal, Pläne, Inbox, Check-in-Rhythmus. Lesen ist der Normalfall; `coach_feedback` schreibt nur mit `confirm=true`. URL und Token kommen aus `COACH_API` / `COACH_API_TOKEN` oder `~/.env/coach.env` (`COACH_MCP_ENV_FILE`). Konfiguration: [mcp/README.md](../mcp/README.md).
+
+## Buchhaltung (seit 2026-12-08)
+
+PWA aus Workspace scavenged nach `klienten-ui/buchhaltung/`; Backend
+`coach_buchhaltung.py` (SQLite-Sync + hledger-Reports). Legacy
+Invoice/hledger-Export aus `klienten-python` ist über
+`coach_legacy_clients` mitgemountet (`/api/billing`, `/api/hledger`,
+`/konsole/api/…`).
+
+| Route | Zweck |
+| --- | --- |
+| `/buchhaltung/` | Vanilla-PWA (offline IndexedDB + Sync) |
+| `GET/PUT/DELETE /api/buchhaltung/transactions[/{id}]` | Sync-Store |
+| `PUT/GET/DELETE /api/buchhaltung/receipts/…` | Belegfotos (BLOB in `store.sqlite`) |
+| `GET /api/buchhaltung/hledger/{status,bal,is,journal}` | Reports gegen Journal |
+| `POST /api/buchhaltung/hledger/export-tx` | PWA-Tx → Journal (`pwa_tx_id:`) |
+| `/api/billing/*`, `/api/hledger/*` | Praxis-Invoices → Journal-Export |
+
+- **SSOT Journal:** `~/.local/buchhaltung/YYYY.journal` (`HLEDGER_JOURNAL_DIR`)
+- **Sync-DB:** `~/.local/buchhaltung/store.sqlite` (`BUCHHALTUNG_ROOT`)
+- **Zugang:** `local_only` (Loopback / Tailnet `:8443`), nie Funnel
+- **Tests:** `PYTHONPATH=backend:. python3 -m unittest tests.test_buchhaltung`
 
 ## Org-Dashboard-API (`/api/org`, seit 2026-11-13)
 

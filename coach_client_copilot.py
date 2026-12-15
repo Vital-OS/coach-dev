@@ -14,7 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from coach_local_plans import clients_root, local_only, plans_module
+from coach_local_plans import _is_tailnet_ip, clients_root, local_only, plans_module
 
 CLI_ENGINES = (
     ("vibe", "Vibe"),
@@ -258,3 +258,187 @@ def draft(client_id: str, body: DraftBody, request: Request):
         "lastMessageAt": messages[-1]["when"] if messages else None,
         "rawChatStored": False,
     }, headers={"Cache-Control": "no-store"})
+
+
+# Seitenchat der Zentrale. local_only lehnt fremde POST-Herkünfte ab; diese eine
+# Route lässt die öffentliche Zentrale vom Laptop und aus dem Tailnet zu.
+PAGE_CHAT_PATH = "/api/copilot/chat"
+PAGE_ORIGINS = frozenset({
+    "https://vos-zentrale.web.app",
+    "https://vos-zentrale.firebaseapp.com",
+    "https://vos-coach.vercel.app",
+    "https://vos-coach.web.app",
+    "https://vos-coach.firebaseapp.com",
+})
+PAGE_IDS = frozenset({"hub", "lagebrief", "leitstand", "tisch"})
+PAGE_CHAT_SYSTEM = """Du bist Daniels Copilot neben dem Coach Hub und den Führungsseiten der Zentrale.
+Antworte kurz auf Deutsch. Nutze den Seitenauszug, den Puls, den Stand und den bisherigen Chat.
+Der Puls ist die gemessene Lage von diesem Laptop: Rhythmus, Queue, letzte Entscheide.
+Im Rhythmus stehen K- und T-Kennungen, keine Klarnamen.
+Der Stand nennt Auftragstitel und Issues, ohne Klientennamen und ohne Entwürfe.
+Zwei Browser-Flächen: vos-zentrale.web.app (vitalos-prod, Führung) und vos-coach.web.app (fitness-aos, Praxis).
+Verbunden über diesen Laptop-Dienst (coach-api): Puls, Stand, Sidechat. Kein gemeinsames Firebase-Web-Login.
+Erfinde keine Zahlen, Namen oder Beschlüsse. Fehlt etwas, sag das in einem Satz.
+Gib nur die Antwort aus, ohne Vorrede."""
+
+
+class ChatTurn(BaseModel):
+    role: str = Field(max_length=16)
+    text: str = Field(default="", max_length=2000)
+
+
+class ChatBody(BaseModel):
+    page: str = Field(max_length=20)
+    question: str = Field(min_length=1, max_length=2000)
+    context: str = Field(default="", max_length=6000)
+    history: list[ChatTurn] = Field(default_factory=list, max_length=8)
+    # shortcut: only vibe, add the engine list when a second CLI is needed in this panel.
+    engine: str = DEFAULT_ENGINE
+
+
+def _page_host(request: Request) -> str:
+    return (request.url.hostname or "").lower()
+
+
+def _loopback_page(request: Request) -> bool:
+    client = request.client.host if request.client else ""
+    host = _page_host(request)
+    if client == "testclient" and host == "testserver":
+        return True
+    return client in {"127.0.0.1", "::1", "localhost"} and host in {"127.0.0.1", "localhost", "::1"}
+
+
+def _owner_logins() -> set[str]:
+    raw = os.environ.get("COACH_ORG_TAILNET_LOGINS", "nimmsel23@gmail.com,nimmdaniel@gmail.com")
+    return {item.strip().lower() for item in raw.split(",") if item.strip()}
+
+
+def _tailnet_page(request: Request) -> bool:
+    """Tailscale Serve auf :8443. Der Funnel setzt dasselbe Login nicht ohne Funnel-Header."""
+    login = request.headers.get("tailscale-user-login", "").strip().lower()
+    client = request.client.host if request.client else ""
+    if not login or login not in _owner_logins() or not _page_host(request).endswith(".ts.net"):
+        return False
+    return client == "testclient" or _is_tailnet_ip(client)
+
+
+def _page_origin_ok(origin: str) -> bool:
+    origin = origin.rstrip("/")
+    if not origin:
+        return True
+    if origin in PAGE_ORIGINS:
+        return True
+    return origin.startswith("http://127.0.0.1") or origin.startswith("http://localhost")
+
+
+def guard_page_chat(request: Request) -> None:
+    if "tailscale-funnel-request" in request.headers:
+        raise HTTPException(403, "Nicht über Funnel.")
+    loopback = _loopback_page(request)
+    if loopback and any(name in request.headers for name in ("x-forwarded-for", "x-forwarded-host", "forwarded")):
+        raise HTTPException(403, "Nicht über Proxy.")
+    if not loopback and not _tailnet_page(request):
+        raise HTTPException(403, "Copilot-Sidechat nur im Tailnet dieses Laptops.")
+    if not _page_origin_ok(request.headers.get("origin") or ""):
+        raise HTTPException(403, "Diese Herkunft darf den Copilot nicht aufrufen.")
+
+
+def page_stand() -> dict:
+    try:
+        from coach_workspace_stand import copilot_stand
+        return copilot_stand()
+    except Exception:
+        logging.warning("Page copilot has no stand")
+        return {"available": False}
+
+
+def _vibe_reason(error: HTTPException) -> str:
+    detail = " ".join(str(error.detail or "").split())
+    return re.sub(r"(?i)(key|token|secret|password)\s*[=:]\s*\S+", r"\1=<redacted>", detail)[:180]
+
+
+def _vibe_failure_text(error: HTTPException) -> str:
+    reason = _vibe_reason(error).lower()
+    if error.status_code == 503 or any(part in reason for part in ("api_key", "api key", "keyring", "anmeldung")):
+        return "Antwort mit vibe fehlgeschlagen. Prüfe die CLI-Anmeldung und versuche es erneut."
+    if reason:
+        return f"Vibe hat keine Antwort geliefert. {_vibe_reason(error)}"
+    return "Vibe hat keine Antwort geliefert. Nochmal senden."
+
+
+def page_pulse() -> dict:
+    try:
+        from coach_pulse import copilot_pulse
+        return copilot_pulse()
+    except Exception:
+        logging.warning("Page copilot has no pulse")
+        return {"available": False}
+
+
+def _chat_prompt(body: ChatBody) -> str:
+    turns = [
+        {"role": turn.role, "text": turn.text.strip()}
+        for turn in body.history
+        if turn.role in {"user", "assistant"} and turn.text.strip()
+    ]
+    return json.dumps({
+        "page": body.page,
+        "excerpt": body.context.strip(),
+        "pulse": page_pulse(),
+        "stand": page_stand(),
+        "history": turns[-8:],
+        "question": body.question.strip(),
+    }, ensure_ascii=False)
+
+
+@router.post(PAGE_CHAT_PATH)
+def page_chat(body: ChatBody, request: Request):
+    from coach_csuite import RunBody, cli_path, run_engine
+
+    guard_page_chat(request)
+    if body.page not in PAGE_IDS:
+        raise HTTPException(422, "Unbekannte Seite.")
+    engine = (body.engine or DEFAULT_ENGINE).strip().lower()
+    if engine != DEFAULT_ENGINE:
+        raise HTTPException(422, "Dieser Sidechat läuft mit Vibe.")
+    if not cli_path(engine):
+        raise HTTPException(503, "vibe CLI ist auf diesem Rechner nicht verfügbar.")
+    try:
+        output, used = run_engine(engine, PAGE_CHAT_SYSTEM, _chat_prompt(body), None, RunBody(engine=engine))
+    except HTTPException as error:
+        logging.warning(
+            "Page copilot failed using %s (HTTP %s): %s",
+            engine, error.status_code, _vibe_reason(error),
+        )
+        raise HTTPException(error.status_code, _vibe_failure_text(error)) from error
+    except Exception as error:
+        logging.exception("Page copilot failed using %s", engine)
+        raise HTTPException(502, "Vibe hat keine Antwort geliefert. Nochmal senden.") from error
+    answer = output.strip()
+    if not answer:
+        raise HTTPException(502, "Copilot lieferte keine Antwort.")
+    return JSONResponse({"answer": answer, "engine": used}, headers={"Cache-Control": "no-store"})
+
+
+class PrivateNetworkHeader:
+    """Chrome blockt öffentliche Seiten zu 127.0.0.1 ohne dieses eine Header."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") != "http" or scope.get("path") != PAGE_CHAT_PATH:
+            await self.app(scope, receive, send)
+            return
+        headers = {key.decode().lower(): value.decode() for key, value in scope.get("headers") or []}
+        allow = _page_origin_ok(headers.get("origin", ""))
+
+        async def send_wrap(message):
+            if allow and message["type"] == "http.response.start":
+                patched = list(message.get("headers") or [])
+                if not any(key.lower() == b"access-control-allow-private-network" for key, _ in patched):
+                    patched.append((b"access-control-allow-private-network", b"true"))
+                message = {**message, "headers": patched}
+            await send(message)
+
+        await self.app(scope, receive, send_wrap)

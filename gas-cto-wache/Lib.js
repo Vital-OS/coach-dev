@@ -35,6 +35,12 @@ function gmailAfterTag_(seit) {
   return Utilities.formatDate(d, CTO_WACHE.ZEITZONE, 'yyyy/MM/dd');
 }
 
+/** before: ist der folgende Tag, damit der Cursor-Tag noch in der Suche liegt. */
+function gmailBeforeTag_(cursorIso) {
+  var d = new Date(new Date(cursorIso).getTime() + 86400000);
+  return Utilities.formatDate(d, CTO_WACHE.ZEITZONE, 'yyyy/MM/dd');
+}
+
 function vorTagen_(tage, ref) {
   return new Date((ref || new Date()).getTime() - tage * 86400000);
 }
@@ -43,8 +49,8 @@ function standardSignalQuery_() {
   var postfach = ceoPostfach_();
   return [
     '(to:' + postfach + ' (subject:"[CEO]" OR subject:"[CEO-DISPATCH]"))',
-    'subject:"Run failed"',
-    '(from:vercel.com subject:Failed)',
+    '(subject:"Run failed" (subject:main OR subject:master) -subject:preview)',
+    '(from:vercel.com subject:Failed subject:production -subject:preview)',
     '((from:firebase OR from:cloudmonitoring.googleapis.com OR subject:"Google Cloud" OR subject:"[Firebase]") (subject:Alert OR subject:Incident))',
     '(subject:Dependabot OR subject:"Security alert" OR subject:"security vulnerability")',
     '(subject:"Payment failed" OR subject:"Payment failure" OR subject:"billing failed")',
