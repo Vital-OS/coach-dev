@@ -22,9 +22,6 @@ function wienDatum_(datum) {
   return Utilities.formatDate(datum || new Date(), 'Europe/Vienna', 'yyyy-MM-dd');
 }
 
-function teamKey_() { return prop_('LINEAR_TEAM') || PRW.LINEAR_TEAM; }
-function projektName_() { return prop_('LINEAR_PROJEKT') || PRW.LINEAR_PROJEKT; }
-function statusName_() { return prop_('LINEAR_STATUS') || PRW.LINEAR_STATUS; }
 function githubRepo_() { return prop_('GITHUB_REPO') || PRW.GITHUB_REPO; }
 function geminiModell_() { return prop_('GEMINI_MODEL') || PRW.GEMINI_MODELL; }
 

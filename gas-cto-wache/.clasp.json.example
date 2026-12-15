@@ -10,7 +10,6 @@
     "Http.js",
     "Notify.js",
     "Github.js",
-    "Linear.js",
     "Wochenliste.js",
     "Signale.js",
     "Setup.js"

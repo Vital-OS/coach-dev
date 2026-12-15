@@ -7,7 +7,7 @@ var PFLICHT_PROPERTIES = ['DANIEL_EMAIL'];
 var OPTIONALE_PROPERTIES = [
   'GEMINI_API_KEY', 'GEMINI_MODEL', 'GITHUB_TOKEN', 'GITHUB_REPO',
   'YOUTUBE_API_KEY', 'YOUTUBE_CHANNEL_ID', 'GBP_TEXT_URL', 'GBP_TEXT',
-  'LINEAR_API_KEY', 'LINEAR_TEAM', 'LINEAR_PROJEKT', 'LINEAR_STATUS',
+  'GITHUB_ISSUES_TOKEN', 'ISSUE_REPO',
   'BEFUNDE_SHEET_ID', 'ZUSAETZLICHE_NAMEN', 'VITALOS_URL', 'DRY_RUN',
 ];
 
@@ -26,29 +26,38 @@ function triggerEntfernen() {
   });
 }
 
-/** Prüft Properties und, wenn ein Linear-Key da ist, Workspace, Team und Projekt. Schreibt nichts. */
+/** Prüft Properties und, wenn ein GitHub-Token da ist, Quell-Repo und Issue-Repo. Schreibt nichts. */
 function einrichtungPruefen() {
   var fehlt = PFLICHT_PROPERTIES.filter(function (n) { return !prop_(n); });
   console.log(fehlt.length ? 'Fehlende Script Properties: ' + fehlt.join(', ') : 'Alle Pflicht-Properties gesetzt.');
   console.log('Optional gesetzt: ' + OPTIONALE_PROPERTIES.filter(function (n) { return prop_(n); }).join(', '));
-  console.log('Modus: ' + (istTestlauf_() ? 'TESTLAUF (DRY_RUN nicht „false“) – keine Mail, kein Linear-Schreiben.' : 'SCHARF'));
+  console.log('Modus: ' + (istTestlauf_() ? 'TESTLAUF (DRY_RUN nicht „false“) – keine Mail, keine Issues.' : 'SCHARF'));
   if (!prop_('GEMINI_API_KEY')) console.log('nicht eingerichtet');
   if (!prop_('GBP_TEXT_URL') && !prop_('GBP_TEXT')) console.log('Google Business Profile nicht scriptbar');
-  if (prop_('LINEAR_API_KEY')) {
+  if (issueToken_()) {
     try {
-      var kontext = linearKontext_();
-      console.log('Linear ok: ' + kontext.team.key + ' / ' + kontext.projekt.name + (kontext.fallback ? ' / ' + PRW.STATUS_FALLBACK : ''));
+      var quelle = githubApi_('get', '/repos/' + githubRepo_());
+      console.log('GitHub Quell-Repo ok: ' + githubRepo_() + (quelle.private ? ' (privat)' : ' (öffentlich)'));
     } catch (e) {
-      console.log('Linear nicht erreichbar: ' + e.message);
+      console.log('GitHub Quell-Repo nicht lesbar: ' + e.message);
     }
+    try {
+      var kontext = githubIssueKontext_();
+      console.log('GitHub-Issues ok: ' + kontext.repo + (kontext.privat ? ' (privat)' : ' (öffentlich)') +
+        (kontext.schreiben ? ', Schreibrecht ja' : ', Schreibrecht NEIN: Token braucht „Issues: Lesen und Schreiben“'));
+    } catch (e) {
+      console.log('GitHub-Issues nicht erreichbar: ' + e.message);
+    }
+  } else {
+    console.log('GITHUB_TOKEN fehlt: kein Repo-Abgleich, keine THE-FIRE-Issues');
   }
   var trigger = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
   console.log('Trigger: ' + trigger.join(', '));
 }
 
-/** Beide Routinen im Testlauf, auch wenn DRY_RUN schon „false“ ist. Keine Mail, kein Linear-Schreiben, kein Tagesstempel. */
+/** Beide Routinen im Testlauf, auch wenn DRY_RUN schon „false“ ist. Keine Mail, keine Issues, kein Tagesstempel. */
 function testlaufAlle() {
-  console.log('testlaufAlle: es wird nichts verschickt und nichts in Linear geschrieben.');
+  console.log('testlaufAlle: es wird nichts verschickt und kein Issue angelegt.');
   laufKonsistenz_(true, true, new Date());
   laufFire_(true, true, new Date());
 }

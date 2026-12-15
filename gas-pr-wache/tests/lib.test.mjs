@@ -203,7 +203,4 @@ test('Pakete, Issue-Text und Entscheidung', () => {
   assert.equal(g.fireEntscheidAusIssues_([{ id: 'jetzt' }], true, [], hash).art, 'ruhe');
   assert.equal(g.fireEntscheidAusIssues_([], false, [{ wartet: true, hash }], hash).art, 'kommentar');
   assert.equal(g.fireEntscheidAusIssues_([], false, [{ wartet: true, hash: 'andere' }], hash).art, 'neu');
-  assert.equal(g.statusWaehlen_([{ id: '1', name: 'Wartet auf Daniel', type: 'unstarted' }], 'Wartet auf Daniel').fallback, false);
-  assert.equal(g.statusWaehlen_([{ id: 'b', name: 'Backlog', type: 'backlog' }], 'Wartet auf Daniel').fallback, true);
-  assert.equal(g.statusWaehlen_([{ id: 'b', name: 'Backlog', type: 'backlog' }], 'Wartet auf Daniel').state.id, 'b');
 });

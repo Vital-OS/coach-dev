@@ -37,10 +37,10 @@ function triggerEntfernen() {
   });
 }
 
-/** Prüft Properties und ob GitHub, optional Linear und Gmail antworten. Schreibt nur ins Log. */
+/** Prüft Properties und ob GitHub (Repo, Owner-Issues) und Gmail antworten. Schreibt nur ins Log. */
 function einrichtungPruefen() {
   var pflicht = ['DANIEL_EMAIL', 'GITHUB_TOKEN'];
-  var optional = ['LINEAR_API_KEY', 'DECISIONS_REPO', 'DECISIONS_BRANCH', 'LINEAR_TEAM_KEY', 'LINEAR_OWNER_LABEL', 'SIGNAL_QUERY', 'CEO_POSTFACH', 'DRY_RUN'];
+  var optional = ['DECISIONS_REPO', 'DECISIONS_BRANCH', 'OWNER_LABEL', 'SIGNAL_QUERY', 'CEO_POSTFACH', 'DRY_RUN'];
   pflicht.forEach(function (k) {
     console.log(k + ': ' + (prop_(k) ? 'gesetzt' : 'FEHLT'));
   });
@@ -60,14 +60,12 @@ function einrichtungPruefen() {
   } else {
     console.log('GitHub: übersprungen, GITHUB_TOKEN fehlt');
   }
-  if (prop_('LINEAR_API_KEY')) {
+  if (prop_('GITHUB_TOKEN')) {
     try {
-      console.log('Linear: ' + (linearErreichbar_() ? 'erreichbar' : 'Antwort ohne Konto'));
+      console.log('Owner-Issues (' + ownerLabel_() + '): ' + githubOwnerEntscheidungen_().length + ' offen');
     } catch (e) {
-      console.log('Linear: nicht erreichbar: ' + maskieren_(e.message));
+      console.log('Owner-Issues nicht lesbar: ' + maskieren_(e.message));
     }
-  } else {
-    console.log('Linear: nicht eingerichtet (optional)');
   }
   try {
     var q = signalSuchquery_(prop_('SIGNAL_QUERY'), gmailAfterTag_(signaleSeit_()));

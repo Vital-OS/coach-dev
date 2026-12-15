@@ -45,16 +45,11 @@ function umgebung(opts = {}) {
     DANIEL_EMAIL: 'daniel@example.com',
     GEMINI_API_KEY: 'test-gemini',
     GITHUB_TOKEN: 'test-github',
-    LINEAR_API_KEY: 'test-linear',
     YOUTUBE_CHANNEL_ID: 'UC_TEST',
     ...(opts.props || {}),
   };
   const antwort = (code, text) => ({ getResponseCode: () => code, getContentText: () => text });
   const gemini = (obj) => antwort(200, JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(obj) }] } }] }));
-  const states = opts.states === 'backlog'
-    ? [{ id: 'b1', name: 'Backlog', type: 'backlog' }]
-    : [{ id: 'st1', name: 'Wartet auf Daniel', type: 'unstarted' }, { id: 'b1', name: 'Backlog', type: 'backlog' }];
-
   function issueListe() {
     const videos = bridge.youtubeRssLesen_(VIDEO_XML);
     const dateien = [
@@ -64,21 +59,18 @@ function umgebung(opts = {}) {
     const hash = bridge.fireHash_(dateien, videos);
     const titel = bridge.fireTitel_(bridge.isoKwAusDatum_('2026-12-09').kw);
     if (opts.linear === 'diese-woche') {
-      return [{
-        id: 'cur', identifier: 'ELD-9', title: titel, url: 'https://linear.app/eldaniiio/issue/ELD-9',
-        description: 'Owner: Nila West\n\nQuelle: ' + hash,
-        state: { name: 'Backlog' },
-        children: { nodes: [{ id: 'c', identifier: 'ELD-10', title: 'willhaben-Anzeige', url: 'https://linear.app/eldaniiio/issue/ELD-10', state: { name: 'Wartet auf Daniel' } }] },
-      }];
+      return [
+        { number: 9, title: titel, html_url: 'https://github.com/nimmsel23/vos/issues/9', body: 'Owner: Nila West\n\nQuelle: ' + hash, state: 'open', labels: [{ name: 'pr-entwurf' }] },
+        { number: 10, title: 'willhaben-Anzeige', html_url: 'https://github.com/nimmsel23/vos/issues/10', body: 'Teil von #9\n\nText', state: 'open', labels: [{ name: 'pr-entwurf' }, { name: 'owner-gate' }] },
+      ];
     }
     if (opts.linear === 'offen') {
       return [{
-        id: 'prev', identifier: 'ELD-3', title: 'KW49 THE FIRE Entwürfe zur Freigabe',
-        url: 'https://linear.app/eldaniiio/issue/ELD-3',
-        description: 'Owner: Nila West\n\nQuelle: ' + hash,
-        state: { name: 'Wartet auf Daniel' },
-        children: { nodes: [] },
-      }];
+        number: 3, title: 'KW49 THE FIRE Entwürfe zur Freigabe',
+        html_url: 'https://github.com/nimmsel23/vos/issues/3',
+        body: 'Owner: Nila West\n\nQuelle: ' + hash,
+        state: 'open', labels: [{ name: 'pr-entwurf' }, { name: 'owner-gate' }],
+      }, { number: 4, title: 'ist ein PR', html_url: 'x', body: '', state: 'open', labels: [], pull_request: {} }];
     }
     return [];
   }
@@ -110,27 +102,22 @@ function umgebung(opts = {}) {
         }
         return gemini({ befunde: [{ regel: 'wellness', quelle: 'https://vitalos.at/', auszug: 'Yoga', text: 'Yoga wirkt wie Wellness', hit: false }] });
       }
-      if (u.includes('api.linear.app')) {
-        if (payload.includes('issueCreate')) {
+      if (u.includes('api.github.com/repos/nimmsel23/vos')) {
+        const auth = opt && opt.headers && opt.headers.Authorization;
+        if (opts.issueToken !== 'aus' && auth !== 'Bearer ' + (store.GITHUB_ISSUES_TOKEN || store.GITHUB_TOKEN)) return antwort(401, JSON.stringify({ message: 'Bad credentials' }));
+        if (u.endsWith('/issues') && opt.method === 'post') {
           schreib.push('issueCreate');
-          mutationen.push(JSON.parse(payload));
-          const n = mutationen.length;
-          return antwort(200, JSON.stringify({ data: { issueCreate: { success: true, issue: { id: 'i' + n, identifier: 'ELD-' + n, url: 'https://linear.app/eldaniiio/issue/ELD-' + n } } } }));
+          mutationen.push({ art: 'issue', url: u, ...JSON.parse(payload) });
+          const n = mutationen.length + 20;
+          return antwort(201, JSON.stringify({ number: n, html_url: 'https://github.com/nimmsel23/vos/issues/' + n }));
         }
-        if (payload.includes('commentCreate')) {
+        if (u.endsWith('/comments') && opt.method === 'post') {
           schreib.push('commentCreate');
-          mutationen.push(JSON.parse(payload));
-          return antwort(200, JSON.stringify({ data: { commentCreate: { success: true } } }));
+          mutationen.push({ art: 'kommentar', url: u, ...JSON.parse(payload) });
+          return antwort(201, JSON.stringify({ id: 1 }));
         }
-        if (payload.includes('organization')) {
-          return antwort(200, JSON.stringify({ data: {
-            organization: { name: opts.org || 'Eldanioo' },
-            teams: { nodes: [{ id: 'team1', key: 'ELD' }] },
-            workflowStates: { nodes: states },
-            projects: { nodes: opts.projekt === 'fehlt' ? [] : [{ id: 'pr1', name: 'Content & Social Media' }] },
-          } }));
-        }
-        return antwort(200, JSON.stringify({ data: { issues: { nodes: issueListe() } } }));
+        if (u.includes('/issues?')) return antwort(200, JSON.stringify(issueListe()));
+        return antwort(200, JSON.stringify({ private: true, has_issues: opts.issuesAus !== true, permissions: { push: opts.nurLesen !== true } }));
       }
       if (u === 'https://vitalos.at/' || u === 'https://vitalos.at') {
         return antwort(200, opts.seite === 'sauber' ? START_SAUBER : START_SCHMUTZIG);
@@ -180,7 +167,7 @@ function nurLesen(schreib) {
   return schreib.filter((s) => s === 'mail' || s === 'issueCreate' || s === 'commentCreate' || s.startsWith('appendRow'));
 }
 
-test('Testlauf schreibt keine Mail, kein Linear und keine Tabelle', () => {
+test('Testlauf schreibt keine Mail, kein Issue und keine Tabelle', () => {
   const { ctx, schreib, logs } = umgebung();
   assert.equal(ctx.istTestlauf_(), true);
   ctx.testlaufAlle();
@@ -311,29 +298,44 @@ test('scharfer THE-FIRE-Lauf legt Parent und Unterissues an und mailt die Links'
   env.ctx.laufFire_(false, true, new Date());
   assert.equal(env.mails.length, 1);
   assert.equal(env.mails[0].to, 'daniel@example.com');
-  assert.equal(env.mutationen.filter((m) => m.query.includes('issueCreate')).length, 4);
-  const titel = env.mutationen.map((m) => m.variables.input.title);
-  assert.equal(titel[0], 'KW50 THE FIRE Entwürfe zur Freigabe');
+  const issues = env.mutationen.filter((m) => m.art === 'issue');
+  assert.equal(issues.length, 4);
+  assert.equal(issues[0].title, 'KW50 THE FIRE Entwürfe zur Freigabe');
+  assert.deepEqual(issues[0].labels, ['pr-entwurf']);
+  const titel = issues.map((m) => m.title);
   assert.ok(titel.includes('willhaben-Anzeige'));
   assert.ok(titel.includes('Google-Profilbeschreibung'));
   assert.ok(titel.some((t) => t.startsWith('YouTube:')));
-  env.mutationen.slice(1).forEach((m) => {
-    assert.equal(m.variables.input.description.startsWith('Owner: Nila West'), true);
-    assert.equal(m.variables.input.stateId, 'st1');
-    assert.equal(m.variables.input.parentId, 'i1');
-    assert.equal(m.variables.input.description.includes('Daniel wohnt in Wien'), false);
+  issues.slice(1).forEach((m) => {
+    assert.match(m.body, /^Teil von #21\n\nOwner: Nila West/);
+    assert.deepEqual(m.labels, ['pr-entwurf', 'owner-gate']);
+    assert.equal(m.body.includes('Daniel wohnt in Wien'), false);
   });
-  assert.match(env.mutationen[0].variables.input.description, /Quelle:/);
-  assert.match(env.mutationen[0].variables.input.description, /nicht geschrieben/);
-  assert.doesNotMatch(env.mails[0].body, /Backlog/);
-  assert.match(env.mails[0].body, /linear\.app/);
+  assert.match(issues[0].body, /Quelle:/);
+  assert.match(issues[0].body, /nicht geschrieben/);
+  const kommentar = env.mutationen.find((m) => m.art === 'kommentar');
+  assert.match(kommentar.url, /\/issues\/21\/comments$/);
+  assert.match(kommentar.body, /- \[ \] #22/);
+  assert.match(env.mails[0].body, /github\.com\/nimmsel23\/vos\/issues\/21/);
+  assert.doesNotMatch(env.mails[0].body, /linear/i);
+  assert.equal(env.fetches.some((u) => u.includes('linear')), false);
 });
 
-test('fehlender Status fällt auf Backlog zurück und steht in der Mail', () => {
-  const env = umgebung({ props: { DRY_RUN: 'false' }, states: 'backlog' });
+test('Token ohne Schreibrecht legt nichts an und meldet den Fehler einmal', () => {
+  const env = umgebung({ props: { DRY_RUN: 'false' }, nurLesen: true });
   env.ctx.laufFire_(false, true, new Date());
-  assert.match(env.mails[0].body, /Backlog/);
-  assert.equal(env.mutationen[1].variables.input.stateId, 'b1');
+  assert.equal(env.schreib.filter((s) => s === 'issueCreate').length, 0);
+  assert.equal(env.mails.length, 1);
+  assert.match(env.mails[0].body, /keine Issues anlegen/);
+  assert.doesNotMatch(env.mails[0].body, /test-github/);
+});
+
+test('ISSUE_REPO und GITHUB_ISSUES_TOKEN sind überschreibbar, der Token steht nur im Header', () => {
+  const env = umgebung({ props: { ISSUE_REPO: 'nimmsel23/anders' } });
+  assert.equal(env.ctx.issueRepo_(), 'nimmsel23/anders');
+  const eigen = umgebung({ props: { GITHUB_ISSUES_TOKEN: 'nur-issues' } });
+  assert.equal(eigen.ctx.issueToken_(), 'nur-issues');
+  assert.equal(umgebung().ctx.issueRepo_(), 'nimmsel23/vos');
 });
 
 test('offene Entwürfe ohne Quellenänderung: Kommentar, keine neuen Entwürfe, keine Mail', () => {
@@ -342,34 +344,36 @@ test('offene Entwürfe ohne Quellenänderung: Kommentar, keine neuen Entwürfe, 
   assert.equal(env.mails.length, 0);
   assert.equal(env.schreib.filter((s) => s === 'issueCreate').length, 0);
   assert.equal(env.schreib.filter((s) => s === 'commentCreate').length, 1);
-  assert.match(env.mutationen[0].variables.body, /Keine neuen Varianten/);
+  assert.match(env.mutationen[0].body, /Keine neuen Varianten/);
+  assert.match(env.mutationen[0].url, /\/issues\/3\/comments$/);
 });
 
 test('Entwürfe dieser Woche werden nur verlinkt, und danach nicht noch einmal', () => {
   const env = umgebung({ props: { DRY_RUN: 'false' }, linear: 'diese-woche' });
   env.ctx.laufFire_(false, true, new Date());
   assert.equal(env.mails.length, 1);
-  assert.match(env.mails[0].body, /ELD-9/);
-  assert.match(env.mails[0].body, /ELD-10/);
+  assert.match(env.mails[0].body, /issues\/9\b/);
+  assert.match(env.mails[0].body, /issues\/10\b/);
   assert.equal(env.schreib.filter((s) => s === 'issueCreate').length, 0);
   env.ctx.laufFire_(false, true, new Date());
   assert.equal(env.mails.length, 1);
   assert.ok(env.logs.some((l) => l.includes('schon gemeldet')));
 });
 
-test('falscher Linear-Workspace schreibt nichts und meldet den Fehler einmal', () => {
-  const env = umgebung({ props: { DRY_RUN: 'false' }, org: 'Andere' });
+test('ohne GitHub-Token: kein Entwurf, keine Mail, kein Linear', () => {
+  const env = umgebung({ props: { DRY_RUN: 'false', GITHUB_TOKEN: '' } });
   env.ctx.laufFire_(false, true, new Date());
-  assert.equal(env.schreib.filter((s) => s === 'issueCreate').length, 0);
-  assert.equal(env.mails.length, 1);
-  assert.match(env.mails[0].body, /Eldanioo/);
+  assert.ok(env.logs.some((l) => l.includes('GITHUB_TOKEN fehlt')));
+  assert.deepEqual(nurLesen(env.schreib), []);
 });
 
 test('Einrichtung und Trigger legen nichts an, solange man sie nicht ausführt', () => {
   const env = umgebung();
   env.ctx.einrichtungPruefen();
   assert.ok(env.logs.some((l) => l.includes('Alle Pflicht-Properties gesetzt')));
-  assert.ok(env.logs.some((l) => l.includes('Linear ok')));
+  assert.ok(env.logs.some((l) => l.includes('GitHub-Issues ok: nimmsel23/vos (privat), Schreibrecht ja')));
+  assert.ok(env.logs.some((l) => l.includes('GitHub Quell-Repo')));
+  assert.equal(env.logs.some((l) => /linear/i.test(l)), false);
   assert.deepEqual(nurLesen(env.schreib), []);
   env.ctx.triggerEinrichten();
   assert.deepEqual(env.schreib.filter((s) => s.startsWith('trigger:')), ['trigger:runKonsistenzCheck', 'trigger:runFireEntwuerfe']);

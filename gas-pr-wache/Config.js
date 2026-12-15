@@ -14,11 +14,11 @@ var PRW = {
   GITHUB_REPO: 'nimmsel23/Vitaltrainer',
   GITHUB_PFADE: ['business/angebot', 'business/produkt', 'business/marketing', 'AGENTS.md'],
 
-  LINEAR_URL: 'https://api.linear.app/graphql',
-  LINEAR_WORKSPACE: 'Eldanioo',
-  LINEAR_TEAM: 'ELD',
-  LINEAR_PROJEKT: 'Content & Social Media',
-  LINEAR_STATUS: 'Wartet auf Daniel',
+  // Ablage der Entwürfe: GitHub-Issues. Überschreibbar mit ISSUE_REPO.
+  ISSUE_REPO: 'nimmsel23/vos',
+  LABEL_WARTET: 'owner-gate',
+  LABEL_ENTWURF: 'pr-entwurf',
+  STATUS_WARTET: 'Wartet auf Daniel',
 
   // Freies Flash-Modell (Stand Dezember 2026). Überschreibbar mit GEMINI_MODEL.
   GEMINI_MODELL: 'gemini-3.8-flash',
@@ -47,8 +47,6 @@ var PRW = {
   BEFUNDE_TAGE: 28,
   FEHLER_TAGE: 3,
   BEFUNDE_MAX: 180,
-
-  STATUS_FALLBACK: 'Status „Wartet auf Daniel“ gibt es im Team nicht. Die Issues stehen im Backlog.',
 
   FIRE_REGELN: [
     'Voller Name, exakt: THE FIRE 4x4 TRANSFORMATION BLUEPRINT.',

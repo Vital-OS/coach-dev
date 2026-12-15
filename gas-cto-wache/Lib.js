@@ -137,16 +137,16 @@ function entscheidungenSammeln_(eintraege, opt) {
   return out.slice(0, max);
 }
 
-/** Dateien zuerst, danach offene Linear-Issues. Deckel gilt für die Summe. */
+/** Dateien zuerst, danach offene Owner-Issues (GitHub). Deckel gilt für die Summe. */
 function wochenAuswahl_(dateien, issues, max) {
   var grenze = max || CTO_WACHE.MAX_PUNKTE;
   var punkte = [];
   (dateien || []).forEach(function (d) { punkte.push({ art: 'datei', wert: d }); });
-  (issues || []).forEach(function (i) { punkte.push({ art: 'linear', wert: i }); });
+  (issues || []).forEach(function (i) { punkte.push({ art: 'issue', wert: i }); });
   var gezeigt = punkte.slice(0, grenze);
   return {
     dateien: gezeigt.filter(function (p) { return p.art === 'datei'; }).map(function (p) { return p.wert; }),
-    issues: gezeigt.filter(function (p) { return p.art === 'linear'; }).map(function (p) { return p.wert; }),
+    issues: gezeigt.filter(function (p) { return p.art === 'issue'; }).map(function (p) { return p.wert; }),
     rest: Math.max(0, punkte.length - gezeigt.length),
   };
 }
@@ -167,9 +167,9 @@ function wochenText_(auswahl, repo, branch) {
   }
   if (auswahl.issues.length) {
     zeilen.push('');
-    zeilen.push('Offene Linear-Issues mit Label „' + linearOwnerLabel_() + '“ (Team ' + linearTeam_() + '):');
+    zeilen.push('Offene Issues mit Label „' + ownerLabel_() + '“ in ' + repo + ':');
     auswahl.issues.forEach(function (i) {
-      zeilen.push('• ' + i.identifier + ' ' + kuerzen_(i.title, 90));
+      zeilen.push('• #' + i.nummer + ' ' + kuerzen_(i.title, 90));
       zeilen.push('  ' + i.url);
     });
   }

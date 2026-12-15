@@ -1,5 +1,5 @@
 /**
- * Reine Hilfen der PR-Wache. Kein UrlFetch, kein Mail, kein Linear.
+ * Reine Hilfen der PR-Wache. Kein UrlFetch, kein Mail, kein GitHub-Schreiben.
  * In Node getestet: node --test 'gas-pr-wache/tests/*.test.mjs'
  */
 
@@ -476,15 +476,6 @@ function fireEntscheidAusIssues_(aktuelle, schonGemeldet, vorherListe, hashJetzt
   var gleich = wartend.filter(function (i) { return i.hash && i.hash === hashJetzt; });
   if (gleich.length) return { art: 'kommentar', issue: gleich[0] };
   return { art: 'neu', issue: null };
-}
-
-function statusWaehlen_(states, name) {
-  var liste = states || [];
-  var wollte = liste.filter(function (s) { return s.name === name; });
-  if (wollte.length) return { state: wollte[0], fallback: false };
-  var backlog = liste.filter(function (s) { return s.type === 'backlog'; });
-  if (backlog.length) return { state: backlog[0], fallback: true };
-  return { state: null, fallback: true };
 }
 
 function storeKuerzen_(store) {
