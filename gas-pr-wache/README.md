@@ -18,7 +18,7 @@ Gleiches Muster wie [`gas-buero/`](../gas-buero/README.md) und [`gas-klienten-wa
 - Keine Klientendaten im Repo. Öffentliche Seiten und die Geschäftstexte werden zur Laufzeit gelesen.
 - Schlüssel nur in den Script Properties. Im Code stehen nur die Namen der Properties.
 - Ohne `GEMINI_API_KEY` schreibt das Skript ins Log `nicht eingerichtet` und schickt nichts.
-- `DRY_RUN` ist der Standard. Solange der Wert nicht `false` ist, gibt es keine Mail und kein Schreiben nach Linear, nur Logs.
+- `DRY_RUN` ist der Standard. Solange der Wert nicht `false` ist, gibt es keine Mail und kein Anlegen von GitHub-Issues, nur Logs.
 - Jede der beiden Funktionen läuft im scharfen Betrieb höchstens einmal pro Kalendertag (Stempel `LAUF_…`). Ein Testlauf setzt den Stempel nicht, sonst würde der scharfe Lauf am selben Tag ausfallen. `testlaufAlle` setzt ihn ebenfalls nicht.
 - Eine Fehlermail geht höchstens einmal pro Funktion in 3 Tagen, und auch die nur an Daniel.
 
@@ -53,13 +53,13 @@ Spalten der Tabelle, wenn sie genutzt wird: `id`, `regel`, `quelle`, `text`, `st
 
 ## THE-FIRE-Entwürfe (Freitag)
 
-Linear, Workspace **Eldanioo**, Team **ELD**, Projekt **Content & Social Media** (`LINEAR_API_KEY`).
+GitHub-Issues im Repo `ISSUE_REPO` (Standard `nimmsel23/vos`), Token `GITHUB_ISSUES_TOKEN` oder sonst `GITHUB_TOKEN` mit „Issues: Lesen und Schreiben“.
 
 - Liegen die Entwürfe dieser ISO-Woche schon und wurden sie noch nicht gemeldet, kommt nur eine Mail mit den Links.
-- Liegen ältere Entwürfe noch auf „Wartet auf Daniel“ und die Quellen (Repo-Texte und YouTube) sind unverändert, schreibt das Skript einen kurzen Kommentar ans Parent-Issue. Keine neuen Varianten, keine Mail.
+- Liegen ältere Entwürfe noch offen mit Label `owner-gate` („Wartet auf Daniel“) und die Quellen (Repo-Texte und YouTube) sind unverändert, schreibt das Skript einen kurzen Kommentar ans Parent-Issue (Parent = Issue mit Label `pr-entwurf`, Unterissues tragen `Teil von #<Parent>` in der ersten Zeile). Keine neuen Varianten, keine Mail.
 - Sonst entsteht das Parent „KW&lt;nn&gt; THE FIRE Entwürfe zur Freigabe“ mit Unterissues: willhaben-Anzeige, Google-Profilbeschreibung und ein Paket je YouTube-Video (Titel, Beschreibung, Kapitel, Tags; Deckel `MAX_VIDEOS` in `Config.js`). Je mindestens drei deutsche Varianten von Gemini.
 
-Jedes Unterissue beginnt mit `Owner: Nila West`, enthält die Texte, die Checkliste und die Regeln. Der Status ist „Wartet auf Daniel“. Gibt es den Status im Team nicht, fällt das Skript auf Backlog zurück und sagt das in der Mail.
+Jedes Unterissue beginnt mit `Owner: Nila West`, enthält die Texte, die Checkliste und die Regeln. Die Unterissues tragen die Labels `pr-entwurf` und `owner-gate` (wartet auf Daniel). Freigabe heißt: Issue schließen. Fehlende Labels legt GitHub beim Anlegen selbst an.
 
 Die Regeln stehen im Prompt und werden danach fest geprüft. Text, der eine Regel bricht, wird verworfen und einmal neu erzeugt, nicht ins Issue geschrieben:
 
@@ -97,23 +97,21 @@ Dann im Editor (`npx @google/clasp open`):
    | `DANIEL_EMAIL` | ja | einzige Empfängeradresse |
    | `GEMINI_API_KEY` | für beide Läufe | Schlüssel aus Google AI Studio, Free Tier |
    | `GEMINI_MODEL` | nein | Standard `gemini-3.8-flash` |
-   | `GITHUB_TOKEN` | für den Repo-Abgleich | nur lesen, nur `nimmsel23/Vitaltrainer` |
+   | `GITHUB_TOKEN` | für Repo-Abgleich und Freitag | fine-grained: Contents lesen auf `nimmsel23/Vitaltrainer`, Issues lesen und schreiben auf `ISSUE_REPO`. Für Vital-OS-Repos darf die Laufzeit höchstens 366 Tage sein |
    | `GITHUB_REPO` | nein | Standard `nimmsel23/Vitaltrainer` |
    | `YOUTUBE_CHANNEL_ID` | für YouTube | Kanal-ID |
    | `YOUTUBE_API_KEY` | nein | ohne ihn wird der öffentliche RSS-Feed gelesen |
    | `GBP_TEXT_URL` | nein | URL mit dem aktuellen Profiltext, den Daniel selbst ablegt |
    | `GBP_TEXT` | nein | kurzer Profiltext von Hand (Script Properties fassen nur wenig) |
-   | `LINEAR_API_KEY` | für Freitag | persönlicher Key im Workspace Eldanioo |
-   | `LINEAR_TEAM` | nein | Standard `ELD` |
-   | `LINEAR_PROJEKT` | nein | Standard `Content & Social Media` |
-   | `LINEAR_STATUS` | nein | Standard `Wartet auf Daniel` |
+   | `GITHUB_ISSUES_TOKEN` | nein | eigener Token nur für Issues; ohne ihn gilt `GITHUB_TOKEN` |
+   | `ISSUE_REPO` | nein | Standard `nimmsel23/vos` |
    | `BEFUNDE_SHEET_ID` | nein | Tabelle für Befunde; Status `abgelehnt` blendet aus |
    | `ZUSAETZLICHE_NAMEN` | nein | weitere Namen, die in THE-FIRE-Texten nicht vorkommen dürfen, kommagetrennt |
    | `VITALOS_URL` | nein | Standard `https://vitalos.at` |
    | `DRY_RUN` | nein | Standard ist der Testlauf. Erst `false` schaltet scharf |
 
 2. `einrichtungPruefen` ausführen. Berechtigungen bestätigen (Mail nach außen, `UrlFetch`, ScriptApp, optional Tabelle).
-3. `testlaufAlle` ausführen. Im Log steht, was eine Mail oder ein Issue wäre. Es wird nichts verschickt und nichts in Linear angelegt.
+3. `testlaufAlle` ausführen. Im Log steht, was eine Mail oder ein Issue wäre. Es wird nichts verschickt und kein Issue angelegt.
 4. Passt das: `DRY_RUN` auf `false`, dann `triggerEinrichten`.
 5. Die beiden Grok-Routinen von Nila West abschalten.
 
@@ -135,7 +133,7 @@ Prüft die festen Regeln (Preise, Kontakt, Impressum, HIT-Ton, THE-FIRE-Verstö�
 | `Lib.js` | reine Prüfungen, in Node getestet |
 | `Basis.js` | Testlauf, Mail nur an Daniel, Gemini, Befund-Gedächtnis |
 | `Quellen.js` | vitalos.at, YouTube, optionales Profil, GitHub nur lesen |
-| `Linear.js` | Linear lesen; schreiben nur außerhalb des Testlaufs |
+| `Issues.js` | GitHub-Issues lesen; schreiben nur außerhalb des Testlaufs |
 | `Konsistenz.js` | Mittwoch |
 | `Fire.js` | Freitag |
 | `Setup.js` | Trigger, `einrichtungPruefen`, `testlaufAlle` |

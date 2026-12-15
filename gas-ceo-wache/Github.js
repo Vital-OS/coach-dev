@@ -54,3 +54,44 @@ function githubHinweise_(r) {
   r.fehler.forEach(function (f) { h.push('Hinweis: ' + f); });
   return h;
 }
+
+/** Offene Issues mit dem Lead-Label (Standard „Interessent“) über alle Owner. */
+function githubLeads_() {
+  return githubAlle_('is:issue is:open label:"' + leadLabel_() + '"');
+}
+
+function leadLabel_() {
+  return cfg_('LEAD_LABEL', CEO_WACHE.LEAD_LABEL);
+}
+
+/** JOURNAL_ISSUE als owner/repo#Nummer. Leer oder ungültig gibt null. */
+function journalIssueZiel_() {
+  var m = String(cfg_('JOURNAL_ISSUE', CEO_WACHE.JOURNAL_ISSUE)).trim().match(/^([\w.-]+\/[\w.-]+)#(\d+)$/);
+  return m ? { repo: m[1], nummer: Number(m[2]), text: m[1] + '#' + m[2] } : null;
+}
+
+/**
+ * Ein einzeiliger Kommentar auf dem Journal-Issue (GitHub). Der einzige Schreibzugriff der CEO-Wache
+ * auf GitHub. Nur einmal je Kalendertag, nie im Testlauf. Ohne JOURNAL_ISSUE passiert nichts.
+ * Token: GITHUB_ISSUES_TOKEN, sonst der Owner-Token, sonst GITHUB_TOKEN (Recht „Issues: Lesen und Schreiben“).
+ */
+function githubKommentar_(text, tag) {
+  if (cfg_('JOURNAL_KOMMENTAR', 'true').toLowerCase() === 'false') return 'aus (JOURNAL_KOMMENTAR=false)';
+  var ziel = journalIssueZiel_();
+  if (!ziel) return 'übersprungen (JOURNAL_ISSUE nicht gesetzt)';
+  if (istTestlauf_()) {
+    console.log('[Testlauf] Kommentar auf ' + ziel.text + ' (nicht geschrieben): ' + text);
+    return 'Testlauf';
+  }
+  if (prop_('journal_kommentar') === tag) return 'für ' + tag + ' schon geschrieben';
+  var token = prop_('GITHUB_ISSUES_TOKEN') || githubTokenFuer_(ziel.repo.split('/')[0]);
+  if (!token) return 'übersprungen (GITHUB_ISSUES_TOKEN oder GITHUB_TOKEN fehlt)';
+  httpJson_('GitHub Kommentar ' + ziel.text, 'https://api.github.com/repos/' + ziel.repo + '/issues/' + ziel.nummer + '/comments', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+    payload: JSON.stringify({ body: text }),
+  });
+  setProp_('journal_kommentar', tag);
+  return 'geschrieben auf ' + ziel.text;
+}

@@ -16,8 +16,8 @@
     "Lib.js",
     "Basis.js",
     "Quellen.js",
-    "Linear.js",
     "Konsistenz.js",
+    "Issues.js",
     "Fire.js",
     "Setup.js"
   ],

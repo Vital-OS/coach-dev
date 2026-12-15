@@ -4,7 +4,7 @@
  * Der Check fragt Buffer, ob heute ein Journal-Video (Instagram @daniel.nimm, LinkedIn) gesendet wurde.
  * Wenn nicht, merkt er sich den Tag. Am nächsten Morgen bekommt Daniel einen Impuls
  * nach org/CONTENT-ROUTINE.md (nimmsel23/vos), ohne Mahnung und ohne Rückblick.
- * Dazu schreibt der Check einen einzeiligen Kommentar auf ELD-209 (JOURNAL_ISSUE).
+ * Optional schreibt der Check einen einzeiligen Kommentar auf ein GitHub-Issue (JOURNAL_ISSUE, owner/repo#Nummer).
  * Es gibt keine tägliche Statusmail. Eine Mail kommt nur, wenn der Impuls fällig ist.
  */
 function journalErgebnis_(tag) {
@@ -29,9 +29,9 @@ function runJournalCheck() {
       else setProp_('journal_impuls_von', tag);
     }
     try {
-      console.log('Linear-Kommentar: ' + linearKommentar_(journalKommentar_(ergebnis, tag), tag));
+      console.log('GitHub-Kommentar: ' + githubKommentar_(journalKommentar_(ergebnis, tag), tag));
     } catch (e) {
-      fehlerMelden_('runJournalCheck/Linear', e);
+      fehlerMelden_('runJournalCheck/GitHub', e);
     }
   });
 }

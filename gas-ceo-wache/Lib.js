@@ -84,12 +84,6 @@ function abschnitt_(titel, zeilen) {
   return titel + '\n' + z.map(function (x) { return x.charAt(0) === '•' || x.charAt(0) === '…' ? x : '• ' + x; }).join('\n');
 }
 
-/** Zahl am Ende eines Linear-Identifiers (ELD-209 -> 209) zum neutralen Sortieren. */
-function identNummer_(ident) {
-  var m = String(ident || '').match(/(\d+)$/);
-  return m ? Number(m[1]) : 0;
-}
-
 function repoName_(repositoryUrl) {
   return String(repositoryUrl || '').replace(/^.*\/repos\//, '');
 }
@@ -181,7 +175,7 @@ function journalAuswerten_(posts, gruppen, tag, nurVideo) {
   return out;
 }
 
-/** Eine Zeile für ELD-209. Nur Fakten aus Buffer, keine Wertung. */
+/** Eine Zeile für den Journal-Kommentar. Nur Fakten aus Buffer, keine Wertung. */
 function journalKommentar_(ergebnis, tag) {
   var d = tag.slice(8, 10) + '.' + tag.slice(5, 7) + '.';
   var teil = 'Instagram ' + ergebnis.instagram.video + ', LinkedIn ' + ergebnis.linkedin.video;

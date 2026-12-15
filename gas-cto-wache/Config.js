@@ -7,8 +7,7 @@
  * Pflicht:  DANIEL_EMAIL, GITHUB_TOKEN (für die Wochenliste)
  * Optional: DRY_RUN (Standard = Testlauf, erst „false“ schaltet scharf),
  *           DECISIONS_REPO (nimmsel23/vos), DECISIONS_BRANCH (main),
- *           LINEAR_API_KEY, LINEAR_TEAM_KEY (ELD),
- *           LINEAR_OWNER_LABEL (Owner-Entscheidung),
+ *           OWNER_LABEL (owner-gate: offene GitHub-Issues, die auf Daniel warten),
  *           SIGNAL_QUERY, CEO_POSTFACH (nimmsel23+ceo@gmail.com)
  *
  * SIGNALE_ZULETZT schreibt das Skript selbst (Zeitpunkt des letzten scharfen Laufs).
@@ -17,8 +16,7 @@ var CTO_WACHE = {
   ZEITZONE: 'Europe/Vienna',
   DECISIONS_REPO: 'nimmsel23/vos',
   DECISIONS_BRANCH: 'main',
-  LINEAR_TEAM: 'ELD',
-  LINEAR_LABEL: 'Owner-Entscheidung',
+  OWNER_LABEL: 'owner-gate',
   CEO_POSTFACH: 'nimmsel23+ceo@gmail.com',
   TAGE_RUECKBLICK: 7,
   ERSTER_RUECKBLICK_STUNDEN: 36,
@@ -80,10 +78,6 @@ function ceoPostfach_() {
   return cfg_('CEO_POSTFACH', CTO_WACHE.CEO_POSTFACH).trim().toLowerCase();
 }
 
-function linearTeam_() {
-  return cfg_('LINEAR_TEAM_KEY', CTO_WACHE.LINEAR_TEAM).trim() || CTO_WACHE.LINEAR_TEAM;
-}
-
-function linearOwnerLabel_() {
-  return cfg_('LINEAR_OWNER_LABEL', CTO_WACHE.LINEAR_LABEL).trim() || CTO_WACHE.LINEAR_LABEL;
+function ownerLabel_() {
+  return cfg_('OWNER_LABEL', CTO_WACHE.OWNER_LABEL).trim() || CTO_WACHE.OWNER_LABEL;
 }
