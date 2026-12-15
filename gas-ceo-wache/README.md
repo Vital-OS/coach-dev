@@ -15,7 +15,7 @@ und keinen Server. Gleiche Bauart wie [`gas-klienten-wache/`](../gas-klienten-wa
 - **Einziger Empfänger ist Daniel** (`DANIEL_EMAIL`, siehe `Notify.js`). Keine Mail an Klienten,
   Interessenten oder Dritte, keine Entwürfe, **nichts Öffentliches**.
 - **`DRY_RUN` ist Standard.** Solange die Property nicht genau `false` heißt, wird nichts verschickt,
-  nichts nach Linear geschrieben und nichts gemerkt. Die Mail steht dann nur im Log.
+  nichts als GitHub-Kommentar geschrieben und nichts gemerkt. Die Mail steht dann nur im Log.
 - **Keine erfundenen Zahlen.** Fehlt ein Schlüssel oder schlägt eine Abfrage fehl, steht im Digest
   „nicht eingerichtet“ oder „nicht lesbar“, nie eine Schätzung. Keine Zielgruppen, keine Prioritäten:
   die Zusammenstellungen sortieren nur nach Nummer oder Alter, die Priorität legt der CEO-Bot fest.
@@ -23,7 +23,7 @@ und keinen Server. Gleiche Bauart wie [`gas-klienten-wache/`](../gas-klienten-wa
   Freitag-Digest, beim Journal-Impuls (nur wenn fällig) und bei einem technischen Fehler
   (höchstens alle 3 Tage je Funktion, damit ein abgelaufener Schlüssel nicht täglich mailt).
 - Keine Klientendaten: Zahlungen und Leads erscheinen nur als Zählung und Summe, ohne Namen und Adressen.
-  Die Skripte lesen nur. Einziger Schreibzugriff: ein Kommentar auf ELD-209 (siehe 1).
+  Die Skripte lesen nur. Einziger Schreibzugriff: ein optionaler Kommentar auf ein GitHub-Issue (siehe 1).
 - Schlüssel nur in den Script Properties, nie im Code oder im Repo. Fehlermeldungen werden maskiert.
 - Jede Funktion läuft höchstens einmal je Kalendertag (Schutz vor doppelten Triggern).
 
@@ -31,12 +31,12 @@ und keinen Server. Gleiche Bauart wie [`gas-klienten-wache/`](../gas-klienten-wa
 
 | Funktion | Trigger (Europe/Vienna) | Quellen | Ausgang |
 |---|---|---|---|
-| `runJournalCheck` | täglich ~19:30 | Buffer | merkt sich, wenn heute kein Video raus ging; einzeiliger Kommentar auf ELD-209 |
+| `runJournalCheck` | täglich ~19:30 | Buffer | merkt sich, wenn heute kein Video raus ging; optional einzeiliger Kommentar auf ein GitHub-Issue |
 | `runJournalImpuls` | täglich ~07:30 | Buffer (Nachprüfung) | Mail „Journal-Impuls“, nur wenn am Vortag kein Video raus ging |
-| `runMontagWochenkurs` | Montag ~07:05 | Linear ELD, GitHub | Mail: offene Linear-Issues nach Status, offene GitHub-Issues |
-| `runMittwochPipeline` | Mittwoch ~09:00 | Calendly, Stripe, PayPal, Linear | Mail: Lead-Zahlen der letzten 7 Tage, ohne Namen |
+| `runMontagWochenkurs` | Montag ~07:05 | GitHub | Mail: offene GitHub-Issues |
+| `runMittwochPipeline` | Mittwoch ~09:00 | Calendly, Stripe, PayPal, GitHub (Lead-Label) | Mail: Lead-Zahlen der letzten 7 Tage, ohne Namen |
 | `runDonnerstagKursCheck` | Donnerstag ~16:00 | GitHub | Mail: offene PRs mit Alter, offene Issues der Woche |
-| `runFreitagWochenbilanz` | Freitag ~07:05 | Stripe, PayPal, Rechnungsliste, Buffer, GitHub, Linear | Mail: Zahlende, Umsatz, veröffentlichter Content, Issue-Status |
+| `runFreitagWochenbilanz` | Freitag ~07:05 | Stripe, PayPal, Rechnungsliste, Buffer, GitHub | Mail: Zahlende, Umsatz, veröffentlichter Content, Issue-Status |
 
 Google löst `nearMinute` auf ±15 Minuten genau aus, die Zeiten sind also „ungefähr“.
 
@@ -53,9 +53,9 @@ Google löst `nearMinute` auf ±15 Minuten genau aus, die Zeiten sind also „un
   Frage nach der letzten echten Frage aus dem Training, Format laut `org/CONTENT-ROUTINE.md`
   in `nimmsel23/vos` (60–90 Sekunden Handy-Video, wie zum jüngeren Selbst, innerhalb von 24 Stunden,
   höchstens 10 Minuten). Kein Rückblick auf gestern, keine Mahnung. Text: `journalImpulsText_()` in `Lib.js`.
-- Kommentar auf `ELD-209` (`JOURNAL_ISSUE`), einmal je Tag, nur Fakten, z. B.
+- Optional: Kommentar auf ein GitHub-Issue (`JOURNAL_ISSUE`, Format `owner/repo#Nummer`, leer = kein Kommentar), einmal je Tag, nur Fakten, z. B.
   `Journal-Check 06.12.: kein Video in Buffer gefunden (Instagram 0, LinkedIn 0).`
-  Abschalten: `LINEAR_KOMMENTAR=false`.
+  Abschalten: `JOURNAL_KOMMENTAR=false`.
 - Fehlt `BUFFER_API_KEY` oder antwortet Buffer nicht, wird **kein** „kein Video“ behauptet, sondern
   ein technischer Fehler gemeldet.
 
@@ -63,16 +63,15 @@ Google löst `nearMinute` auf ±15 Minuten genau aus, die Zeiten sind also „un
 
 Alle vier sammeln nur Daten. Zeitraum „Woche“ = letzte 7 Tage.
 
-- **Montag:** Linear Team `ELD` (`LINEAR_TEAM_KEY`): offene Issues nach Status, mit Linear-Priorität und Fälligkeit.
-  GitHub: offene Issues in allen Repos der Owner `GITHUB_OWNERS` (Standard `nimmsel23,Vital-OS`, weil die
+- **Montag:** GitHub: offene Issues in allen Repos der Owner `GITHUB_OWNERS` (Standard `nimmsel23,Vital-OS`, weil die
   Arbeits-Repos wie `coach-dev` unter `Vital-OS` liegen).
 - **Mittwoch:** Calendly (neu gebucht in 7 Tagen, anstehend in 14 Tagen, je Terminart), Stripe (bezahlte
   Zahlungen, Zahlende, Summe abzüglich Erstattungen, neue Kunden), PayPal (eingegangene Zahlungen, brutto),
-  Linear (offene Issues mit Label `Interessent`, `LINEAR_LEAD_LABEL`).
+  GitHub (offene Issues mit Label `Interessent`, `LEAD_LABEL`, in allen Repos der Owner).
 - **Donnerstag:** GitHub: alle offenen PRs, älteste zuerst, dazu offene Issues, die in den letzten 7 Tagen geändert wurden.
 - **Freitag:** Stripe, PayPal und (optional) die Rechnungsliste aus `gas-buero` für Überweisungen: Zahlende, Zahlungen,
   Umsatz. Buffer: gesendete Beiträge der Woche je Kanal. GitHub: Issues offen/neu/geschlossen, PRs offen/gemergt.
-  Linear: offen und erledigt. „Zahlende Klienten“ werden je System gezählt und **nicht** zusammengeführt,
+  „Zahlende Klienten“ werden je System gezählt und **nicht** zusammengeführt,
   weil das Skript keine Personen kennt.
 
 ## Einrichten (einmalig, nach Daniels Ja)
@@ -96,7 +95,7 @@ Dann im Apps-Script-Editor, Projekteinstellungen, **Script Properties** (nur Nam
 | `DANIEL_EMAIL` | ja | dieselbe Adresse wie in der Klienten-Wache (einziger Empfänger) |
 | `DRY_RUN` | nein | **nicht setzen = Testlauf.** Erst `false` schaltet scharf |
 | `BUFFER_API_KEY` | für 1, Freitag | Buffer → Settings → API → Personal API Key (im Free-Plan enthalten, 1 Key) |
-| `LINEAR_API_KEY` | für 1 (Kommentar), 2, 3, 5 | Linear → Settings → API → Personal API key. Rechte: lesen und Kommentare anlegen |
+| `GITHUB_ISSUES_TOKEN` | nein | nur für den Journal-Kommentar: Fine-grained Token mit „Issues: Lesen und Schreiben“ auf dem Ziel-Repo. Fehlt er, wird nicht kommentiert |
 | `GITHUB_TOKEN` | für 2, 4, 5 | Fine-grained Token, nur lesen: Metadata, Issues, Pull requests. Ohne Token nur öffentliche Repos |
 | `GITHUB_TOKEN_<OWNER>` | nein | Token je Owner, z. B. `GITHUB_TOKEN_VITAL_OS`. Fine-grained Tokens gelten nur für einen Owner, darum zwei |
 | `GITHUB_OWNERS` | nein | Standard `nimmsel23,Vital-OS` |
@@ -105,7 +104,7 @@ Dann im Apps-Script-Editor, Projekteinstellungen, **Script Properties** (nur Nam
 | `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` | für 3, 5 | developer.paypal.com → Live-App; Feature „Transaction Search“ muss an der App aktiv sein |
 | `PAYPAL_ENV` | nein | `live` (Standard) oder `sandbox` |
 | `RECHNUNGSLISTE_SHEET_ID` | nein | ID des Sheets „Rechnungsliste 2026“ aus `gas-buero`, nur für Überweisungen am Freitag (im Jahreswechsel neu setzen) |
-| `BUFFER_ORG_ID`, `BUFFER_IG_HANDLE`, `BUFFER_LINKEDIN_NAME`, `JOURNAL_NUR_VIDEO`, `JOURNAL_ISSUE`, `LINEAR_KOMMENTAR`, `LINEAR_TEAM_KEY`, `LINEAR_LEAD_LABEL` | nein | Feinabstimmung, Standardwerte siehe `Config.js` |
+| `BUFFER_ORG_ID`, `BUFFER_IG_HANDLE`, `BUFFER_LINKEDIN_NAME`, `JOURNAL_NUR_VIDEO`, `JOURNAL_ISSUE`, `JOURNAL_KOMMENTAR`, `LEAD_LABEL` | nein | Feinabstimmung, Standardwerte siehe `Config.js` |
 
 Ablauf:
 
@@ -132,7 +131,7 @@ Abschalten: `triggerEntfernen`.
 - **Zahlende Klienten genau:** Überweisungen kennt nur die Rechnungsliste. Dieselbe Person kann in Stripe und PayPal
   vorkommen, das Skript führt nicht zusammen (keine Namen).
 - **Prioritäten, Zielgruppen, Einschätzungen:** bleiben beim CEO-Bot, das Skript liefert nur Daten.
-- **Live-Test:** Die API-Abfragen sind gegen die veröffentlichten Schemas (Linear) und Doku (Buffer, GitHub, Stripe,
+- **Live-Test:** Die API-Abfragen sind gegen die veröffentlichten Schemas und Doku (Buffer, GitHub, Stripe,
   PayPal, Calendly) gebaut. Ob die Schlüssel die nötigen Rechte haben, zeigt erst der Testlauf mit den echten Keys.
 
 ## Tests
@@ -153,6 +152,6 @@ scharf geht jede Mail nur an `DANIEL_EMAIL`, Schlüssel tauchen nie in Mails auf
 | `Lib.js` | reine Hilfsfunktionen (Daten, Texte, Journal-Logik), in Node getestet |
 | `Http.js` | Abfragen mit Wiederholung bei 429/5xx, Fehler ohne Schlüssel |
 | `Notify.js` | einziger Ausgang (Mail an Daniel), Fehlermeldung mit Pause, Tagesschutz |
-| `Buffer.js`, `Linear.js`, `Github.js`, `Zahlungen.js` | Quellen (nur lesen) |
+| `Buffer.js`, `Github.js`, `Zahlungen.js` | Quellen (GitHub schreibt nur den optionalen Journal-Kommentar) |
 | `Journal.js`, `Montag.js`, `Mittwoch.js`, `Donnerstag.js`, `Freitag.js` | die fünf Routinen |
 | `Triggers.js` | `triggerEinrichten`, `triggerEntfernen`, `einrichtungPruefen`, `testMailAnDaniel`, `testlaufAlle` |

@@ -1,5 +1,5 @@
 /**
- * Freitag ~09:00 Europe/Vienna: THE-FIRE-Entwürfe als Linear-Sub-Issues.
+ * Freitag ~09:00 Europe/Vienna: THE-FIRE-Entwürfe als GitHub-Issues (Parent plus je Kanal ein Issue, Label pr-entwurf).
  * Nichts geht an willhaben, Buffer oder ein Google-Profil. Kein Push ins Repo.
  */
 
@@ -21,10 +21,10 @@ function laufFire_(testlauf, manuell, datum) {
 
 function fireKern_(testlauf, datum) {
   var geminiDa = !!prop_('GEMINI_API_KEY');
-  var linearDa = !!prop_('LINEAR_API_KEY');
+  var tokenDa = !!issueToken_();
   if (!geminiDa) console.log('nicht eingerichtet');
-  if (!linearDa) console.log('LINEAR_API_KEY fehlt');
-  if (!geminiDa || !linearDa) return;
+  if (!tokenDa) console.log('GITHUB_TOKEN fehlt');
+  if (!geminiDa || !tokenDa) return;
 
   var dateien = githubHolen_();
   var videos = youtubeHolen_();
@@ -34,7 +34,7 @@ function fireKern_(testlauf, datum) {
   var hash = fireHash_(dateien, videos);
   var kw = isoKwAusDatum_(wienDatum_(datum));
   var titel = fireTitel_(kw.kw);
-  var nodes = linearFeuerIssues_();
+  var nodes = githubFeuerIssues_();
   var aktuelle = [];
   var vorher = [];
   nodes.forEach(function (node) {
@@ -60,15 +60,16 @@ function fireKern_(testlauf, datum) {
     return;
   }
   if (entscheid.art === 'kommentar') {
-    linearKommentar_(entscheid.issue.id,
+    githubKommentar_(entscheid.issue.id,
       'Quellen unverändert seit den offenen Entwürfen. Keine neuen Varianten. Die Freigabe bleibt bei Daniel.',
       testlauf);
     console.log('THE FIRE: Kommentar statt neuer Entwürfe');
     return;
   }
 
-  var kontext = linearKontext_();
-  var hinweis = kontext.fallback ? PRW.STATUS_FALLBACK : '';
+  var kontext = githubIssueKontext_();
+  if (!kontext.schreiben && !testlauf) throw new Error('GitHub-Token darf in ' + kontext.repo + ' keine Issues anlegen');
+  var hinweis = '';
   var plan = firePakete_(videos, PRW.MAX_VIDEOS);
   var quelle = dateien.map(function (d) { return quelleFuerPrompt_(d.text).slice(0, PRW.PROMPT_MAX); }).join('\n---\n').slice(0, 6000);
   var angelegt = [];
@@ -84,7 +85,7 @@ function fireKern_(testlauf, datum) {
     angelegt.push({ art: paket.art, varianten: varianten });
   });
   if (!angelegt.length) {
-    mailAnDaniel_(titel, 'Keine regelkonformen Entwürfe. Nichts wurde in Linear angelegt.\n' + leer.join('\n'), testlauf);
+    mailAnDaniel_(titel, 'Keine regelkonformen Entwürfe. Nichts wurde als Issue angelegt.\n' + leer.join('\n'), testlauf);
     return;
   }
 
@@ -97,20 +98,22 @@ function fireKern_(testlauf, datum) {
     'Archiv im Repo nimmsel23/Vitaltrainer wird nicht geschrieben.',
     hinweis,
   ].filter(Boolean).join('\n');
-  var parent = linearIssueAnlegen_(issueEingabe_(kontext, titel, parentBody, null), testlauf);
+  var parent = githubIssueAnlegen_(titel, parentBody, [PRW.LABEL_ENTWURF], testlauf);
   var kinder = [];
   angelegt.forEach(function (teil) {
     var body = fireUnterissue_(teil.art, teil.varianten, hinweis);
     console.log(teil.art + '\n' + body);
-    kinder.push(linearIssueAnlegen_(issueEingabe_(kontext, teil.art, body, parent.id), testlauf));
+    var kindBody = 'Teil von #' + parent.id + '\n\n' + body;
+    kinder.push(githubIssueAnlegen_(teil.art, kindBody, [PRW.LABEL_ENTWURF, PRW.LABEL_WARTET], testlauf));
   });
+  githubKommentar_(parent.id, 'Entwürfe:\n' + kinder.map(function (k) { return '- [ ] #' + k.id; }).join('\n'), testlauf);
   var zeilen = ['Parent: ' + parent.url].concat(kinder.map(function (k) { return k.url + ' '; }));
   if (hinweis) zeilen.push(hinweis);
   if (leer.length) zeilen.push('Ohne regelkonforme Variante, nicht angelegt: ' + leer.join(', '));
   if (plan.uebersprungen.length) {
     zeilen.push('Weitere Videos diese Woche nicht entworfen: ' + plan.uebersprungen.map(function (v) { return v.titel || v.id; }).join(', '));
   }
-  zeilen.push('Bitte in Linear freigeben. Status soll „' + statusName_() + '“ sein.');
+  zeilen.push('Freigabe: das jeweilige Issue schließen. Label „' + PRW.LABEL_WARTET + '“ heißt: wartet auf Dich.');
   var gesendet = mailAnDaniel_(titel, zeilen.join('\n'), testlauf);
   if (gesendet) PropertiesService.getScriptProperties().setProperty(fireMailKey_(kw.jahr, kw.kw), wienDatum_(datum));
 }
@@ -118,21 +121,9 @@ function fireKern_(testlauf, datum) {
 function fireLinksMelden_(titel, issue, testlauf, kw, datum) {
   var zeilen = [issue.url];
   (issue.kinder || []).forEach(function (k) { if (k.url) zeilen.push(k.url); });
-  zeilen.push('Entwürfe dieser Woche liegen schon in Linear. Keine neuen Varianten.');
+  zeilen.push('Entwürfe dieser Woche liegen schon als GitHub-Issues. Keine neuen Varianten.');
   var gesendet = mailAnDaniel_(titel, zeilen.join('\n'), testlauf);
   if (gesendet) PropertiesService.getScriptProperties().setProperty(fireMailKey_(kw.jahr, kw.kw), wienDatum_(datum));
-}
-
-function issueEingabe_(kontext, title, description, parentId) {
-  var input = {
-    teamId: kontext.team.id,
-    projectId: kontext.projekt.id,
-    title: title,
-    description: description,
-  };
-  if (kontext.state && kontext.state.id) input.stateId = kontext.state.id;
-  if (parentId) input.parentId = parentId;
-  return input;
 }
 
 function geminiVarianten_(paket, quelle, feedback) {

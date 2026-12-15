@@ -1,5 +1,5 @@
 /**
- * 3) MITTWOCH-PIPELINE (Mittwoch ~09:00): Lead-Daten aus Calendly, Stripe, PayPal und Linear.
+ * 3) MITTWOCH-PIPELINE (Mittwoch ~09:00): Lead-Daten aus Calendly, Stripe, PayPal und GitHub-Issues.
  * Nur Zählungen und Summen der letzten 7 Tage, keine Namen und keine Adressen. Nichts wird geschätzt.
  */
 function mittwochText_(jetzt) {
@@ -34,13 +34,13 @@ function mittwochText_(jetzt) {
     return ['Eingegangene Zahlungen: ' + z.anzahl + ' von ' + z.zahlende + ' Zahlenden, Summe ' + summeText_(z.summen) + ' (brutto, vor Gebühren)'];
   }));
 
-  abschnitte.push(quelle_('LINEAR ' + linearTeam_() + ' (Lead-Label „' + cfg_('LINEAR_LEAD_LABEL', CEO_WACHE.LINEAR_LEAD_LABEL) + '“)', linearAktiv_(), 'LINEAR_API_KEY fehlt', function () {
-    var offene = linearLeads_();
-    var neu = offene.filter(function (i) { return new Date(i.createdAt) >= seit; });
-    var zeilen = ['Offen mit Label: ' + offene.length + ', davon neu in ' + CEO_WACHE.TAGE_RUECKBLICK + ' Tagen: ' + neu.length];
-    var sortiert = offene.sort(function (a, b) { return identNummer_(a.identifier) - identNummer_(b.identifier); });
-    begrenzt_(sortiert.map(linearIssueZeile_), 15).forEach(function (z) { zeilen.push(z); });
-    return zeilen;
+  abschnitte.push(quelle_('GITHUB Leads (Label „' + leadLabel_() + '“, ' + githubOwners_().join(', ') + ')', true, '', function () {
+    var r = githubLeads_();
+    var neu = r.items.filter(function (i) { return new Date(i.created_at) >= seit; });
+    var zeilen = ['Offen mit Label: ' + r.total + ', davon neu in ' + CEO_WACHE.TAGE_RUECKBLICK + ' Tagen: ' + neu.length];
+    var sortiert = r.items.slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+    begrenzt_(sortiert.map(function (i) { return githubZeile_(i, jetzt); }), 15).forEach(function (z) { zeilen.push(z); });
+    return zeilen.concat(githubHinweise_(r));
   }));
   return abschnitte.join('\n\n');
 }

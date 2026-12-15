@@ -6,8 +6,9 @@
  *
  * Pflicht:  DANIEL_EMAIL (einziger Empfänger)
  * Optional: DRY_RUN (Standard = Testlauf, erst „false“ schaltet scharf),
- *           LINEAR_API_KEY, LINEAR_TEAM_KEY (ELD), LINEAR_LEAD_LABEL (Interessent),
- *           LINEAR_KOMMENTAR (true/false), JOURNAL_ISSUE (ELD-209),
+ *           LEAD_LABEL (Interessent: GitHub-Label für Leads),
+ *           JOURNAL_ISSUE (owner/repo#Nummer, Ziel des Journal-Kommentars, leer = kein Kommentar),
+ *           JOURNAL_KOMMENTAR (true/false), GITHUB_ISSUES_TOKEN (nur zum Kommentieren),
  *           GITHUB_TOKEN, GITHUB_TOKEN_<OWNER>, GITHUB_OWNERS (nimmsel23,Vital-OS),
  *           BUFFER_API_KEY, BUFFER_ORG_ID, BUFFER_IG_HANDLE (daniel.nimm),
  *           BUFFER_LINKEDIN_NAME, JOURNAL_NUR_VIDEO (true/false),
@@ -16,9 +17,8 @@
  */
 var CEO_WACHE = {
   ZEITZONE: 'Europe/Vienna',
-  LINEAR_TEAM: 'ELD',
-  LINEAR_LEAD_LABEL: 'Interessent',
-  JOURNAL_ISSUE: 'ELD-209',
+  LEAD_LABEL: 'Interessent',
+  JOURNAL_ISSUE: '',
   GITHUB_OWNERS: 'nimmsel23,Vital-OS',
   BUFFER_IG_HANDLE: 'daniel.nimm',
   TAGE_RUECKBLICK: 7,

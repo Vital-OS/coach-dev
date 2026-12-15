@@ -35,9 +35,9 @@ function triggerEntfernen() {
 function einrichtungPruefen() {
   var quellen = {
     'Empfänger (Pflicht)': ['DANIEL_EMAIL'],
-    'Journal-Check': ['BUFFER_API_KEY', 'LINEAR_API_KEY'],
-    'Montag/Donnerstag/Freitag (GitHub)': ['GITHUB_TOKEN'],
-    'Montag/Mittwoch/Freitag (Linear)': ['LINEAR_API_KEY'],
+    'Journal-Check': ['BUFFER_API_KEY'],
+    'Journal-Kommentar auf GitHub-Issue (optional)': ['JOURNAL_ISSUE', 'GITHUB_ISSUES_TOKEN'],
+    'Montag/Mittwoch/Donnerstag/Freitag (GitHub)': ['GITHUB_TOKEN'],
     'Mittwoch/Freitag (Calendly)': ['CALENDLY_TOKEN'],
     'Mittwoch/Freitag (Stripe)': ['STRIPE_API_KEY'],
     'Mittwoch/Freitag (PayPal)': ['PAYPAL_CLIENT_ID', 'PAYPAL_CLIENT_SECRET'],

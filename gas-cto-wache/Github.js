@@ -1,4 +1,4 @@
-/** GitHub lesen: Commits und Markdown unter org/DECISIONS/ und cto/. Nur lesen. */
+/** GitHub lesen: Commits und Markdown unter org/DECISIONS/ und cto/, offene Issues mit Label owner-gate. Nur lesen. */
 
 function githubHeaders_(roh) {
   var token = prop_('GITHUB_TOKEN');
@@ -105,4 +105,19 @@ function githubErreichbar_() {
   var url = 'https://api.github.com/repos/' + repo.voll;
   var json = httpJson_('GitHub Repo', url, { headers: githubHeaders_(false) });
   return { repo: repo.voll, privat: !!json.private, defaultBranch: json.default_branch || '' };
+}
+
+/** Offene Issues im Entscheidungs-Repo mit dem Owner-Label (Standard owner-gate). Pull Requests zählen nicht. */
+function githubOwnerEntscheidungen_() {
+  var repo = decisionsRepo_();
+  var url = 'https://api.github.com/repos/' + repo.voll + '/issues?' + queryString_({
+    labels: ownerLabel_(), state: 'open', per_page: 50, sort: 'created', direction: 'desc',
+  });
+  var json = httpJson_('GitHub Issues', url, { headers: githubHeaders_(false) });
+  if (!Array.isArray(json)) {
+    throw new Error('GitHub: ' + kuerzen_(maskieren_((json && json.message) || 'unerwartete Antwort'), 140));
+  }
+  return json.filter(function (i) { return !i.pull_request; }).map(function (i) {
+    return { nummer: i.number, title: i.title || '', url: i.html_url || '' };
+  });
 }

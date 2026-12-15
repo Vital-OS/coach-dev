@@ -170,7 +170,7 @@ test('Rechnungsliste: zählt nur Beträge und Stati', () => {
 })
 
 const ALLE_PROPS = {
-  DANIEL_EMAIL: 'Daniel@Example.org', LINEAR_API_KEY: 'lin_api_GEHEIM12345', BUFFER_API_KEY: 'BUFFERGEHEIM', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM',
+  DANIEL_EMAIL: 'Daniel@Example.org', JOURNAL_ISSUE: 'nimmsel23/vos#209', GITHUB_ISSUES_TOKEN: 'ghp_SCHREIBGEHEIM', BUFFER_API_KEY: 'BUFFERGEHEIM', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM',
   CALENDLY_TOKEN: 'CALGEHEIM', STRIPE_API_KEY: 'rk_live_GEHEIMGEHEIM', PAYPAL_CLIENT_ID: 'pid', PAYPAL_CLIENT_SECRET: 'psecret',
 }
 
@@ -187,20 +187,19 @@ function antwortRouter(extra = {}) {
       if (/channels\(/.test(q)) return { body: { data: { channels: kanaele } } }
       if (/posts\(/.test(q)) return { body: { data: { posts: { edges: (extra.posts || []).map((node) => ({ node })), pageInfo: { hasNextPage: false, endCursor: null } } } } }
     }
-    if (url.startsWith('https://api.linear.app')) {
-      if (/commentCreate/.test(q)) { extra.kommentare?.push(body.variables.input); return { body: { data: { commentCreate: { success: true } } } } }
-      if (/issue\(id:/.test(q)) return { body: { data: { issue: { id: 'uuid-209' } } } }
-      if (/issues\(/.test(q)) {
-        const nodes = extra.linearNodes || [
-          { identifier: 'ELD-12', title: 'Zwölf', url: 'https://linear.app/x/ELD-12', priorityLabel: 'High', dueDate: '2026-12-10', createdAt: '2026-12-06T10:00:00Z', state: { name: 'Todo', type: 'unstarted' } },
-          { identifier: 'ELD-3', title: 'Drei', url: 'https://linear.app/x/ELD-3', priorityLabel: 'No priority', dueDate: null, createdAt: '2026-11-01T10:00:00Z', state: { name: 'Todo', type: 'unstarted' } },
-        ]
-        return { body: { data: { issues: { nodes, pageInfo: { hasNextPage: false, endCursor: null } } } } }
-      }
+    if (o && o.method === 'post' && /^https:\/\/api\.github\.com\/repos\/[^/]+\/[^/]+\/issues\/\d+\/comments$/.test(url)) {
+      extra.kommentare?.push({ url, body: body.body, auth: o.headers && o.headers.Authorization })
+      return { body: { id: 1 } }
     }
     if (url.startsWith('https://api.github.com/search/issues')) {
       const decoded = decodeURIComponent(url)
       const item = (n, pr) => ({ number: n, title: 'T' + n, repository_url: 'https://api.github.com/repos/nimmsel23/vos', html_url: 'https://github.com/nimmsel23/vos/issues/' + n, user: { login: 'u' }, created_at: '2026-12-01T10:00:00Z', updated_at: '2026-12-05T10:00:00Z', ...(pr ? { pull_request: {} } : {}) })
+      if (/label:"Interessent"/.test(decoded)) {
+        return { body: { total_count: 2, items: [
+          { ...item(21), title: 'Lead alt', created_at: '2026-11-01T10:00:00Z' },
+          { ...item(22), title: 'Lead neu', created_at: '2026-12-06T10:00:00Z' },
+        ] } }
+      }
       return { body: { total_count: 1, items: [item(7, /is:pr/.test(decoded))] } }
     }
     if (url.startsWith('https://api.calendly.com/users/me')) return { body: { resource: { uri: 'https://api.calendly.com/users/U1' } } }
@@ -233,7 +232,7 @@ test('Testlauf (Standard): nichts wird verschickt oder geschrieben', () => {
   assert.equal(kommentare.length, 0)
   assert.equal(store.journal_impuls_von, undefined)
   assert.ok(!Object.keys(store).some((k) => k.startsWith('gelaufen_')))
-  assert.ok(anfragen.every((a) => !/commentCreate|mutation/.test(String(a.o && a.o.payload))))
+  assert.ok(anfragen.every((a) => !a.o || !a.o.method || String(a.o.method).toLowerCase() === 'get' || /stripe|paypal|calendly|buffer/.test(a.url)), 'GitHub nur lesend')
 })
 
 test('Scharf: Journal-Check ohne Video merkt Tag, kommentiert einmal, Impuls kommt am nächsten Morgen nur an Daniel', () => {
@@ -245,7 +244,8 @@ test('Scharf: Journal-Check ohne Video merkt Tag, kommentiert einmal, Impuls kom
   assert.equal(abend.mails.length, 0, 'keine tägliche Statusmail')
   assert.equal(kommentare.length, 1)
   assert.match(kommentare[0].body, /^Journal-Check 06\.12\.: kein Video/)
-  assert.equal(kommentare[0].issueId, 'uuid-209')
+  assert.equal(kommentare[0].url, 'https://api.github.com/repos/nimmsel23/vos/issues/209/comments')
+  assert.match(kommentare[0].auth, /^Bearer ghp_SCHREIBGEHEIM$/)
   abend.ctx.runJournalCheck() // zweiter Trigger am selben Tag
   assert.equal(kommentare.length, 1)
 
@@ -302,8 +302,10 @@ test('Scharf: Digests gehen nur an Daniel, enthalten Daten, keine Schlüssel und
   const alles = e.mails.map((m) => m.subject + '\n' + m.body).join('\n=====\n')
   assert.match(e.mails[0].subject, /Montag-Wochenkurs KW 50/)
   assert.match(e.mails[0].body, /Offen insgesamt: 2/)
-  assert.ok(e.mails[0].body.indexOf('ELD-3 ') < e.mails[0].body.indexOf('ELD-12 '), 'neutral nach Nummer sortiert')
   assert.match(e.mails[0].body, /nimmsel23\/vos#7/)
+  assert.match(e.mails[1].body, /GITHUB Leads \(Label „Interessent“, nimmsel23, Vital-OS\)/)
+  assert.match(e.mails[1].body, /Offen mit Label: 4, davon neu in 7 Tagen: 2/)
+  assert.ok(e.mails[1].body.indexOf('#21 ') < e.mails[1].body.indexOf('#22 '), 'Leads neutral nach Alter sortiert')
   assert.match(e.mails[1].body, /Anstehend in den nächsten 14 Tagen: 1/)
   assert.match(e.mails[1].body, /Bezahlte Zahlungen: 2 von 1 Zahlenden, Summe 450,00 €/)
   assert.match(e.mails[1].body, /Eingegangene Zahlungen: 1 von 1 Zahlenden, Summe 90,00 €/)
@@ -311,6 +313,8 @@ test('Scharf: Digests gehen nur an Daniel, enthalten Daten, keine Schlüssel und
   assert.match(e.mails[3].body, /1 Rechnungen bezahlt, 90,00 €/)
   assert.match(e.mails[3].body, /Gesendet insgesamt: 1, davon mit Video: 1/)
   assert.ok(!/GEHEIM|Geheimer Name|x@y\.at/.test(alles))
+  assert.ok(!/linear/i.test(alles), 'kein Linear in den Mails')
+  assert.ok(e.anfragen.every((a) => !/linear/i.test(a.url)), 'kein Linear-Aufruf')
   assert.ok(e.mails.every((m) => m.body.includes('Nur an Dich')))
 })
 
@@ -335,7 +339,7 @@ test('Digests: eine Quelle mit Fehler bricht den Rest nicht ab und verrät keine
 })
 
 test('Mail-Schutz: ungültige oder fehlende DANIEL_EMAIL verschickt nichts', () => {
-  const e = umgebung({ props: { DRY_RUN: 'false', LINEAR_API_KEY: 'k' }, antworten: antwortRouter() })
+  const e = umgebung({ props: { DRY_RUN: 'false' }, antworten: antwortRouter() })
   e.ctx.runMontagWochenkurs()
   assert.equal(e.mails.length, 0)
   const f = umgebung({ props: { DRY_RUN: 'false', DANIEL_EMAIL: 'kein-at' }, antworten: antwortRouter() })
@@ -379,4 +383,35 @@ test('einrichtungPruefen: GITHUB_TOKEN_VITAL_OS fehlt nur, wenn Vital-OS in GITH
 test('testlaufAlle weigert sich bei DRY_RUN=false', () => {
   const e = umgebung({ props: { DANIEL_EMAIL: 'd@example.org', DRY_RUN: 'false' } })
   assert.throws(() => e.ctx.testlaufAlle(), /DRY_RUN/)
+})
+
+test('Journal-Kommentar: ohne JOURNAL_ISSUE oder bei ungültigem Wert wird nichts geschrieben', () => {
+  for (const ziel of [undefined, '', 'ELD-209', 'nimmsel23/vos']) {
+    const kommentare = []
+    const props = { ...ALLE_PROPS, DRY_RUN: 'false' }
+    if (ziel === undefined) delete props.JOURNAL_ISSUE
+    else props.JOURNAL_ISSUE = ziel
+    const e = umgebung({ props, jetzt: '2026-12-06T18:30:00Z', antworten: antwortRouter({ kommentare, posts: [] }) })
+    e.ctx.runJournalCheck()
+    assert.equal(kommentare.length, 0, String(ziel))
+    assert.equal(e.store.journal_impuls_von, '2026-12-06')
+  }
+  const aus = umgebung({ props: { ...ALLE_PROPS, DRY_RUN: 'false', JOURNAL_KOMMENTAR: 'false' }, jetzt: '2026-12-06T18:30:00Z', antworten: antwortRouter({ kommentare: [], posts: [] }) })
+  aus.ctx.runJournalCheck()
+  assert.ok(aus.anfragen.every((a) => !/\/comments$/.test(a.url)))
+})
+
+test('Journal-Kommentar: GitHub-Fehler maskiert den Token und stoppt den Impuls nicht', () => {
+  const props = { ...ALLE_PROPS, DRY_RUN: 'false' }
+  const e = umgebung({ props, jetzt: '2026-12-06T18:30:00Z', antworten: antwortRouter({ posts: [], ueberschreiben: (url, o) => (o && o.method === 'post' && /comments$/.test(url) ? { code: 403, body: 'Bad credentials ghp_SCHREIBGEHEIM' } : null) }) })
+  e.ctx.runJournalCheck()
+  assert.equal(e.store.journal_impuls_von, '2026-12-06')
+  assert.ok(!/GEHEIM/.test(e.mails.map((m) => m.body).join('\n') + e.logs.join('\n')))
+  assert.equal(e.store.journal_kommentar, undefined, 'bei Fehler nicht als geschrieben gemerkt')
+})
+
+test('Keine Linear-Reste in den Skriptdateien', () => {
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.js'))) {
+    assert.ok(!/linear/i.test(readFileSync(path.join(dir, f), 'utf8')), f)
+  }
 })

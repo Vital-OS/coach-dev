@@ -54,11 +54,6 @@ function freitagText_(jetzt) {
       'PRs: ' + offenePr.total + ' offen, ' + merged.total + ' gemergt (seit ' + seitYmd + ')'].concat(githubHinweise_(offen));
   }));
 
-  abschnitte.push(quelle_('ISSUE-STATUS Linear ' + linearTeam_(), linearAktiv_(), 'LINEAR_API_KEY fehlt', function () {
-    var offene = linearOffene_();
-    var erledigt = linearErledigtSeit_(seit.toISOString());
-    return ['Offen: ' + offene.length + ', erledigt seit ' + seitYmd + ': ' + erledigt.length];
-  }));
   return abschnitte.join('\n\n');
 }
 

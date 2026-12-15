@@ -127,10 +127,11 @@ test('im Code stehen keine Schlüssel', () => {
   }
 })
 
-test('clasp-deploy: Konto nimmsel23, Script-ID noch Platzhalter', () => {
+test('clasp-deploy: Konto nimmsel23, Script-ID eingetragen', () => {
   const j = JSON.parse(readFileSync(path.join(dir, 'clasp-deploy.json'), 'utf8'))
   assert.equal(j.account, 'nimmsel23')
-  assert.equal(j.scriptId, 'HIER_DIE_SCRIPT_ID_EINTRAGEN')
+  assert.match(j.scriptId, /^[A-Za-z0-9_-]{20,}$/)
+  assert.notEqual(j.scriptId, 'HIER_DIE_SCRIPT_ID_EINTRAGEN')
 })
 
 test('Überschrift, Pfad und Sammler', () => {
@@ -177,19 +178,19 @@ test('Überschrift, Pfad und Sammler', () => {
   assert.equal(liste[0].url, 'https://github.com/nimmsel23/vos/blob/aaa1111bbbb/org/DECISIONS/wahl.md')
 })
 
-test('Wochenliste deckelt auf 15 Punkte, Dateien vor Linear', () => {
+test('Wochenliste deckelt auf 15 Punkte, Dateien vor Issues', () => {
   const { ctx } = umgebung()
   const dateien = []
   for (let i = 0; i < 12; i++) dateien.push({ titel: 'D' + i, pfad: 'cto/d' + i + '.md', shaKurz: 'abc', url: 'https://example/' + i })
   const issues = []
-  for (let i = 0; i < 8; i++) issues.push({ identifier: 'ELD-' + i, title: 'Issue ' + i, url: 'https://linear.app/' + i })
+  for (let i = 0; i < 8; i++) issues.push({ nummer: i, title: 'Issue ' + i, url: 'https://github.com/nimmsel23/vos/issues/' + i })
   const aus = ctx.wochenAuswahl_(dateien, issues, 15)
   assert.equal(aus.dateien.length, 12)
   assert.equal(aus.issues.length, 3)
   assert.equal(aus.rest, 5)
   const text = ctx.wochenText_(aus, 'nimmsel23/vos', 'main')
   assert.match(text, /Entscheidungs- und How-to-Dateien/)
-  assert.match(text, /Owner-Entscheidung/)
+  assert.match(text, /Label „owner-gate“/)
   assert.match(text, /5 weitere/)
 })
 
@@ -349,11 +350,14 @@ function githubAntworten(extra) {
       }
     }
     if (url.includes('/contents/')) return { body: '# Wahl der Woche\n\nText' }
-    if (url.includes('/repos/nimmsel23/vos') && !url.includes('/commits') && !url.includes('/contents')) {
+    if (url.includes('/repos/nimmsel23/vos') && !url.includes('/commits') && !url.includes('/contents') && !url.includes('/issues?')) {
       return { body: { private: true, default_branch: 'main' } }
     }
-    if (url.startsWith('https://api.linear.app')) {
-      return { body: { data: { issues: { nodes: [{ identifier: 'ELD-9', title: 'Hosting', url: 'https://linear.app/eld/ELD-9' }] } } } }
+    if (url.includes('/issues?') && url.includes('labels=owner-gate')) {
+      return { body: [
+        { number: 9, title: 'Hosting', html_url: 'https://github.com/nimmsel23/vos/issues/9' },
+        { number: 10, title: 'ist ein PR', html_url: 'x', pull_request: {} },
+      ] }
     }
     return null
   }
@@ -362,13 +366,13 @@ function githubAntworten(extra) {
 test('Wochenliste mailt nur Daniel, nur bei Treffern, ohne Schlüssel im Text', () => {
   const leer = umgebung({
     props: { DANIEL_EMAIL: 'Daniel@Example.org', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM', DRY_RUN: 'false' },
-    antworten: (url) => (url.includes('/commits?') ? { body: [] } : null),
+    antworten: (url) => (url.includes('/commits?') || url.includes('/issues?') ? { body: [] } : null),
   })
   leer.ctx.wochenlisteTechnik()
   assert.equal(leer.mails.length, 0)
 
   const voll = umgebung({
-    props: { DANIEL_EMAIL: 'Daniel@Example.org', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM', LINEAR_API_KEY: 'lin_api_GEHEIM12345', DRY_RUN: 'false' },
+    props: { DANIEL_EMAIL: 'Daniel@Example.org', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM', DRY_RUN: 'false' },
     antworten: githubAntworten(),
   })
   voll.ctx.wochenlisteTechnik()
@@ -376,25 +380,34 @@ test('Wochenliste mailt nur Daniel, nur bei Treffern, ohne Schlüssel im Text', 
   assert.equal(voll.mails[0].to, 'daniel@example.org')
   assert.equal(voll.mails[0].subject, '[CTO] Technik-Entscheidungen der Woche')
   assert.match(voll.mails[0].body, /Wahl der Woche/)
-  assert.match(voll.mails[0].body, /ELD-9/)
+  assert.match(voll.mails[0].body, /#9 Hosting/)
+  assert.doesNotMatch(voll.mails[0].body, /#10/)
+  assert.match(voll.mails[0].body, /Label „owner-gate“ in nimmsel23\/vos/)
   assert.match(voll.mails[0].body, /abc1234/)
   assert.ok(!/GEHEIM/.test(voll.mails[0].body))
   assert.equal(voll.labelAenderungen.length, 0)
 
-  const nurLinear = umgebung({
-    props: { DANIEL_EMAIL: 'daniel@example.org', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM', LINEAR_API_KEY: 'lin_api_GEHEIM12345', DRY_RUN: 'false' },
+  const nurIssues = umgebung({
+    props: { DANIEL_EMAIL: 'daniel@example.org', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM', DRY_RUN: 'false' },
     antworten: (url) => {
       if (url.includes('/commits?')) return { body: [] }
-      if (url.startsWith('https://api.linear.app')) {
-        return { body: { data: { issues: { nodes: [{ identifier: 'ELD-4', title: 'Offen', url: 'https://linear.app/eld/ELD-4' }] } } } }
-      }
+      if (url.includes('/issues?')) return { body: [{ number: 4, title: 'Offen', html_url: 'https://github.com/nimmsel23/vos/issues/4' }] }
       return null
     },
   })
-  nurLinear.ctx.wochenlisteTechnik()
-  assert.equal(nurLinear.mails.length, 1)
-  assert.match(nurLinear.mails[0].body, /ELD-4/)
-  assert.match(nurLinear.mails[0].body, /Keine neue oder geänderte Entscheidungsdatei/)
+  nurIssues.ctx.wochenlisteTechnik()
+  assert.equal(nurIssues.mails.length, 1)
+  assert.match(nurIssues.mails[0].body, /#4 Offen/)
+  assert.match(nurIssues.mails[0].body, /Keine neue oder geänderte Entscheidungsdatei/)
+
+  const issuesKaputt = umgebung({
+    props: { DANIEL_EMAIL: 'daniel@example.org', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM', DRY_RUN: 'false' },
+    antworten: (url) => (url.includes('/issues?') ? { code: 403, body: 'nein' } : githubAntworten()(url)),
+  })
+  issuesKaputt.ctx.wochenlisteTechnik()
+  assert.equal(issuesKaputt.mails.length, 1)
+  assert.match(issuesKaputt.mails[0].body, /Wahl der Woche/)
+  assert.doesNotMatch(issuesKaputt.mails[0].body, /owner-gate/)
 })
 
 test('Tages-Signale: eine Digest-Mail, Gmail-Link, kein Label, Zeitstempel nur scharf', () => {
@@ -463,17 +476,18 @@ test('Trigger: Mo 16:00 und Werktag 08:30, fremde Handler bleiben, zweiter Lauf 
 
 test('einrichtungPruefen schreibt nur ins Log und prüft die APIs', () => {
   const env = umgebung({
-    props: { DANIEL_EMAIL: 'daniel@example.org', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM', LINEAR_API_KEY: 'lin_api_GEHEIM12345' },
+    props: { DANIEL_EMAIL: 'daniel@example.org', GITHUB_TOKEN: 'ghp_GEHEIMGEHEIM' },
     antworten: (url) => {
       if (url === 'https://api.github.com/repos/nimmsel23/vos') return { body: { private: true, default_branch: 'main' } }
-      if (url.startsWith('https://api.linear.app')) return { body: { data: { viewer: { id: 'geheim-id' } } } }
+      if (url.includes('/issues?')) return { body: [{ number: 1, title: 'x', html_url: 'y' }] }
       return null
     },
   })
   env.ctx.einrichtungPruefen()
   assert.equal(env.mails.length, 0)
   assert.ok(env.logs.some((z) => /GitHub: erreichbar/.test(z)))
-  assert.ok(env.logs.some((z) => /Linear: erreichbar/.test(z)))
+  assert.ok(env.logs.some((z) => /Owner-Issues \(owner-gate\): 1 offen/.test(z)))
+  assert.ok(!env.logs.some((z) => /linear/i.test(z)))
   assert.ok(env.logs.some((z) => /Gmail: erreichbar/.test(z)))
   assert.ok(!env.logs.some((z) => /GEHEIM|geheim-id/.test(z)))
 })

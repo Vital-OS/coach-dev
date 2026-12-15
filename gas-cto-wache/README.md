@@ -2,7 +2,7 @@
 
 Zwei Routinen, die Daniel technisch als Apps Script will, statt sie an einen Bot mit Guthaben zu hängen. Eigenes Projekt, gleiche Bauart wie [`gas-ceo-wache/`](../gas-ceo-wache/README.md) und [`gas-pr-wache/`](../gas-pr-wache/README.md): `clasp`, Script Properties, Zeit-Trigger, `DRY_RUN` standardmäßig an.
 
-Kein LLM, kein Coding-Agent, kein Server. Free Tier von GitHub, Linear und Gmail. Schlüssel nur in den Script Properties.
+Kein LLM, kein Coding-Agent, kein Server. Free Tier von GitHub und Gmail. Schlüssel nur in den Script Properties.
 
 | Ablauf | Wann (Europe/Vienna) | Funktion |
 |---|---|---|
@@ -26,7 +26,7 @@ Das Skript muss im Postfach laufen, in dem die Signale ankommen. `GmailApp` lies
 - Ausnahme: ein technischer Fehler (fehlender Schlüssel, API kaputt) schreibt höchstens alle 3 Tage eine kurze Fehlermail, ebenfalls nur an Daniel. Sonst sähe ein toter Token aus wie eine leere Woche.
 - `DRY_RUN` ist der Standard. Solange der Wert nicht `false` ist, wird nichts verschickt und `SIGNALE_ZULETZT` nicht gesetzt. Der Text steht im Log.
 - Labels bleiben. Nichts wird gelöscht, nichts beantwortet, nichts als gelesen markiert.
-- Keine Issues, keine Kommentare, kein Push. Linear und GitHub werden nur gelesen.
+- Keine Issues, keine Kommentare, kein Push. GitHub wird nur gelesen.
 - Jeder scharfe Lauf höchstens einmal je Kalendertag (Schutz vor doppelten Triggern).
 - Im Code und im Repo stehen keine Schlüssel. Fehlermeldungen werden maskiert.
 
@@ -34,7 +34,7 @@ Das Skript muss im Postfach laufen, in dem die Signale ankommen. `GmailApp` lies
 
 Hier, als Daily-Dispatch-Ersatz:
 
-- **Montag 16:00:** welche Entscheidungs- und How-to-Dateien (`.md`) unter `org/DECISIONS/` und `cto/` in den letzten 7 Tagen neu oder geändert wurden, plus offene Linear-Issues mit Label `Owner-Entscheidung`, wenn ein Linear-Schlüssel gesetzt ist.
+- **Montag 16:00:** welche Entscheidungs- und How-to-Dateien (`.md`) unter `org/DECISIONS/` und `cto/` in den letzten 7 Tagen neu oder geändert wurden, plus offene GitHub-Issues mit Label `owner-gate` im selben Repo.
 - **Werktags 08:30:** CEO-Dispatch-Mails an `nimmsel23+ceo@gmail.com` mit Betreff `[CEO]` oder `[CEO-DISPATCH]`, und echte Störungen seit dem letzten Lauf (CI rot auf `master`/`main`, Vercel-Produktion fehlgeschlagen, Firebase-/Google-Cloud-Alerts, GitHub-Security- und Dependabot-Alerts, Zahlungsfehler von GitHub, Vercel oder Firebase).
 
 Bewusst nicht hier, weil Apps Script keinen Coding-Agenten starten kann:
@@ -51,7 +51,7 @@ GitHub REST, Token aus `GITHUB_TOKEN`, Repo aus `DECISIONS_REPO` (Standard `nimm
 
 Je Pfad bleibt die neueste Fassung. Titel ist die erste Markdown-Überschrift, sonst der Dateiname. In der Mail stehen Titel, Pfad, kurzer Commit und Link. Entfernte Dateien, andere Endungen und Pfade außerhalb der beiden Ordner zählen nicht.
 
-Linear (nur wenn `LINEAR_API_KEY` gesetzt ist): offene Issues im Team `ELD` mit Label `Owner-Entscheidung`. Fehlt der Schlüssel, entfällt der Block ohne Fehlermail. Ist der Schlüssel gesetzt und Linear antwortet nicht, wird das geloggt; gibt es zugleich Dateien, geht die Wochenliste trotzdem raus. Gibt es nichts zu melden, keine Mail.
+Owner-Issues: offene GitHub-Issues (keine PRs) mit Label `owner-gate` im Repo `DECISIONS_REPO`. Antwortet GitHub dafür nicht, wird das geloggt; gibt es zugleich Dateien, geht die Wochenliste trotzdem raus. Gibt es nichts zu melden, keine Mail.
 
 Betreff: `[CTO] Technik-Entscheidungen der Woche`. Höchstens etwa 15 Punkte, Dateien zuerst.
 
@@ -84,20 +84,18 @@ Script Properties, nur die Namen hier:
 | Property | Pflicht | Inhalt |
 |---|---|---|
 | `DANIEL_EMAIL` | ja | einzige Empfängeradresse |
-| `GITHUB_TOKEN` | ja für die Wochenliste | Fine-grained, nur lesen: Contents und Metadata auf `DECISIONS_REPO`. Für ein privates `nimmsel23/vos` ohne Token sieht das Skript nichts |
+| `GITHUB_TOKEN` | ja für die Wochenliste | Fine-grained, nur lesen: Contents, Issues und Metadata auf `DECISIONS_REPO`. Für ein privates `nimmsel23/vos` ohne Token sieht das Skript nichts |
 | `DRY_RUN` | nein | Standard ist der Testlauf. Erst `false` schaltet scharf |
 | `DECISIONS_REPO` | nein | Standard `nimmsel23/vos` |
 | `DECISIONS_BRANCH` | nein | Standard `main` |
-| `LINEAR_API_KEY` | nein | persönlicher Key, nur lesen. Ohne ihn gibt es keinen Linear-Block |
-| `LINEAR_TEAM_KEY` | nein | Standard `ELD` |
-| `LINEAR_OWNER_LABEL` | nein | Standard `Owner-Entscheidung` |
+| `OWNER_LABEL` | nein | Standard `owner-gate` (GitHub-Label für Issues, die auf Daniel warten) |
 | `SIGNAL_QUERY` | nein | ersetzt die Gmail-Suche. Leer = vorgebaute Suche |
 | `CEO_POSTFACH` | nein | Standard `nimmsel23+ceo@gmail.com` |
 | `SIGNALE_ZULETZT` | nein | setzt das Skript selbst, nicht von Hand eintragen |
 
 Ablauf:
 
-1. `einrichtungPruefen` ausführen. Berechtigungen einmal bestätigen (Gmail lesen, Mail senden, externe Abfragen, Trigger). Das Log nennt fehlende Properties und ob GitHub, Linear und Gmail antworten. Es geht keine Mail raus.
+1. `einrichtungPruefen` ausführen. Berechtigungen einmal bestätigen (Gmail lesen, Mail senden, externe Abfragen, Trigger). Das Log nennt fehlende Properties und ob GitHub, die Owner-Issues und Gmail antworten. Es geht keine Mail raus.
 2. `testlaufAlle` ausführen. Beide Läufe, Texte nur im Log.
 3. `testMailAnDaniel`, wenn der Weg bis ins Postfach geprüft werden soll.
 4. Passt das: `DRY_RUN` auf `false`, dann `triggerEinrichten`.
@@ -121,7 +119,6 @@ Prüft Pfad- und Signalfilter, Dedupe, den 15er-Deckel, leere Läufe ohne Mail, 
 | `Http.js` | Abfragen, Fehler ohne Schlüssel |
 | `Notify.js` | Mail nur an Daniel, Fehlerpause, Tagesschutz |
 | `Github.js` | Commits und Markdown, nur lesen |
-| `Linear.js` | offene Owner-Entscheidungen, nur lesen |
 | `Wochenliste.js` | Montag |
 | `Signale.js` | Werktagsmorgen |
 | `Setup.js` | `triggerEinrichten`, `einrichtungPruefen`, `testlaufAlle` |
