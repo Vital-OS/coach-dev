@@ -193,9 +193,10 @@ def _models(payload: dict) -> dict[str, dict]:
     note = "Direkt aus Linear und GitHub. Keine JSON-Kopie."
     if fehler:
         note = " ".join(fehler)
+    empty = "Eingang nicht vollständig verfügbar" if fehler else "Nichts wartet auf dich"
     articles = _articles(items)
     rows = [[item["id"], item["titel"], [item["stand"], "ok"]] for item in items] or [
-        ["Nichts wartet", "Linear und GitHub haben keine offenen Einträge geliefert."]
+        [empty, note]
     ]
     quelle_rows = [
         ["Linear", zahl("linear_offen")],
@@ -215,7 +216,7 @@ def _models(payload: dict) -> dict[str, dict]:
         "artikel": articles,
         "abschnitte": [{
             "id": "rat",
-            "titel": "Zur Durchsicht" if articles else "Nichts wartet auf dich",
+            "titel": "Zur Durchsicht" if articles else empty,
             "bloecke": [{"typ": "kurz", "titel": "Eingang", "meldungen": [
                 {"titel": "Herkunft", "text": note},
             ]}],
@@ -246,7 +247,7 @@ def _models(payload: dict) -> dict[str, dict]:
         "pill": "Live · " + stamp + " UTC",
         "fokus": {
             "kick": first["quelle"] if first else "Eingang",
-            "titel": first["titel"] if first else "Nichts wartet auf dich",
+            "titel": first["titel"] if first else empty,
             "text": (first["id"] + " · " + first["stand"]) if first else note,
             "wert": first["id"] if first else "",
             "wert_sub": first["quelle"] if first else "",
@@ -256,7 +257,7 @@ def _models(payload: dict) -> dict[str, dict]:
             {"bloecke": [
                 {"typ": "text", "ueber": "Als Nächstes" if index == 0 else "", "titel": item["id"], "text": item["titel"]}
                 for index, item in enumerate(items[:8])
-            ] or [{"typ": "text", "ueber": "Als Nächstes", "titel": "Nichts wartet auf dich", "text": note}]},
+            ] or [{"typ": "text", "ueber": "Als Nächstes", "titel": empty, "text": note}]},
         ],
     }
     return {"lagebrief": brief, "leitstand": console, "tisch": desk}

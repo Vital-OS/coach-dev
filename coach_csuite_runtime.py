@@ -283,6 +283,13 @@ def install_routes(router, runtime, guard):
 
     from coach_zentrale_auth import require_zentrale_owner
 
+    @router.get('/zentrale/eingang')
+    def zentrale_eingang(request: Request):
+        require_zentrale_owner(request, allow_remote=True)
+        from fastapi.responses import JSONResponse
+        from coach_zentrale_cloud import read_eingang
+        return JSONResponse(read_eingang(), headers={'Cache-Control': 'private, no-store'})
+
     @router.get('/zentrale/linear')
     def zentrale_linear(request: Request):
         require_zentrale_owner(request, allow_remote=True)
