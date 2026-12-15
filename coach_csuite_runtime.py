@@ -283,6 +283,31 @@ def install_routes(router, runtime, guard):
 
     from coach_zentrale_auth import require_zentrale_owner
 
+    @router.get('/zentrale/linear')
+    def zentrale_linear(request: Request):
+        require_zentrale_owner(request, allow_remote=True)
+        from fastapi.responses import JSONResponse
+        from coach_zentrale_linear import read_workspace
+        return JSONResponse(read_workspace(), headers={'Cache-Control': 'no-store'})
+
+    @router.post('/zentrale/linear')
+    async def zentrale_linear_write(request: Request):
+        require_zentrale_owner(request, allow_remote=True)
+        content_length = request.headers.get('content-length', '0')
+        if not content_length.isdigit() or int(content_length) > 16_384:
+            raise HTTPException(413, 'Eingabe zu groß.')
+        from fastapi.responses import JSONResponse
+        from coach_zentrale_linear import mutate
+        try:
+            raw_body = await request.body()
+            if len(raw_body) > 16_384:
+                raise HTTPException(413, 'Eingabe zu groß.')
+            import json
+            body = json.loads(raw_body)
+        except (ValueError, UnicodeDecodeError) as error:
+            raise HTTPException(400, 'Ungültige Eingabe.') from error
+        return JSONResponse(mutate(body), headers={'Cache-Control': 'no-store'})
+
     def owned_run(run_id, owner):
         item = runtime.get(run_id)
         if item.get('zentraleOwner') != owner:
