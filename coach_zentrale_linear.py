@@ -117,11 +117,14 @@ def mutate(body):
     raise HTTPException(400, "Unbekannte Aktion.")
 
 
-CMO_PROJECTS = (
-    "2f7d3115-f1d8-4470-9a77-6285b9d4ab54",  # Content
-    "d94cff0d-1b88-413a-81e9-77c022d80d19",  # Website & Recht
-)
-_CMO_FILTER = """
+ROLE_PROJECTS = {
+    "cmo": (
+        "2f7d3115-f1d8-4470-9a77-6285b9d4ab54",  # Content
+        "d94cff0d-1b88-413a-81e9-77c022d80d19",  # Website & Recht
+    ),
+    "cso": ("14f6cd30-be66-48dc-84bf-e74a223220b0",),  # CSO / Sales
+}
+_ROLE_FILTER = """
 team: {key: {eq: "ELD"}}, project: {id: {in: $projects}}
 """
 
@@ -136,31 +139,31 @@ def _eld_team():
     return teams[0]
 
 
-def read_cmo_workspace():
+def read_role_workspace(role):
     team = _eld_team()
     after, issues = None, []
     query = (
         "query($after: String, $projects: [ID!]!) { issues("
-        f"first: 100, after: $after, orderBy: updatedAt, filter: {{ {_CMO_FILTER} }}"
+        f"first: 100, after: $after, orderBy: updatedAt, filter: {{ {_ROLE_FILTER} }}"
         f") {{ nodes {{ {ISSUE_FIELDS} }} pageInfo {{ hasNextPage endCursor }} }} }}"
     )
     for _ in range(8):
-        result = _linear(query, {"after": after, "projects": list(CMO_PROJECTS)})["issues"]
+        result = _linear(query, {"after": after, "projects": list(ROLE_PROJECTS[role])})["issues"]
         issues.extend(result["nodes"])
         page = result["pageInfo"]
         if not page["hasNextPage"]:
             break
         after = page["endCursor"]
         if not after:
-            raise HTTPException(502, "Linear lieferte keinen Cursor für weitere CMO-Aufträge.")
+            raise HTTPException(502, "Linear lieferte keinen Cursor für weitere Desk-Aufträge.")
     return {
-        "ok": True, "source": "linear", "role": "cmo", "teamId": team["id"],
+        "ok": True, "source": "linear", "role": role, "teamId": team["id"],
         "states": team["states"]["nodes"], "issues": issues, "truncated": page["hasNextPage"],
         "fetchedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
 
-def set_cmo_state(identifier, state_id):
+def set_role_state(role, identifier, state_id):
     if not identifier.startswith("ELD-") or not identifier[4:].isascii() or not identifier[4:].isdigit():
         raise HTTPException(400, "Ungültige Linear-Kennung.")
     result = _linear(
@@ -171,9 +174,9 @@ def set_cmo_state(identifier, state_id):
     if (
         issue.get("identifier") != identifier
         or (issue.get("team") or {}).get("key") != "ELD"
-        or (issue.get("project") or {}).get("id") not in CMO_PROJECTS
+        or (issue.get("project") or {}).get("id") not in ROLE_PROJECTS[role]
     ):
-        raise HTTPException(404, "Vorgang gehört nicht zu den CMO-Projekten.")
+        raise HTTPException(404, "Vorgang gehört nicht zu den Projekten dieses Desks.")
     team = _eld_team()
     state = next((state for state in team["states"]["nodes"] if state["id"] == state_id), None)
     if team["id"] != issue["team"]["id"] or not state:

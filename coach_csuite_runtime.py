@@ -9,6 +9,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from typing import Literal
 from pathlib import Path
 
 from fastapi import HTTPException, Request
@@ -280,7 +281,7 @@ class Runtime:
             return self._change(db, item, status=body.status)
 
 
-class CmoStateUpdate(BaseModel):
+class DeskStateUpdate(BaseModel):
     confirm: bool
     stateId: str = Field(min_length=1, max_length=100)
 
@@ -306,23 +307,24 @@ def install_routes(router, runtime, guard):
         from coach_zentrale_cloud import read_eingang
         return JSONResponse(read_eingang(), headers={'Cache-Control': 'private, no-store'})
 
-    cmo_origins = frozenset({"https://vos-cmo.web.app", "https://vos-cmo.firebaseapp.com"})
+    def desk_origins(role: str) -> frozenset[str]:
+        return frozenset({f"https://vos-{role}.web.app", f"https://vos-{role}.firebaseapp.com"})
 
-    @router.get('/zentrale/linear/roles/cmo')
-    def zentrale_cmo_linear(request: Request):
-        require_zentrale_owner(request, allow_remote=True, extra_origins=cmo_origins)
+    @router.get('/zentrale/linear/roles/{role}')
+    def zentrale_desk_linear(request: Request, role: Literal['cmo', 'cso']):
+        require_zentrale_owner(request, allow_remote=True, extra_origins=desk_origins(role))
         from fastapi.responses import JSONResponse
-        from coach_zentrale_linear import read_cmo_workspace
-        return JSONResponse(read_cmo_workspace(), headers={'Cache-Control': 'private, no-store'})
+        from coach_zentrale_linear import read_role_workspace
+        return JSONResponse(read_role_workspace(role), headers={'Cache-Control': 'private, no-store'})
 
-    @router.post('/zentrale/linear/roles/cmo/issues/{identifier}/state')
-    def zentrale_cmo_state(request: Request, identifier: str, body: CmoStateUpdate):
-        require_zentrale_owner(request, allow_remote=True, extra_origins=cmo_origins)
+    @router.post('/zentrale/linear/roles/{role}/issues/{identifier}/state')
+    def zentrale_desk_state(request: Request, role: Literal['cmo', 'cso'], identifier: str, body: DeskStateUpdate):
+        require_zentrale_owner(request, allow_remote=True, extra_origins=desk_origins(role))
         if body.confirm is not True:
             raise HTTPException(400, 'Statusänderung bestätigen.')
         from fastapi.responses import JSONResponse
-        from coach_zentrale_linear import set_cmo_state
-        return JSONResponse(set_cmo_state(identifier, body.stateId), headers={'Cache-Control': 'private, no-store'})
+        from coach_zentrale_linear import set_role_state
+        return JSONResponse(set_role_state(role, identifier, body.stateId), headers={'Cache-Control': 'private, no-store'})
 
     @router.get('/zentrale/linear')
     def zentrale_linear(request: Request):
