@@ -155,6 +155,8 @@ def _eld_team():
 
 
 def _in_role_scope(role, issue):
+    if role == "ceo":
+        return True
     project_id = (issue.get("project") or {}).get("id")
     if project_id not in ROLE_PROJECTS[role]:
         return False
@@ -179,13 +181,22 @@ def read_role_workspace(role):
     if role == "cpo":
         page_size = 50
         fields += " assignee { name } labels(first: 50) { nodes { name } }"
+    if role == "ceo":
+        fields += " assignee { name }"
+        declaration = "$after: String"
+        issue_filter = 'team: {key: {eq: "ELD"}}'
+        variables = {}
+    else:
+        declaration = "$after: String, $projects: [ID!]!"
+        issue_filter = _ROLE_FILTER
+        variables = {"projects": list(ROLE_PROJECTS[role])}
     query = (
-        "query($after: String, $projects: [ID!]!) { issues("
-        f"first: {page_size}, after: $after, orderBy: updatedAt, filter: {{ {_ROLE_FILTER} }}"
+        f"query({declaration}) {{ issues("
+        f"first: {page_size}, after: $after, orderBy: updatedAt, filter: {{ {issue_filter} }}"
         f") {{ nodes {{ {fields} }} pageInfo {{ hasNextPage endCursor }} }} }}"
     )
     for _ in range(8):
-        result = _linear(query, {"after": after, "projects": list(ROLE_PROJECTS[role])})["issues"]
+        result = _linear(query, {**variables, "after": after})["issues"]
         issues.extend(item for item in result["nodes"] if _in_role_scope(role, item))
         page = result["pageInfo"]
         if not page["hasNextPage"]:
@@ -193,11 +204,19 @@ def read_role_workspace(role):
         after = page["endCursor"]
         if not after:
             raise HTTPException(502, "Linear lieferte keinen Cursor für weitere Desk-Aufträge.")
-    return {
+    workspace = {
         "ok": True, "source": "linear", "role": role, "teamId": team["id"],
         "states": team["states"]["nodes"], "issues": issues, "truncated": page["hasNextPage"],
         "fetchedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+    if role == "ceo":
+        projects = _linear(
+            "query($id: String!) { team(id: $id) { projects(first: 100) { nodes { id name url } pageInfo { hasNextPage } } } }",
+            {"id": team["id"]},
+        )["team"]["projects"]
+        workspace["projects"] = projects["nodes"]
+        workspace["truncated"] = workspace["truncated"] or projects["pageInfo"]["hasNextPage"]
+    return workspace
 
 
 def set_role_state(role, identifier, state_id):
