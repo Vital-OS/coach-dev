@@ -1,4 +1,4 @@
-"""Enroll one authorized VOS owner for persistent Calendar reads."""
+"""Enroll one authorized VOS owner for persistent Calendar or Gmail access."""
 
 import argparse
 import base64
@@ -14,17 +14,13 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 import httpx
 
-from coach_zentrale_google import CALENDAR_GRANTS, GOOGLE_USERINFO
+from coach_zentrale_google import GOOGLE_GRANTS, GOOGLE_USERINFO, GOOGLE_WRITE_SCOPES
 
-READ_SCOPES = {
-    "https://www.googleapis.com/auth/calendar.events.readonly",
-    "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
-}
 IDENTITY_SCOPES = {"openid", "email", "https://www.googleapis.com/auth/userinfo.email"}
 GOOGLE_TOKEN = "https://oauth2.googleapis.com/token"
 
 
-def authorize(config, email):
+def authorize(config, email, scopes):
     verifier = secrets.token_urlsafe(64)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
     nonce = secrets.token_urlsafe(32)
@@ -59,7 +55,7 @@ def authorize(config, email):
             "access_type": "offline",
             "include_granted_scopes": "false",
             "prompt": "consent",
-            "scope": " ".join(sorted(READ_SCOPES | IDENTITY_SCOPES)),
+            "scope": " ".join(sorted(scopes | IDENTITY_SCOPES)),
             "login_hint": email,
             "state": nonce,
             "code_challenge": challenge,
@@ -85,8 +81,8 @@ def authorize(config, email):
             raise SystemExit(f"Google hat den Code-Austausch abgelehnt (HTTP {response.status_code}).")
         tokens = response.json()
         granted = set(tokens.get("scope", "").split())
-        if not READ_SCOPES <= granted <= (READ_SCOPES | IDENTITY_SCOPES) or not tokens.get("refresh_token"):
-            raise SystemExit("Google lieferte keinen auf Kalenderlesen begrenzten dauerhaften Grant.")
+        if not scopes <= granted <= (scopes | IDENTITY_SCOPES) or not tokens.get("refresh_token"):
+            raise SystemExit("Google lieferte keine dauerhafte Freigabe mit den angeforderten Rechten.")
         who = client.get(GOOGLE_USERINFO, headers={"Authorization": "Bearer " + tokens["access_token"]})
         if not who.is_success or who.json().get("email") != email or who.json().get("email_verified") is not True:
             raise SystemExit("Die Google-Freigabe gehört zu einem anderen Konto.")
@@ -97,7 +93,7 @@ def authorize(config, email):
 
 
 def save_grant(args, grant):
-    name = CALENDAR_GRANTS[args.email]
+    name = GOOGLE_GRANTS[args.service][args.email]
     gcloud = ["gcloud", f"--account={args.gcloud_account}", "--quiet"]
     project = f"--project={args.project}"
     probe = subprocess.run(
@@ -110,20 +106,23 @@ def save_grant(args, grant):
     else:
         raise SystemExit("Die Cloud-Berechtigung für das Kalender-Secret konnte nicht geprüft werden.")
     subprocess.run(command, input=json.dumps(grant), text=True, check=True)
-    print("Einmalige Kalenderfreigabe gespeichert:", name)
+    print("Einmalige Google-Freigabe gespeichert:", name)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--email", required=True, choices=CALENDAR_GRANTS)
+    parser.add_argument("--service", choices=GOOGLE_GRANTS, default="calendar")
+    parser.add_argument("--email", required=True)
     parser.add_argument("--credentials", required=True, type=Path, help="Desktop-OAuth-Client-JSON")
     parser.add_argument("--project", default="fitness-aos")
     parser.add_argument("--gcloud-account", default="nimmdaniel@gmail.com")
     args = parser.parse_args()
+    if args.email not in GOOGLE_GRANTS[args.service]:
+        parser.error("Dieses Google-Konto ist für den ausgewählten Dienst nicht vorgesehen.")
     config = json.loads(args.credentials.read_bytes()).get("installed")
     if not isinstance(config, dict) or not config.get("client_id") or not config.get("client_secret"):
         raise SystemExit("Eine Google-Desktop-OAuth-Client-Datei ist erforderlich.")
-    save_grant(args, authorize(config, args.email))
+    save_grant(args, authorize(config, args.email, GOOGLE_WRITE_SCOPES[args.service]))
 
 
 if __name__ == "__main__":
