@@ -32,6 +32,15 @@ def _linear(query: str, variables: dict | None = None):
     except urllib.error.HTTPError as error:
         if error.code == 429:
             raise HTTPException(429, "Linear-Limit erreicht. Gleich erneut versuchen.") from error
+        if error.code in (400, 401, 403):
+            try:
+                errors = json.load(error).get("errors", [])
+                forbidden = any(entry.get("extensions", {}).get("code") == "FORBIDDEN" for entry in errors)
+            except (OSError, ValueError, AttributeError):
+                forbidden = False
+            if forbidden or error.code in (401, 403):
+                raise HTTPException(403, "Der Coach-Zugang hat bei Linear keine Berechtigung für diese Aktion.") from error
+            raise HTTPException(502, "Linear hat die Anfrage abgelehnt.") from error
         raise HTTPException(502, "Linear ist gerade nicht erreichbar.") from error
     except (OSError, TimeoutError, ValueError) as error:
         raise HTTPException(502, "Linear ist gerade nicht erreichbar.") from error
@@ -107,8 +116,8 @@ def mutate(body):
         if "priority" in value and not _valid_priority(value["priority"]):
             raise HTTPException(400, "Ungültige Priorität.")
         data = _linear(
-            f"mutation($input: IssueUpdateInput!) {{ issueUpdate(input: $input) {{ success issue {{ {ISSUE_FIELDS} }} }} }}",
-            {"input": {"id": issue_id, **value}},
+            f"mutation($id: String!, $input: IssueUpdateInput!) {{ issueUpdate(id: $id, input: $input) {{ success issue {{ {ISSUE_FIELDS} }} }} }}",
+            {"id": issue_id, "input": value},
         )
         result = data.get("issueUpdate", {})
         if not result.get("success"):
