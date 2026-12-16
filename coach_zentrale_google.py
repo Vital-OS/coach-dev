@@ -1,13 +1,21 @@
 """Read-only Google operations delegated by an authenticated VOS owner."""
 
+import json
+import os
 from contextlib import contextmanager
 from datetime import datetime, timedelta
+from functools import lru_cache
+from threading import Lock
 from typing import Annotated
 from urllib.parse import quote
 
 import httpx
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
+from google.auth.credentials import TokenState
+from google.auth.exceptions import RefreshError, TransportError
+from google.auth.transport.requests import Request as GoogleAuthRequest
+from google.oauth2.credentials import Credentials
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from coach_zentrale_auth import verified_zentrale_owner
@@ -25,6 +33,43 @@ class CalendarInput(BaseModel):
 PageToken = Annotated[str, Field(max_length=2048)]
 CALENDAR_API = "https://www.googleapis.com/calendar/v3"
 GOOGLE_USERINFO = "https://openidconnect.googleapis.com/v1/userinfo"
+CALENDAR_GRANTS = {
+    "nimmdaniel@gmail.com": "VOS_CALENDAR_GOOGLE_DANIEL",
+    "nimmsel23@gmail.com": "VOS_CALENDAR_GOOGLE_ORG",
+}
+_refresh_lock = Lock()
+
+@lru_cache(maxsize=len(CALENDAR_GRANTS))
+def _stored_credentials(email: str) -> Credentials | None:
+    raw = os.environ.get(CALENDAR_GRANTS.get(email, ""), "")
+    if not raw:
+        return None
+    try:
+        grant = json.loads(raw)
+        fields = {key: grant[key] for key in ("refresh_token", "client_id", "client_secret")}
+        if grant["email"] != email or not all(isinstance(value, str) and value for value in fields.values()):
+            raise ValueError("Invalid calendar grant")
+    except (ValueError, KeyError, TypeError):
+        raise HTTPException(503, "Gespeicherte Kalenderfreigabe ist unvollständig.") from None
+    return Credentials(token=None, token_uri="https://oauth2.googleapis.com/token", **fields)
+
+
+def _offline_calendar_token(email: str) -> str:
+    credentials = _stored_credentials(email)
+    if not credentials:
+        raise HTTPException(401, "Dauerhafte Kalenderfreigabe erforderlich.")
+    with _refresh_lock:
+        try:
+            if credentials.token_state is not TokenState.FRESH:
+                credentials.refresh(GoogleAuthRequest())
+        except RefreshError as error:
+            info = error.args[1] if len(error.args) > 1 and isinstance(error.args[1], dict) else {}
+            if info.get("error") == "invalid_grant":
+                raise HTTPException(401, "Gespeicherte Kalenderfreigabe erneut verbinden.") from None
+            raise HTTPException(502, "Google konnte die Kalenderfreigabe nicht erneuern.") from None
+        except TransportError:
+            raise HTTPException(502, "Google ist gerade nicht erreichbar.") from None
+        return credentials.token
 
 
 def _google_get(client: httpx.Client, url: str, params=None):
@@ -46,6 +91,8 @@ def _google_get(client: httpx.Client, url: str, params=None):
 def _google_client(request: Request, origins: frozenset[str]):
     claims = verified_zentrale_owner(request, allow_remote=True, extra_origins=origins)
     token = request.headers.get("x-google-access-token", "")
+    if not token:
+        token = _offline_calendar_token(claims["email"])
     if not token or len(token) > 4096 or not token.isascii() or any(char.isspace() for char in token):
         raise HTTPException(401, "Google-Freigabe erforderlich.")
     with httpx.Client(
