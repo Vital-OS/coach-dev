@@ -1,5 +1,6 @@
 """Read-only Google operations delegated by an authenticated VOS owner."""
 
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 from typing import Annotated
 from urllib.parse import quote
@@ -41,24 +42,21 @@ def _google_get(client: httpx.Client, url: str, params=None):
         raise HTTPException(502, "Google hat keine lesbare Antwort geliefert.") from error
 
 
-def _google_client(request: Request, origins: frozenset[str]) -> httpx.Client:
+@contextmanager
+def _google_client(request: Request, origins: frozenset[str]):
     claims = verified_zentrale_owner(request, allow_remote=True, extra_origins=origins)
     token = request.headers.get("x-google-access-token", "")
     if not token or len(token) > 4096 or not token.isascii() or any(char.isspace() for char in token):
         raise HTTPException(401, "Google-Freigabe erforderlich.")
-    client = httpx.Client(
+    with httpx.Client(
         headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
         timeout=10,
         follow_redirects=False,
-    )
-    try:
+    ) as client:
         profile = _google_get(client, GOOGLE_USERINFO)
         if profile.get("email_verified") is not True or profile.get("email") != claims["email"]:
             raise HTTPException(403, "Bitte dasselbe Google-Konto wie in der Zentrale verwenden.")
-    except Exception:
-        client.close()
-        raise
-    return client
+        yield client
 
 
 def _calendar_path(calendar_id: str) -> str:
