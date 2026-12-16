@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-16T09:31:51+00:00",
+  "generated_at": "2026-12-16T09:37:53+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-16T09:31:32Z",
+   "pushed_at": "2026-12-16T09:37:33Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 230,
+   "dev_behind": 231,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "135df935 2026-12-16T10:31:29+01:00"
+   "master_head": "4354f957 2026-12-16T10:37:30+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "135df935e26a02d210cf21a99866e8064320857b"
+   "sha": "4354f95783e4adb5a1b6738a27fe4fdbd7a097da"
   },
   "commits": [
+   {
+    "sha": "4354f957",
+    "date": "2026-12-16T10:37:30+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "Coach liefert den aktuellen Linear-Geschäftsstand für CEO (#253)"
+   },
    {
     "sha": "135df935",
     "date": "2026-12-16T10:31:29+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-14T07:25:38+01:00",
     "author": "nimmsel23",
     "subject": "gas-ceo-wache: Journal-Check und Journal-Impuls nicht mehr per Trigger starten (#244)"
-   },
-   {
-    "sha": "90bfaa43",
-    "date": "2026-12-13T21:54:41+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: vitalos-Submodul auf origin/master 67fab60"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-16",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-16T09:31:33Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49764767499",
-    "sha": "135df93"
+    "created_at": "2026-12-16T09:37:33Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49765877666",
+    "sha": "4354f95"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -253,9 +253,39 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-16T09:31:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49764734260",
-    "sha": "6f57bea"
+    "created_at": "2026-12-16T09:37:27Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49765860696",
+    "sha": "135df93"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "codex/zentrale-ceo-linear",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-16T09:37:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49765837091",
+    "sha": "6d2ae59"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/zentrale-ceo-linear",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-16T09:37:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49765836992",
+    "sha": "6d2ae59"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/zentrale-ceo-linear",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-16T09:37:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49765836875",
+    "sha": "6d2ae59"
    },
    {
     "name": "Merge-Agent",
@@ -271,8 +301,8 @@
     "name": "Check (Coach)",
     "branch": "codex/zentrale-cpo-linear",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-16T09:31:18Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49764723783",
     "sha": "33e58d5"
@@ -396,36 +426,6 @@
     "created_at": "2026-12-15T23:32:00Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49674669888",
     "sha": "4e5b490"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/zentrale-linear-coach",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-15T14:25:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49562591656",
-    "sha": "38ca7de"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/zentrale-linear-coach",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-15T14:25:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49562591589",
-    "sha": "38ca7de"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/zentrale-linear-coach",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-15T14:25:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49562591587",
-    "sha": "38ca7de"
    }
   ],
   "issues": [
@@ -433,7 +433,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-16T09:25:54Z",
+    "updated_at": "2026-12-16T09:31:57Z",
     "labels": [
      "dashboard"
     ],
@@ -923,7 +923,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 230 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 231 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
