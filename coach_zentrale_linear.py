@@ -126,7 +126,13 @@ def mutate(body):
     raise HTTPException(400, "Unbekannte Aktion.")
 
 
+CPO_COACHING_PROJECT = "64b59afd-dc79-4241-ad7a-52925af17270"
+CPO_APP_PROJECT = "6741d83c-ee3a-44d6-8453-5ec203d617ed"
+CPO_TECHNICAL_ISSUES = {"ELD-13", "ELD-26", "ELD-17", "ELD-152"}
+CPO_PRODUCT_ISSUES = {"ELD-82", "ELD-128", "ELD-166", "ELD-167", "ELD-171", "ELD-174"}
+CPO_PRODUCT_LABELS = {"cpo", "pm", "produkt", "product", "discovery"}
 ROLE_PROJECTS = {
+    "cpo": (CPO_COACHING_PROJECT, CPO_APP_PROJECT),
     "cmo": (
         "2f7d3115-f1d8-4470-9a77-6285b9d4ab54",  # Content
         "d94cff0d-1b88-413a-81e9-77c022d80d19",  # Website & Recht
@@ -148,17 +154,39 @@ def _eld_team():
     return teams[0]
 
 
+def _in_role_scope(role, issue):
+    project_id = (issue.get("project") or {}).get("id")
+    if project_id not in ROLE_PROJECTS[role]:
+        return False
+    if role != "cpo":
+        return True
+    identifier = issue["identifier"]
+    if identifier in CPO_TECHNICAL_ISSUES:
+        return False
+    return (
+        project_id == CPO_COACHING_PROJECT
+        or identifier in CPO_PRODUCT_ISSUES
+        or issue["title"].lower().startswith(("[cpo]", "[pm]"))
+        or any(label["name"].lower() in CPO_PRODUCT_LABELS for label in issue["labels"]["nodes"])
+    )
+
+
 def read_role_workspace(role):
     team = _eld_team()
     after, issues = None, []
+    fields = ISSUE_FIELDS
+    page_size = 100
+    if role == "cpo":
+        page_size = 50
+        fields += " assignee { name } labels(first: 50) { nodes { name } }"
     query = (
         "query($after: String, $projects: [ID!]!) { issues("
-        f"first: 100, after: $after, orderBy: updatedAt, filter: {{ {_ROLE_FILTER} }}"
-        f") {{ nodes {{ {ISSUE_FIELDS} }} pageInfo {{ hasNextPage endCursor }} }} }}"
+        f"first: {page_size}, after: $after, orderBy: updatedAt, filter: {{ {_ROLE_FILTER} }}"
+        f") {{ nodes {{ {fields} }} pageInfo {{ hasNextPage endCursor }} }} }}"
     )
     for _ in range(8):
         result = _linear(query, {"after": after, "projects": list(ROLE_PROJECTS[role])})["issues"]
-        issues.extend(result["nodes"])
+        issues.extend(item for item in result["nodes"] if _in_role_scope(role, item))
         page = result["pageInfo"]
         if not page["hasNextPage"]:
             break
@@ -176,14 +204,14 @@ def set_role_state(role, identifier, state_id):
     if not identifier.startswith("ELD-") or not identifier[4:].isascii() or not identifier[4:].isdigit():
         raise HTTPException(400, "Ungültige Linear-Kennung.")
     result = _linear(
-        "query($id: String!) { issue(id: $id) { id identifier team { id key } project { id } } }",
+        "query($id: String!) { issue(id: $id) { id identifier title team { id key } project { id } labels(first: 50) { nodes { name } } } }",
         {"id": identifier},
     )
     issue = result.get("issue") or {}
     if (
         issue.get("identifier") != identifier
         or (issue.get("team") or {}).get("key") != "ELD"
-        or (issue.get("project") or {}).get("id") not in ROLE_PROJECTS[role]
+        or not _in_role_scope(role, issue)
     ):
         raise HTTPException(404, "Vorgang gehört nicht zu den Projekten dieses Desks.")
     team = _eld_team()
