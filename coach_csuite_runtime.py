@@ -311,14 +311,14 @@ def install_routes(router, runtime, guard):
         return frozenset({f"https://vos-{role}.web.app", f"https://vos-{role}.firebaseapp.com"})
 
     @router.get('/zentrale/linear/roles/{role}')
-    def zentrale_desk_linear(request: Request, role: Literal['cmo', 'cso', 'cpo']):
+    def zentrale_desk_linear(request: Request, role: Literal['cmo', 'cso', 'cpo', 'ceo']):
         require_zentrale_owner(request, allow_remote=True, extra_origins=desk_origins(role))
         from fastapi.responses import JSONResponse
         from coach_zentrale_linear import read_role_workspace
         return JSONResponse(read_role_workspace(role), headers={'Cache-Control': 'private, no-store'})
 
     @router.post('/zentrale/linear/roles/{role}/issues/{identifier}/state')
-    def zentrale_desk_state(request: Request, role: Literal['cmo', 'cso', 'cpo'], identifier: str, body: DeskStateUpdate):
+    def zentrale_desk_state(request: Request, role: Literal['cmo', 'cso', 'cpo', 'ceo'], identifier: str, body: DeskStateUpdate):
         require_zentrale_owner(request, allow_remote=True, extra_origins=desk_origins(role))
         if body.confirm is not True:
             raise HTTPException(400, 'Statusänderung bestätigen.')
