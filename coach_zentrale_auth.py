@@ -9,6 +9,12 @@ PROJECT = "vitalos-prod"
 def require_zentrale_owner(
     request: Request, *, allow_remote: bool = False, extra_origins: frozenset[str] = frozenset()
 ) -> str:
+    return verified_zentrale_owner(request, allow_remote=allow_remote, extra_origins=extra_origins)["sub"]
+
+
+def verified_zentrale_owner(
+    request: Request, *, allow_remote: bool = False, extra_origins: frozenset[str] = frozenset()
+) -> dict:
     from coach_local_plans import _is_tailnet_ip
 
     peer = request.client.host if request.client else ""
@@ -39,4 +45,4 @@ def require_zentrale_owner(
         or not claims.get("sub")
     ):
         raise HTTPException(403, "Dieses Google-Konto hat keinen Zugriff auf Zentrale-Aufträge.")
-    return claims["sub"]
+    return claims

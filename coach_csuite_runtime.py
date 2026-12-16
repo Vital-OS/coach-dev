@@ -290,6 +290,9 @@ def install_routes(router, runtime, guard):
     from coach_csuite import RunBody, ZentraleRun, from_cloud, guard_cloud, limit_cloud_body
 
     from coach_zentrale_auth import require_zentrale_owner
+    from coach_zentrale_google import install_google_routes
+
+    install_google_routes(router)
 
     cto_origins = frozenset({"https://vos-cto.web.app", "https://vos-cto.firebaseapp.com"})
 
