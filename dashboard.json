@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-15T23:32:36+00:00",
+  "generated_at": "2026-12-16T00:42:58+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-15T23:32:16Z",
+   "pushed_at": "2026-12-15T23:32:47Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-11-25",
-    "n": 0
-   },
-   {
     "day": "2026-11-26",
     "n": 7
    },
@@ -234,35 +230,39 @@
    {
     "day": "2026-12-15",
     "n": 2
+   },
+   {
+    "day": "2026-12-16",
+    "n": 2
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-15T23:35:15Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49675210015",
+    "sha": "c8113d9"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-15T23:32:17Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49674717392",
     "sha": "c8113d9"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-15T23:32:02Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49674677325",
-    "sha": "8ee4ebd"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "codex/zentrale-coach-cloud",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-15T23:32:01Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49674673082",
     "sha": "4e5b490"
@@ -383,7 +383,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-15T23:24:41Z",
+    "updated_at": "2026-12-15T23:32:45Z",
     "labels": [
      "dashboard"
     ],
