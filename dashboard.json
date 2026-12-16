@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-16T09:22:23+00:00",
+  "generated_at": "2026-12-16T09:25:45+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-16T09:22:04Z",
+   "pushed_at": "2026-12-16T09:25:18Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 228,
+   "dev_behind": 229,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "873763c0 2026-12-16T10:22:01+01:00"
+   "master_head": "6f57bead 2026-12-16T10:25:16+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "873763c03b26fe812dc43ae725d51ef8071f54cb"
+   "sha": "6f57bead736ab9805313ddffff82892d21d927f3"
   },
   "commits": [
+   {
+    "sha": "6f57bead",
+    "date": "2026-12-16T10:25:16+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "Coach sendet Linear-Statusänderungen mit gültiger Vorgangs-ID (#251)"
+   },
    {
     "sha": "873763c0",
     "date": "2026-12-16T10:22:01+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-13T20:23:15+01:00",
     "author": "nimmsel23",
     "subject": "fix: Rhythmus zeigt das kcal-Ziel aus dem Fuel-Setup"
-   },
-   {
-    "sha": "bf714349",
-    "date": "2026-12-13T20:19:43+01:00",
-    "author": "nimmsel23",
-    "subject": "fix: Ernährungs-Vorgabe gilt am Fuel-Ziel"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-16",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-16T09:22:19Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49763065693",
-    "sha": "873763c"
+    "created_at": "2026-12-16T09:25:30Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49763658125",
+    "sha": "6f57bea"
    },
    {
     "name": "Check (Coach)",
@@ -253,16 +253,46 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-16T09:22:05Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49763022555",
-    "sha": "873763c"
+    "created_at": "2026-12-16T09:25:20Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49763623641",
+    "sha": "6f57bea"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/zentrale-linear-write",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-16T09:25:07Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49763582836",
+    "sha": "e9e7fde"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "codex/zentrale-linear-write",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-16T09:25:07Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49763582817",
+    "sha": "e9e7fde"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/zentrale-linear-write",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-16T09:25:07Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49763582612",
+    "sha": "e9e7fde"
    },
    {
     "name": "Check (Coach)",
     "branch": "codex/zentrale-coach-github",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-16T09:21:49Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49762975607",
     "sha": "a004a73"
@@ -413,7 +443,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-16T09:21:26Z",
+    "updated_at": "2026-12-16T09:22:33Z",
     "labels": [
      "dashboard"
     ],
@@ -903,7 +933,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 228 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 229 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
