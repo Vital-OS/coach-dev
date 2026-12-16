@@ -15,6 +15,8 @@ from fastapi import HTTPException, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
+from coach_zentrale_github import GithubAction
+
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -287,6 +289,15 @@ def install_routes(router, runtime, guard):
     from coach_csuite import RunBody, ZentraleRun, from_cloud, guard_cloud, limit_cloud_body
 
     from coach_zentrale_auth import require_zentrale_owner
+
+    cto_origins = frozenset({"https://vos-cto.web.app", "https://vos-cto.firebaseapp.com"})
+
+    @router.post('/zentrale/github')
+    def zentrale_github(request: Request, body: GithubAction):
+        require_zentrale_owner(request, allow_remote=True, extra_origins=cto_origins)
+        from fastapi.responses import JSONResponse
+        from coach_zentrale_github import run_action
+        return JSONResponse(run_action(body), headers={'Cache-Control': 'private, no-store'})
 
     @router.get('/zentrale/eingang')
     def zentrale_eingang(request: Request):
