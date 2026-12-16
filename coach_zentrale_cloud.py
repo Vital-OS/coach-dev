@@ -2,19 +2,15 @@
 
 from __future__ import annotations
 
-import json
-import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 from fastapi import HTTPException
 
 from coach_eingang import _models
+from coach_zentrale_github import VOS_REPOSITORY, open_records
 from coach_zentrale_linear import _linear
 
-VOS_REPOSITORY = "nimmsel23/vos"
 _LINEAR_OPEN = """
 query {
   issues(first: 50, orderBy: updatedAt, filter: {
@@ -43,28 +39,7 @@ def _linear_items():
 
 
 def _github_items():
-    token = os.environ.get("COACH_ZENTRALE_GITHUB_TOKEN", "").strip()
-    if not token:
-        raise HTTPException(503, "GitHub-Zugang für Coach ist nicht konfiguriert.")
-    request = Request(
-        f"https://api.github.com/repos/{VOS_REPOSITORY}/issues?state=open&per_page=100",
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "VitalOS-Coach",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-    )
-    try:
-        with urlopen(request, timeout=10) as response:
-            rows = json.load(response)
-            has_next = 'rel="next"' in response.headers.get("Link", "")
-    except HTTPError as exc:
-        raise HTTPException(502, f"GitHub {VOS_REPOSITORY}: HTTP {exc.code}.") from exc
-    except (URLError, OSError, ValueError) as exc:
-        raise HTTPException(502, "GitHub ist gerade nicht erreichbar.") from exc
-    if not isinstance(rows, list):
-        raise HTTPException(502, "GitHub hat keine Vorgangsliste geliefert.")
+    rows, has_next = open_records()
     return [
         {
             "quelle": "GitHub PR" if "pull_request" in row else "GitHub Issue",
