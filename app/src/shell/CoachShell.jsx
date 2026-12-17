@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Shield } from 'lucide-react'
+import { Bell, Shield } from 'lucide-react'
 import Coach from '../views/Coach/index.jsx'
 import { useCoachRoute } from '../views/Coach/useCoachRoute.js'
 import ExerciseInsightModal from '../components/ExerciseInsightModal.jsx'
@@ -21,6 +21,7 @@ import { UiModeProvider, UiModeToggle, useUiMode } from '../views/Coach/uiModeCo
 import { visibleNavItems } from '../views/Coach/uiModes.js'
 import { NAV_ITEMS } from './NavigationItems.js'
 import { tailnetLoginAvailable } from '../views/Coach/tailnetLogin.js'
+import { watchCoachForegroundPush } from './coachForegroundPush.js'
 
 export default function CoachShell() {
   return (
@@ -97,6 +98,11 @@ function CoachShellInner() {
   const refresh = () => window.location.reload()
 
   useEffect(() => {
+    if (!allowed || !user) return undefined
+    return watchCoachForegroundPush()
+  }, [allowed, user])
+
+  useEffect(() => {
     if (!allowed) {
       setInboxItems([])
       return undefined
@@ -157,25 +163,27 @@ function CoachShellInner() {
   }
 
   const navCounts = { ...counts, clients: unread.total }
-  const current = findNavItem(route.sub)
+  const current = route.sub === 'push' ? { id: 'push', title: 'Pushes', label: 'Pushes' } : findNavItem(route.sub)
   const subtitle =
-    route.sub === 'dashboard'
-      ? 'Aktivität & Überblick'
-      : route.sub === 'inquiries'
-        ? counts.inquiries > 0
-          ? `${counts.inquiries} neu`
-          : 'Keine neuen Anfragen'
-        : route.sub === 'catalog'
-          ? counts.catalog > 0
-            ? `Inbox: ${counts.catalog} offen`
-            : 'Katalog & Inbox'
-          : route.sub === 'library'
-            ? 'Programme & Vorlagen'
-            : route.sub === 'traction'
-              ? 'Live-Nutzung'
-              : route.sub === 'clients'
-                ? 'Klienten & Betreuung'
-                : 'Verwaltung & Freigaben'
+    route.sub === 'push'
+      ? 'Dieses Gerät'
+      : route.sub === 'dashboard'
+        ? 'Aktivität & Überblick'
+        : route.sub === 'inquiries'
+          ? counts.inquiries > 0
+            ? `${counts.inquiries} neu`
+            : 'Keine neuen Anfragen'
+          : route.sub === 'catalog'
+            ? counts.catalog > 0
+              ? `Inbox: ${counts.catalog} offen`
+              : 'Katalog & Inbox'
+            : route.sub === 'library'
+              ? 'Programme & Vorlagen'
+              : route.sub === 'traction'
+                ? 'Live-Nutzung'
+                : route.sub === 'clients'
+                  ? 'Klienten & Betreuung'
+                  : 'Verwaltung & Freigaben'
 
   return (
     <ErrorBoundary>
@@ -197,6 +205,8 @@ function CoachShellInner() {
                 setPinned={setSidebarPinned}
                 user={user}
                 onTheme={() => setThemeOpen(true)}
+                onPush={() => goTo('push')}
+                pushActive={route.sub === 'push'}
                 onRefresh={refresh}
                 onSignOut={signOut}
                 onSelectClient={selectClient}
@@ -219,6 +229,16 @@ function CoachShellInner() {
                 subtitle={uiModeConfig.compact ? '' : subtitle}
                 actions={
                   <>
+                    <button
+                      type="button"
+                      onClick={() => goTo('push')}
+                      title="Coach-Pushes auf diesem Gerät"
+                      aria-label="Coach-Pushes auf diesem Gerät"
+                      aria-current={route.sub === 'push' ? 'page' : undefined}
+                      className={`flex h-9 w-9 items-center justify-center rounded-xl border border-fit-line bg-white/5 transition-colors hover:text-fit-accent ${route.sub === 'push' ? 'text-fit-accent' : 'text-fit-dim'}`}
+                    >
+                      <Bell size={16} />
+                    </button>
                     <UiModeToggle />
                     <WorkerChip />
                   </>
@@ -230,6 +250,7 @@ function CoachShellInner() {
               >
                 <Coach
                   sub={route.sub}
+                  user={user}
                   onInspectExercise={inspectExercise}
                   onInboxCount={reportInquiryCount}
                   unread={unread}
@@ -245,6 +266,8 @@ function CoachShellInner() {
               onExpandedChange={setNavExpanded}
               user={user}
               onTheme={() => setThemeOpen(true)}
+              onPush={() => goTo('push')}
+              pushActive={route.sub === 'push'}
               onRefresh={refresh}
               onSignOut={signOut}
               onSelectClient={selectClient}

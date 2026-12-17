@@ -10,7 +10,7 @@
 // Reine Funktionen ohne React, damit sie mit `node --test` prüfbar sind.
 // Der Hash ist das, was functions/clientWorkout.js in die Push-Links schreibt.
 
-export const SUB_TAB_IDS = ['dashboard', 'inquiries', 'catalog', 'library', 'clients', 'traction']
+export const SUB_TAB_IDS = ['dashboard', 'inquiries', 'catalog', 'library', 'clients', 'traction', 'push']
 export const DETAIL_TAB_IDS = [
   'overview',
   'messages',
