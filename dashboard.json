@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-17T11:14:32+00:00",
+  "generated_at": "2026-12-17T14:39:27+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-17T10:32:52Z",
+   "pushed_at": "2026-12-17T14:39:08Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 238,
+   "dev_behind": 239,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "adee85a6 2026-12-17T11:32:15+01:00"
+   "master_head": "85525993 2026-12-17T15:39:06+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "adee85a655f91094b7ec4539e6b329ab5b9dcbd5"
+   "sha": "8552599374bb46ada8dc056e4c2375ae79b685c8"
   },
   "commits": [
+   {
+    "sha": "85525993",
+    "date": "2026-12-17T15:39:06+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "refactor: Coach-Einstieg erklären und anatomy-kb unter backend/fitness einordnen (#259)"
+   },
    {
     "sha": "adee85a6",
     "date": "2026-12-17T11:32:15+01:00",
@@ -142,18 +148,12 @@
     "date": "2026-12-14T12:31:32+01:00",
     "author": "nimmsel23",
     "subject": "feat: Lagezelt lokal ohne Google-Login"
-   },
-   {
-    "sha": "8a4adae2",
-    "date": "2026-12-14T11:54:51+01:00",
-    "author": "nimmsel23",
-    "subject": "feat: Zentrale lokal über die Coach-API"
    }
   ],
   "activity": [
    {
     "day": "2026-11-27",
-    "n": 4
+    "n": 2
    },
    {
     "day": "2026-11-28",
@@ -233,19 +233,59 @@
    },
    {
     "day": "2026-12-17",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-17T14:39:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50078206994",
+    "sha": "8552599"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-17T10:35:23Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50032927615",
+    "conclusion": "success",
+    "created_at": "2026-12-17T14:39:01Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50078177409",
     "sha": "adee85a"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "codex/coach-workspace-start",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-17T14:38:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50078162758",
+    "sha": "817ee2f"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/coach-workspace-start",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-17T14:38:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50078162737",
+    "sha": "817ee2f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/coach-workspace-start",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-17T14:38:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50078162567",
+    "sha": "817ee2f"
    },
    {
     "name": "Deploy Coach",
@@ -255,16 +295,6 @@
     "conclusion": "failure",
     "created_at": "2026-12-17T10:32:21Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50032375724",
-    "sha": "adee85a"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-17T10:32:21Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50032375694",
     "sha": "adee85a"
    },
    {
@@ -406,36 +436,6 @@
     "created_at": "2026-12-16T09:53:19Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49768747302",
     "sha": "5542480"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/zentrale-coach-calendar",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-16T09:50:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49768136242",
-    "sha": "9d98671"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/zentrale-coach-calendar",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-16T09:50:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49768136122",
-    "sha": "9d98671"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/zentrale-coach-calendar",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-16T09:50:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49768135895",
-    "sha": "9d98671"
    }
   ],
   "issues": [
@@ -443,7 +443,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-17T10:32:50Z",
+    "updated_at": "2026-12-17T11:14:39Z",
     "labels": [
      "dashboard"
     ],
@@ -939,7 +939,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 238 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 239 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
