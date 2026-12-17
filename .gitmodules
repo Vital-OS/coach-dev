@@ -13,3 +13,6 @@
 	url = git@github.com:nimmsel23/fitness.git
 	branch = main
 	ignore = dirty
+[submodule "modules/video-control"]
+	path = modules/video-control
+	url = git@github.com:Vital-OS/video-control.git
