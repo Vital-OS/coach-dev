@@ -1,7 +1,44 @@
-# Coach repository
+# Coach — Daniels Workspace als Vitaltrainer
 
-## EspoCRM in use (2026-12-13)
-- Self-hosted EspoCRM 10.1.6 läuft als Docker-Stack `espocrm-local` (`~/.local/share/espocrm-local/`, Compose `~/espocrm-local`), Web :8082, Realtime `wss://ideapad.tail7a15d6.ts.net/espocrm-ws`, MCP-Endpoint `vitalos`. Kanonisch; das kalenda-Profil `espocrm` in dev-kalenda bleibt gestoppt. Doku: [`docs/CRM-DOCKER.md`](docs/CRM-DOCKER.md) + SOT `~/.local/share/espocrm-local/AGENTS.md`.
+Hier arbeitet Daniel als Coach mit Klienten, plant Training und entwickelt die
+Werkzeuge dafür. Coach bündelt das gemeinsame Backend für Fitness, Fuel und
+Relax sowie die Coach-PWA und lokale Arbeitsoberflächen. Zum Zielbild gehört,
+auch die zugehörigen Frontends und Apps von hier aus bearbeiten zu können.
+Eigenständige App-Repos sollen dafür mindestens als Submodule eingebunden sein.
+Prüfe für die konkrete App den Gitlink und das zuständige Quellrepo.
+
+## Einstieg für Agenten
+
+- Lies zuerst [README](README.md) und [FRAME](FRAME.md) für den Überblick.
+  Vergleiche den datierten Bestand mit dem Checkout. [IPW](IPW.md) beschreibt
+  den idealen Arbeitsalltag und die angestrebte Coach-Zentrale.
+- Ordne Produkt- und Architekturentscheidungen am [Jahresziel](FREEDOM.md)
+  und den [Monatsmissionen](FOCUS.md) ein. Prüfe den Zeitraum, bevor du
+  eine alte Mission als aktuellen Auftrag behandelst.
+- Bei freier Aufgabenwahl haben aktuelle [Wochen-Hits](FIRE.md) Vorrang vor
+  [TODO](TODO.md). [HOT](HOT.md) sammelt Ideen ohne Ausführungsauftrag.
+  Ein konkreter Auftrag von Daniel geht vor.
+
+## Warum der Root uneinheitlich ist
+
+Coach entstand durch eine Kopie von fitness-dev. Dabei blieben Fitness-Dateien,
+Buglisten und Anleitungen zurück. Später wurden die gemeinsamen Backends
+bewusst hier zusammengeführt. Prüfe bei unklarer Herkunft, wer die Datei
+heute importiert, startet oder veröffentlicht. Ein alter Fitness-Pfad allein
+belegt weder eine aktuelle Coach-Vorgabe noch entbehrlichen Code.
+
+## Grenze zwischen PWA und lokalem Betrieb
+
+- **Ziel** ist eine eigenständige Coach-PWA unter `app/` einschließlich
+  ihrer Build-Ausgabe `app/dist/`. Halte lokale Serverlogik, Desktop und
+  private Arbeitsdaten außerhalb des veröffentlichten Pakets.
+- **Heute** baut Vite aus `app/` nach `dist-coach/` im Repo-Root.
+  Firebase Hosting und der lokale Server lesen diese Ausgabe. Bei einem
+  Umzug Vite, npm-Skripte, Hosting, CI und Serverpfade gemeinsam nachziehen.
+  Der lokale Server kann die PWA ausliefern, sein Code bleibt außerhalb von `app/`.
+- **Lokale Werkzeuge** liegen unter `workspace-ui/`, `klienten-ui/` und
+  `desktop/`. Die gemeinsame API startet über `server.py` auf Port 9150.
+  Die heutige Verteilung der Python-Module im Root ist keine Vorlage für neue Dateien.
 
 ## VitalOS-Architektur (nur dieses Repo, Stand 2026-12-09)
 - **coach-dev = Backend-SOT** (gesamtes Backend inkl. `backend/fitness`, fuel-Backend-Paket). coach-api = einzige Laptop-Service, auch als Cloud Run.
@@ -76,7 +113,7 @@ Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
 inbox/`fitness.api`, Fuel, Relax, and Coach UI. `coach-backends.json` is `{}`
 (no proxied domains). Never configure a domain upstream to loop back to Coach.
 Do not treat `~/dev/backend` / former `fitness-backend` / Node `:9100` as this
-API’s home. Freedom: [FREEDOM.md](FREEDOM.md). Focus: [FOCUS.md](FOCUS.md).
+API’s home.
 
 ## Automatik: Entscheide, Puls, Trigger (Owner 2026-11-29)
 
@@ -115,6 +152,9 @@ Leitplanken, die jeder Agent einhalten muss:
 - Timer-Reihenfolge beachten: erst `coach-pulse.timer` (06:45), dann
   `coach-triggers.timer` (06:55), dazu `coach-decisions.timer`
   (06:15/12:15/18:15).
+
+## EspoCRM in use (2026-12-13)
+- Self-hosted EspoCRM 10.1.6 läuft als Docker-Stack `espocrm-local` (`~/.local/share/espocrm-local/`, Compose `~/espocrm-local`), Web :8082, Realtime `wss://ideapad.tail7a15d6.ts.net/espocrm-ws`, MCP-Endpoint `vitalos`. Kanonisch; das kalenda-Profil `espocrm` in dev-kalenda bleibt gestoppt. Doku: [`docs/CRM-DOCKER.md`](docs/CRM-DOCKER.md) + SOT `~/.local/share/espocrm-local/AGENTS.md`.
 
 ## `website/` alias (Owner 2026-11-09)
 
