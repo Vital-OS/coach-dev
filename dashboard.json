@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-17T10:01:11+00:00",
+  "generated_at": "2026-12-17T10:32:41+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-17T10:00:49Z",
+   "pushed_at": "2026-12-17T10:32:18Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 237,
+   "dev_behind": 238,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "4a6ce1dc 2026-12-17T11:00:45+01:00"
+   "master_head": "adee85a6 2026-12-17T11:32:15+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "4a6ce1dc957dfcfe9d03d2bdc20a84f9ed157b5b"
+   "sha": "adee85a655f91094b7ec4539e6b329ab5b9dcbd5"
   },
   "commits": [
+   {
+    "sha": "adee85a6",
+    "date": "2026-12-17T11:32:15+01:00",
+    "author": "nimmsel23",
+    "subject": "Track modules/video-control master HEAD in .gitmodules"
+   },
    {
     "sha": "4a6ce1dc",
     "date": "2026-12-17T11:00:45+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-14T11:54:51+01:00",
     "author": "nimmsel23",
     "subject": "feat: Zentrale lokal über die Coach-API"
-   },
-   {
-    "sha": "69466a33",
-    "date": "2026-12-14T11:28:44+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: app bleibt exklusiv die PWA"
    }
   ],
   "activity": [
@@ -233,39 +233,39 @@
    },
    {
     "day": "2026-12-17",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-17T10:00:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50026635995",
-    "sha": "4a6ce1d"
-   },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-17T10:00:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50026635973",
-    "sha": "4a6ce1d"
+    "created_at": "2026-12-17T10:32:21Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50032375724",
+    "sha": "adee85a"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-17T10:32:21Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50032375694",
+    "sha": "adee85a"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "check_suite",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-17T09:59:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50026403075",
-    "sha": "9a31933"
+    "conclusion": "skipped",
+    "created_at": "2026-12-17T10:03:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50027175308",
+    "sha": "4a6ce1d"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -473,7 +473,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-16T16:51:40Z",
+    "updated_at": "2026-12-17T10:01:19Z",
     "labels": [
      "dashboard"
     ],
@@ -963,7 +963,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 237 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 238 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
