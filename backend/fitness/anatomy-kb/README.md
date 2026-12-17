@@ -1,4 +1,4 @@
-> **Home (2026-11-09):** `~/dev/coach-dev/anatomy-kb/` (shared Backend). YAML-SSOT = `coach-dev/fitness/catalog/kb`. coach-/fitness-dev `anatomy-kb` = Symlinks only.
+> **Home (2026-11-09):** `~/dev/coach-dev/backend/fitness/anatomy-kb/` (shared Backend). YAML-SSOT = `coach-dev/fitness/catalog/kb`. coach-/fitness-dev `anatomy-kb` = Symlinks only.
 
 # anatomy-kb
 
