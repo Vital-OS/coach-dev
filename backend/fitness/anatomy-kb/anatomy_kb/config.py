@@ -1,12 +1,12 @@
 """Central path resolver for anatomy-kb (coach-dev SOT).
 
 Canonical layout (2026-11-09):
-  ~/dev/coach-dev/anatomy-kb/     — this package (SOT)
+  ~/dev/coach-dev/backend/fitness/anatomy-kb/     — this package (SOT)
   ~/dev/coach-dev/fitness/catalog/kb/   — YAML SSOT (submodule nimmsel23/fitness)
   ~/dev/fitness                         — same KB, standalone checkout
 
 Compat symlinks (not SOT):
-  ~/dev/coach-dev/anatomy-kb = this tree (SOT)
+  ~/dev/coach-dev/backend/fitness/anatomy-kb = this tree (SOT)
   ~/dev/fitness-dev/anatomy-kb → here
 
 Override:
@@ -59,8 +59,8 @@ def get_catalog_dir() -> Path | None:
     if (bare / "muscles").exists() and (bare / "exercises").exists():
         return bare  # callers use CATALOG_DIR / "kb" / … — adapt below
 
-    # Walk up: package lives in coach-dev/anatomy-kb
-    found = _catalog_from_repo(ANATOMY_KB_ROOT.parent)
+    # Walk up: package lives in coach-dev/backend/fitness/anatomy-kb
+    found = _catalog_from_repo(ANATOMY_KB_ROOT.parents[2])
     if found:
         return found
 

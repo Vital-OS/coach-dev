@@ -51,7 +51,7 @@ anatomy-agent = "anatomy_kb.cli:main"
 packages = [
     { include = "fitness", from = "backend" },
     { include = "db" },
-    { include = "anatomy_kb", from = "anatomy-kb" },
+    { include = "anatomy_kb", from = "backend/fitness/anatomy-kb" },
 ]
 include = [
     { path = "backend/fitness/catalog/config.yml", format = ["sdist", "wheel"] },

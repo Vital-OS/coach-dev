@@ -5,8 +5,8 @@ After=network.target
 [Service]
 Type=simple
 User=alpha
-WorkingDirectory=/home/alpha/dev/coach-dev/anatomy-kb
-ExecStart=/usr/bin/python3 /home/alpha/dev/coach-dev/anatomy-kb/server.py --port 9200
+WorkingDirectory=/home/alpha/dev/coach-dev/backend/fitness/anatomy-kb
+ExecStart=/usr/bin/python3 /home/alpha/dev/coach-dev/backend/fitness/anatomy-kb/server.py --port 9200
 Restart=always
 RestartSec=5
 StandardOutput=append:/tmp/anatomy-kb.log
