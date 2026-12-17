@@ -1,6 +1,6 @@
 # Check für Coach: Build auf jedem PR gegen master und jedem Push auf master,
 # ohne Deploy und ohne Firebase-Secrets.
-# Gleiche Build-Kette wie deploy-coach.yml (KB + Plan-Pin + npm run build:firebase:coach).
+# Gleiche Build-Kette wie deploy-coach.yml (App-Pins + pnpm run build:firebase:coach).
 
 name: Check (Coach)
 
@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          submodules: recursive
+          token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Supabase migration filenames
         run: |
@@ -49,62 +51,23 @@ jobs:
           print(f"{len(versions)} migration files, unique 14-digit versions")
           PY
 
-      - name: Initialize pinned Plan source
+      - name: Workspace-Pfade setzen
         run: |
-          git submodule update --init modules/plan
-          # Plan-Build liest den Yuhonas-Katalog aus diesem verschachtelten Submodul.
-          git -C modules/plan submodule update --init --depth 1 vendor/free-exercise-db
+          echo "FITNESS_ROOT=$GITHUB_WORKSPACE/fitness-app" >> "$GITHUB_ENV"
+          echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/backend/fitness/catalog/kb" >> "$GITHUB_ENV"
 
-      - name: fitness-dev-Stand lesen
-        id: fitref
-        run: echo "ref=$(tr -d '[:space:]' < modules/plan/fitness.ref)" >> "$GITHUB_OUTPUT"
-
-      - name: fitness-dev auschecken
-        uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
         with:
-          repository: Vital-OS/fitness-dev
-          ref: ${{ steps.fitref.outputs.ref }}
-          path: .fitness-dev
-          token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
-
-      - name: FITNESS_ROOT setzen
-        run: echo "FITNESS_ROOT=$GITHUB_WORKSPACE/.fitness-dev" >> "$GITHUB_ENV"
-
-      - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v7
-        with:
-          repository: nimmsel23/fitness
-          ref: main
-          path: fitness-kb
-          submodules: recursive
-
-      - name: Fitness-KB einhängen
-        run: |
-          mkdir -p fitness/catalog
-          rm -rf fitness/catalog/kb
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness/catalog/kb
-          test -d fitness/catalog/kb/exercises/6pack
-          echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/fitness/catalog/kb" >> "$GITHUB_ENV"
-          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
-
+          version: 11.3.0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
 
-      - name: sixpack-dev auschecken (KB-Daten)
-        run: |
-          git clone --depth 1 --branch master https://github.com/Vital-OS/6pack-dev.git ../6pack-dev
-
       - name: Install
-        run: |
-          npm install -g npm@12.2.2  # gleiche npm-Version wie lokal (Lockfile-Format)
-          npm ci --ignore-scripts --no-audit --no-fund
-          # 6pack-dev/catalogContent.mjs importiert js-yaml aus seinem eigenen Ordner
-          mkdir -p ../6pack-dev/node_modules
-          ln -sfn "$PWD/node_modules/js-yaml" ../6pack-dev/node_modules/js-yaml
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: JavaScript lint (ESLint)
-        run: npm run lint
+        run: pnpm run lint
 
       - name: Format changed JavaScript (Biome)
         env:
@@ -118,7 +81,7 @@ jobs:
 
       - name: Tooling (knip report)
         continue-on-error: true
-        run: npm run tooling:knip
+        run: pnpm run tooling:knip
 
 
 
@@ -137,16 +100,16 @@ jobs:
           python -m unittest tests.test_csuite_runtime tests.test_coo_operations tests.test_coo_calendar tests.test_coo_approvals tests.test_coo_tools tests.test_coach_api_mcp
 
       - name: Coach functional tests
-        run: npm run test:coach:functional
+        run: pnpm run test:coach:functional
 
       - name: KB-Daten generieren
-        run: npm run build:kb-data
+        run: pnpm run build:kb-data
 
       - name: Build (Coach)
-        run: npm run build:firebase:coach
+        run: pnpm run build:firebase:coach
 
       - name: Workspace tests and separate build
         run: |
-          npm run test:workspace
-          npm run build:workspace
-          npm run build:workspace:cloud
+          pnpm run test:workspace
+          pnpm run build:workspace
+          pnpm run build:workspace:cloud

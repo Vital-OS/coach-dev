@@ -1,8 +1,3 @@
-[submodule "vitalos"]
-	path = vitalos
-	url = git@github.com:Vital-OS/vitalos.git
-	branch = master
-	ignore = dirty
 [submodule "plan"]
 	path = modules/plan
 	url = https://github.com/Vital-OS/plan-dev.git
@@ -10,11 +5,36 @@
 	ignore = dirty
 [submodule "fitness/catalog/kb"]
 	path = backend/fitness/catalog/kb
-	url = git@github.com:nimmsel23/fitness.git
+	url = https://github.com/nimmsel23/fitness.git
 	branch = main
 	ignore = dirty
 [submodule "modules/video-control"]
 	path = modules/video-control
-	url = git@github.com:Vital-OS/video-control.git
+	url = https://github.com/Vital-OS/video-control.git
 	branch = master
 	ignore = dirty
+[submodule "fitness-app"]
+	path = fitness-app
+	url = https://github.com/Vital-OS/fitness-dev.git
+	branch = master
+	ignore = untracked
+[submodule "6pack-app"]
+	path = 6pack-app
+	url = https://github.com/Vital-OS/6pack-dev.git
+	branch = master
+	ignore = untracked
+[submodule "fuel-app"]
+	path = fuel-app
+	url = https://github.com/Vital-OS/fuel-dev.git
+	branch = master
+	ignore = untracked
+[submodule "journal-app"]
+	path = journal-app
+	url = https://github.com/Vital-OS/journal-dev.git
+	branch = master
+	ignore = untracked
+[submodule "relax-app"]
+	path = relax-app
+	url = https://github.com/Vital-OS/relax-dev.git
+	branch = master
+	ignore = untracked
