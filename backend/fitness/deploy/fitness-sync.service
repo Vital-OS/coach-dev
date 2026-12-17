@@ -1,6 +1,6 @@
-# VORSCHLAG — nicht installiert/aktiviert. Siehe README.md in diesem Ordner.
-# Ersetzt fitness-firestore-daemon.service. Genau EIN Sync-Prozess darf auf denselben Daten schreiben:
-# Conflicts= stoppt den alten Daemon beim Start, zusätzlich verhindert ein Lockfile eine zweite Instanz.
+# Disabled lassen, solange coach-api FITNESS_SYNC_OWNER=1 hat.
+# Conflicts= stoppt nur fitness-firestore-daemon, nicht coach-api.
+# Code: ~/dev/coach-dev/backend/fitness (Symlink auf ~/.local/coach-dev). ~/.local/fitness-dev hat kein backend/.
 [Unit]
 Description=Fitness Sync (Firestore → lokal, mit Desktop-Meldung für eingehende Klienten-Workouts)
 Conflicts=fitness-firestore-daemon.service
@@ -8,10 +8,11 @@ After=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=%h/dev/coach-dev
+WorkingDirectory=%h/dev/coach-dev/backend
 Environment=PYTHONUNBUFFERED=1
 Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
-ExecStart=/usr/bin/python3 -m backend sync run --notify
+Environment=PYTHONPATH=%h/dev/coach-dev/backend:%h/dev/coach-dev:%h/dev/coach-dev/anatomy-kb
+ExecStart=%h/.local/share/uv/tools/fitness/bin/python3 -m fitness.sync.cli run --notify
 Restart=on-failure
 RestartSec=5
 KillSignal=SIGTERM

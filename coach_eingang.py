@@ -36,9 +36,33 @@ def vos_root() -> Path:
     return Path(raw).expanduser() if raw else Path.home() / ".local/vos"
 
 
+VOS_REPO = "nimmsel23/vos"
+GITHUB_ACCOUNT = "nimmdaniel"
+
+
+def _gh_env(env: dict[str, str]) -> dict[str, str]:
+    """nimmdaniel aus gh hosts.yml. Der Dienst-Token sieht nimmsel23/vos nicht."""
+    env.pop("GITHUB_TOKEN", None)
+    env.pop("GH_TOKEN", None)
+    try:
+        login = subprocess.run(
+            ["gh", "auth", "token", "--user", GITHUB_ACCOUNT],
+            capture_output=True, text=True, env=env, timeout=15, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError(str(exc).splitlines()[0][:180]) from exc
+    token = login.stdout.strip()
+    if login.returncode != 0 or not token:
+        raise RuntimeError("gh-Login nimmdaniel fehlt.")
+    env["GH_TOKEN"] = token
+    return env
+
+
 def _run(args: list[str], extra_env: dict | None = None) -> str:
     env = os.environ.copy()
     env["LINEAR_IGNORE_ENV_FILE"] = "1"
+    if args and args[0] == "gh":
+        env = _gh_env(env)
     if extra_env:
         env.update(extra_env)
     try:
@@ -118,16 +142,39 @@ def _github_search(kind: str, owner: str) -> list[dict]:
     return items
 
 
+def _vos_issues() -> list[dict]:
+    raw = _run([
+        "gh", "issue", "list", "--repo", VOS_REPO, "--state", "open",
+        "--limit", "30", "--json", "number,title,url,updatedAt",
+    ])
+    rows = json.loads(raw or "[]")
+    items = []
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict) or not row.get("title") or not row.get("number"):
+            continue
+        items.append({
+            "quelle": "GitHub Issue",
+            "id": f"{VOS_REPO}#{row['number']}",
+            "titel": str(row["title"]),
+            "url": str(row.get("url") or ""),
+            "stand": "offen",
+            "wann": str(row.get("updatedAt") or ""),
+            "rang": 4,
+        })
+    return items
+
+
 def _github() -> tuple[list[dict], str | None]:
+    items, errors = [], []
+    seen = set()
     try:
         login = _github_login()
     except (RuntimeError, json.JSONDecodeError) as exc:
-        return [], str(exc)
-    owners = [login]
-    if login != "Vital-OS":
+        errors.append(str(exc))
+        login = ""
+    owners = [login] if login else []
+    if login and login != "Vital-OS":
         owners.append("Vital-OS")
-    items, errors = [], []
-    seen = set()
     for owner in owners:
         for kind in ("issue", "pr"):
             try:
@@ -140,6 +187,14 @@ def _github() -> tuple[list[dict], str | None]:
                     continue
                 seen.add(item["url"])
                 items.append(item)
+    try:
+        for item in _vos_issues():
+            if item["url"] in seen:
+                continue
+            seen.add(item["url"])
+            items.append(item)
+    except (RuntimeError, json.JSONDecodeError) as exc:
+        errors.append(f"{VOS_REPO}: {exc}")
     return items, "; ".join(errors) if errors and not items else None
 
 

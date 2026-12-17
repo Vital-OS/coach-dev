@@ -126,3 +126,11 @@ def push_sessions_cmd(
         logger.error(f"läuft bereits (Lock {exc}) — abgebrochen")
         raise typer.Exit(2)
     raise typer.Exit(1 if report.errors else 0)
+
+
+def main() -> None:
+    sync_app()
+
+
+if __name__ == "__main__":
+    main()

@@ -76,7 +76,7 @@ def show(p: Popup, *, run: Runner = subprocess.run, popen: Runner = subprocess.P
     try:
         if p.actions:
             payload = json.dumps(asdict(p), ensure_ascii=False)
-            popen([sys.executable, "-m", "backend.notifier", "_wait-action", "--payload", payload],
+            popen([sys.executable, "-m", "fitness.notifier", "_wait-action", "--payload", payload],
                   env=_env(), cwd=str(Path(__file__).resolve().parents[2]), start_new_session=True,
                   stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:

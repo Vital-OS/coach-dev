@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { LogOut, MessageSquare, MoreHorizontal, Palette, RefreshCw, X } from 'lucide-react'
+import { Bell, LogOut, MessageSquare, MoreHorizontal, Palette, RefreshCw, X } from 'lucide-react'
 import { useSwipeToDismiss } from '../hooks/useSwipeToDismiss.js'
 import { NAV_ITEMS } from './NavigationItems.js'
 import ClientQuickMenu, { placeContextMenu } from './ClientQuickMenu.jsx'
@@ -47,6 +47,8 @@ export default function CoachTabBar({
   onExpandedChange,
   user,
   onTheme,
+  onPush,
+  pushActive = false,
   onRefresh,
   onSignOut,
   onSelectClient = null,
@@ -206,6 +208,16 @@ export default function CoachTabBar({
               </button>
             </div>
             <div className="space-y-0.5">
+              <SheetRow
+                Icon={Bell}
+                label="Coach-Pushes"
+                hint="Auf diesem Gerät ein- oder ausschalten"
+                active={pushActive}
+                onClick={() => {
+                  close()
+                  onPush?.()
+                }}
+              />
               <SheetRow
                 Icon={Palette}
                 label="Erscheinungsbild"

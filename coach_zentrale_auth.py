@@ -1,7 +1,12 @@
 """Owner authentication for requests from the Zentrale web application."""
 from fastapi import HTTPException, Request
 
-ORIGINS = {"https://vos-zentrale.web.app", "https://vos-zentrale.firebaseapp.com"}
+ORIGINS = {
+    "https://vos-zentrale.web.app",
+    "https://vos-zentrale.firebaseapp.com",
+    "https://vos-cto.web.app",
+    "https://vos-cto.firebaseapp.com",
+}
 OWNER_EMAILS = {"nimmdaniel@gmail.com", "nimmsel23@gmail.com"}
 PROJECT = "vitalos-prod"
 

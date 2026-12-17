@@ -6,6 +6,7 @@ import {
   Inbox,
   LogOut,
   MessageSquare,
+  Bell,
   Palette,
   RefreshCw,
   Shield,
@@ -28,6 +29,8 @@ export default function CoachSidebar({
   setPinned,
   user,
   onTheme,
+  onPush,
+  pushActive = false,
   onRefresh,
   onSignOut,
   onSelectClient = null,
@@ -234,16 +237,18 @@ export default function CoachSidebar({
               <ExternalLink size={16} />
             </a>
             {[
+              { key: 'push', title: 'Coach-Pushes auf diesem Gerät', Icon: Bell, onClick: onPush, active: pushActive },
               { key: 'theme', title: 'Theme', Icon: Palette, onClick: onTheme },
               { key: 'refresh', title: 'Neu laden', Icon: RefreshCw, onClick: onRefresh },
               ...(user ? [{ key: 'logout', title: 'Abmelden', Icon: LogOut, onClick: onSignOut }] : []),
-            ].map(({ key, title, Icon, onClick }) => (
+            ].map(({ key, title, Icon, onClick, active = false }) => (
               <button
                 key={key}
                 onClick={onClick}
                 title={title}
                 aria-label={title}
-                className="vos-press vos-fill flex h-9 w-9 items-center justify-center rounded-full text-fit-dim hover:text-fit-accent"
+                aria-current={active ? 'page' : undefined}
+                className={`vos-press vos-fill flex h-9 w-9 items-center justify-center rounded-full hover:text-fit-accent ${active ? 'text-fit-accent' : 'text-fit-dim'}`}
               >
                 <Icon size={16} />
               </button>
