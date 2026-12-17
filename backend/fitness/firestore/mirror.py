@@ -158,6 +158,7 @@ def on_session(col_snapshot, changes, read_time):
         data = change.document.to_dict()
         sessions_dir.mkdir(parents=True, exist_ok=True)
         local = sessions_dir / f"{doc_id}.json"
+        created = not local.exists()
         # Konfliktprüfung bei JEDEM Event mit vorhandener lokaler Datei, nicht
         # nur bei "MODIFIED": Firestores on_snapshot liefert beim ersten
         # Listener-Start (also bei jedem Neustart von fitness-api.service)
@@ -182,6 +183,11 @@ def on_session(col_snapshot, changes, read_time):
         local.write_text(json.dumps(out, indent=2, ensure_ascii=False))
         _recent_pull_writes[doc_id] = time.monotonic()
         logger.success(f"session ← {uid}/{doc_id}")
+        try:
+            from fitness.firestore.desktop_notify import note_session
+            note_session(uid, doc_id, out, created=created)
+        except Exception as exc:
+            logger.warning(f"desktop notify {doc_id}: {exc}")
         # sync_gateway: Firestore-Pfad → SQLite (Python-only write, kein server.mjs beteiligt)
         day = doc_id.split("__")[0]
         sid = doc_id.split("__")[1] if "__" in doc_id else None
@@ -580,6 +586,7 @@ def start_userdata_watchers() -> list:
         db.collection("supplements").document(UID).collection("meta").document("catalog").on_snapshot(on_supplements_catalog),
     ]
     logger.info("Listening → fitness/*/[sessions|journal|habits|habitRecords|habitJournals] [alle User, collectionGroup]")
+    logger.info("Desktop-Meldung: notify-send für gewonnene Klienten-Sessions")
     logger.info(f"Listening → nutrition/{UID}/logs, supplements/{UID}/logs+meta")
     logger.info("Mirror → ~/.aos/users/<uid>/fitness/ (+ Fuel für die eigene UID)")
     return watchers
