@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-index_path = Path("/home/alpha/dev/coach-dev/anatomy-kb/muscle-index.json")
+index_path = Path("/home/alpha/dev/coach-dev/backend/fitness/anatomy-kb/muscle-index.json")
 data = json.loads(index_path.read_text())
 
 # Mapping from internal muscle_id to a LIST of base body-muscles slugs

@@ -6,8 +6,8 @@ from watchdog.events import FileSystemEventHandler
 
 # --- Configuration ---
 WATCH_PATHS = [
-    "/home/alpha/dev/coach-dev/anatomy-kb/muscles",
-    "/home/alpha/dev/coach-dev/anatomy-kb/exercises",
+    "/home/alpha/dev/coach-dev/backend/fitness/anatomy-kb/muscles",
+    "/home/alpha/dev/coach-dev/backend/fitness/anatomy-kb/exercises",
     "/home/alpha/dev/fitness-dev/catalog",
     "/home/alpha/dev/physio-dev/catalog",
     "/home/alpha/dev/relax-dev/knowledge"
@@ -30,7 +30,7 @@ class AnatomyWatchHandler(FileSystemEventHandler):
             cmd = ["/usr/bin/python", "/home/alpha/dev/relax-dev/scripts/sync_kb.py"]
         else:
             # Default to anatomy-agent
-            cmd = ["/home/alpha/dev/coach-dev/anatomy-kb/anatomy", "firestore", "sync"]
+            cmd = ["/home/alpha/dev/coach-dev/backend/fitness/anatomy-kb/anatomy", "firestore", "sync"]
 
         try:
             subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

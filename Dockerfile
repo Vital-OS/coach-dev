@@ -4,7 +4,7 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app/backend:/app:/app/anatomy-kb \
+    PYTHONPATH=/app/backend:/app:/app/backend/fitness/anatomy-kb \
     COACH_HOST=0.0.0.0 \
     COACH_PORT=8080 \
     COACH_FITNESS_BACKEND_ROOT=/app/backend \

@@ -48,7 +48,7 @@ if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 # Legacy-Name: meinte früher das Checkout-Root
 FITNESS_DEV = REPO_ROOT
-ANATOMY_KB = REPO_ROOT / "anatomy-kb"
+ANATOMY_KB = BACKEND_ROOT / "fitness" / "anatomy-kb"
 KBCTL = ANATOMY_KB / "kbctl"
 FITNESSCTL = REPO_ROOT / "bin" / "fitnessctl"
 
