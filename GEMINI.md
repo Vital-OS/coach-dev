@@ -2,9 +2,9 @@
 
 Follow [AGENTS.md](AGENTS.md) and [Coach architecture](docs/COACH-ARCHITECTURE.md).
 
-Coach is a Fitness fork providing the coach-facing interface. Its entrypoint is `coach.html` / `src/coach-main.jsx`; client-facing VitalOS lives in the `vitalos/` submodule on branch `coach`. Plan owns training-plan authoring, program versions and assignment logic. Coach consumes the editor and adapters from its pinned `modules/plan` submodule and owns client context, access and Hosting.
+Coach is the coach-facing product and has an independent pnpm workspace. Client app repos are direct Gitlinks listed in `pnpm-workspace.yaml`; do not add the VitalOS meta-repo and its nested app pins here. The Fitness app member is `fitness-app` (`Vital-OS/fitness-dev`), while `backend/fitness/catalog/kb` is the separate Fitness catalog repo. Plan owns training-plan authoring, program versions and assignment logic; Coach consumes its pinned `modules/plan` member and owns client context, access and Hosting.
 
-Use `npm run dev` for the Coach Vite UI, `npm run build` for lint and build, and `npm start` for the local Python server (Catalog UI at `/`, Firebase Coach at `/coach/`). Hosting uses target `coach` in Firebase project `fitness-aos`. `npm run firebase` builds and deploys Coach; rules and shared Functions are not deployed here. The former `pwa/` parity workflow and Fitness systemd deployment do not apply.
+Use `pnpm run dev` for the Coach Vite UI, `pnpm run build` for lint and build, and `pnpm start` for the local Python server (Catalog UI at `/`, Firebase Coach at `/coach/`). Hosting uses target `coach` in Firebase project `fitness-aos`. `pnpm run firebase` builds and deploys Coach; rules and shared Functions are not deployed here. The former `pwa/` parity workflow and Fitness systemd deployment do not apply.
 
 Keep exercise IDs and shared Firestore contracts compatible with Fitness. Do not rename shared data keys, collections, or Firebase project IDs merely because they contain `fitness`.
 

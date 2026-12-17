@@ -32,8 +32,9 @@ Ein lokaler Build oder Commit belegt keinen veröffentlichten App-/Regelstand.
 
 Die Regeln werden im Worktree `~/dev/.worktrees/vitalos-coach-communication`
 vorbereitet. Der stabile Checkout `~/vitalos` bleibt Produktions-/Integrationsstand.
-Coach ist kein VitalOS-App-Submodul. Sein eigener `vitalos/`-Pin wird durch diese
-Nachrichtenimplementierung nicht angehoben. Plan benötigt dafür keinen Pointer-Bump.
+Coach ist kein VitalOS-App-Submodul. Die App-Repos liegen direkt als Gitlinks
+und pnpm-Workspace-Mitglieder hier; es gibt keinen VitalOS-Meta-Pin. Plan
+benötigt für diese Nachrichtenimplementierung keinen Pointer-Bump.
 
 Nachrichten benutzen weder `coach-sync.service` noch `coachCommands` noch den
 lokalen Gateway auf 9150. Der Laptop muss für diesen Austausch nicht

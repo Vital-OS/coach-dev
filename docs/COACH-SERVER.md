@@ -58,11 +58,11 @@ eigenes `:9150` zeigen.
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-server.txt
-npm run build:catalog-ui
+pnpm run build:catalog-ui
 .venv/bin/python server.py
 ```
 
-With the dependencies available to the system Python, `npm start` / `npm run server` also work. `npm run server:dev` enables reload. Stop the managed service before manually binding the same port.
+With the dependencies available to the system Python, `pnpm start` / `pnpm run server` also work. `pnpm run server:dev` enables reload. Stop the managed service before manually binding the same port.
 
 ```sh
 bin/coach-server install
@@ -104,11 +104,11 @@ Environment overrides:
 
 ## UI ownership
 
-`build:catalog-ui` reuses the existing source from `catalog-ui/`, `vitalos/fitness-app/catalog-ui`, or sibling `../fitness-dev/catalog-ui`. `COACH_CATALOG_SOURCE` selects another existing checkout. Its own frontend dependencies must be installed. Output is always Coach's ignored `dist-catalog/`; source files and runtime data are not copied or rewritten.
+`build:catalog-ui` reuses the existing source from `catalog-ui/`, the direct `fitness-app/catalog-ui` pin, or sibling `../fitness-dev/catalog-ui`. `COACH_CATALOG_SOURCE` selects another existing checkout. Its own frontend dependencies must be installed. Output is always Coach's ignored `dist-catalog/`; source files and runtime data are not copied or rewritten.
 
-Catalog build lookup: `dist-catalog`, `catalog-ui/dist`, `vitalos/fitness-app/fitness/catalog/dist`, then Coach `fitness/catalog/dist`. Build the Fitness UI in `~/dev/fitness-dev` (PWA) with `VITE_API_BASE=/fitness-api`; Python-`fitness.*` kommt aus diesem Repo, nicht aus fitness-dev. `npm run build:firebase:coach` builds the separate Firebase Coach UI in `dist-coach`.
+Catalog build lookup: `dist-catalog`, `catalog-ui/dist`, `fitness-app/fitness/catalog/dist`, then Coach `fitness/catalog/dist`. The `fitness-app` workspace member is the Fitness frontend; Python-`fitness.*` and `backend/fitness/catalog/kb` remain Coach-owned integrations of the separate Fitness catalog repo. `pnpm run build:firebase:coach` builds the separate Firebase Coach UI in `dist-coach`.
 
-`npm run dev` remains the Firebase Coach Vite workflow on `5902`; its API proxy points at Coach `9150`. Firebase Hosting releases do not run Python. `workspace` is a context link only; the server never exposes it as a static directory. Legacy UI assets come from `KLIENTEN_UI_ROOT`, not from a nested coach copy.
+`pnpm run dev` remains the Firebase Coach Vite workflow on `5902`; its API proxy points at Coach `9150`. Firebase Hosting releases do not run Python. `workspace` is a context link only; the server never exposes it as a static directory. Legacy UI assets come from `KLIENTEN_UI_ROOT`, not from a nested coach copy.
 
 ## Checks
 
