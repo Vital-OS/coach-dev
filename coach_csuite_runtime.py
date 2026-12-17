@@ -370,6 +370,27 @@ def install_routes(router, runtime, guard):
             raise HTTPException(422, 'Bitte prüfbare Abnahmekriterien eingeben.')
         return runtime.create(body, zentrale_owner=owner)
 
+    from coach_github_write import GitHubWrite, apply, gh_runner
+
+    @router.post('/zentrale/github')
+    def zentrale_github(request: Request, body: GitHubWrite):
+        require_zentrale_owner(request)
+        return apply(
+            gh_runner, body.action,
+            number=body.number, title=body.title, body=body.body, state=body.state,
+        )
+
+    @router.get('/zentrale/eingang')
+    def zentrale_eingang(request: Request):
+        require_zentrale_owner(request)
+        from coach_eingang import _models, live_eingang
+        payload = live_eingang()
+        return {
+            'geholt': payload['geholt'],
+            'fehler': payload['fehler'],
+            'seiten': _models(payload),
+        }
+
     @router.get('/zentrale/runs')
     def zentrale_runs(request: Request, workspaceId: str, workItemUrl: str):
         owner = require_zentrale_owner(request)

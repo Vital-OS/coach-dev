@@ -6,12 +6,16 @@ export { describeDevice } from '../lib/deviceInfo.js'
 
 export function mergePushSettings(base = {}, patch = {}) {
   const merged = { ...base, ...patch }
-  const tokens = Array.from(new Set([
-    ...(Array.isArray(base?.tokens) ? base.tokens : []),
-    ...(base?.token ? [base.token] : []),
-    ...(Array.isArray(patch?.tokens) ? patch.tokens : []),
-    ...(patch?.token ? [patch.token] : []),
-  ].filter(Boolean)))
+  const tokens = Array.from(
+    new Set(
+      [
+        ...(Array.isArray(base?.tokens) ? base.tokens : []),
+        ...(base?.token ? [base.token] : []),
+        ...(Array.isArray(patch?.tokens) ? patch.tokens : []),
+        ...(patch?.token ? [patch.token] : []),
+      ].filter(Boolean),
+    ),
+  )
 
   // Geräteliste: nur Einträge, deren Token noch existiert; der neueste Eintrag je Token gewinnt
   const devices = new Map()
@@ -34,7 +38,7 @@ export function mergePushSettings(base = {}, patch = {}) {
 }
 
 // Welche App hinter einem Eintrag steckt: dieselbe Hardware kann mehrere installierte Apps (je eigene Origin, eigener Token) haben.
-const APP_NAMES = { 'fitness-aos': 'Klassisch', 'fitness-vos': 'Pulse', 'vitalos': 'VitalOS' }
+const APP_NAMES = { 'fitness-aos': 'Klassisch', 'fitness-vos': 'Pulse', vitalos: 'VitalOS', 'vos-coach': 'Coach' }
 export function appNameFromOrigin(origin) {
   if (!origin) return null
   return APP_NAMES[origin] || origin
@@ -52,7 +56,8 @@ export function refreshPushDevice(settings, token, label, extra = {}, now = Date
   const infoUnchanged = Object.entries(info).every(([k, v]) => existing?.[k] === v)
   const seenAt = Date.parse(existing?.lastSeenAt || '')
   const seenFresh = Number.isFinite(seenAt) && now - seenAt < LAST_SEEN_REFRESH_MS
-  if ((settings.tokens || []).includes(token) && existing?.label === label && infoUnchanged && seenFresh) return settings
+  if ((settings.tokens || []).includes(token) && existing?.label === label && infoUnchanged && seenFresh)
+    return settings
   return mergePushSettings(settings, {
     token,
     devices: [{ ...existing, token, label, ...info, lastSeenAt: new Date(now).toISOString() }],

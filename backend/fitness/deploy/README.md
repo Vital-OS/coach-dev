@@ -9,7 +9,7 @@ Zwei Prozesse dürfen nie parallel auf denselben Daten schreiben (die alte API/d
 1. Alten Stand stoppen: `systemctl --user stop fitness-api.service fitness-firestore-daemon.service`
    (und optional `disable`, sonst starten sie beim nächsten Login wieder).
 2. Units kopieren: `cp backend/deploy/*.service ~/.config/systemd/user/ && systemctl --user daemon-reload`
-3. Erst nur beobachten: `python3 -m backend sync run --dry-run --duration 60` (aus `~/dev/coach-dev/fitness`), Logs unter
+3. Erst nur beobachten: `python3 -m fitness.sync.cli run --dry-run --duration 60` (aus `~/dev/coach-dev/backend`, Interpreter `~/.local/share/uv/tools/fitness/bin/python3`), Logs unter
    `~/.aos/fitness/logs/fitsync.jsonl` bzw. `GET /api/sync/log`.
 4. Aktivieren: `systemctl --user enable --now fitness-backend.service fitness-sync.service`
 5. Prüfen: `systemctl --user status fitness-sync.service`, `curl -s :9150/api/sync/status`.
