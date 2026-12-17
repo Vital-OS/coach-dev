@@ -27,6 +27,10 @@ bewusst hier zusammengeführt. Prüfe bei unklarer Herkunft, wer die Datei
 heute importiert, startet oder veröffentlicht. Ein alter Fitness-Pfad allein
 belegt weder eine aktuelle Coach-Vorgabe noch entbehrlichen Code.
 
+Das optionale Anatomie-Werkzeug gehört fachlich zu Fitness und liegt unter
+`backend/fitness/anatomy-kb/`. Prüfe vor Änderungen die Nutzung über `fitness kb`
+und `anatomy-agent` sowie die separate API unter `backend/fitness/anatomy/`.
+
 ## Grenze zwischen PWA und lokalem Betrieb
 
 - **Ziel** ist eine eigenständige Coach-PWA unter `app/` einschließlich

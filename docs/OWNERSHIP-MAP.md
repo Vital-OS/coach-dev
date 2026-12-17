@@ -7,7 +7,7 @@ Quellstand geprüft 2026-12-01. **Einstieg für Agenten** — bei Zweifel diese 
 | Coach-HTTP `:9150` | `~/dev/coach-dev/server.py` |
 | Package `fitness.*` (API/Catalog-CLI) | `~/dev/coach-dev/backend/fitness` |
 | Sessions + Fitness-Package `/fitness-api` | `~/dev/coach-dev/backend/fitness/` |
-| anatomy-kb | `~/dev/coach-dev/anatomy-kb` |
+| anatomy-kb | `~/dev/coach-dev/backend/fitness/anatomy-kb` |
 | Node/Hono + Functions + Fuel | `~/dev/coach-dev/backend/` (`node/`, `functions/`, `fuel/`) |
 | Fuel Node + Python | `~/dev/coach-dev/backend/fuel/` |
 | Fitness PWA | `~/dev/fitness-dev` (kein `fitness/`-Package mehr) |
@@ -54,7 +54,7 @@ für feinere App-Features. Catalog/KB = Coach-Werkzeug, nicht Kern der Fitness-/
 | **Coach-HTTP-Server** (`server.py`, Keepers) | `~/dev/coach-dev` | `coach-api.service` **:9150** — ein Prozess |
 | FastAPI Catalog/Inbox/Workouts (in-process) | `~/dev/coach-dev/fitness/api/` | von `server.py` gemountet; kein `:8100` |
 | FastAPI Sessions/UI (`/fitness-api`) | `~/dev/coach-dev/backend/` | Coach: `COACH_FITNESS_BACKEND_ROOT` = Package-Root (Default `~/dev/coach-dev/backend`) |
-| anatomy-kb | `~/dev/coach-dev/anatomy-kb` | Symlink in fitness-dev; Units WD hier |
+| anatomy-kb | `~/dev/coach-dev/backend/fitness/anatomy-kb` | Symlink in fitness-dev; Units WD hier |
 | Workout-/Plan-Schmiede UI + Plan-Editor + Training (6Pack/Skills) | Plan (`~/dev/plan-dev`, inkl. `training/6pack/`) konsumiert von Coach (`modules/plan`) | Plan owns editor + Training-SOT; Coach pinnt Tree (UI-Embedding optional) |
 | Node/Hono + Cloud Functions | `~/dev/backend` (+ `fuel/`) | **kein** Coach-Inbox/Sessions-Python-SOT |
 | Fitness Firebase PWA (Logging, Overlay) | `~/dev/fitness-dev` | Hosting/UI; kein nested Python-`backend/` mehr |
@@ -86,7 +86,7 @@ liegen in `coach-dev`. Node/Functions und Fuel liegen ebenfalls unter Coachs `ba
 | `~/dev/coach-dev/fitness/` | **Python/API-SOT** (`fitness.*`); `catalog/kb` = Submodul → fitness | einzige Pflege |
 | `~/dev/coach-dev/backend/` | Sammelordner Domain-Pakete (`fitness/`, `fuel/`, `node/`, `functions/`) | `PYTHONPATH` += dieser Ordner |
 | `~/dev/coach-dev/backend/fitness/` | **Fitness-Package** (`fitness.*`, `/fitness-api`) | einzige Fitness-Python-SOT |
-| `~/dev/coach-dev/anatomy-kb/` | **anatomy-kb SOT** | fitness-dev Symlink |
+| `~/dev/coach-dev/backend/fitness/anatomy-kb/` | **anatomy-kb SOT** | fitness-dev Symlink |
 | `~/dev/backend/fitness/` | Pointer-Docs only | kein Python-Tree |
 | `~/dev/fitness-dev/fitness/` | **entfernt 2026-11-09** (war 174/176 bytegleich, Coach neuer) | Archiv `_archive/2026-11-09-fitness-dev-fitness-fork`; Deploy synct aus Coach |
 | `~/dev/plan-dev/fitness/` | **kein** Python-Paket mehr | Fork-Schuld schon archiviert |

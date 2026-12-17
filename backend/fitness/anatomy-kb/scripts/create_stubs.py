@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
 
-index_path = Path("/home/alpha/dev/coach-dev/anatomy-kb/muscle-index.json")
+index_path = Path("/home/alpha/dev/coach-dev/backend/fitness/anatomy-kb/muscle-index.json")
 data = json.loads(index_path.read_text())
 
-muscles_dir = Path("/home/alpha/dev/coach-dev/anatomy-kb/muscles")
+muscles_dir = Path("/home/alpha/dev/coach-dev/backend/fitness/anatomy-kb/muscles")
 
 for mid, meta in data.items():
     yml_path = muscles_dir / f"{mid}.yml"

@@ -43,7 +43,7 @@ anatomy-kb/
 - `catalog.planner` — Plan-Generator
 
 **Pfad:** Wird via `anatomy_kb/config.py` aufgelöst — erkennt automatisch Subtree-Layout
-(`coach-dev/anatomy-kb/`; Compat-Symlink `fitness-dev/anatomy-kb`). Catalog default = `coach-dev/fitness/catalog/kb`. Override: `ANATOMY_KB_CATALOG` / `ANATOMY_KB_FITNESS_DEV`.
+(`coach-dev/backend/fitness/anatomy-kb/`; Compat-Symlink `fitness-dev/anatomy-kb`). Catalog default = `coach-dev/fitness/catalog/kb`. Override: `ANATOMY_KB_CATALOG` / `ANATOMY_KB_FITNESS_DEV`.
 
 ---
 
