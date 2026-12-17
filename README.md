@@ -20,7 +20,7 @@ Zuständigkeiten: [docs/OWNERSHIP-MAP.md](./docs/OWNERSHIP-MAP.md).
 | Plan-Editor | [`modules/plan`](./modules/plan) | Gepinntes Submodul; Coach baut ihn ein, besitzt ihn nicht |
 | Coach-Portal | `app/` | Firebase-Build nach `dist-coach/` |
 | Coach-Arbeitsplatz | `workspace-ui/` | Lokal: `dist-workspace/`; Vercel-Praxis: `dist-workspace-cloud/` |
-| Katalog-UI | `catalog-ui/` | Build nach `dist-catalog/` (`npm run build:catalog-ui`) |
+| Katalog-UI | `catalog-ui/` | Build nach `dist-catalog/` (`pnpm run build:catalog-ui`) |
 | Hosting | [`.firebaserc`](./.firebaserc), [`firebase.json`](./firebase.json) | Target `coach`, Site `vos-coach`, Ausgabeverzeichnis `dist-coach` |
 
 `server.py` hört standardmäßig auf `127.0.0.1:9150` (`COACH_HOST` / `COACH_PORT`,
@@ -38,7 +38,7 @@ Coach-UI auf `/coach/` und Dateien aus dem Submodul `website/` auf `/website/`.
   [`requirements-server.txt`](./requirements-server.txt). Das Paket `fitness`
   (Katalog, API-Router, CLIs) steht in [`pyproject.toml`](./pyproject.toml)
   (Python ≥ 3.11, Poetry).
-- **Frontend:** React und Vite 8 (`package.json`, Paketmanager npm, `package-lock.json`).
+- **Frontend:** React und Vite 8. `pnpm-workspace.yaml` bündelt Coach mit den direkt gepinnten App-Repos; VitalOS als Meta-Repo ist kein Coach-Workspace-Mitglied.
   Der Dev-Server lauscht auf Port **5902** und proxyt API-Pfade nach
   `http://localhost:9150`. Der Coach-Build enthält zusätzlich die Vue-Shell
   `app/coach-shell.html` und `app/coach.html`. Config: `app/vite.config.js`.
@@ -51,31 +51,30 @@ Aus [`.gitmodules`](./.gitmodules):
 
 | Pfad | Remote | Branch im Eintrag |
 | --- | --- | --- |
-| `fitness/catalog/kb` | `git@github.com:nimmsel23/fitness.git` | `main` |
+| `6pack-app` | `https://github.com/Vital-OS/6pack-dev.git` | `master` |
+| `fitness-app` | `https://github.com/Vital-OS/fitness-dev.git` | `master` |
+| `fuel-app` | `https://github.com/Vital-OS/fuel-dev.git` | `master` |
+| `journal-app` | `https://github.com/Vital-OS/journal-dev.git` | `master` |
 | `modules/plan` | `https://github.com/Vital-OS/plan-dev.git` | `master` |
-| `vitalos` | `git@github.com:Vital-OS/vitalos.git` | `master` |
-| `website` | `git@github.com:nimmsel23/daniel-vitaltrainer-firebase.git` | `main` |
+| `modules/video-control` | `https://github.com/Vital-OS/video-control.git` | `master` |
+| `relax-app` | `https://github.com/Vital-OS/relax-dev.git` | `master` |
+| `backend/fitness/catalog/kb` | `https://github.com/nimmsel23/fitness.git` | `main` |
 
-`fitness/catalog/kb` ist die YAML-Wissensbasis. Der Katalog-Python-Code liegt
-im umgebenden Paket `fitness/catalog/` in diesem Repo. `modules/plan` ist der
-Plan-Editor; Vite löst `@plan` dorthin auf. Der Gitlink pinnt einen Commit,
-der Branch-Eintrag `master` benennt nur die Quelllinie. `website` ist das
-Vitaltrainer-Portal. `vitalos` ist ein optionales, historisches Checkout; der
-Deploy-Workflow [`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)
-initialisiert es nicht.
+`pnpm-workspace.yaml` listet Coach und die sechs App-Repos als Mitglieder eines
+Workspaces. `modules/video-control` ist eine separate Video-Control-App und
+bleibt als eigener Pin geführt. `backend/fitness/catalog/kb` ist die YAML-
+Wissensbasis aus dem eigenständigen Repo `nimmsel23/fitness`; der Fitness-App-
+Pin `fitness-app` zeigt auf `Vital-OS/fitness-dev`. Jeder Gitlink pinnt seinen
+eigenen Commit; der Branch-Eintrag benennt nur die Quelllinie. Das VitalOS-
+Meta-Repo ist kein Coach-Submodul und seine verschachtelten App-Pins werden
+nicht in Coach eingebunden.
 
-Alle vier Einträge setzen `ignore = dirty`. `git status` und `git diff` melden
-dann nur noch einen anderen Gitlink-Commit, nicht uncommitteten Inhalt im
-Submodul-Worktree. Dependabot klont mit `--recurse-submodules`. Scheitert ein
-verschachteltes Submodul (SSH-URL, für den Updater nicht klonbar), bleibt der
-Worktree dirty. Ohne `ignore = dirty` sieht der Updater darin eine Änderung,
-`git add` stagt sie nicht, und `git commit` bricht die Gruppe ab. Ein
-verschobener Pin bleibt sichtbar.
+Die App-Gitlinks stehen absichtlich direkt in Coach, damit ihr gemeinsames
+Lockfile und ihre Builds unabhängig vom VitalOS-Meta-Repo bleiben.
 
 ```sh
-git submodule update --init modules/plan fitness/catalog/kb website
-# nur bei Bedarf:
-git submodule update --init vitalos
+git submodule update --init --recursive
+pnpm install
 ```
 
 ## Schnittstellen
@@ -103,20 +102,20 @@ sie unter `/api/relax` und `/relax-api`. Fehlt die Datei, entfallen die Routen.
 ## Lokal starten
 
 ```sh
-npm install
+pnpm install
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-server.txt
 
-npm run build:catalog-ui    # dist-catalog/; Quelle catalog-ui/ (oder COACH_CATALOG_SOURCE)
+pnpm run build:catalog-ui    # dist-catalog/; Quelle catalog-ui/ (oder COACH_CATALOG_SOURCE)
 .venv/bin/python server.py   # 127.0.0.1:9150
 
 # liegt FastAPI im aufgerufenen python3:
-npm start                    # python3 server.py
-npm run server:dev           # python3 server.py --reload
+pnpm start                    # python3 server.py
+pnpm run server:dev           # python3 server.py --reload
 
 # Frontend, startet den Python-Server nicht:
-npm run dev                  # Vite :5902, öffnet /coach.html
-npm run ui:dev               # Vite :5902, öffnet /coach-shell.html
+pnpm run dev                  # Vite :5902, öffnet /coach.html
+pnpm run ui:dev               # Vite :5902, öffnet /coach-shell.html
 ```
 
 User-Unit: `bin/coach-server install|start|status|health|logs`. Vor einem
@@ -139,13 +138,13 @@ Firebase-Projekt `fitness-aos`, nur Hosting-Target `coach` (Site `vos-coach`,
 `firebase.json` und werden von hier nicht ausgerollt.
 
 ```sh
-npm run build:firebase:coach   # vite --config app/vite.config.js --mode coach → dist-coach/
-npm run firebase               # dieser Build plus firebase deploy --only hosting:coach
+pnpm run build:firebase:coach   # vite --config app/vite.config.js --mode coach → dist-coach/
+pnpm run firebase               # dieser Build plus firebase deploy --only hosting:coach
 ```
 
-`npm run deploy` akzeptiert nur den Modus Firebase und ruft danach
-`npm run firebase` auf. `deploy.sh`, `npm run deploy:local` und
-`npm run deploy:prod` beenden sich mit dem Hinweis, dass es kein lokales
+`pnpm run deploy` akzeptiert nur den Modus Firebase und ruft danach
+`pnpm run firebase` auf. `deploy.sh`, `pnpm run deploy:local` und
+`pnpm run deploy:prod` beenden sich mit dem Hinweis, dass es kein lokales
 Staging-/Prod-Dienst-Deploy gibt.
 
 CI ([`.github/workflows/deploy-coach.yml`](./.github/workflows/deploy-coach.yml)):
@@ -213,11 +212,11 @@ python3 -m unittest tests.test_coach_api_mcp -v
 
 ## Code-Prüfungen
 
-- `npm run tooling:check`: ESLint, Biome und Ruff zusammen; Knip bleibt ein separater Bericht (`npm run tooling:knip`).
-- `npm run lint`: ESLint für `app/src/` und `workspace-ui/`.
-- `npm run format:check`: Biome-Formatprüfung geänderter JS-/JSX-/TS-Dateien gegenüber `origin/master`.
-- `npm run format`: dieselben Dateien mit Biome formatieren. Vorher `git fetch origin` für eine aktuelle Vergleichsbasis.
-- `npm run lint:python`: Ruff 0.17.6 isoliert über `uvx`; keine globale Python-Installation nötig.
+- `pnpm run tooling:check`: ESLint, Biome und Ruff zusammen; Knip bleibt ein separater Bericht (`pnpm run tooling:knip`).
+- `pnpm run lint`: ESLint für `app/src/` und `workspace-ui/`.
+- `pnpm run format:check`: Biome-Formatprüfung geänderter JS-/JSX-/TS-Dateien gegenüber `origin/master`.
+- `pnpm run format`: dieselben Dateien mit Biome formatieren. Vorher `git fetch origin` für eine aktuelle Vergleichsbasis.
+- `pnpm run lint:python`: Ruff 0.17.6 isoliert über `uvx`; keine globale Python-Installation nötig.
 
 Biome formatiert, ESLint prüft JavaScript-Fehler, Ruff prüft Python-Syntax und
 undefinierte Namen (`E9`, `F63`, `F7`, `F82`). Bestehender Python-Code wird

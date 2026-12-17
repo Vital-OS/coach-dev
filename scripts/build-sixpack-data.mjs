@@ -12,10 +12,14 @@ import * as yaml from 'js-yaml'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
-// 6Pack-Quelle: Nachbar-Checkout (~/dev/6pack-dev bzw. im vitalos-Workspace 6pack-app).
-const SIXPACK_SRC = ['fitness-app/training/6pack', 'fitness-dev/training/6pack', '6pack-app', '6pack-dev'].map((n) => join(REPO_ROOT, '..', n)).find(existsSync)
+// 6Pack ist ein direkter Coach-App-Pin; ältere externe Checkouts bleiben Fallback.
+const SIXPACK_SRC = [
+  join(REPO_ROOT, '6pack-app'),
+  join(REPO_ROOT, 'fitness-app/training/6pack'),
+  ...['fitness-dev/training/6pack', '6pack-dev'].map((n) => join(REPO_ROOT, '..', n)),
+].find(existsSync)
 if (!SIXPACK_SRC) {
-  console.error('build-sixpack-data: Checkout ../6pack-app bzw. ../6pack-dev fehlt')
+  console.error('build-sixpack-data: Coach-App-Pin 6pack-app bzw. externer 6Pack-Checkout fehlt')
   process.exit(1)
 }
 const { loadMuscles, exerciseContent } = await import(pathToFileURL(join(SIXPACK_SRC, 'catalogContent.mjs')).href)
