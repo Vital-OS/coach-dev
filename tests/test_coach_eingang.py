@@ -40,6 +40,46 @@ class EingangTests(unittest.TestCase):
         self.assertEqual(models["leitstand"]["panels"][2]["wert"], "—")
         self.assertIn("Atlassian", models["lagebrief"]["ausgabe"]["fuss"])
 
+    def test_github_read_uses_nimmdaniel_and_lists_vos(self):
+        seen = []
+
+        class Result:
+            def __init__(self, out):
+                self.returncode = 0
+                self.stdout = out
+                self.stderr = ""
+
+        def fake_run(cmd, **kwargs):
+            env = kwargs.get("env") or {}
+            if cmd[1:4] == ["auth", "token", "--user"]:
+                self.assertNotIn("GITHUB_TOKEN", env)
+                self.assertEqual(cmd[4], "nimmdaniel")
+                return Result("nimmdaniel-token\n")
+            seen.append(cmd)
+            self.assertEqual(env.get("GH_TOKEN"), "nimmdaniel-token")
+            self.assertNotIn("GITHUB_TOKEN", env)
+            if "issue" in cmd and "list" in cmd:
+                return Result('[{"number": 7, "title": "Tor", "url": "https://github.com/nimmsel23/vos/issues/7", "updatedAt": "2026-12-15"}]')
+            if cmd[1:3] == ["api", "user"]:
+                return Result("nimmdaniel\n")
+            return Result("[]")
+
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "service-token"}, clear=False), mock.patch(
+            "coach_eingang.subprocess.run", side_effect=fake_run,
+        ):
+            items, error = coach_eingang._github()
+        self.assertIsNone(error)
+        self.assertTrue(any(item["id"] == "nimmsel23/vos#7" for item in items))
+        self.assertTrue(any(cmd[1:4] == ["issue", "list", "--repo"] and cmd[4] == "nimmsel23/vos" for cmd in seen))
+
+    def test_eingang_route_stays_behind_the_owner(self):
+        from fastapi import FastAPI
+        from coach_csuite_runtime import install_routes
+        app = FastAPI()
+        install_routes(app, runtime=object(), guard=lambda _request: None)
+        response = TestClient(app).get("/zentrale/eingang")
+        self.assertIn(response.status_code, (401, 403))
+
     def test_lagebrief_route_renders_the_live_page(self):
         coach_eingang.reset_cache()
         zentrale.reset_caches()
