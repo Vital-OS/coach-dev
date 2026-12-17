@@ -20,6 +20,7 @@ const modules = {
   '../views/Coach/useCoachRoute.js': `export const useCoachRoute = () => [{sub:'clients',client:''}, () => {}];`,
   '../lib/kb/muscles.js': `export const getStaticMuscleTaxonomy = () => [];`,
   '@db': `export const watchCoachInbox = () => () => {};`,
+  './coachForegroundPush.js': `export function watchCoachForegroundPush() { return () => {}; }`,
   '../Inbox/useInbox': `export const useInbox = () => ({exercises:[],mergeCandidates:{},loading:false});`,
   './ClientsPanel': `import {createElement} from 'react'; export default function ClientsPanel({unreadCounts}) {
     return createElement('output', {'data-area':'clients'}, JSON.stringify(unreadCounts));
@@ -37,6 +38,7 @@ const nullViews = new Set([
   './InquiriesPanel.jsx',
   './ProgramLibrary.jsx',
   './DashboardPanel.jsx',
+  './CoachPushSettings.jsx',
 ])
 
 before(async () => {

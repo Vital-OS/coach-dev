@@ -56,6 +56,13 @@ function loadSw(file, windows) {
     push: (data) => onBackground({ data }),
     navigated: () => (windows || []).map((w) => w.navigatedTo),
     focused: () => (windows || []).map((w) => w.focused),
+    message: async (payload) => {
+      const waits = []
+      const fn = listeners.message
+      if (!fn) throw new Error('kein message-Handler')
+      await fn({ data: { kind: 'show-push', payload }, waitUntil: (p) => waits.push(p) })
+      await Promise.all(waits)
+    },
     click: async (action, data) => {
       const waits = []
       let closed = false
@@ -76,6 +83,7 @@ function loadSw(file, windows) {
 }
 
 const wk = (sid, extra = {}) => ({
+  app: 'fitness',
   type: 'clientWorkout',
   title: 'Matthias: Workout eingegangen',
   body: 'Kraft · 45 min',
@@ -145,7 +153,7 @@ for (const file of files) {
 
   await t('normale Reminder laufen unverändert (Tag, kein Renotify, keine Buttons)', async () => {
     const sw = loadSw(file)
-    await sw.push({ title: 'Workout Reminder', body: 'Zeit!', tag: 'fitness-reminder', link: '/?tab=session' })
+    await sw.push({ app: 'fitness', title: 'Workout Reminder', body: 'Zeit!', tag: 'reminder', link: '/?tab=session' })
     const { title, options } = sw.shown[0]
     assert.equal(title, 'Workout Reminder')
     assert.equal(options.tag, 'fitness-reminder')
@@ -193,6 +201,15 @@ for (const file of files) {
     assert.equal(app.navigatedTo, null)
     assert.equal(app.focused, false)
   })
+
+  if (readFileSync(join(root, file), 'utf8').includes('show-push')) {
+    await t('offene Seite reicht das Klienten-Workout an denselben Worker', async () => {
+      const sw = loadSw(file)
+      await sw.message({ ...wk('s1'), app: 'fitness' })
+      assert.equal(sw.shown[0].title, 'Matthias: Workout eingegangen')
+      assert.equal(sw.shown[0].options.tag, 'client-workout-U1')
+    })
+  }
 
   await t('offenes Coach-Fenster wird navigiert und fokussiert', async () => {
     const coach = win('https://vos-coach.web.app/#/clients')

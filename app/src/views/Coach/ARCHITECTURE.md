@@ -562,3 +562,7 @@ Rezept/Fehler); bestehende Schema-1-Entwürfe werden lesend migriert. CLI speich
 JSON plus lesbare MD-Projektion und Rohantworten zur Nachprüfung, atomar und ohne
 FUEL.md zu überschreiben. Keine neue SQLite-/Klienten-DB, keine automatischen
 Intake-Buchungen, kein Cloud-Zielupdate. Explizites Speichern bleibt erforderlich.
+
+## Push-Einstellungen
+
+`CoachPushSettings` nutzt `usePushNotifications(user)` für Berechtigung, Geräteanmeldung, Pause und Testnachricht. Der aktuelle Token bestimmt den Status dieses Geräts.

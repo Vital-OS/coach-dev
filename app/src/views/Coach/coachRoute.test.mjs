@@ -9,6 +9,17 @@ test('leerer Hash öffnet das Dashboard (Default)', () => {
   assert.deepEqual(parseCoachHash('#/unbekannt'), parseCoachHash(''))
 })
 
+test('Push-Einstellungen sind eine eigene Route', () => {
+  assert.equal(parseCoachHash('#/push').sub, 'push')
+  assert.equal(buildCoachHash({ sub: 'push' }), '#/push')
+  assert.deepEqual(parseCoachHash(buildCoachHash({ sub: 'push' })), {
+    sub: 'push',
+    client: '',
+    detail: 'overview',
+    date: '',
+  })
+})
+
 test('Sub-Tabs', () => {
   assert.equal(parseCoachHash('#/dashboard').sub, 'dashboard')
   assert.equal(parseCoachHash('#/catalog').sub, 'catalog')

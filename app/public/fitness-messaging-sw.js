@@ -152,6 +152,19 @@ messaging.onBackgroundMessage((payload) => {
   return showReminder(payload);
 });
 
+// Vordergrund: die offene Coach-Seite bekommt die Data-Message über onMessage,
+// nicht über onBackgroundMessage. Sie reicht sie hierher, damit dieselbe
+// Anzeige und derselbe Klick-Handler gelten.
+self.addEventListener("message", (event) => {
+  const message = event.data;
+  if (!message || message.kind !== "show-push") return;
+  const data = message.payload || {};
+  if (data.app !== "fitness") return;
+  if (data.type === "clientWorkout") event.waitUntil(showClientWorkout(data));
+  else if (data.type === "inboxRequest") event.waitUntil(showInboxRequest(data));
+  else if (data.type === "clientMessage") event.waitUntil(showClientMessage(data));
+});
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   // "Gesehen" schließt nur die Meldung, öffnet aber nichts.
