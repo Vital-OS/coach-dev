@@ -203,7 +203,7 @@ def test_show_mit_actions_startet_abgekoppelten_helfer():
     p = Popup("T", "B", actions=[("open", "Öffnen")], ids=["U1/d"], root="/r")
     assert popup_mod.show(p, popen=lambda argv, **kw: calls.append((argv, kw)))
     argv, kw = calls[0]
-    assert argv[:3] == [sys.executable, "-m", "backend.notifier"] and "_wait-action" in argv
+    assert argv[:3] == [sys.executable, "-m", "fitness.notifier"] and "_wait-action" in argv
     assert kw["start_new_session"] is True
     import json
     payload = json.loads(argv[argv.index("--payload") + 1])
