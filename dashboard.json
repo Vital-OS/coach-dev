@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-17T22:33:12+00:00",
+  "generated_at": "2026-12-18T10:46:33+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-17T22:32:29Z",
+   "pushed_at": "2026-12-17T22:33:23Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -152,12 +152,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-27",
-    "n": 0
-   },
-   {
     "day": "2026-11-28",
-    "n": 4
+    "n": 1
    },
    {
     "day": "2026-11-29",
@@ -234,9 +230,43 @@
    {
     "day": "2026-12-17",
     "n": 6
+   },
+   {
+    "day": "2026-12-18",
+    "n": 0
    }
   ],
   "workflows": [
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-18T08:53:28Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50260892607",
+    "sha": "ac25370"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-18T05:55:49Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50235945158",
+    "sha": "ac25370"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-18T05:06:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50229599259",
+    "sha": "ac25370"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
@@ -256,16 +286,6 @@
     "created_at": "2026-12-17T22:32:29Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50173824120",
     "sha": "ac25370"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-17T22:32:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50173785713",
-    "sha": "676cf2e"
    },
    {
     "name": "Merge-Agent",
@@ -296,26 +316,6 @@
     "created_at": "2026-12-17T22:32:13Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50173775689",
     "sha": "7ed6b25"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-17T20:30:30Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50150716853",
-    "sha": "676cf2e"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-17T19:59:16Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50144557036",
-    "sha": "676cf2e"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -436,16 +436,6 @@
     "created_at": "2026-12-16T16:50:48Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49851333375",
     "sha": "74be753"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/zentrale-calendar-enroll",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-16T14:53:53Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/49825398558",
-    "sha": "432fa1e"
    }
   ],
   "issues": [
@@ -453,7 +443,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-17T14:53:23Z",
+    "updated_at": "2026-12-17T22:33:21Z",
     "labels": [
      "dashboard"
     ],
