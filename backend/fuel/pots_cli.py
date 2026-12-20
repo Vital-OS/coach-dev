@@ -56,8 +56,10 @@ def _norm_date(value: str) -> str:
 def _parse_fraction(value: str) -> float:
     """Anteil: 0.25 · 1/4 · 25% · ¼ …"""
     v = (value or "").strip().replace(",", ".")
-    presets = {"¼": "0.25", "½": "0.5", "¾": "0.75", "⅓": "1/3", "⅔": "2/3"}
-    v = presets.get(v, v)
+    presets = {"¼": "0.25", "½": "0.5", "¾": "0.75", "⅓": "1/3", "⅔": "2/3",
+               # "alles/rest": 100 % — _clamp_fraction kappt auf den tatsächlichen Rest des Topfs
+               "alles": "1", "ganz": "1", "ganzer": "1", "rest": "1", "all": "1"}
+    v = presets.get(v.lower(), v)
     if not v:
         raise typer.BadParameter("Anteil fehlt (z. B. 0.25, 1/4 oder 25%)")
     try:
@@ -358,6 +360,60 @@ def pots_eat(
     pot = _find_pot(_list_pots(fs, uid), ref)
     date = _norm_date(day)
     _eat_pot(fs, uid, pot, date, _parse_fraction(fraction))
+
+
+@pots_app.command("again")
+def pots_again(
+    ref: Optional[str] = typer.Argument(None, help="Topf-ID oder Name (Default: zuletzt gekochter Topf)"),
+    percent: float = typer.Option(100, "--percent", "-p", help="Menge in % des ursprünglichen Topfs (25–200)"),
+    eat: str = typer.Option(None, "--eat", help="Heute gleich essen: 0.25 · 1/4 · 25% · alles"),
+    day: str = typer.Option(None, "--day", "--tag", help="Kochtag YYYY-MM-DD (Default: heute)"),
+    uid: Optional[str] = typer.Option(None, "--uid"),
+):
+    """Topf nochmal kochen (wie 'Nochmal kochen' im Töpfe-Tab) und optional gleich Anteil loggen.
+
+    Beispiel: fuel pots again "Reis mit Eiern" --eat alles
+    """
+    if not 25 <= percent <= 200:
+        raise typer.BadParameter("--percent muss zwischen 25 und 200 liegen")
+    fs = get_fs()
+    uid = _uid(uid)
+    pots = _list_pots(fs, uid)
+    if not pots:
+        raise typer.BadParameter("Noch kein Topf zum Wiederholen vorhanden")
+    src = _find_pot(pots, ref) if ref else pots[0]
+    factor = percent / 100
+    cooked_on = _norm_date(day)
+    m = src.get("macros") or {}
+    pct = round(percent)
+    ing = src.get("ingredients") or ""
+    pot = {
+        "id": str(uuid.uuid4()),
+        "name": src.get("name"),
+        "ingredients": ing if (pct == 100 or not ing) else f"{ing}\n(Menge: {pct} % des ursprünglichen Topfs)",
+        "cooked_on": cooked_on,
+        "macros": {
+            "kcal": _js_round(m.get("kcal") or 0, factor),
+            "protein": _js_round(m.get("protein") or 0, factor, 1),
+            "carbs": _js_round(m.get("carbs") or 0, factor, 1),
+            "fat": _js_round(m.get("fat") or 0, factor, 1),
+        },
+        "days": {},
+        "created_at": _now_iso(),
+    }
+    if src.get("micros"):
+        pot["micros"] = {k: None if v is None else _js_round(v, factor, 6) for k, v in src["micros"].items()}
+    if src.get("micros_meta"):
+        pot["micros_meta"] = src["micros_meta"]
+    if src.get("components"):
+        pot["components"] = [
+            {**c, **{k: _js_round(c[k], factor, 6) for k in ("amount_g", "kcal", "protein", "carbs", "fat") if c.get(k) is not None}}
+            for c in src["components"]
+        ]
+    _save_pot(fs, uid, pot)
+    console.print(f'[green]Nochmal gekocht[/green] {pot["name"]} ({pct} % · {pot["macros"]["kcal"]:g} kcal · {pot["id"][:8]}…)')
+    if eat:
+        _eat_pot(fs, uid, pot, cooked_on, _parse_fraction(eat))
 
 
 @pots_app.command("rm")
