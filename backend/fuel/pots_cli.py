@@ -271,7 +271,8 @@ def pots_show(ref: str, uid: Optional[str] = typer.Option(None, "--uid")):
 @pots_app.command("add")
 def pots_add(
     name: str = typer.Argument(..., help="Name des Gerichts"),
-    kcal: float = typer.Option(..., "--kcal", help="Gesamt kcal des Topfs"),
+    kcal: float = typer.Option(0, "--kcal", help="Gesamt kcal des Topfs (entfällt bei --zutat)"),
+    zutat: list[str] = typer.Option(None, "--zutat", "-z", help="Zutat aus dem Katalog: id=Gramm (mehrfach), z. B. -z clever_parboiled_reis_roh=500 -z freiland_ei_m_roh=5x50 — berechnet Makros+Mikros"),
     protein: float = typer.Option(0, "--protein", help="Gesamt Protein g"),
     carbs: float = typer.Option(0, "--carbs", help="Gesamt Carbs g"),
     fat: float = typer.Option(0, "--fat", help="Gesamt Fett g"),
@@ -281,11 +282,22 @@ def pots_add(
     uid: Optional[str] = typer.Option(None, "--uid"),
 ):
     """Topf anlegen (Gesamtwerte für den GANZEN Topf) und optional Erst-Anteil loggen."""
-    if kcal <= 0:
-        raise typer.BadParameter("--kcal muss > 0 sein")
+    if kcal <= 0 and not zutat:
+        raise typer.BadParameter("--kcal muss > 0 sein (oder --zutat id=Gramm angeben)")
     fs = get_fs()
     uid = _uid(uid)
     cooked_on = _norm_date(cooked_on)
+    computed = None
+    if zutat:
+        from .pot_zutaten import compute_pot, ingredients_text, load_catalog, parse_zutat
+        try:
+            specs = [parse_zutat(z) for z in zutat]
+            catalog = load_catalog(fs)
+            computed = compute_pot(specs, catalog)
+        except (ValueError, KeyError) as e:
+            raise typer.BadParameter(str(e.args[0]))
+        kcal = computed["macros"]["kcal"]
+        ingredients = ingredients or ingredients_text(specs, catalog)
     pot = {
         "id": str(uuid.uuid4()),
         "name": name.strip(),
@@ -295,6 +307,11 @@ def pots_add(
         "days": {},
         "created_at": _now_iso(),
     }
+    if computed:
+        pot["macros"] = computed["macros"]
+        pot["micros"] = computed["micros"]
+        pot["micros_meta"] = computed["micros_meta"]
+        pot["components"] = computed["components"]
     _save_pot(fs, uid, pot)
     console.print(f'[green]Topf angelegt[/green] {pot["name"]} ({_pct(1)} · {pot["macros"]["kcal"]} kcal · {pot["id"][:8]}…)')
     if eat:
@@ -414,6 +431,31 @@ def pots_again(
     console.print(f'[green]Nochmal gekocht[/green] {pot["name"]} ({pct} % · {pot["macros"]["kcal"]:g} kcal · {pot["id"][:8]}…)')
     if eat:
         _eat_pot(fs, uid, pot, cooked_on, _parse_fraction(eat))
+
+
+@pots_app.command("zutaten")
+def pots_zutaten(
+    ref: str = typer.Argument(..., help="Topf-ID oder Name"),
+    zutat: list[str] = typer.Option(..., "--zutat", "-z", help="id=Gramm (mehrfach); ersetzt die Zutatenliste"),
+    uid: Optional[str] = typer.Option(None, "--uid"),
+):
+    """Topf aus Katalog-Zutaten neu berechnen (Makros+Mikros) und geloggte Tagesanteile nachziehen."""
+    from .pot_zutaten import compute_pot, ingredients_text, load_catalog, parse_zutat
+    fs = get_fs()
+    uid = _uid(uid)
+    pot = _find_pot(_list_pots(fs, uid), ref)
+    try:
+        specs = [parse_zutat(z) for z in zutat]
+        catalog = load_catalog(fs)
+        computed = compute_pot(specs, catalog)
+    except (ValueError, KeyError) as e:
+        raise typer.BadParameter(str(e.args[0]))
+    old = (pot.get("macros") or {}).get("kcal")
+    pot = {**pot, **computed, "ingredients": ingredients_text(specs, catalog)}
+    _save_pot(fs, uid, pot)
+    console.print(f'[green]Topf neu berechnet[/green] {pot["name"]}: {old} → {pot["macros"]["kcal"]} kcal · {len(pot["micros"])} Mikros')
+    for date, entry in sorted((pot.get("days") or {}).items()):
+        _eat_pot(fs, uid, pot, date, entry.get("fraction") or 0)
 
 
 @pots_app.command("rm")
