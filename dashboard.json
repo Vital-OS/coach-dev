@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T14:27:18+00:00",
+  "generated_at": "2026-12-20T17:24:16+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-20T14:26:54Z",
+   "pushed_at": "2026-12-20T17:23:42Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 243,
+   "dev_behind": 244,
    "dev_ahead": 1,
    "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
    "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "4d46d0ce 2026-12-20T15:26:49+01:00"
+   "master_head": "2bd60c89 2026-12-20T18:23:36+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "4d46d0ce4111a5cf37cc52413180da0d6903ce2d"
+   "sha": "2bd60c8977fa6cf06f6850ff923e257435438dbf"
   },
   "commits": [
+   {
+    "sha": "2bd60c89",
+    "date": "2026-12-20T18:23:36+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(fuel): Töpfe aus Katalog-Zutaten (pot_zutaten), pots add --zutat, pots zutaten, ingredient sync nach Firestore (#263)"
+   },
    {
     "sha": "4d46d0ce",
     "date": "2026-12-20T15:26:49+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-12-16T00:24:06+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "Coach stellt den authentifizierten Cloud-Eingang der Zentrale bereit (#247)"
-   },
-   {
-    "sha": "333f08bc",
-    "date": "2026-12-15T15:25:26+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "coach-api: Linear für die Zentrale lesen und schreiben (#246)"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-12-20",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-20T14:26:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50637347123",
-    "sha": "4d46d0c"
+    "created_at": "2026-12-20T17:23:44Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50656301770",
+    "sha": "2bd60c8"
    },
    {
     "name": "Merge-Agent",
@@ -253,19 +253,9 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-20T11:11:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50617568605",
-    "sha": "ac25370"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T08:45:20Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50603533053",
-    "sha": "ac25370"
+    "created_at": "2026-12-20T16:10:03Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50648395563",
+    "sha": "4d46d0c"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -273,9 +263,19 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-20T08:42:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50603244271",
-    "sha": "ac25370"
+    "created_at": "2026-12-20T15:11:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50642143015",
+    "sha": "4d46d0c"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T14:53:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50640141859",
+    "sha": "4d46d0c"
    },
    {
     "name": "Deploy Coach",
@@ -376,44 +376,23 @@
     "created_at": "2026-12-17T14:41:32Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50078707344",
     "sha": "5335133"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/coach-workspace-start",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-17T14:38:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50078162758",
-    "sha": "817ee2f"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/coach-workspace-start",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-17T14:38:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50078162737",
-    "sha": "817ee2f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/coach-workspace-start",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-17T14:38:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50078162567",
-    "sha": "817ee2f"
    }
   ],
   "issues": [
    {
+    "number": 263,
+    "title": "fuel CLI: Zutaten-Katalog nach Firestore syncen, pots add --zutat",
+    "created_at": "2026-12-20T17:10:57Z",
+    "updated_at": "2026-12-20T17:23:45Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/263",
+    "author": "nimmdaniel"
+   },
+   {
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-17T22:33:21Z",
+    "updated_at": "2026-12-20T14:27:25Z",
     "labels": [
      "dashboard"
     ],
@@ -875,15 +854,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/131",
     "author": "nimmsel23"
-   },
-   {
-    "number": 126,
-    "title": "Klientenplan: KI-Smart-Vorschlag als editierbaren Entwurf",
-    "created_at": "2026-12-05T23:36:55Z",
-    "updated_at": "2026-12-06T01:12:07Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/126",
-    "author": "nimmsel23"
    }
   ],
   "pulls": [],
@@ -903,8 +873,8 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 4d46d0c)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50637347123"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 2bd60c8)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50656301770"
    },
    {
     "level": "red",
@@ -915,7 +885,7 @@
    {
     "level": "red",
     "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 243 hinter) — Auto-Promote kann nicht vorspulen"
+    "text": "dev und master sind auseinandergelaufen (1 vor, 244 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
