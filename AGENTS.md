@@ -48,6 +48,7 @@ und `anatomy-agent` sowie die separate API unter `backend/fitness/anatomy/`.
 - **coach-dev = Backend-SOT** (gesamtes Backend inkl. `backend/fitness`, fuel-Backend-Paket). coach-api = einzige Laptop-Service, auch als Cloud Run.
 - `~/coach-dev` = Coach-Workspace (Symlink auf `~/coach`); dieses Repo = `~/dev/coach-dev`.
 - Remote-Konvention: `upstream` = Vital-OS/fitness-dev.git, `origin` = dieses Repo. Vollständige Linie/Rollen siehe `~/.vibe/AGENTS.md` bzw. Epic vitalos#161.
+- Die klientenseitigen Apps werden als direkte Gitlinks in diesem Repo geführt und in `pnpm-workspace.yaml` gebündelt. `vitalos` als Meta-Repo gehört nicht hier hinein; es würde seine verschachtelten App-Submodule mitbringen. `backend/fitness/catalog/kb` (Repo `nimmsel23/fitness`) bleibt fachlich getrennt von `fitness-app` (Repo `Vital-OS/fitness-dev`).
 
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: PR gegen `master`, Check auf dem PR und auf `master`, Org-Bot mergt bei Grün. Kein Promote `dev` → `master`.
 
@@ -63,7 +64,7 @@ Scoped fertige Arbeit: **immer committen** (nicht auf explizites „commit“ wa
 keine globalen Sammellisten. `RESULTS.md` bleibt lokal und ignoriert; niemals
 tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 
-`coach-dev` ist der Coach-Workspace. Trunk und Default-Branch: `master`. `dev` bleibt Altast, kein Arbeitsziel. The `vitalos/` submodule is a local checkout used only as historical context and, where needed, for Git merges. It is not a Coach build or Hosting dependency. Do not directly edit files inside this checkout; make changes in their owning source repository and bring them in through the intended Git merge. See `docs/COACH-ARCHITECTURE.md` for checkout and release instructions. Do not add Coach beneath VitalOS or restore the former `vitalos/coach-app` release path.
+`coach-dev` ist der Coach-Workspace. Trunk und Default-Branch: `master`. `dev` bleibt Altast, kein Arbeitsziel. App-Quellrepos werden direkt als Gitlinks gepinnt; `pnpm-workspace.yaml` ist die Mitgliederliste. VitalOS bleibt ein eigenständiges Meta-Repo und wird nicht in Coach eingebunden. Do not add Coach beneath VitalOS or restore the former `vitalos/coach-app` release path.
 
 ### Oberflächen — nicht vermischen (Owner 2026-12-01)
 
@@ -78,7 +79,7 @@ tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 
 Make source-code changes in the owning repository on `codex/`, `vibe/`, `claude/`, `research/` or `orch/`, and always commit scoped finished changes. Every `*-app` checkout is for intended Git merges/integration only and must not be edited directly.
 
-Use npm (package-lock.json). Commit scoped completed changes and open a PR against `master` (the Org-Bot merges when checks are green; never force-push, never push `master` directly). Hooks aktivieren mit `git config core.hooksPath .githooks` — `pre-commit` formatiert gestagte JS/TS mit Biome 2.6.6 (dieselbe Version wie Check). Do not update the historical VitalOS gitlink as a prerequisite for Coach releases. Preserve unrelated changes.
+Use pnpm 11.3.0 (`pnpm-workspace.yaml`, `pnpm-lock.yaml`) for the Coach root and its pinned app members. Install once from the Coach root; app submodules keep their standalone lockfiles for their own CI. Commit scoped completed changes and open a PR against `master` (the Org-Bot merges when checks are green; never force-push, never push `master` directly). Hooks aktivieren mit `git config core.hooksPath .githooks` — `pre-commit` formatiert gestagte JS/TS mit Biome 2.6.6 (dieselbe Version wie Check). Preserve unrelated changes.
 
 Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` and `bin/coach-release`. Rules are owned by VitalOS. Coach owns `firestore.rules.part`; VitalOS imports a committed copy through `scripts/import-coach-rules.mjs` and composes/deploys the shared ruleset. Do not deploy Firestore rules from Coach.
 
@@ -86,7 +87,7 @@ Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` a
 Workspace surfaces (Hub, local planning, practice, C-Suite entries) live under
 `workspace-ui/` and build separately to `dist-workspace/`. Do not copy prompts,
 knowledge or local configuration into a public build. Historical downloads live
-under `resources/public/`. One root npm lockfile; one existing Coach API.
+under `resources/public/`. One root pnpm lockfile; one existing Coach API.
 See `docs/COACH-WORKSPACE-LAYOUT.md` and `supabase/README.md`. Supabase practice
 edits are cloud-owned; do not restore blind disk-to-cloud mirror commands.
 

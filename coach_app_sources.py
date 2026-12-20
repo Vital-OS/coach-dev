@@ -52,8 +52,8 @@ def show(json_output: bool = typer.Option(False, '--json')) -> None:
             branch += f" (Soll: {repo['branch']})"
         table.add_row(repo['id'], ', '.join(item['name'] for item in repo['apps']), branch, repo['revision'])
     console.print(table)
-    console.print('Fitness, 6Pack und Core Skills: ein Source-Repo, drei getrennte Veröffentlichungen.')
-    console.print('Backends und Coach-Werkzeuge: coach-dev/backend und coach-dev/bin.')
+    console.print('Coach, Fitness, 6Pack, Fuel, Journal, Plan, Video Control und Relax sind eigenständige Workspace-Repos.')
+    console.print('Der Trainingskatalog unter backend/fitness/catalog/kb ist ein separates Repo; Backends bleiben in Coach.')
 
 
 def main() -> None:
