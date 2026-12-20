@@ -55,7 +55,7 @@ def catalog_dist() -> Path:
     candidates = [
         ROOT / "dist-catalog",
         ROOT / "catalog-ui" / "dist",
-        ROOT / "vitalos/fitness-app/fitness/catalog/dist",
+        ROOT / "fitness-app/fitness/catalog/dist",
         ROOT.parent / "fitness-dev/fitness/catalog/dist",
     ]
     return next((p for p in candidates if (p / "index.html").is_file()), candidates[0])

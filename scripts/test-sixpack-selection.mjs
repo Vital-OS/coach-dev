@@ -8,8 +8,9 @@ import { webcrypto } from 'node:crypto'
 import * as esbuild from 'esbuild'
 
 const sixpackRoot =
-  ['fitness-app/training/6pack', 'fitness-dev/training/6pack', '6pack-app', '6pack-dev'].map((n) => new URL(`../../${n}/`, import.meta.url)).find((u) => existsSync(u)) ||
-  new URL('../6pack/', import.meta.url)
+  ['6pack-app', 'fitness-app/training/6pack', 'fitness-dev/training/6pack', '6pack-dev']
+    .map((n) => new URL(`../${n}/`, import.meta.url))
+    .find((u) => existsSync(u)) || new URL('../6pack/', import.meta.url)
 const file = process.env.SIXPACK_GALLERY_FILE
   ? new URL(process.env.SIXPACK_GALLERY_FILE, import.meta.url)
   : new URL('SelfiesGallery.jsx', sixpackRoot)

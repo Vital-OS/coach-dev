@@ -7,7 +7,7 @@
 # Handfreigabe vom 2026-11-30) und weiter per workflow_dispatch mit production=true
 # auf master (bin/coach-release). Die paths-Liste unten begrenzt, was einen Deploy auslöst.
 # Dependabot deployt nicht live (Owner 2026-12-04): package.json steht bewusst nicht in der
-# Liste, Dependency-Bumps ändern nur package.json/package-lock.json/functions/backend/fuel.
+# Liste: dependency bumps allein lösen keinen Live-Deploy aus; Source und Pins schon.
 # Ändert sich package.json inhaltlich (Build-Skripte), per workflow_dispatch production=true.
 
 name: Deploy Coach
@@ -23,7 +23,14 @@ on:
     branches: [master]
     paths:
       - '.gitmodules'
+      - 'pnpm-workspace.yaml'
+      - '6pack-app'
+      - 'fitness-app'
+      - 'fuel-app'
+      - 'journal-app'
+      - 'relax-app'
       - 'modules/plan'
+      - 'modules/video-control'
       - 'app/**'
       - 'workspaces/**'
       - 'fitness/catalog/kb/**'
@@ -52,75 +59,34 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-
-      - name: Initialize pinned Plan source
-        run: git submodule update --init modules/plan
-
-      # plan-dev hält nur noch das Plan-Eigene; Gemeinsames kommt per Overlay aus fitness-dev
-      # (modules/plan/vite-fitness-overlay.mjs). Stand: modules/plan/fitness.ref (Branch oder SHA).
-      - name: fitness-dev-Stand lesen
-        id: fitref
-        run: echo "ref=$(tr -d '[:space:]' < modules/plan/fitness.ref)" >> "$GITHUB_OUTPUT"
-
-      - name: fitness-dev auschecken
-        uses: actions/checkout@v7
         with:
-          repository: Vital-OS/fitness-dev
-          ref: ${{ steps.fitref.outputs.ref }}
-          path: .fitness-dev
+          submodules: recursive
           token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - name: FITNESS_ROOT setzen
-        run: echo "FITNESS_ROOT=$GITHUB_WORKSPACE/.fitness-dev" >> "$GITHUB_ENV"
-
-      # fitness/catalog/kb ist lokal SSH-Submodul (fitness.git). SOT: nimmsel23/fitness
-      # (nicht mehr aus fitness-dev — dort wurde das Paket entfernt).
-      - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v7
-        with:
-          repository: nimmsel23/fitness
-          ref: main
-          path: fitness-kb
-          submodules: recursive
-
-      - name: Fitness-KB einhängen
+      - name: Workspace-Pfade setzen
         run: |
-          mkdir -p fitness/catalog
-          # Checkout legt fitness/catalog/kb als leeres Submodul-Verzeichnis an;
-          # ln -sfn würde sonst eine Link-Datei *innerhalb* anlegen.
-          rm -rf fitness/catalog/kb
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness/catalog/kb
-          test -d fitness/catalog/kb/exercises/6pack
-          echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/fitness/catalog/kb" >> "$GITHUB_ENV"
-          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
+          echo "FITNESS_ROOT=$GITHUB_WORKSPACE/fitness-app" >> "$GITHUB_ENV"
+          echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/backend/fitness/catalog/kb" >> "$GITHUB_ENV"
 
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.3.0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
 
-      # build-sixpack-data.mjs erwartet ein 6pack-Nachbar-Checkout (REPO_ROOT/../6pack-{app,dev});
-      # actions/checkout verweigert Pfade außerhalb des Workspace, daher direkter Klon.
-      - name: sixpack-dev auschecken (KB-Daten)
-        run: |
-          git clone --depth 1 --branch master https://github.com/Vital-OS/6pack-dev.git ../6pack-dev
-
       - name: Install
-        run: |
-          npm install -g npm@12.2.2  # gleiche npm-Version wie lokal (Lockfile-Format)
-          npm ci --ignore-scripts --no-audit --no-fund
-          # 6pack-dev/catalogContent.mjs importiert js-yaml aus seinem eigenen Ordner
-          mkdir -p ../6pack-dev/node_modules
-          ln -sfn "$PWD/node_modules/js-yaml" ../6pack-dev/node_modules/js-yaml
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       # *.generated.js sind gitignored; build:firebase:coach erzeugt sie nicht selbst
       - name: Coach functional tests
-        run: npm run test:coach:functional
+        run: pnpm run test:coach:functional
 
       - name: KB-Daten generieren
-        run: npm run build:kb-data
+        run: pnpm run build:kb-data
 
       - name: Build (Coach)
-        run: npm run build:firebase:coach
+        run: pnpm run build:firebase:coach
 
       - name: Record deployed source
         run: node -e "require('fs').writeFileSync('dist-coach/release.json',JSON.stringify({app:'coach',commit:process.env.GITHUB_SHA,builtAt:new Date().toISOString()})+'\n')"
