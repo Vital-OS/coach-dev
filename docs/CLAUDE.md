@@ -2,6 +2,14 @@
 
 # CLAUDE.md
 
+> **Begriffe im Repo — Name ≠ Funktion (geprüft am Code, 2026-12-21).** Dem Namen nicht glauben, die Funktion zählt:
+> - **Coach-Portal** = was `coach.html` lädt (`coach-main.jsx` → `CoachShell.jsx` → `views/Coach/`). Das ist die App.
+> - **`CoachShell.jsx`** ist kein Shell, sondern der Rahmen (Sidebar, Tab-Leiste, Header, Login) um die Ansichten.
+> - **`vue-shell/main.js`** ist weder Vue noch Shell: 5 Zeilen Weiterleitung auf `coach.html`. Gleiches gilt für `index.html` und `coach-shell.html`. Die `.html`-Dateien sind Einstiege oder Weiterleitungen, keine Seiten mit Inhalt.
+> - **`app/`** ist kein App-Name, sondern die Quelle des Hosting-Builds `dist-coach/`.
+> - **`app/src/App.jsx` / `main.jsx`** gehören zum Fitness-Tab-Rahmen aus `fitness-dev` und werden von keinem Build-Einstieg geladen. Zweck ungeklärt, nicht löschen.
+> - **Lesehilfe für ältere Doku (Owner-Regel):** "alt/früher/historisch" = NEU, "tot" = NICHT FERTIG GEWORDEN. Nichts danach löschen; im Code (`app/vite.config.js`, `firebase.json`, Workflows) prüfen, was wirklich genutzt wird.
+
 > **Coach-Server-SOT (2026-11-09):** Laufzeit + Ownership der Coach-API =
 > `~/dev/coach-dev/server.py` auf **`:9150`** (`coach-api.service`). Ein Prozess:
 > Catalog/Inbox/`fitness.api`, embedded Relax, Coach-SPA. Details:
