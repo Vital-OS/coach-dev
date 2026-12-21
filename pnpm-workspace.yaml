@@ -7,7 +7,6 @@ packages:
   - "fuel-app"
   - "journal-app"
   - "modules/plan"
-  - "modules/video-control"
   - "relax-app"
 
 allowBuilds:

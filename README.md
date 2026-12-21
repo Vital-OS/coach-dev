@@ -56,13 +56,11 @@ Aus [`.gitmodules`](./.gitmodules):
 | `fuel-app` | `https://github.com/Vital-OS/fuel-dev.git` | `master` |
 | `journal-app` | `https://github.com/Vital-OS/journal-dev.git` | `master` |
 | `modules/plan` | `https://github.com/Vital-OS/plan-dev.git` | `master` |
-| `modules/video-control` | `https://github.com/Vital-OS/video-control.git` | `master` |
 | `relax-app` | `https://github.com/Vital-OS/relax-dev.git` | `master` |
 | `backend/fitness/catalog/kb` | `https://github.com/nimmsel23/fitness.git` | `main` |
 
 `pnpm-workspace.yaml` listet Coach und die sechs App-Repos als Mitglieder eines
-Workspaces. `modules/video-control` ist eine separate Video-Control-App und
-bleibt als eigener Pin geführt. `backend/fitness/catalog/kb` ist die YAML-
+Workspaces. `backend/fitness/catalog/kb` ist die YAML-
 Wissensbasis aus dem eigenständigen Repo `nimmsel23/fitness`; der Fitness-App-
 Pin `fitness-app` zeigt auf `Vital-OS/fitness-dev`. Jeder Gitlink pinnt seinen
 eigenen Commit; der Branch-Eintrag benennt nur die Quelllinie. Das VitalOS-
