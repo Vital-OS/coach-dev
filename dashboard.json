@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-21T12:39:17+00:00",
+  "generated_at": "2026-12-21T13:16:50+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-21T12:38:51Z",
+   "pushed_at": "2026-12-21T13:16:19Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "e389bd61 2026-12-21T13:38:48+01:00"
+   "master_head": "e74492ff 2026-12-21T14:16:17+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e389bd617219c03bde904f26d510c2de1349e643"
+   "sha": "e74492ff9f7549cdfcb54d794cd59394bfbe80f6"
   },
   "commits": [
+   {
+    "sha": "e74492ff",
+    "date": "2026-12-21T14:16:17+01:00",
+    "author": "nimmsel23",
+    "subject": "Rename workspace entry to coach-centre.html and retain legacy hub routes"
+   },
+   {
+    "sha": "9499f49d",
+    "date": "2026-12-21T12:40:49Z",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump vite in /klienten-ui/konsole-src (#265)"
+   },
    {
     "sha": "e389bd61",
     "date": "2026-12-21T13:38:48+01:00",
@@ -132,24 +144,12 @@
     "date": "2026-12-17T15:52:47+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "docs: Lokale Entfernung der bisherigen NEXT-Liste festhalten (#261)"
-   },
-   {
-    "sha": "2dcb33ab",
-    "date": "2026-12-17T15:51:41+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: Lokale Entfernung der bisherigen NEXT-Liste festhalten"
-   },
-   {
-    "sha": "cc5d0a27",
-    "date": "2026-12-17T15:51:41+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(video): Video-Control-Build 0ccb78f übernehmen"
    }
   ],
   "activity": [
    {
     "day": "2026-12-01",
-    "n": 21
+    "n": 20
    },
    {
     "day": "2026-12-02",
@@ -229,29 +229,29 @@
    },
    {
     "day": "2026-12-21",
-    "n": 12
+    "n": 14
    }
   ],
   "workflows": [
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-21T12:38:53Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802475112",
-    "sha": "e389bd6"
-   },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-21T12:38:53Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802475045",
-    "sha": "e389bd6"
+    "created_at": "2026-12-21T13:16:22Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50809029260",
+    "sha": "e74492f"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-21T13:16:22Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50809028969",
+    "sha": "e74492f"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -259,9 +259,39 @@
     "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-21T12:30:38Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50801058965",
-    "sha": "84ae8c9"
+    "created_at": "2026-12-21T12:41:18Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802888725",
+    "sha": "9499f49"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/vite-6.4.6",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-21T12:40:35Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802765203",
+    "sha": "9fd12fe"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/vite-6.4.6",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-21T12:40:35Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802764736",
+    "sha": "9fd12fe"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/vite-6.4.6",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-21T12:40:35Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802764726",
+    "sha": "9fd12fe"
    },
    {
     "name": "Merge-Agent",
@@ -323,17 +353,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/263",
     "author": "nimmdaniel"
-   },
-   {
-    "number": 233,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-21T12:28:46Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/233",
-    "author": "github-actions[bot]"
    },
    {
     "number": 232,
@@ -790,6 +809,15 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/131",
     "author": "nimmsel23"
+   },
+   {
+    "number": 126,
+    "title": "Klientenplan: KI-Smart-Vorschlag als editierbaren Entwurf",
+    "created_at": "2026-12-05T23:36:55Z",
+    "updated_at": "2026-12-06T01:12:07Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/126",
+    "author": "nimmsel23"
    }
   ],
   "pulls": [],
@@ -804,8 +832,15 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Coach):master",
+    "text": "„Check (Coach)“ auf master ist rot (failure, e74492f)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50809028969"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
