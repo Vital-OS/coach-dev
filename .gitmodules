@@ -8,11 +8,6 @@
 	url = https://github.com/nimmsel23/fitness.git
 	branch = main
 	ignore = dirty
-[submodule "modules/video-control"]
-	path = modules/video-control
-	url = https://github.com/Vital-OS/video-control.git
-	branch = master
-	ignore = dirty
 [submodule "fitness-app"]
 	path = fitness-app
 	url = https://github.com/Vital-OS/fitness-dev.git

@@ -30,7 +30,6 @@ on:
       - 'journal-app'
       - 'relax-app'
       - 'modules/plan'
-      - 'modules/video-control'
       - 'app/**'
       - 'workspaces/**'
       - 'fitness/catalog/kb/**'

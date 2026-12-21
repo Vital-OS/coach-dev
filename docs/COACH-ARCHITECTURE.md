@@ -12,7 +12,6 @@ coach-dev/                  Coach product and pnpm workspace root
   fuel-app/                 Pinned Fuel app repo
   journal-app/              Pinned Journal app repo
   modules/plan/             Pinned Plan app repo
-  modules/video-control/    Separate video-control app repo
   relax-app/                Pinned Relax app repo
   backend/fitness/catalog/kb/ Separate Fitness catalog repo
 ```
