@@ -15,7 +15,7 @@ export default async (env) => {
       rollupOptions: {
         ...config.build.rollupOptions,
         input: Object.fromEntries(
-          ['hub', 'local', 'clientforge', 'ceo', 'coo', 'practice'].map((name) => [
+          ['coach-centre', 'local', 'clientforge', 'ceo', 'coo', 'practice'].map((name) => [
             name,
             resolve(import.meta.dirname, `${name}.html`),
           ]),

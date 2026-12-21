@@ -25,11 +25,15 @@
     },
     {
       "source": "/coach/hub",
-      "destination": "/hub.html"
+      "destination": "/coach-centre.html"
     },
     {
       "source": "/coach/hub.html",
-      "destination": "/hub.html"
+      "destination": "/coach-centre.html"
+    },
+    {
+      "source": "/coach/coach-centre.html",
+      "destination": "/coach-centre.html"
     },
     {
       "source": "/coach/practice.html",
