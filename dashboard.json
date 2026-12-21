@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-21T12:15:50+00:00",
+  "generated_at": "2026-12-21T12:17:30+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-21T12:15:11Z",
+   "pushed_at": "2026-12-21T12:15:57Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -234,6 +234,16 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-21T12:16:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50798607066",
+    "sha": "1bcb84a"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
@@ -252,16 +262,6 @@
     "created_at": "2026-12-21T12:15:14Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50798391767",
     "sha": "1bcb84a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-21T11:07:04Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786938043",
-    "sha": "5b7ec0c"
    },
    {
     "name": "Merge-Agent",
@@ -328,7 +328,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-21T11:05:34Z",
+    "updated_at": "2026-12-21T12:15:55Z",
     "labels": [
      "dashboard"
     ],
@@ -824,10 +824,10 @@
  },
  "inventory": {
   "status": "success",
-  "attempted_at": "2026-12-14T21:33:17Z",
-  "last_success_at": "2026-12-14T21:33:17Z",
-  "last_success_sha": "bc685b78",
-  "source_sha": "bc685b78"
+  "attempted_at": "2026-12-21T12:18:17Z",
+  "last_success_at": "2026-12-21T12:18:17Z",
+  "last_success_sha": "1bcb84a8",
+  "source_sha": "1bcb84a8"
  },
  "product": [],
  "view_audits": []
