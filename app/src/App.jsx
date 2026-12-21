@@ -35,6 +35,7 @@ import { useSettings } from './contexts/SettingsContext'
 import { useSwipeNavigation } from './hooks/useSwipeNavigation'
 import { getStaticMuscleTaxonomy } from './lib/kb/muscles.js'
 import { recordFitnessUsage } from './lib/traction.js'
+import { toISODate } from './lib/db/shared/dates.js'
 
 import { parseLogbuchHash, logbuchHash } from './views/Logbuch/logbuchRoute.js'
 const SESSION_SUB_TABS = new Set(['today', 'timer', 'skills', 'plan', 'logbuch'])
@@ -53,7 +54,7 @@ function isIsoDate(value) {
 }
 
 function localToday() {
-  return new Date().toISOString().slice(0, 10)
+  return toISODate()
 }
 
 function showForegroundSixpackReminder(data) {
@@ -69,7 +70,8 @@ function showForegroundSixpackReminder(data) {
     data: { link: data.link || '/#session/timer', tab: 'session' },
   }
 
-  navigator.serviceWorker.getRegistration('/fitness-push/')
+  navigator.serviceWorker
+    .getRegistration('/fitness-push/')
     .then((registration) => registration || navigator.serviceWorker.ready)
     .then((registration) => registration?.showNotification(data.title || '6Pack', options))
     .catch(() => {})
@@ -84,14 +86,9 @@ function parseHashRoute({ resolveFlowTab, navMode }) {
   const legacyDate = params.get('date')
   const view = params.get('view')
   const id = params.get('id')
-  const normalizedPathDate = rawSub === 'today'
-    ? localToday()
-    : isIsoDate(rawSub)
-      ? rawSub
-      : null
-  const normalizedLegacyDate = rawSub === 'today'
-    ? (isIsoDate(legacyDate) ? legacyDate : localToday())
-    : (isIsoDate(legacyDate) ? legacyDate : null)
+  const normalizedPathDate = rawSub === 'today' ? localToday() : isIsoDate(rawSub) ? rawSub : null
+  const normalizedLegacyDate =
+    rawSub === 'today' ? (isIsoDate(legacyDate) ? legacyDate : localToday()) : isIsoDate(legacyDate) ? legacyDate : null
 
   const next = {
     tab: fallbackTab,
@@ -108,9 +105,9 @@ function parseHashRoute({ resolveFlowTab, navMode }) {
   // Older standalone links used #timer or #skills rather than
   // #session/<subtab>. Normalize them to the redirect path below.
   if (EXTERNAL_SESSION_APPS[rawTab]) {
-    next.tab = 'session';
-    next.subTab = rawTab;
-    return next;
+    next.tab = 'session'
+    next.subTab = rawTab
+    return next
   }
 
   if (VALID_TABS.has(rawTab)) {
@@ -203,81 +200,118 @@ function buildHashRoute({ tab, subTab, sessionDate, focusLayer, planView, planId
 
 export default function App() {
   const {
-    user, authLoading,
-    gender, split, cycleLength, defaultLocation,
-    hit1Fact, hit1Obstacle, hit1Strike, hit1Responsibility,
-    hit2Fact, hit2Obstacle, hit2Strike, hit2Responsibility,
-    hit3Fact, hit3Obstacle, hit3Strike, hit3Responsibility,
-    hit4Fact, hit4Obstacle, hit4Strike, hit4Responsibility,
-    signIn, signInEmail, signUpEmail, signOut
-  } = useUser();
-  const devBypassFlow = isLocalMode();
+    user,
+    authLoading,
+    gender,
+    split,
+    cycleLength,
+    defaultLocation,
+    hit1Fact,
+    hit1Obstacle,
+    hit1Strike,
+    hit1Responsibility,
+    hit2Fact,
+    hit2Obstacle,
+    hit2Strike,
+    hit2Responsibility,
+    hit3Fact,
+    hit3Obstacle,
+    hit3Strike,
+    hit3Responsibility,
+    hit4Fact,
+    hit4Obstacle,
+    hit4Strike,
+    hit4Responsibility,
+    signIn,
+    signInEmail,
+    signUpEmail,
+    signOut,
+  } = useUser()
+  const devBypassFlow = isLocalMode()
 
   const {
-    theme, setThemeState, themeMode, setModeState,
-    circDark, setCircDark, circLight, setCircLight,
-    recentDays, setRecentDays,
-    coverageThreshold, setCoverageThreshold, showAdvanced, setShowAdvanced,
-    sidebarPinned, setSidebarPinned,
-    swipeEnabled, setSwipeEnabled, muscleLanguage, setMuscleLanguage,
-    navMode, setNavMode
-  } = useSettings();
+    theme,
+    setThemeState,
+    themeMode,
+    setModeState,
+    circDark,
+    setCircDark,
+    circLight,
+    setCircLight,
+    recentDays,
+    setRecentDays,
+    coverageThreshold,
+    setCoverageThreshold,
+    showAdvanced,
+    setShowAdvanced,
+    sidebarPinned,
+    setSidebarPinned,
+    swipeEnabled,
+    setSwipeEnabled,
+    muscleLanguage,
+    setMuscleLanguage,
+    navMode,
+    setNavMode,
+  } = useSettings()
 
-  const hasCompleteHit = (...values) => values.every((value) => value?.trim());
-  const focusReady = (
+  const hasCompleteHit = (...values) => values.every((value) => value?.trim())
+  const focusReady =
     hasCompleteHit(hit1Fact, hit1Obstacle, hit1Strike, hit1Responsibility) ||
     hasCompleteHit(hit2Fact, hit2Obstacle, hit2Strike, hit2Responsibility) ||
     hasCompleteHit(hit3Fact, hit3Obstacle, hit3Strike, hit3Responsibility) ||
     hasCompleteHit(hit4Fact, hit4Obstacle, hit4Strike, hit4Responsibility)
-  );
-  const inboxUnread = useCoachUnread();
-  const navItems = getNavItems({ focusReady, devBypass: devBypassFlow });
+  const inboxUnread = useCoachUnread()
+  const navItems = getNavItems({ focusReady, devBypass: devBypassFlow })
   const resolveFlowTab = (id) => {
     // Solo-Builds (vos-fokus, vos-anamnese) enthalten nur ihren einen Tab; die Weiterleitung Anamnese↔Fokus
     // würde dort auf einen ausgestubbten View zeigen → leere Seite.
-    if (devBypassFlow || IS_SOLO) return id;
-    if (id === 'anamnese' && focusReady) return 'focus';
-    if (id === 'focus' && !focusReady) return 'anamnese';
-    return id;
-  };
+    if (devBypassFlow || IS_SOLO) return id
+    if (id === 'anamnese' && focusReady) return 'focus'
+    if (id === 'focus' && !focusReady) return 'anamnese'
+    return id
+  }
 
   const initialRoute = parseHashRoute({
     resolveFlowTab,
     navMode: localStorage.getItem('fitness-navMode') || 'tabs',
   })
 
-  const [tab, setTab]             = useState(() => {
-     if (window.location.pathname === '/catalog-ui') return 'coach';
-     return initialRoute.tab;
-  });
-  const [subTab, setSubTab] = useState(() => initialRoute.subTab);
+  const [tab, setTab] = useState(() => {
+    if (window.location.pathname === '/catalog-ui') return 'coach'
+    return initialRoute.tab
+  })
+  const [subTab, setSubTab] = useState(() => initialRoute.subTab)
 
-  const [authEmail, setAuthEmail] = useState('');
-  const [authPassword, setAuthPassword] = useState('');
-  const [authError, setAuthError] = useState('');
-  const [authRegistering, setAuthRegistering] = useState(false);
-  const [showAuthGateModal, setShowAuthGateModal] = useState(false);
-  const [authGateTriggerCount, setAuthGateTriggerCount] = useState(0);
-  const [authGateDismissedAt, setAuthGateDismissedAt] = useState(0);
+  const [authEmail, setAuthEmail] = useState('')
+  const [authPassword, setAuthPassword] = useState('')
+  const [authError, setAuthError] = useState('')
+  const [authRegistering, setAuthRegistering] = useState(false)
+  const [showAuthGateModal, setShowAuthGateModal] = useState(false)
+  const [authGateTriggerCount, setAuthGateTriggerCount] = useState(0)
+  const [authGateDismissedAt, setAuthGateDismissedAt] = useState(0)
 
-  const [sessionDate, setSessionDate]   = useState(() => initialRoute.sessionDate)
+  const [sessionDate, setSessionDate] = useState(() => initialRoute.sessionDate)
   const [sessionDraft, setSessionDraft] = useState(null)
   const [planView, setPlanView] = useState(() => initialRoute.planView)
   const [planId, setPlanId] = useState(() => initialRoute.planId)
   const [inspectorExercise, setInspectorExercise] = useState(null)
-  const [taxonomy] = useState(() => getStaticMuscleTaxonomy());
-  const [focusLayer, setFocusLayer] = useState(() => initialRoute.focusLayer);
-  const tractionOpenedUidRef = useRef('');
-  const tractionLastViewRef = useRef('');
+  const [taxonomy] = useState(() => getStaticMuscleTaxonomy())
+  const [focusLayer, setFocusLayer] = useState(() => initialRoute.focusLayer)
+  const tractionOpenedUidRef = useRef('')
+  const tractionLastViewRef = useRef('')
 
   const { mainRef, swipeHint, slideDirection, setSlideDirection } = useSwipeNavigation({
-    navMode, tab, swipeEnabled, setTab, NAV_ITEMS: navItems
-  });
+    navMode,
+    tab,
+    swipeEnabled,
+    setTab,
+    NAV_ITEMS: navItems,
+  })
 
   useEffect(() => {
-    if (!user) return;
-    getAllMuscles().catch(() => {});
-  }, [user]);
+    if (!user) return
+    getAllMuscles().catch(() => {})
+  }, [user])
 
   // FCM-Datenmeldungen im Vordergrund erreichen onMessage, nicht den
   // onBackgroundMessage-Handler im Service Worker. Die gemeinsame Tag-ID
@@ -286,13 +320,15 @@ export default function App() {
     let disposed = false
     let unsubscribe = () => {}
 
-    getMessagingIfSupported().then((messaging) => {
-      if (!messaging || disposed) return
-      unsubscribe = onMessage(messaging, (payload) => {
-        const data = payload?.data || {}
-        if (data.app === 'sixpack') showForegroundSixpackReminder(data)
+    getMessagingIfSupported()
+      .then((messaging) => {
+        if (!messaging || disposed) return
+        unsubscribe = onMessage(messaging, (payload) => {
+          const data = payload?.data || {}
+          if (data.app === 'sixpack') showForegroundSixpackReminder(data)
+        })
       })
-    }).catch(() => {})
+      .catch(() => {})
 
     return () => {
       disposed = true
@@ -301,72 +337,76 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!user || isLocalMode()) return undefined;
-    const section = subTab || focusLayer || tab;
-    const isFirstOpen = tractionOpenedUidRef.current !== user.uid;
-    const routeKey = `${user.uid}:${section}`;
-    const isNewView = tractionLastViewRef.current !== routeKey;
-    tractionOpenedUidRef.current = user.uid;
-    tractionLastViewRef.current = routeKey;
-    const record = () => recordFitnessUsage(user.uid, section, { pageView: isNewView, appOpen: isFirstOpen }).catch(() => {});
-    record();
+    if (!user || isLocalMode()) return undefined
+    const section = subTab || focusLayer || tab
+    const isFirstOpen = tractionOpenedUidRef.current !== user.uid
+    const routeKey = `${user.uid}:${section}`
+    const isNewView = tractionLastViewRef.current !== routeKey
+    tractionOpenedUidRef.current = user.uid
+    tractionLastViewRef.current = routeKey
+    const record = () =>
+      recordFitnessUsage(user.uid, section, { pageView: isNewView, appOpen: isFirstOpen }).catch(() => {})
+    record()
     const heartbeat = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
-        recordFitnessUsage(user.uid, section).catch(() => {});
+        recordFitnessUsage(user.uid, section).catch(() => {})
       }
-    }, 300000);
+    }, 300000)
     const onVisibility = () => {
-      if (document.visibilityState === 'visible') recordFitnessUsage(user.uid, section).catch(() => {});
-    };
-    document.addEventListener('visibilitychange', onVisibility);
+      if (document.visibilityState === 'visible') recordFitnessUsage(user.uid, section).catch(() => {})
+    }
+    document.addEventListener('visibilitychange', onVisibility)
     return () => {
-      window.clearInterval(heartbeat);
-      document.removeEventListener('visibilitychange', onVisibility);
-    };
-  }, [user?.uid, tab, subTab, focusLayer]);
+      window.clearInterval(heartbeat)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [user?.uid, tab, subTab, focusLayer])
 
   useEffect(() => {
-    if (isLocalMode()) return undefined;
+    if (isLocalMode()) return undefined
 
-    const timer = window.setTimeout(() => {
-      setAuthGateTriggerCount((count) => count + 1);
-    }, SOLO_TAB === 'session' ? 1500 : 60000); // Training braucht den Login zum Speichern; Atlas liest nur den Geräte-Mirror
+    const timer = window.setTimeout(
+      () => {
+        setAuthGateTriggerCount((count) => count + 1)
+      },
+      SOLO_TAB === 'session' ? 1500 : 60000,
+    ) // Training braucht den Login zum Speichern; Atlas liest nur den Geräte-Mirror
 
     return () => {
-      window.clearTimeout(timer);
-    };
-  }, []);
+      window.clearTimeout(timer)
+    }
+  }, [])
 
   useEffect(() => {
-    if (isLocalMode()) return undefined;
+    if (isLocalMode()) return undefined
 
     const handleAuthGateTrigger = () => {
-      setAuthGateTriggerCount((count) => count + 1);
-    };
+      setAuthGateTriggerCount((count) => count + 1)
+    }
 
-    window.addEventListener('fitness-auth-gate-trigger', handleAuthGateTrigger);
+    window.addEventListener('fitness-auth-gate-trigger', handleAuthGateTrigger)
     return () => {
-      window.removeEventListener('fitness-auth-gate-trigger', handleAuthGateTrigger);
-    };
-  }, []);
+      window.removeEventListener('fitness-auth-gate-trigger', handleAuthGateTrigger)
+    }
+  }, [])
 
   useEffect(() => {
     if (isLocalMode() || user) {
-      setShowAuthGateModal(false);
-      return;
+      setShowAuthGateModal(false)
+      return
     }
     if (authGateTriggerCount > authGateDismissedAt) {
-      setShowAuthGateModal(true);
+      setShowAuthGateModal(true)
     }
-  }, [user, authGateTriggerCount, authGateDismissedAt]);
+  }, [user, authGateTriggerCount, authGateDismissedAt])
 
   // Legacy session deep links now open the standalone apps. The embedded
   // VitalOS Shell handles these IDs separately and routes to its local wrappers.
   useEffect(() => {
-    if (tab !== 'session') return;
-    const target = EXTERNAL_SESSION_APPS[subTab];
-    if (target) window.location.replace(target);
-  }, [tab, subTab]);
+    if (tab !== 'session') return
+    const target = EXTERNAL_SESSION_APPS[subTab]
+    if (target) window.location.replace(target)
+  }, [tab, subTab])
 
   // Stoppuhr-Notification/1h-Reminder auch auf anderen Haupt-Tabs weiterlaufen lassen.
   // Quick-Entrance-Portal: auf Mobil (Tab-Nav) bleibt die Session Basis, alle anderen
@@ -376,46 +416,53 @@ export default function App() {
   useTodayGateWatcher(tab !== 'session' && !sheetMode)
 
   const navigateToTab = (newTabId) => {
-    const targetTabId = resolveFlowTab(newTabId);
-    const isSpecialTab = targetTabId === 'inbox';
+    const targetTabId = resolveFlowTab(newTabId)
+    const isSpecialTab = targetTabId === 'inbox'
     if (targetTabId === 'gate') {
-      setSubTab(null);
-      setTab('gate');
-      return;
+      setSubTab(null)
+      setTab('gate')
+      return
     }
-    if (!isSpecialTab && !navItems.some((item) => item.id === targetTabId)) return;
-    if (targetTabId === tab) return;
-    const oldIdx = navItems.findIndex(i => i.id === tab);
-    const newIdx = navItems.findIndex(i => i.id === targetTabId);
+    if (!isSpecialTab && !navItems.some((item) => item.id === targetTabId)) return
+    if (targetTabId === tab) return
+    const oldIdx = navItems.findIndex((i) => i.id === tab)
+    const newIdx = navItems.findIndex((i) => i.id === targetTabId)
     if (oldIdx !== -1 && newIdx !== -1 && oldIdx !== newIdx) {
-      setSlideDirection(newIdx > oldIdx ? 'left' : 'right');
+      setSlideDirection(newIdx > oldIdx ? 'left' : 'right')
     } else {
-      setSlideDirection('bottom');
+      setSlideDirection('bottom')
     }
-    setSubTab(null);
-    setSessionDraft(null);
-    if (targetTabId !== 'session') setSessionDate(null);
-    if (targetTabId !== 'focus') setFocusLayer(null);
-    setTab(targetTabId);
-  };
-
-  function navigate(id) { navigateToTab(id) }
-  function navigateSub(id) {
-    const target = EXTERNAL_SESSION_APPS[id];
-    if (target) {
-      window.location.assign(target);
-      return;
-    }
-    setSubTab(id);
+    setSubTab(null)
+    setSessionDraft(null)
+    if (targetTabId !== 'session') setSessionDate(null)
+    if (targetTabId !== 'focus') setFocusLayer(null)
+    setTab(targetTabId)
   }
-  function navigateFocusLayer(id) { setFocusLayer(id) }
+
+  function navigate(id) {
+    navigateToTab(id)
+  }
+  function navigateSub(id) {
+    const target = EXTERNAL_SESSION_APPS[id]
+    if (target) {
+      window.location.assign(target)
+      return
+    }
+    setSubTab(id)
+  }
+  function navigateFocusLayer(id) {
+    setFocusLayer(id)
+  }
   // Plan ist kein eigener "tab"-Wert (bleibt technisch Session-Subtab, teilt
   // sich Route/State mit Training), soll aber von überall aus direkt
   // erreichbar sein wie ein normaler Tab — kombiniert Tab-Wechsel +
   // Subtab-Wechsel in einem Klick. navigateToTab() setzt subTab synchron
   // auf null; der Aufruf danach im selben Tick gewinnt (React batcht beide
   // setSubTab-Aufrufe, letzter Wert zählt).
-  function navigateToPlan() { navigateToTab('session'); setSubTab('plan') }
+  function navigateToPlan() {
+    navigateToTab('session')
+    setSubTab('plan')
+  }
 
   // App-weite Tab-Navigation per Tastatur: Alt+Pfeil links/rechts wechselt
   // zyklisch durch NAV_ITEMS. Alt statt Ctrl/Cmd, weil Ctrl/Cmd+Zahl vom
@@ -484,7 +531,10 @@ export default function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      if (Date.now() < tabSheetHistory.suppressUntil) { setHashTick((n) => n + 1); return }
+      if (Date.now() < tabSheetHistory.suppressUntil) {
+        setHashTick((n) => n + 1)
+        return
+      }
       if (window.location.pathname === '/catalog-ui') {
         setSubTab(null)
         setSessionDate(null)
@@ -501,20 +551,20 @@ export default function App() {
       setPlanView(route.planView)
       setPlanId(route.planId)
     }
-    window.addEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', handleHashChange)
     return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-    };
-  }, [navMode, focusReady]);
+      window.removeEventListener('hashchange', handleHashChange)
+    }
+  }, [navMode, focusReady])
 
   useEffect(() => {
-    const resolvedTab = resolveFlowTab(tab);
+    const resolvedTab = resolveFlowTab(tab)
     if (resolvedTab !== tab) {
-      setSubTab(null);
-      setFocusLayer(resolvedTab === 'focus' ? 'anamnese' : null);
-      setTab(resolvedTab);
+      setSubTab(null)
+      setFocusLayer(resolvedTab === 'focus' ? 'anamnese' : null)
+      setTab(resolvedTab)
     }
-  }, [tab, focusReady]);
+  }, [tab, focusReady])
 
   function openSession(date, draft = null) {
     setSessionDate(date || null)
@@ -529,27 +579,67 @@ export default function App() {
   }
 
   async function handleAuthSubmit(e) {
-    e.preventDefault();
-    setAuthError('');
+    e.preventDefault()
+    setAuthError('')
     try {
-      if (authRegistering) await signUpEmail(authEmail, authPassword);
-      else                 await signInEmail(authEmail, authPassword);
-      setShowAuthGateModal(false);
+      if (authRegistering) await signUpEmail(authEmail, authPassword)
+      else await signInEmail(authEmail, authPassword)
+      setShowAuthGateModal(false)
     } catch {
-      setAuthError('Anmeldung fehlgeschlagen.');
+      setAuthError('Anmeldung fehlgeschlagen.')
     }
   }
 
   function handleDismissAuthGate() {
-    setShowAuthGateModal(false);
-    setAuthGateDismissedAt(authGateTriggerCount);
+    setShowAuthGateModal(false)
+    setAuthGateDismissedAt(authGateTriggerCount)
   }
 
-  if (authLoading) return (
-    <div className="min-h-screen flex items-center justify-center bg-fit-bg">
-      <div className="text-fit-dim text-xs font-black uppercase tracking-widest">…</div>
-    </div>
-  );
+  const tabViews = (
+    <>
+      {tab === 'review' && (
+        <WeeklyReview
+          onOpenSession={openSession}
+          onInspectExercise={inspectExercise}
+          muscleLanguage={muscleLanguage}
+          taxonomy={taxonomy}
+          gender={gender}
+          recentDays={recentDays}
+          subTab={subTab}
+          onSubNav={navigateSub}
+        />
+      )}
+      {tab === 'learn' && <Learn subTab={subTab} />}
+      {tab === 'atlas' && <Exercises onInspectExercise={inspectExercise} />}
+      {tab === 'inbox' &&
+        (user ? (
+          <Inbox />
+        ) : (
+          <div className="card mx-auto max-w-2xl p-6 text-center">
+            <h2 className="text-lg font-black tracking-tight">Inbox nur mit Login</h2>
+            <p className="mt-2 text-sm text-fit-dim">
+              Der Demo-Modus bleibt lokal. Für Inbox- und Coach-Daten brauchst du einen angemeldeten Cloud-User.
+            </p>
+            <button
+              onClick={() => setShowAuthGateModal(true)}
+              className="mt-4 btn btn-primary px-5 py-3 text-[10px] font-black uppercase tracking-widest"
+            >
+              Login öffnen
+            </button>
+          </div>
+        ))}
+      {tab === 'anamnese' && <Anamnese />}
+      {tab === 'focus' && <Fokus initialLayer={focusLayer} onLayerChange={navigateFocusLayer} />}
+      {tab === 'settings' && <Settings />}
+    </>
+  )
+
+  if (authLoading)
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-fit-bg">
+        <div className="text-fit-dim text-xs font-black uppercase tracking-widest">…</div>
+      </div>
+    )
 
   return (
     <>
@@ -570,65 +660,89 @@ export default function App() {
         onSubmit={handleAuthSubmit}
         onGoogleSignIn={async () => {
           try {
-            setAuthError('');
-            await signIn();
-            setShowAuthGateModal(false);
+            setAuthError('')
+            await signIn()
+            setShowAuthGateModal(false)
           } catch {
-            setAuthError('Anmeldung fehlgeschlagen.');
+            setAuthError('Anmeldung fehlgeschlagen.')
           }
         }}
       />
       <ErrorBoundary>
         <div className="app-shell isolate flex min-h-screen overflow-x-clip w-full bg-fit-bg text-fit-ink font-sans transition-colors duration-500">
-
-        {!IS_SOLO && (
-        <Sidebar
-          tab={tab}
-          navigate={navigate}
-          subTab={subTab}
-          navigateSub={navigateSub}
-          navigateToPlan={navigateToPlan}
-          pinned={sidebarPinned}
-          setPinned={setSidebarPinned}
-          user={user}
-          navItems={navItems}
-          inboxUnread={inboxUnread}
-          onOpenHub={openHub}
-        >
-          <UserProfile user={user} subtitle={isLocalMode() ? `${user?.email || 'localhost'} · localhost` : (user?.email || 'Demo-Modus · lokal gespeichert')} />
-          {!isLocalMode() && user && (
-            <button onClick={signOut} className="w-full flex items-center justify-center gap-2 py-2 text-[10px] font-black uppercase tracking-widest text-fit-red bg-fit-red/5 border border-fit-red/10 rounded-xl hover:bg-fit-red/10 transition-all">
-              Logout
-            </button>
+          {!IS_SOLO && (
+            <Sidebar
+              tab={tab}
+              navigate={navigate}
+              subTab={subTab}
+              navigateSub={navigateSub}
+              navigateToPlan={navigateToPlan}
+              pinned={sidebarPinned}
+              setPinned={setSidebarPinned}
+              user={user}
+              navItems={navItems}
+              inboxUnread={inboxUnread}
+              onOpenHub={openHub}
+            >
+              <UserProfile
+                user={user}
+                subtitle={
+                  isLocalMode()
+                    ? `${user?.email || 'localhost'} · localhost`
+                    : user?.email || 'Demo-Modus · lokal gespeichert'
+                }
+              />
+              {!isLocalMode() && user && (
+                <button
+                  onClick={signOut}
+                  className="w-full flex items-center justify-center gap-2 py-2 text-[10px] font-black uppercase tracking-widest text-fit-red bg-fit-red/5 border border-fit-red/10 rounded-xl hover:bg-fit-red/10 transition-all"
+                >
+                  Logout
+                </button>
+              )}
+              {!isLocalMode() && !user && (
+                <button
+                  onClick={() => setShowAuthGateModal(true)}
+                  className="w-full flex items-center justify-center gap-2 py-2 text-[10px] font-black uppercase tracking-widest text-fit-accent bg-fit-accent/10 border border-fit-accent/20 rounded-xl hover:bg-fit-accent/15 transition-all"
+                >
+                  Login öffnen
+                </button>
+              )}
+              <button
+                onClick={() => window.location.reload()}
+                className="w-full flex items-center justify-center gap-2 py-3 text-[10px] font-black uppercase tracking-widest text-fit-dim bg-fit-bg2 rounded-xl hover:bg-white/5 transition-all"
+              >
+                <RefreshCw size={14} /> Refresh
+              </button>
+            </Sidebar>
           )}
-          {!isLocalMode() && !user && (
-            <button onClick={() => setShowAuthGateModal(true)} className="w-full flex items-center justify-center gap-2 py-2 text-[10px] font-black uppercase tracking-widest text-fit-accent bg-fit-accent/10 border border-fit-accent/20 rounded-xl hover:bg-fit-accent/15 transition-all">
-              Login öffnen
-            </button>
-          )}
-          <button onClick={() => window.location.reload()} className="w-full flex items-center justify-center gap-2 py-3 text-[10px] font-black uppercase tracking-widest text-fit-dim bg-fit-bg2 rounded-xl hover:bg-white/5 transition-all">
-            <RefreshCw size={14} /> Refresh
-          </button>
-        </Sidebar>
-        )}
 
-        <div className={`flex-1 min-w-0 transition-all duration-500 ease-in-out ${IS_SOLO ? '' : sidebarPinned ? 'lg:ml-[280px]' : 'lg:ml-24'}`}>
-          <main ref={mainRef} className={`relative min-w-0 ${navMode === 'tabs' && !IS_SOLO ? 'app-main-with-nav' : ''} sm:pb-10 lg:pb-16 min-h-[100dvh]`}>
+          <div
+            className={`flex-1 min-w-0 transition-all duration-500 ease-in-out ${IS_SOLO ? '' : sidebarPinned ? 'lg:ml-[280px]' : 'lg:ml-24'}`}
+          >
+            <main
+              ref={mainRef}
+              className={`relative min-w-0 ${navMode === 'tabs' && !IS_SOLO ? 'app-main-with-nav' : ''} sm:pb-10 lg:pb-16 min-h-[100dvh]`}
+            >
               {/* Background Gate - only mounted in home mode */}
               {navMode === 'home' && (
-                <div className={`transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] max-w-[1600px] mx-auto min-h-[100dvh] flex flex-col ${tab !== 'gate' ? 'scale-[0.98] opacity-30 blur-[2px] pointer-events-none' : 'scale-100 opacity-100'}`}>
-                   <AppGate navigate={navigate} navItems={navItems} />
+                <div
+                  className={`transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] max-w-[1600px] mx-auto min-h-[100dvh] flex flex-col ${tab !== 'gate' ? 'scale-[0.98] opacity-30 blur-[2px] pointer-events-none' : 'scale-100 opacity-100'}`}
+                >
+                  <AppGate navigate={navigate} navItems={navItems} />
                 </div>
               )}
 
               {/* Foreground Sheet (or normal Tab content) */}
-              <div 
+              <div
                 className={`
                   ${navMode === 'home' ? 'app-home-sheet fixed inset-0 z-30 overflow-x-hidden transform transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]' : 'p-4 sm:p-10 lg:p-16 max-w-[1600px] mx-auto'}
                   ${navMode === 'home' && tab === 'gate' ? 'translate-y-full pointer-events-none' : 'translate-y-0'}
                 `}
               >
-                <div className={`${navMode === 'home' ? 'alpha-glass h-full w-full overflow-y-auto overflow-x-hidden rounded-t-[40px] border-t border-[var(--line)]/30 shadow-[0_-20px_50px_rgba(0,0,0,0.3)] relative pt-6 lg:m-4 lg:h-[calc(100dvh-2rem)] lg:rounded-[32px] lg:border lg:border-[var(--line)]/30 lg:shadow-[0_24px_80px_rgba(0,0,0,0.32)]' : ''}`}>
+                <div
+                  className={`${navMode === 'home' ? 'alpha-glass h-full w-full overflow-y-auto overflow-x-hidden rounded-t-[40px] border-t border-[var(--line)]/30 shadow-[0_-20px_50px_rgba(0,0,0,0.3)] relative pt-6 lg:m-4 lg:h-[calc(100dvh-2rem)] lg:rounded-[32px] lg:border lg:border-[var(--line)]/30 lg:shadow-[0_24px_80px_rgba(0,0,0,0.32)]' : ''}`}
+                >
                   {/* Back-to-Gate handle (only in home mode, when not on gate) */}
                   {navMode === 'home' && tab !== 'gate' && (
                     <button
@@ -637,61 +751,67 @@ export default function App() {
                       className="sticky top-0 z-30 mx-auto flex w-full flex-col items-center gap-1 pt-2 pb-3 active:opacity-60 transition-opacity bg-gradient-to-b from-[color:var(--glass)] via-[color:var(--glass)] to-transparent backdrop-blur-md"
                     >
                       <div className="w-10 h-1.5 rounded-full bg-fit-line" />
-                      <span className="text-[9px] font-black uppercase tracking-widest text-fit-dim opacity-60">Menü</span>
+                      <span className="text-[9px] font-black uppercase tracking-widest text-fit-dim opacity-60">
+                        Menü
+                      </span>
                     </button>
                   )}
-                  <div key={sheetMode ? 'session' : tab} className={`${navMode === 'home' && tab !== 'gate' ? 'p-4 pb-20 sm:p-10' : ''} animate-in fade-in ${slideDirection === 'left' ? 'slide-in-from-right-8' : slideDirection === 'right' ? 'slide-in-from-left-8' : 'slide-in-from-bottom-4'} duration-500`}>
-                      {/* Render content */}
-                      <Suspense fallback={null}>
-                      {(tab === 'session' || sheetMode) && <Session key={sessionDate || 'today'} initialDate={sessionDate} initialDraft={sessionDraft} onInspectExercise={inspectExercise} onOpenSession={openSession} recentDays={recentDays} coverageThreshold={coverageThreshold} subTab={sheetMode ? null : subTab} onDateChange={setSessionDate} onSubNav={navigateSub} planView={planView} planId={planId} onPlanRouteChange={(view, id) => { setPlanView(view); setPlanId(id); }} gateAutoOpenFlag={sheetMode ? false : gateAutoOpenFlag} onGateAutoOpenConsumed={() => setGateAutoOpenFlag(false)} />}
-                      {!sheetMode && (<>
-                      {tab === 'review'   && <WeeklyReview onOpenSession={openSession} onInspectExercise={inspectExercise} muscleLanguage={muscleLanguage} taxonomy={taxonomy} gender={gender} recentDays={recentDays} subTab={subTab} onSubNav={navigateSub} />}
-                      {tab === 'learn'    && <Learn subTab={subTab} />}
-                      {tab === 'atlas'    && <Exercises onInspectExercise={inspectExercise} />}
-                      {tab === 'inbox'    && (user ? <Inbox /> : (
-                        <div className="card mx-auto max-w-2xl p-6 text-center">
-                          <h2 className="text-lg font-black tracking-tight">Inbox nur mit Login</h2>
-                          <p className="mt-2 text-sm text-fit-dim">
-                            Der Demo-Modus bleibt lokal. Für Inbox- und Coach-Daten brauchst du einen angemeldeten Cloud-User.
-                          </p>
-                          <button onClick={() => setShowAuthGateModal(true)} className="mt-4 btn btn-primary px-5 py-3 text-[10px] font-black uppercase tracking-widest">
-                            Login öffnen
-                          </button>
-                        </div>
-                      ))}
-                      {tab === 'anamnese' && <Anamnese />}
-                      {tab === 'focus'    && <Fokus initialLayer={focusLayer} onLayerChange={navigateFocusLayer} />}
-                      {tab === 'settings' && <Settings />}
-                      </>)}
-                      </Suspense>
+                  <div
+                    key={sheetMode ? 'session' : tab}
+                    className={`${navMode === 'home' && tab !== 'gate' ? 'p-4 pb-20 sm:p-10' : ''} animate-in fade-in ${slideDirection === 'left' ? 'slide-in-from-right-8' : slideDirection === 'right' ? 'slide-in-from-left-8' : 'slide-in-from-bottom-4'} duration-500`}
+                  >
+                    {/* Render content */}
+                    <Suspense fallback={null}>
+                      {(tab === 'session' || sheetMode) && (
+                        <Session
+                          key={sessionDate || 'today'}
+                          initialDate={sessionDate}
+                          initialDraft={sessionDraft}
+                          onInspectExercise={inspectExercise}
+                          onOpenSession={openSession}
+                          recentDays={recentDays}
+                          coverageThreshold={coverageThreshold}
+                          subTab={sheetMode ? null : subTab}
+                          onDateChange={setSessionDate}
+                          onSubNav={navigateSub}
+                          planView={planView}
+                          planId={planId}
+                          onPlanRouteChange={(view, id) => {
+                            setPlanView(view)
+                            setPlanId(id)
+                          }}
+                          gateAutoOpenFlag={sheetMode ? false : gateAutoOpenFlag}
+                          onGateAutoOpenConsumed={() => setGateAutoOpenFlag(false)}
+                        />
+                      )}
+                      {!sheetMode && <>{tabViews}</>}
+                    </Suspense>
                   </div>
                 </div>
               </div>
             </main>
 
-            {navMode === 'tabs' && !IS_SOLO && <MobileNav tab={tab} subTab={subTab} navigate={navigate} navigateSub={navigateSub} onOpenHub={openHub} onOpenSheet={() => openHub('gate')} swipeHint={swipeHint} navItems={navItems} inboxUnread={inboxUnread} />}
+            {navMode === 'tabs' && !IS_SOLO && (
+              <MobileNav
+                tab={tab}
+                subTab={subTab}
+                navigate={navigate}
+                navigateSub={navigateSub}
+                onOpenHub={openHub}
+                onOpenSheet={() => openHub('gate')}
+                swipeHint={swipeHint}
+                navItems={navItems}
+                inboxUnread={inboxUnread}
+              />
+            )}
           </div>
         </div>
-        <TabSheet open={sheetMode} title={navItems.find((i) => i.id === tab)?.label || (tab === 'inbox' ? 'Nachrichten' : '')} onClose={() => navigate('session')}>
-          <Suspense fallback={null}>
-                      {tab === 'review'   && <WeeklyReview onOpenSession={openSession} onInspectExercise={inspectExercise} muscleLanguage={muscleLanguage} taxonomy={taxonomy} gender={gender} recentDays={recentDays} subTab={subTab} onSubNav={navigateSub} />}
-                      {tab === 'learn'    && <Learn subTab={subTab} />}
-                      {tab === 'atlas'    && <Exercises onInspectExercise={inspectExercise} />}
-                      {tab === 'inbox'    && (user ? <Inbox /> : (
-                        <div className="card mx-auto max-w-2xl p-6 text-center">
-                          <h2 className="text-lg font-black tracking-tight">Inbox nur mit Login</h2>
-                          <p className="mt-2 text-sm text-fit-dim">
-                            Der Demo-Modus bleibt lokal. Für Inbox- und Coach-Daten brauchst du einen angemeldeten Cloud-User.
-                          </p>
-                          <button onClick={() => setShowAuthGateModal(true)} className="mt-4 btn btn-primary px-5 py-3 text-[10px] font-black uppercase tracking-widest">
-                            Login öffnen
-                          </button>
-                        </div>
-                      ))}
-                      {tab === 'anamnese' && <Anamnese />}
-                      {tab === 'focus'    && <Fokus initialLayer={focusLayer} onLayerChange={navigateFocusLayer} />}
-                      {tab === 'settings' && <Settings />}
-          </Suspense>
+        <TabSheet
+          open={sheetMode}
+          title={navItems.find((i) => i.id === tab)?.label || (tab === 'inbox' ? 'Nachrichten' : '')}
+          onClose={() => navigate('session')}
+        >
+          <Suspense fallback={null}>{tabViews}</Suspense>
         </TabSheet>
       </ErrorBoundary>
       <ExerciseInsightModal
@@ -702,5 +822,5 @@ export default function App() {
         taxonomy={taxonomy}
       />
     </>
-  );
+  )
 }
