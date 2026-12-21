@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-21T11:05:20+00:00",
+  "generated_at": "2026-12-21T12:15:50+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-21T11:05:02Z",
+   "pushed_at": "2026-12-21T12:15:11Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "5b7ec0c0 2026-12-21T12:03:55+01:00"
+   "master_head": "1bcb84a8 2026-12-21T13:14:08+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5b7ec0c0e9e75da383fda43b0e6742fb8cc2c5a8"
+   "sha": "1bcb84a828f4c629daefa6a99fe4be75ea36a544"
   },
   "commits": [
+   {
+    "sha": "1bcb84a8",
+    "date": "2026-12-21T13:14:08+01:00",
+    "author": "nimmsel23",
+    "subject": "refactor(app): localToday lokal statt UTC, doppelte Tab-Views zusammengezogen"
+   },
    {
     "sha": "5b7ec0c0",
     "date": "2026-12-21T12:03:55+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-17T15:39:06+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "refactor: Coach-Einstieg erklären und anatomy-kb unter backend/fitness einordnen (#259)"
-   },
-   {
-    "sha": "817ee2fb",
-    "date": "2026-12-17T15:38:23+01:00",
-    "author": "nimmsel23",
-    "subject": "refactor: Anatomie-Werkzeuge dem Fitness-Backend zuordnen"
    }
   ],
   "activity": [
    {
     "day": "2026-12-01",
-    "n": 28
+    "n": 22
    },
    {
     "day": "2026-12-02",
@@ -229,28 +229,38 @@
    },
    {
     "day": "2026-12-21",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-21T11:04:46Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786538922",
-    "sha": "5b7ec0c"
-   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-21T11:04:44Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786535362",
+    "created_at": "2026-12-21T12:15:14Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50798391802",
+    "sha": "1bcb84a"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-21T12:15:14Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50798391767",
+    "sha": "1bcb84a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-21T11:07:04Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786938043",
     "sha": "5b7ec0c"
    },
    {
@@ -271,16 +281,6 @@
     "conclusion": "success",
     "created_at": "2026-12-21T08:45:10Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50762970064",
-    "sha": "a2bb73d"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-20T19:32:05Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50670077297",
     "sha": "a2bb73d"
    },
    {
@@ -312,26 +312,6 @@
     "created_at": "2026-12-20T18:21:31Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50662516366",
     "sha": "a6b5711"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/coach-pnpm-workspace",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-17T22:32:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50173775789",
-    "sha": "7ed6b25"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/coach-pnpm-workspace",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-17T22:32:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50173775718",
-    "sha": "7ed6b25"
    }
   ],
   "issues": [
@@ -348,7 +328,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-21T11:04:21Z",
+    "updated_at": "2026-12-21T11:05:34Z",
     "labels": [
      "dashboard"
     ],
@@ -829,14 +809,14 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 5b7ec0c)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786535362"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 1bcb84a)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50798391802"
    },
    {
     "level": "red",
     "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, a2bb73d)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50670077297"
+    "text": "„Deploy Coach“ auf master ist rot (failure, 1bcb84a)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50798391767"
    }
   ],
   "ai": null,
