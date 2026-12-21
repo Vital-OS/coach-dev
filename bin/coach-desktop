@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   printf '%s\n' \
-    'Usage: coach desktop [route|pfad] | coach hub [route|pfad]' \
+    'Usage: coach desktop [route|pfad] | coach centre [route|pfad]' \
     'Routen stehen in desktop/routes.yaml. Standard ist die Route default.' \
     'Beispiel: coach desktop konsole'
   exit 0

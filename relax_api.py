@@ -10,7 +10,7 @@ from pathlib import Path
 def load_relax_app():
     source = Path(os.environ.get(
         "COACH_RELAX_API_FILE",
-        Path.home() / "dev" / "relax-dev" / "server.py",
+        Path.home() / ".local" / "relax-dev" / "server.py",
     )).expanduser().resolve()
     if not source.is_file():
         return None

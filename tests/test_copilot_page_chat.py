@@ -64,16 +64,16 @@ class PageChatTests(unittest.TestCase):
 
     def test_hub_origin_reaches_the_same_chat(self):
         with patch("coach_csuite.cli_path", return_value="/usr/bin/vibe"), \
-             patch("coach_csuite.run_engine", return_value=("Der Hub ist offen.", "vibe")) as run:
+             patch("coach_csuite.run_engine", return_value=("Der Centre ist offen.", "vibe")) as run:
             vercel = client().post("/api/copilot/chat", headers={"Origin": "https://vos-coach.vercel.app"}, json={
-                "page": "hub", "question": "Was liegt auf dem Tisch?", "engine": "vibe",
+                "page": "centre", "question": "Was liegt auf dem Tisch?", "engine": "vibe",
             })
             local = client().post("/api/copilot/chat", headers={"Origin": "http://localhost:5904"}, json={
-                "page": "hub", "question": "Was liegt auf dem Tisch?",
+                "page": "centre", "question": "Was liegt auf dem Tisch?",
             })
         self.assertEqual(vercel.status_code, 200, vercel.text)
         self.assertEqual(local.status_code, 200, local.text)
-        self.assertEqual(json.loads(run.call_args.args[2])["page"], "hub")
+        self.assertEqual(json.loads(run.call_args.args[2])["page"], "centre")
         self.assertEqual(vercel.headers["access-control-allow-private-network"], "true")
         self.assertTrue({"https://vos-coach.web.app", "https://vos-coach.firebaseapp.com"} <= copilot.PAGE_ORIGINS)
 

@@ -222,7 +222,7 @@ def help_text() -> str:
     lines += [f'  {name:<16} {spec.description}' for name, spec in klienten]
     lines += [
         '  server / api     Coach-API: status, start, stop, restart, logs, health, open',
-        '  desktop / hub    Fenster. Routen in desktop/routes.yaml',
+        '  desktop / centre    Fenster. Routen in desktop/routes.yaml',
         '  restart          Kurzform für server restart',
         '  status / open    Kurzformen für server status / server open',
         '  release          Bestehender Coach-Release-Befehl', '',
@@ -232,7 +232,7 @@ def help_text() -> str:
         '  coach client list', '  coach client rename felix-schmidt felix',
         '  coach praxis', '  coach klientenctl list', '  coach konsolectl --help',
         '  coach catalog --help', '  coach sync status', '  coach restart',
-        '  coach api restart', '  coach desktop', '  coach hub', '',
+        '  coach api restart', '  coach desktop', '  coach centre', '',
         'Hilfe pro Werkzeug: coach <command> --help',
         'Aliase: clientctl/stammdaten→client, klienten→klientenctl,',
         'konsole→konsolectl, praxisctl→praxis;',
