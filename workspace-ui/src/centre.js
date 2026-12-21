@@ -5,7 +5,7 @@ import { mountCentreCopilot } from './centre-copilot.js'
 // data-runtime bleibt nur für echte Laptop-Oberflächen (Lokal, Shell, Legacy-COO-React).
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
 const laptop = 'https://ideapad.tail7a15d6.ts.net:8443/coach/'
-const laptopOnly = new Set(['local.html', 'shell', 'coo/react'])
+const laptopOnly = new Set(['ceo', 'coo', 'cmo', 'cso', 'cpo', 'cto', 'cfo', 'local.html', 'shell', 'coo/react'])
 for (const link of document.querySelectorAll('a[data-runtime]')) {
   const target = link.dataset.runtime || ''
   if (!local && laptopOnly.has(target)) {
