@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-21T11:04:09+00:00",
+  "generated_at": "2026-12-21T11:05:20+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-21T11:03:36Z",
+   "pushed_at": "2026-12-21T11:05:02Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -17,18 +17,20 @@
   },
   "branches": {
    "main": "master",
-   "has_dev": true,
-   "dev_behind": 258,
-   "dev_ahead": 1,
-   "oldest_unpromoted": "2026-12-12T16:34:45+01:00",
-   "dev_head": "0c8aef54 2026-12-12T16:34:45+01:00",
-   "master_head": "1833b3ee 2026-12-21T12:03:26+01:00"
+   "has_dev": false,
+   "master_head": "5b7ec0c0 2026-12-21T12:03:55+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "1833b3ee0e0fdc1efd4c2f8ad6480bf15f0f4321"
+   "sha": "5b7ec0c0e9e75da383fda43b0e6742fb8cc2c5a8"
   },
   "commits": [
+   {
+    "sha": "5b7ec0c0",
+    "date": "2026-12-21T12:03:55+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(fuel): partial Coverage behält percent_of_dach — Python-Endpunkt + omega3Coverage relativ + bunt"
+   },
    {
     "sha": "1833b3ee",
     "date": "2026-12-21T12:03:26+01:00",
@@ -142,12 +144,6 @@
     "date": "2026-12-17T15:38:23+01:00",
     "author": "nimmsel23",
     "subject": "refactor: Anatomie-Werkzeuge dem Fitness-Backend zuordnen"
-   },
-   {
-    "sha": "968e1b77",
-    "date": "2026-12-17T15:35:41+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: Coach-Workspace, Prioritäten und PWA-Grenzen beim Einstieg erklären"
    }
   ],
   "activity": [
@@ -233,19 +229,29 @@
    },
    {
     "day": "2026-12-21",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-21T11:04:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786538922",
+    "sha": "5b7ec0c"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-21T11:03:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786350115",
-    "sha": "1833b3e"
+    "created_at": "2026-12-21T11:04:44Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786535362",
+    "sha": "5b7ec0c"
    },
    {
     "name": "Merge-Agent",
@@ -255,16 +261,6 @@
     "conclusion": "success",
     "created_at": "2026-12-21T09:43:11Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50772700056",
-    "sha": "a2bb73d"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-21T08:54:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50764507129",
     "sha": "a2bb73d"
    },
    {
@@ -336,16 +332,6 @@
     "created_at": "2026-12-17T22:32:13Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50173775718",
     "sha": "7ed6b25"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/coach-pnpm-workspace",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-17T22:32:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50173775689",
-    "sha": "7ed6b25"
    }
   ],
   "issues": [
@@ -362,7 +348,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-20T19:32:32Z",
+    "updated_at": "2026-12-21T11:04:21Z",
     "labels": [
      "dashboard"
     ],
@@ -843,19 +829,14 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 1833b3e)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786350115"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 5b7ec0c)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50786535362"
    },
    {
     "level": "red",
     "key": "ci:Deploy Coach:master",
     "text": "„Deploy Coach“ auf master ist rot (failure, a2bb73d)",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50670077297"
-   },
-   {
-    "level": "red",
-    "key": "diverged",
-    "text": "dev und master sind auseinandergelaufen (1 vor, 258 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
