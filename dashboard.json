@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-21T13:16:50+00:00",
+  "generated_at": "2026-12-21T13:26:10+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-21T13:16:19Z",
+   "pushed_at": "2026-12-21T13:25:44Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "e74492ff 2026-12-21T14:16:17+01:00"
+   "master_head": "b870cc63 2026-12-21T14:25:41+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e74492ff9f7549cdfcb54d794cd59394bfbe80f6"
+   "sha": "b870cc6370fb3f7756e9f22f21bd358b2ef58747"
   },
   "commits": [
+   {
+    "sha": "b870cc63",
+    "date": "2026-12-21T14:25:41+01:00",
+    "author": "nimmsel23",
+    "subject": "Serve local Centres and the Jobs bookmarks API on coach-api with /coach/centre as desktop entry"
+   },
    {
     "sha": "e74492ff",
     "date": "2026-12-21T14:16:17+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-17T23:32:26+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "Make Coach apps an independent pnpm workspace (#262)"
-   },
-   {
-    "sha": "676cf2e6",
-    "date": "2026-12-17T15:52:47+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "docs: Lokale Entfernung der bisherigen NEXT-Liste festhalten (#261)"
    }
   ],
   "activity": [
    {
     "day": "2026-12-01",
-    "n": 20
+    "n": 19
    },
    {
     "day": "2026-12-02",
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-21",
-    "n": 14
+    "n": 15
    }
   ],
   "workflows": [
@@ -237,11 +237,11 @@
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-21T13:16:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50809029260",
-    "sha": "e74492f"
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-21T13:25:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50810744773",
+    "sha": "b870cc6"
    },
    {
     "name": "Check (Coach)",
@@ -249,19 +249,19 @@
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-21T13:16:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50809028969",
-    "sha": "e74492f"
+    "created_at": "2026-12-21T13:25:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50810744770",
+    "sha": "b870cc6"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-21T12:41:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802888725",
-    "sha": "9499f49"
+    "created_at": "2026-12-21T13:19:06Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50809531044",
+    "sha": "e74492f"
    },
    {
     "name": "Check (Coach)",
@@ -345,6 +345,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 266,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-21T13:17:04Z",
+    "updated_at": "2026-12-21T13:17:04Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/266",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 263,
     "title": "fuel CLI: Zutaten-Katalog nach Firestore syncen, pots add --zutat",
@@ -809,15 +820,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/131",
     "author": "nimmsel23"
-   },
-   {
-    "number": 126,
-    "title": "Klientenplan: KI-Smart-Vorschlag als editierbaren Entwurf",
-    "created_at": "2026-12-05T23:36:55Z",
-    "updated_at": "2026-12-06T01:12:07Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/126",
-    "author": "nimmsel23"
    }
   ],
   "pulls": [],
@@ -836,9 +838,15 @@
   "signals": [
    {
     "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, b870cc6)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50810744773"
+   },
+   {
+    "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, e74492f)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50809028969"
+    "text": "„Check (Coach)“ auf master ist rot (failure, b870cc6)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50810744770"
    }
   ],
   "ai": null,
