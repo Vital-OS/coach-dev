@@ -7,7 +7,8 @@
 > - **`CoachShell.jsx`** ist kein Shell, sondern der Rahmen (Sidebar, Tab-Leiste, Header, Login) um die Ansichten.
 > - **`vue-shell/main.js`** ist weder Vue noch Shell: 5 Zeilen Weiterleitung auf `coach.html`. Gleiches gilt für `index.html` und `coach-shell.html`. Die `.html`-Dateien sind Einstiege oder Weiterleitungen, keine Seiten mit Inhalt.
 > - **`app/`** ist kein App-Name, sondern die Quelle des Hosting-Builds `dist-coach/`.
-> - **`app/src/App.jsx` / `main.jsx`** gehören zum Fitness-Tab-Rahmen aus `fitness-dev` und werden von keinem Build-Einstieg geladen. Zweck ungeklärt, nicht löschen.
+> - **Namenspaar App / Desktop (Vorschlag Owner 2026-12-21):** **App** = `app/` (PWA, Build `dist-coach/`, Firebase-Hosting `vos-coach`, Einstieg `coach.html`). **Desktop** = `workspace-ui/` (Build `dist-workspace/`, Einstiege `hub.html`, `local.html`, `practice.html`, `ceo.html`, `coo.html`, `clientforge.html`) + `desktop/` (Tauri-Fenster) + `server.py` auf `:9150`, der lokal beides ausliefert.
+> - **`app/src/App.jsx` / `main.jsx`** sind aus `fitness-dev` kopiert (Fitness-Tab-Rahmen) und waren nie ein Coach-Einstieg. Kein Build-Einstieg lädt sie. Nicht als Coach-Code behandeln und nicht weiterentwickeln.
 > - **Lesehilfe für ältere Doku (Owner-Regel):** "alt/früher/historisch" = NEU, "tot" = NICHT FERTIG GEWORDEN. Nichts danach löschen; im Code (`app/vite.config.js`, `firebase.json`, Workflows) prüfen, was wirklich genutzt wird.
 
 > **Coach-Server-SOT (2026-11-09):** Laufzeit + Ownership der Coach-API =
