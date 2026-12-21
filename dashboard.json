@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-21T12:28:33+00:00",
+  "generated_at": "2026-12-21T12:39:17+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-21T12:28:03Z",
+   "pushed_at": "2026-12-21T12:38:51Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,37 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "84ae8c92 2026-12-21T13:27:49+01:00"
+   "master_head": "e389bd61 2026-12-21T13:38:48+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "84ae8c92b8b11a41dba104286b64f794f5114f6d"
+   "sha": "e389bd617219c03bde904f26d510c2de1349e643"
   },
   "commits": [
+   {
+    "sha": "e389bd61",
+    "date": "2026-12-21T13:38:48+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge branch 'claude/docs-app-kopie' into claude/video-control-entfernen"
+   },
+   {
+    "sha": "31ebac55",
+    "date": "2026-12-21T13:38:10+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: modules/video-control als Submodul entfernt"
+   },
+   {
+    "sha": "b64bf24b",
+    "date": "2026-12-21T13:34:21+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: Begriffspaar App (app/) und Desktop (workspace-ui, desktop, server.py)"
+   },
+   {
+    "sha": "3b91e386",
+    "date": "2026-12-21T13:33:32+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: App.jsx/main.jsx als Kopie aus fitness-dev kennzeichnen, nie Coach-Einstieg"
+   },
    {
     "sha": "84ae8c92",
     "date": "2026-12-21T13:27:49+01:00",
@@ -120,30 +144,6 @@
     "date": "2026-12-17T15:51:41+01:00",
     "author": "nimmsel23",
     "subject": "chore(video): Video-Control-Build 0ccb78f übernehmen"
-   },
-   {
-    "sha": "dd703f74",
-    "date": "2026-12-17T15:51:41+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(zentrale): Eingang abrufen und GitHub-Vorgänge bearbeiten"
-   },
-   {
-    "sha": "b159f599",
-    "date": "2026-12-17T15:51:41+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(fitness): Synchronisierte Aktivitäten auf dem Desktop melden"
-   },
-   {
-    "sha": "200af863",
-    "date": "2026-12-17T15:51:41+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(coach): Push-Einstellungen öffnen und Nachrichten im Vordergrund anzeigen"
-   },
-   {
-    "sha": "7708f685",
-    "date": "2026-12-17T14:42:00Z",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump vite in /klienten-ui/schmiede-src (#260)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-21",
-    "n": 8
+    "n": 12
    }
   ],
   "workflows": [
@@ -239,9 +239,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-21T12:28:05Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50800620840",
-    "sha": "84ae8c9"
+    "created_at": "2026-12-21T12:38:53Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802475112",
+    "sha": "e389bd6"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-21T12:38:53Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802475045",
+    "sha": "e389bd6"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -249,19 +259,9 @@
     "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-21T12:17:47Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50798844883",
-    "sha": "1bcb84a"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-21T12:15:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50798391767",
-    "sha": "1bcb84a"
+    "created_at": "2026-12-21T12:30:38Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50801058965",
+    "sha": "84ae8c9"
    },
    {
     "name": "Merge-Agent",
@@ -328,7 +328,7 @@
     "number": 233,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-12T20:02:47Z",
-    "updated_at": "2026-12-21T12:15:55Z",
+    "updated_at": "2026-12-21T12:28:46Z",
     "labels": [
      "dashboard"
     ],
@@ -804,15 +804,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, 1bcb84a)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50798391767"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
