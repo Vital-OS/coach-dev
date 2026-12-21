@@ -271,7 +271,7 @@ PAGE_ORIGINS = frozenset({
     "https://vos-coach.firebaseapp.com",
 })
 PAGE_IDS = frozenset({"hub", "lagebrief", "leitstand", "tisch"})
-PAGE_CHAT_SYSTEM = """Du bist Daniels Copilot neben dem Coach Hub und den Führungsseiten der Zentrale.
+PAGE_CHAT_SYSTEM = """Du bist Daniels Copilot neben dem Coach Centre und den Führungsseiten der Zentrale.
 Antworte kurz auf Deutsch. Nutze den Seitenauszug, den Puls, den Stand und den bisherigen Chat.
 Der Puls ist die gemessene Lage von diesem Laptop: Rhythmus, Queue, letzte Entscheide.
 Im Rhythmus stehen K- und T-Kennungen, keine Klarnamen.

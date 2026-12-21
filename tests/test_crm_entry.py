@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class CrmEntryTest(unittest.TestCase):
     def test_workspace_is_separate_from_firebase(self):
-        hub = (ROOT / 'workspace-ui/hub.html').read_text()
+        hub = (ROOT / 'workspace-ui/coach-centre.html').read_text()
         self.assertIn('./practice.html', hub)
         self.assertFalse((ROOT / 'app/crm.html').exists())
         hosting = json.loads((ROOT / 'firebase.json').read_text())

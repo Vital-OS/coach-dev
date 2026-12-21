@@ -83,7 +83,7 @@ export function statusText(run) {
   return STATUS[run.status] || run.status
 }
 
-// DOM-Anbindung des Formulars in hub.html. Nur Textknoten, nie innerHTML.
+// DOM-Anbindung des Formulars in coach-centre.html. Nur Textknoten, nie innerHTML.
 export async function mount(root, deps = {}) {
   const role = root.querySelector('[data-csuite-role]')
   const engine = root.querySelector('[data-csuite-engine]')

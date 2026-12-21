@@ -122,7 +122,7 @@ async function render() {
   app.replaceChildren(
     header,
     status,
-    h('a', { href: './hub.html' }, 'Arbeitsplatz'),
+    h('a', { href: './coach-centre.html' }, 'Arbeitsplatz'),
     h('p', {}, 'Notizen und Pläne sind unabhängig vom Laptop erreichbar.'),
   )
   const list = h(

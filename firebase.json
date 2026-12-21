@@ -161,27 +161,32 @@
       "redirects": [
         {
           "source": "/coach",
-          "destination": "/hub.html",
+          "destination": "/coach-centre.html",
           "type": 302
         },
         {
           "source": "/coach/",
-          "destination": "/hub.html",
+          "destination": "/coach-centre.html",
           "type": 302
         },
         {
           "source": "/coach/hub",
-          "destination": "/hub.html",
+          "destination": "/coach-centre.html",
           "type": 302
         },
         {
           "source": "/coach/hub.html",
-          "destination": "/hub.html",
+          "destination": "/coach-centre.html",
+          "type": 302
+        },
+        {
+          "source": "/coach/coach-centre.html",
+          "destination": "/coach-centre.html",
           "type": 302
         },
         {
           "source": "/hub",
-          "destination": "/hub.html",
+          "destination": "/coach-centre.html",
           "type": 302
         },
         {

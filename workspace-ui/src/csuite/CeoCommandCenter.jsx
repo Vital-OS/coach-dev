@@ -207,7 +207,7 @@ export default function CeoCommandCenter() {
           >
             Tab
           </a>
-          <a className="ceo-btn ghost" href="/coach/" title="Coach Hub">
+          <a className="ceo-btn ghost" href="/coach/" title="Coach Centre">
             Hub
           </a>
           <div className="ceo-user">

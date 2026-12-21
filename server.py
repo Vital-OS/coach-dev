@@ -562,11 +562,12 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         return RedirectResponse("/coach/")
 
     @app.api_route("/coach/", methods=["GET", "HEAD"])
+    @app.api_route("/coach/hub.html", methods=["GET", "HEAD"])
     @app.api_route("/coach/hub", methods=["GET", "HEAD"])
     @app.api_route("/coach/hub/", methods=["GET", "HEAD"])
     async def coach_hub_ui():
         # Gleichrangiger Link-Hub (kein Schmiede-Haupteinstieg).
-        return frontend(workspace_ui, "hub.html")
+        return frontend(workspace_ui, "coach-centre.html")
 
     @app.api_route("/coach/coo", methods=["GET", "HEAD"])
     @app.api_route("/coach/coo/", methods=["GET", "HEAD"])

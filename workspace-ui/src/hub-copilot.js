@@ -1,4 +1,4 @@
-// Dieselbe Spalte wie in der Zentrale, hier neben dem Coach Hub.
+// Dieselbe Spalte wie in der Zentrale, hier neben dem Coach Centre.
 const ENDPOINT = 'https://ideapad.tail7a15d6.ts.net:8443/api/copilot/chat'
 const DEBUG = '[vos-copilot]'
 

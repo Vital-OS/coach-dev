@@ -11,7 +11,7 @@ export default defineConfig({
     outDir: resolve(import.meta.dirname, '../dist-workspace-cloud'),
     emptyOutDir: true,
     rollupOptions: {
-      input: { hub: resolve(import.meta.dirname, 'hub.html'), practice: resolve(import.meta.dirname, 'practice.html') },
+      input: { 'coach-centre': resolve(import.meta.dirname, 'coach-centre.html'), practice: resolve(import.meta.dirname, 'practice.html') },
     },
   },
 })
