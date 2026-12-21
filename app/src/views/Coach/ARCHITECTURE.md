@@ -304,7 +304,7 @@ und Cleanup bei Abmeldung. Sie ersetzt nicht die erneute Hosting-Abnahme.
 
 ## Übungsinspektor: ein Anatomie-Ladeweg (2026-11-12)
 
-`CoachShell` und der ältere `App`-Einstieg wählen die Übung und öffnen `ExerciseInsightModal`; sie laden keine
+`CoachShell` (Coach-Rahmen) wählt die Übung und öffnet `ExerciseInsightModal`; er lädt keine
 zusätzliche Anatomie. Der Modal-Effekt besitzt den einzigen Ladeweg und
 verwirft Antworten nach Übungswechsel oder Schließen über sein Cleanup.
 Die funktionale Aktualisierung der Shell-Auswahl prüft zusätzlich die
