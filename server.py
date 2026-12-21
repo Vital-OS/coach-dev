@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Coach backend on port 9150: one-process SOT for Coach keepers + SPA.
 
-Runtime ownership: this file under ~/dev/coach-dev (coach-api.service).
+Runtime ownership: this file under ~/.local/coach-dev (coach-api.service).
 fitness.api + fuel.api + Relax are in-process. coach-backends.json is only for
 optional upstream fallbacks (not required when local attach succeeds).
 """
@@ -66,7 +66,7 @@ def fitness_frontend_dist() -> Path:
     configured = os.environ.get("COACH_FITNESS_FRONTEND_DIR")
     if configured:
         return Path(configured).expanduser().resolve()
-    return Path.home() / "dev" / "fitness-dev" / "frontend" / "dist"
+    return Path.home() / ".local" / "fitness-dev" / "dist"
 
 
 def hub_public_dist() -> Path:
@@ -370,7 +370,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
                 "fuel_api": fuel_mode,
                 "fitness_frontend_api": "local" if app.state.fitness_frontend_app else "unavailable",
                 "relax_api": "local" if relax_app is not None else ("worker" if "relax" in backends else "unavailable"),
-                "fitness_frontend_ready": ((fitness_ui if os.environ.get("COACH_FITNESS_FRONTEND_DIR") else catalog) / "index.html").is_file(),
+                "fitness_frontend_ready": (fitness_ui / "index.html").is_file(),
                 "catalog_ready": (catalog / "index.html").is_file(),
                 "coach_ready": (coach / "index.html").is_file()}
 
@@ -435,27 +435,46 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
             if "fitness" in backends and not fitness_api_local:
                 return await proxy(request, "fitness", strip_segments=1)
             return JSONResponse({"detail": "Not found"}, status_code=404)
-        # Default: Katalog-UI (Coach-Dist) unter /fitness/. Legacy Fitness-SPA
-        # nur noch mit explizitem COACH_FITNESS_FRONTEND_DIR.
-        legacy_spa = bool(os.environ.get("COACH_FITNESS_FRONTEND_DIR"))
-        ui = fitness_ui if legacy_spa else catalog
-        if not (ui / "index.html").is_file():
-            return JSONResponse({
-                "detail": "Fitness frontend build missing" if legacy_spa else "Catalog UI build missing",
-                "directory": str(ui),
-                "build": (
-                    "cd ~/dev/fitness-dev/frontend && VITE_API_BASE=/fitness-api pnpm exec vite build"
-                    if legacy_spa else "npm run build:catalog-ui"
-                ),
-            }, status_code=503)
-        if path == "sw.js":
-            return frontend(ui, path)
-        response = frontend(ui, path)
-        if not path or not Path(path).suffix:
-            html = (ui / "index.html").read_text(encoding="utf-8")
-            html = html.replace("navigator.serviceWorker.register('/sw.js')", "navigator.serviceWorker.register('/fitness/sw.js')")
-            return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
-        return response
+        return frontend(fitness_ui, path)
+
+    @app.api_route("/fuel/{path:path}", methods=["GET", "HEAD"])
+    async def fuel_ui_route(path: str):
+        return frontend(Path.home() / ".local" / "fuel-dev" / "dist", path)
+
+    @app.api_route("/relax/{path:path}", methods=["GET", "HEAD"])
+    async def relax_ui_route(path: str):
+        return frontend(Path.home() / ".local" / "relax-dev" / "dist", path)
+
+    @app.api_route("/website/homepage-berg-see/{path:path}", methods=["GET", "HEAD"])
+    async def outdoor_page(path: str):
+        return frontend(Path.home() / "vt-website" / "homepage-berg-see", path)
+
+    @app.get("/website/coach/portal.html")
+    async def coach_portal():
+        return frontend(Path.home() / "vt-website" / "coach", "portal.html")
+
+    @app.get("/api/jobs/bookmarks")
+    def job_bookmarks(request: Request):
+        # The gateway permits cross-origin requests for other APIs.
+        import subprocess
+        local = {"localhost", "127.0.0.1", "::1"}
+        if (not request.client or request.client.host not in local
+                or request.url.hostname not in local
+                or request.headers.get("origin", str(request.base_url).rstrip("/")) != str(request.base_url).rstrip("/")
+                or request.headers.get("sec-fetch-site", "same-origin") != "same-origin"
+                or "tailscale-funnel-request" in request.headers):
+            raise HTTPException(403, "Nur lokal im Vital Hub verfügbar.")
+        try:
+            result = subprocess.run(
+                ["node", "--input-type=module", "-e",
+                 "import {readJobBookmarks} from './job-bookmarks.mjs';"
+                 "console.log(JSON.stringify(readJobBookmarks()))"],
+                cwd=hub.parent, capture_output=True, check=True, timeout=8,
+            )
+            data = json.loads(result.stdout)
+        except (OSError, subprocess.SubprocessError, ValueError):
+            raise HTTPException(503, "Lokaler Lesezeichen-Leser nicht verfügbar.") from None
+        return JSONResponse(data, headers={"Cache-Control": "private, no-store"})
 
     # Coach-eigene Routen (kein Proxy) stehen vor den Domain- und /api-Catch-alls.
     app.include_router(sixpack_router)
@@ -558,15 +577,13 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
         return RedirectResponse("/schmiede/", status_code=302)
 
     @app.api_route("/coach", methods=["GET", "HEAD"])
-    async def coach_redirect():
-        return RedirectResponse("/coach/")
-
     @app.api_route("/coach/", methods=["GET", "HEAD"])
-    @app.api_route("/coach/hub.html", methods=["GET", "HEAD"])
-    @app.api_route("/coach/hub", methods=["GET", "HEAD"])
-    @app.api_route("/coach/hub/", methods=["GET", "HEAD"])
-    async def coach_hub_ui():
-        # Gleichrangiger Link-Hub (kein Schmiede-Haupteinstieg).
+    @app.api_route("/coach/centre/", methods=["GET", "HEAD"])
+    async def coach_redirect():
+        return RedirectResponse("/coach/centre")
+
+    @app.api_route("/coach/centre", methods=["GET", "HEAD"])
+    async def coach_centre_ui():
         return frontend(workspace_ui, "coach-centre.html")
 
     @app.api_route("/coach/coo", methods=["GET", "HEAD"])

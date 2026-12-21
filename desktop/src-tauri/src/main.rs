@@ -58,7 +58,7 @@ fn resolve(arg: Option<&str>, origin: &str) -> Result<String, String> {
     let origin = origin.trim().trim_end_matches('/');
     let (host, port) = parse_origin(origin)?;
     match arg.map(str::trim).filter(|s| !s.is_empty()) {
-        None => Ok(format!("http://{host}:{port}/coach/hub")),
+        None => Ok(format!("http://{host}:{port}/coach/centre")),
         Some(path) if path.starts_with('/') && !path.starts_with("//") => {
             reject_path(path)?;
             Ok(format!("http://{host}:{port}{path}"))
@@ -99,8 +99,8 @@ fn main() {
     }
     if matches!(args.first().map(String::as_str), Some("-h" | "--help")) {
         println!("Usage: coach desktop [pfad]");
-        println!("Fenster auf den Coach-Hub. Standard: /coach/hub");
-        println!("Beispiel: coach desktop /coach/hub");
+        println!("Fenster auf den Coach Centre. Standard: /coach/centre");
+        println!("Beispiel: coach desktop /coach/centre");
         return;
     }
     let target = match resolve(args.first().map(String::as_str), &origin_from_env()) {
@@ -138,15 +138,15 @@ mod tests {
     fn default_is_hub() {
         assert_eq!(
             resolve(None, DEFAULT_ORIGIN).unwrap(),
-            "http://127.0.0.1:9150/coach/hub"
+            "http://127.0.0.1:9150/coach/centre"
         );
     }
 
     #[test]
     fn path_stays_on_origin() {
         assert_eq!(
-            resolve(Some("/coach/hub"), DEFAULT_ORIGIN).unwrap(),
-            "http://127.0.0.1:9150/coach/hub"
+            resolve(Some("/coach/centre"), DEFAULT_ORIGIN).unwrap(),
+            "http://127.0.0.1:9150/coach/centre"
         );
     }
 

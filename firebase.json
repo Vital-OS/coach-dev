@@ -170,22 +170,12 @@
           "type": 302
         },
         {
-          "source": "/coach/hub",
-          "destination": "/coach-centre.html",
-          "type": 302
-        },
-        {
-          "source": "/coach/hub.html",
+          "source": "/coach/centre",
           "destination": "/coach-centre.html",
           "type": 302
         },
         {
           "source": "/coach/coach-centre.html",
-          "destination": "/coach-centre.html",
-          "type": 302
-        },
-        {
-          "source": "/hub",
           "destination": "/coach-centre.html",
           "type": 302
         },

@@ -63,10 +63,10 @@ function writeJson(store, key, value) {
   }
 }
 
-export async function askHub(body, fetchImpl = fetch) {
+export async function askCentre(body, fetchImpl = fetch) {
   debug('request', {
     endpoint: ENDPOINT,
-    page: 'hub',
+    page: 'centre',
     questionChars: (body.question || '').length,
     contextChars: (body.context || '').length,
     history: (body.history || []).length,
@@ -77,7 +77,7 @@ export async function askHub(body, fetchImpl = fetch) {
     response = await fetchImpl(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...body, page: 'hub', engine: 'vibe' }),
+      body: JSON.stringify({ ...body, page: 'centre', engine: 'vibe' }),
     })
   } catch (error) {
     debug('network-error', {
@@ -109,7 +109,7 @@ export async function askHub(body, fetchImpl = fetch) {
   return value.answer
 }
 
-export function mountHubCopilot(host, source, { ask = askHub, store = sessionStorage } = {}) {
+export function mountCentreCopilot(host, source, { ask = askCentre, store = sessionStorage } = {}) {
   const aside = document.createElement('aside')
   aside.className = 'copilot'
   aside.setAttribute('aria-label', 'Copilot')
@@ -122,7 +122,7 @@ export function mountHubCopilot(host, source, { ask = askHub, store = sessionSto
   const title = document.createElement('strong')
   title.textContent = 'Copilot'
   const where = document.createElement('span')
-  where.textContent = 'Hub'
+  where.textContent = 'Centre'
   const close = document.createElement('button')
   close.type = 'button'
   close.textContent = 'Einklappen'
@@ -139,7 +139,7 @@ export function mountHubCopilot(host, source, { ask = askHub, store = sessionSto
   field.maxLength = 2000
   field.required = true
   field.setAttribute('aria-label', 'Frage an den Copilot')
-  field.placeholder = 'Frage zum Hub'
+  field.placeholder = 'Frage zum Coach Centre'
   const send = document.createElement('button')
   send.type = 'submit'
   send.textContent = 'Senden'
@@ -147,14 +147,14 @@ export function mountHubCopilot(host, source, { ask = askHub, store = sessionSto
   aside.append(rail, head, log, form)
   host.append(aside)
 
-  const threadKey = 'vos-copilot:hub'
+  const threadKey = 'vos-copilot:centre'
   let turns = readJson(store, threadKey, [])
     .filter((row) => row && typeof row.text === 'string')
     .slice(-40)
   const savedOpen = readJson(store, 'vos-copilot-open', null)
   let open = savedOpen == null ? window.innerWidth >= 900 : savedOpen !== false
   let pending = false
-  debug('mount', { page: 'hub', open, turns: turns.length, endpoint: ENDPOINT })
+  debug('mount', { page: 'centre', open, turns: turns.length, endpoint: ENDPOINT })
 
   function paint() {
     aside.classList.toggle('is-shut', !open)
@@ -163,7 +163,7 @@ export function mountHubCopilot(host, source, { ask = askHub, store = sessionSto
     if (!turns.length) {
       const empty = document.createElement('p')
       empty.className = 'copilot-msg status'
-      empty.textContent = 'Frag etwas zum Hub. Antwort vom Laptop. Führung liegt hier im Lagezelt, ohne Google-Login.'
+      empty.textContent = 'Frag etwas zum Coach Centre. Antwort vom Laptop. Führung liegt hier im Lagezelt, ohne Google-Login.'
       log.append(empty)
     }
     for (const row of turns) {

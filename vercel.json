@@ -24,11 +24,7 @@
       "destination": "/practice.html"
     },
     {
-      "source": "/coach/hub",
-      "destination": "/coach-centre.html"
-    },
-    {
-      "source": "/coach/hub.html",
+      "source": "/coach/centre",
       "destination": "/coach-centre.html"
     },
     {
@@ -66,7 +62,7 @@
       "permanent": false
     },
     {
-      "source": "/:path((?!coach(?:/|$)|assets/|hub\\.html$|practice\\.html$|index\\.html$|crm\\.html$|favicon).+)",
+      "source": "/:path((?!coach(?:/|$)|assets/|coach-centre\\.html$|practice\\.html$|index\\.html$|crm\\.html$|favicon).+)",
       "destination": "https://vos-coach.web.app/:path",
       "permanent": false
     }

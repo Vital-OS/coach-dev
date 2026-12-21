@@ -22,6 +22,7 @@ class CoachServerTest(unittest.IsolatedAsyncioTestCase):
         for path, text in [(self.catalog, "catalog"), (self.coach, "coach")]:
             path.mkdir()
             (path / "index.html").write_text(text)
+        (self.coach / "coach-centre.html").write_text("coach")
         self.requests = []
 
     @asynccontextmanager
@@ -49,19 +50,26 @@ class CoachServerTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((await client.get("/")).text, "catalog")
             self.assertEqual((await client.get("/catalog-ui/")).text, "catalog")
             self.assertEqual((await client.get("/coach/")).text, "coach")
-            self.assertEqual((await client.get("/coach", follow_redirects=False)).headers["location"], "/coach/")
+            self.assertEqual((await client.get("/coach", follow_redirects=False)).headers["location"], "/coach/centre")
             self.assertEqual((await client.head("/")).content, b"")
             self.assertEqual((await client.get("/assets/missing.js")).status_code, 404)
             self.assertEqual((await client.get("/coach/assets/missing.js")).status_code, 404)
             self.assertTrue((await client.get("/_coach/health")).json()["catalog_ready"])
         self.assertFalse(self.requests)
 
-    async def test_fitness_path_serves_catalog_by_default(self):
-        async with self.client() as client:
-            self.assertEqual((await client.get("/fitness/")).text, "catalog")
-            health = (await client.get("/_coach/health")).json()
-            self.assertTrue(health["fitness_frontend_ready"])
-        self.assertFalse(self.requests)
+    async def test_local_frontends(self):
+        with patch("pathlib.Path.home", return_value=self.root):
+            async with self.client() as client:
+                for name in ("fitness", "fuel", "relax"):
+                    dist = self.root / ".local" / f"{name}-dev" / "dist"
+                    url = f"/{name}/"
+                    self.assertEqual((await client.get(url)).status_code, 503)
+                    dist.mkdir(parents=True)
+                    (dist / "index.html").write_text(name)
+                    self.assertEqual((await client.get(url)).text, name)
+                    self.assertEqual((await client.get(url+"missing.js")).status_code, 404)
+                self.assertTrue((await client.get("/_coach/health")).json()["fitness_frontend_ready"])
+                self.assertEqual((await client.get("/api/jobs/bookmarks")).status_code, 403)
 
     async def test_fitness_path_legacy_spa_via_env(self):
         spa = self.root / "fitness-spa"

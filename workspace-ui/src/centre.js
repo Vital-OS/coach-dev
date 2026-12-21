@@ -1,5 +1,5 @@
 import { mount } from './csuite-run.js'
-import { mountHubCopilot } from './hub-copilot.js'
+import { mountCentreCopilot } from './centre-copilot.js'
 
 // C-Suite lebt in der Zentrale (vitalos-prod), nicht unter /coach/* auf dem Laptop.
 // data-runtime bleibt nur für echte Laptop-Oberflächen (Lokal, Shell, Legacy-COO-React).
@@ -21,4 +21,4 @@ if (run && !local && !location.hostname.endsWith('.ts.net')) {
   mount(run)
 }
 
-mountHubCopilot(document.body, document.querySelector('main'))
+mountCentreCopilot(document.body, document.querySelector('main'))
