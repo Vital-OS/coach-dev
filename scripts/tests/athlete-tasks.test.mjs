@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { openTasks } from '../app/athleteData.js'
+import { openTasks } from '../../src/app/athleteData.js'
 
 test('only a confirmed client reply closes the matching coach assignment', () => {
   const task = { senderRole: 'coach', id: 'one', body: 'Aufgabe · Gehen' }

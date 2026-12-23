@@ -13,6 +13,7 @@ fi
 
 git diff --quiet "$prev" HEAD -- \
   workspace-ui \
+  pnpm-workspace.yaml \
   vercel.json \
   scripts/prepare-workspace-cloud.mjs \
   scripts/vercel-ignore.sh
