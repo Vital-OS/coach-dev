@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T18:03:04+00:00",
+  "generated_at": "2026-12-23T18:06:48+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T18:02:19Z",
+   "pushed_at": "2026-12-23T18:06:19Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "3ec11579 2026-12-23T19:01:26+01:00"
+   "master_head": "8b659298 2026-12-23T19:05:28+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3ec1157963f0e157de17ec8893b407f4210b6d50"
+   "sha": "8b6592980ec940f75af94600ba391860e9758496"
   },
   "commits": [
+   {
+    "sha": "8b659298",
+    "date": "2026-12-23T19:05:28+01:00",
+    "author": "nimmsel23",
+    "subject": "src/: app/, backend/ und die Alias-Links liegen unter src/"
+   },
    {
     "sha": "3ec11579",
     "date": "2026-12-23T19:01:26+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T13:12:23+01:00",
     "author": "nimmsel23",
     "subject": "Link Coach C-Suite dashboards separately from Lagezelt (#273)"
-   },
-   {
-    "sha": "46d9a81e",
-    "date": "2026-12-23T10:06:28+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(Hosting): Direkte Coach-Submodule in eigenem Schritt auschecken (#270)"
    }
   ],
   "activity": [
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-23",
-    "n": 24
+    "n": 25
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Deploy Coach",
     "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-23T18:02:30Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51401589670",
-    "sha": "3ec1157"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T18:06:22Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51402391712",
+    "sha": "8b65929"
    },
    {
     "name": "Check (Coach)",
@@ -249,18 +249,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T18:02:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51401562274",
-    "sha": "3ec1157"
+    "created_at": "2026-12-23T18:06:22Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51402391702",
+    "sha": "8b65929"
    },
    {
-    "name": "Deploy Coach",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-23T18:02:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51401562191",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-23T18:04:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51402063570",
     "sha": "3ec1157"
    },
    {
@@ -282,26 +282,6 @@
     "created_at": "2026-12-23T15:32:04Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51369803378",
     "sha": "1c500dc"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "feat/coachdeck-identity",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-23T12:56:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337727710",
-    "sha": "baae70a"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "feat/coachdeck-identity",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T12:56:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337727253",
-    "sha": "baae70a"
    }
   ],
   "issues": [
