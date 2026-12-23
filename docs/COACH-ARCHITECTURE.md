@@ -16,6 +16,31 @@ coach-dev/                  Coach product and pnpm workspace root
   backend/fitness/catalog/kb/ Separate Fitness catalog repo
 ```
 
+## CoachDeck und Athletenportal als zusätzliche Schichten
+
+Der Coach Hub (`vos-coach.vercel.app`) und die Coach-PWA (`vos-coach.web.app`)
+bleiben eigenständig und direkt nutzbar. Bestehende Einstiege, Berechtigungen
+und Schreibwege bleiben erhalten. Beide neuen Oberflächen sind optional.
+
+- CoachDeck bündelt für den Coach die Betreuung über mehrere Klienten hinweg.
+- Das Athletenportal (`/athlet.html`) zeigt dem angemeldeten Klienten seine
+  freigegebenen Inhalte. Fitness, Fuel, Relax und Memoirs bleiben direkt nutzbar.
+
+CoachDeck nutzt für Portalaufgaben die Firebase-UID des verknüpften
+Workspaces und das Gespräch unter `coachConversations/{uid}/messages`.
+Der Coach sendet `Aufgabe · <Text>`, das Portal antwortet mit
+`Erledigt · <Nachrichten-ID> · <Text>`. Das separate Prototyp-Board
+(`/api/tasks`) erhält keine Kopie. Das Portal wertet die letzten 100
+Nachrichten aus. CoachDeck kann auch ältere Aufgaben zeigen.
+
+Die [Identity Bridge der Zentrale](https://github.com/nimmsel23/vos/blob/main/IDENTITY-BRIDGE.md)
+nutzt `vitalos-prod` für interne Rollen. Die APIs `/v1/registry` und
+`/api/workspace` erteilen keine Coach-Rechte in `fitness-aos`. Für den
+Portalzugriff braucht CoachDeck weiterhin ein ID-Token aus `fitness-aos`.
+Die lokale Projektprüfung dient der Fehlererkennung. Firestore prüft die
+Identität und die Rechte für das jeweilige Gespräch. Weder ein identischer
+UID-Text noch eine Supabase-Rolle ersetzt diese Prüfung.
+
 ## Checkout and updates
 
 ```sh

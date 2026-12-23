@@ -10,7 +10,12 @@ test('CoachDeck and the portal use one conversation task and one completion', {
   skip: !deck && 'Set COACHDECK_DIR to run the cross-repository test',
 }, async (t) => {
   const { portalTasks } = await import(pathToFileURL(resolve(deck, 'lib/portalTasks.ts')))
-  const token = 'test.' + Buffer.from(JSON.stringify({ sub: 'coach' })).toString('base64url') + '.test'
+  const makeToken = (project, exp = Date.now() / 1000 + 300) => 'test.' + Buffer.from(JSON.stringify({
+    sub: 'coach', aud: project, iss: 'https://securetoken.google.com/' + project, exp,
+  })).toString('base64url') + '.test'
+  assert.throws(() => portalTasks('athlete', makeToken('vitalos-prod')))
+  assert.throws(() => portalTasks('athlete', makeToken('fitness-aos', 1)))
+  const token = makeToken('fitness-aos')
   const tasks = portalTasks('athlete', token)
   const rows = []
   t.mock.method(globalThis, 'fetch', async (url, opts) => {
