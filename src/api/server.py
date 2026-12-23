@@ -486,6 +486,9 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     app.include_router(local_traction_router)
     from coach_workspace_api import router as workspace_router
     app.include_router(workspace_router)
+    from coach_auth_role import create_router as create_auth_role_router
+    from coach_local_plans import clients_root as _clients_root
+    app.include_router(create_auth_role_router(root_provider=_clients_root))
     from coach_tailnet_login import create_router as create_tailnet_login_router
     app.include_router(create_tailnet_login_router())
     from coach_org import create_router as create_org_router
