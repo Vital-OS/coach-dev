@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T12:57:38+00:00",
+  "generated_at": "2026-12-23T15:17:58+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T12:57:14Z",
+   "pushed_at": "2026-12-23T15:17:33Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "bc97d2ac 2026-12-23T13:57:11+01:00"
+   "master_head": "70662801 2026-12-23T16:16:57+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "bc97d2acd5d3e58f3005c33fdfc560055c261775"
+   "sha": "70662801f58d83c09884af55d8eb411015259717"
   },
   "commits": [
+   {
+    "sha": "70662801",
+    "date": "2026-12-23T16:16:57+01:00",
+    "author": "nimmsel23",
+    "subject": "Toten Alias @aliase entfernt"
+   },
+   {
+    "sha": "79cfe79d",
+    "date": "2026-12-23T16:13:59+01:00",
+    "author": "nimmsel23",
+    "subject": "Apps als einzelne Gitlinks unter modules/, backend als Gitlink, Fremd-Apps und Overlay entfernt"
+   },
    {
     "sha": "bc97d2ac",
     "date": "2026-12-23T13:57:11+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-21T13:14:08+01:00",
     "author": "nimmsel23",
     "subject": "refactor(app): localToday lokal statt UTC, doppelte Tab-Views zusammengezogen"
-   },
-   {
-    "sha": "5b7ec0c0",
-    "date": "2026-12-21T12:03:55+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(fuel): partial Coverage behält percent_of_dach — Python-Endpunkt + omega3Coverage relativ + bunt"
-   },
-   {
-    "sha": "1833b3ee",
-    "date": "2026-12-21T12:03:26+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: Zen-Modus als zentraler UiMode-Wrapper mit Laufzeit-Config (Owner-Wunsch 2026-12-12)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-23",
-    "n": 9
+    "n": 11
    }
   ],
   "workflows": [
@@ -237,21 +237,31 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-23T12:57:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337776146",
-    "sha": "bc97d2a"
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-23T15:17:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51366666962",
+    "sha": "7066280"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-23T15:17:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51366666927",
+    "sha": "7066280"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T12:57:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337742202",
-    "sha": "ba3bd51"
+    "conclusion": "skipped",
+    "created_at": "2026-12-23T12:59:50Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51338254727",
+    "sha": "bc97d2a"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -267,8 +277,8 @@
     "name": "Check (Coach)",
     "branch": "feat/coachdeck-identity",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-23T12:56:59Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337727253",
     "sha": "baae70a"
@@ -312,16 +322,6 @@
     "created_at": "2026-12-23T12:54:39Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337284762",
     "sha": "8727642"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T12:27:19Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51332063339",
-    "sha": "c9ccbce"
    },
    {
     "name": "Check (Coach)",
@@ -472,36 +472,6 @@
     "created_at": "2026-12-23T09:05:07Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293559158",
     "sha": "dd8bee1"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/coach-direct-submodules",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T09:04:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293395461",
-    "sha": "40f1df8"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/coach-direct-submodules",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T09:04:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293395344",
-    "sha": "40f1df8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/coach-direct-submodules",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-23T09:04:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293395310",
-    "sha": "40f1df8"
    }
   ],
   "issues": [
@@ -992,8 +962,21 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Coach):master",
+    "text": "„Check (Coach)“ auf master ist rot (failure, 7066280)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51366666962"
+   },
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 7066280)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51366666927"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
