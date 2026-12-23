@@ -32,7 +32,10 @@ jobs:
       - name: Checkout direct Coach submodules
         env:
           GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
-        run: git -c credential.https://github.com.helper='!gh auth git-credential' submodule update --init --checkout
+        run: |
+          git -c credential.https://github.com.helper='!gh auth git-credential' submodule update --init --checkout
+          # Die KB liegt im Backend-Submodul (backend/fitness/catalog/kb).
+          git -C backend -c credential.https://github.com.helper='!gh auth git-credential' submodule update --init fitness/catalog/kb
 
       - name: Fetch exercise JSON at each nested pin
         run: |
