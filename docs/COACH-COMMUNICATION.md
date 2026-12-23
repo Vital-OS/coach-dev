@@ -1,5 +1,7 @@
 # Coach ↔ Klient: Kommunikation
 
+[CoachDeck und Athletenportal · Aufgaben, Berechtigungen und Tests](COACHDECK-PORTAL.md)
+
 Stand: 2026-11-01. Technischer und fachlicher Einstieg für den Gesprächsbereich.
 Betrieb, Testbefehle, Freigabe und Fehlerbilder stehen im
 [Runbook](COACH-COMMUNICATION-RUNBOOK.md).
