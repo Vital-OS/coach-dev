@@ -67,6 +67,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
         run: git -c credential.https://github.com.helper='!gh auth git-credential' submodule update --init --checkout
 
+      - name: Fetch exercise JSON at each nested pin
+        run: |
+          for root in backend/fitness/catalog/kb modules/plan; do
+            revision=$(git -C "$root" rev-parse HEAD:vendor/free-exercise-db)
+            mkdir -p "$root/vendor/free-exercise-db/dist"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/$revision/dist/exercises.json" -o "$root/vendor/free-exercise-db/dist/exercises.json"
+          done
+
+
       - name: Workspace-Pfade setzen
         run: |
           echo "FITNESS_ROOT=$GITHUB_WORKSPACE/fitness-app" >> "$GITHUB_ENV"
