@@ -9,7 +9,7 @@ export default [
   { ignores: ['**/dist/**', '**/dist-*/**', '**/.firebase/**', 'gas-*/**'] },
   js.configs.recommended,
   {
-    files: ['app/src/**/*.{js,jsx,mjs}', 'workspace-ui/src/**/*.{js,jsx,mjs}'],
+    files: ['src/app/src/**/*.{js,jsx,mjs}', 'workspace-ui/src/**/*.{js,jsx,mjs}'],
     plugins: { react: reactPlugin },
     languageOptions: {
       ecmaVersion: 2022,
@@ -30,7 +30,7 @@ export default [
     },
   },
   {
-    files: ['scripts/**/*.mjs', 'app/vite.config.js', 'workspace-ui/*.js', 'workspace-ui/tests/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'src/app/vite.config.js', 'workspace-ui/*.js', 'workspace-ui/tests/**/*.mjs'],
     languageOptions: { globals: { ...globals.node } },
   },
 ];

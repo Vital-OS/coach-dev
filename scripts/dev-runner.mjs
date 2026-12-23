@@ -8,7 +8,7 @@ const vite = spawn(
   [
     fileURLToPath(new URL('../node_modules/vite/bin/vite.js', import.meta.url)),
     '--config',
-    'app/vite.config.js',
+    'src/app/vite.config.js',
     '--mode',
     'coach',
     '--open',

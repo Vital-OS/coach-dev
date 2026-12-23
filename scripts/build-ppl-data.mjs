@@ -14,7 +14,7 @@ import * as yaml from 'js-yaml'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
 const EXERCISES_DIR = join(kbDir(), 'exercises')
-const OUT_DIR = join(REPO_ROOT, 'app/src/lib/db/firestore')
+const OUT_DIR = join(REPO_ROOT, 'src/app/src/lib/db/firestore')
 
 const UNREVIEWED_FILES = new Set(['unreviewed_wger.yml'])
 

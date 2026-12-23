@@ -8,10 +8,10 @@
   "files": {
     "ignoreUnknown": true,
     "includes": [
-      "app/src/**/*.{js,jsx,mjs,cjs,ts,tsx}",
+      "src/app/src/**/*.{js,jsx,mjs,cjs,ts,tsx}",
       "workspace-ui/**/*.{js,jsx,mjs,cjs,ts,tsx}",
-      "app/*.js",
-      "app/*.cjs",
+      "src/app/*.js",
+      "src/app/*.cjs",
       "scripts/**/*.mjs",
       "scripts/**/*.js",
       "scripts/**/*.cjs",
