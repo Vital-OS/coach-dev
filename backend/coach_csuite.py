@@ -408,7 +408,7 @@ def _zentrale_mcp_servers() -> dict:
         servers["coach-api"]["env"] = {"COACH_MCP_ENV_FILE": str(env_file)}
     espo_key = Path.home() / ".local/share/espocrm-local/api-key.txt"
     if espo_key.is_file():
-        espo_mcp = COACH_MCP_SERVER_PATH.parent.parent / "mcp/espocrm.py"
+        espo_mcp = COACH_MCP_SERVER_PATH.parent.parent / "backend/mcp/espocrm.py"
         servers["espocrm"] = {"command": "python3", "args": [str(espo_mcp), str(espo_key)]}
     return servers
 
