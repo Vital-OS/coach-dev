@@ -1,6 +1,6 @@
 # Lokale Module: ein Checkout je Repo
 
-Alle VitalOS-Repos liegen in `~/.local` auf einer Ebene (`coach-dev`, `plan-dev`, `fitness-dev`, `vitalos`, `backend`, `kb`, `6pack-dev` …).
+Alle VitalOS-Repos liegen in `~/.local` auf einer Ebene (`coach-dev`, `plan-dev`, `fitness-dev`, `vitalos`, `backend`, `6pack-dev` …).
 Es gibt je Repo genau einen Checkout. Die Apps liegen physisch in `vitalos/src/apps/*`, `~/.local/<name>-dev` sind Symlinks darauf.
 
 Muster in `coach-dev`, `fitness-dev`, `plan-dev`, `backend` (und analog `vitalos`):
@@ -11,4 +11,4 @@ Muster in `coach-dev`, `fitness-dev`, `plan-dev`, `backend` (und analog `vitalos
   Bestehende Klone werden nicht gelöscht, sondern samt Git-Verzeichnis nach `~/.local/_modul-backup/<repo>/` verschoben.
 - Relative Pfade rechnet das Skript von der echten Lage aus (Vite und Node lösen Symlinks auf).
 
-KB: `~/.local/kb` (mit `vendor/free-exercise-db`). `scripts/kb-dir.mjs` nimmt `FITNESS_KB_DIR`, sonst diesen Pfad.
+KB: `~/.local/backend/fitness/catalog/kb` (Submodul des Fitness-Backends, mit `vendor/free-exercise-db`). `scripts/kb-dir.mjs` nimmt `FITNESS_KB_DIR`, sonst diesen Pfad.
