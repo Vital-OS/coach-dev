@@ -171,7 +171,7 @@ class PageChatTests(unittest.TestCase):
 
     def test_server_wires_the_header(self):
         from pathlib import Path
-        text = Path(__file__).resolve().parents[2].joinpath("backend", "server.py").read_text(encoding="utf-8")
+        text = Path(__file__).resolve().parents[2].joinpath("src", "backend", "server.py").read_text(encoding="utf-8")
         self.assertIn("PrivateNetworkHeader", text)
         self.assertIn("allow_private_network=True", text)
 

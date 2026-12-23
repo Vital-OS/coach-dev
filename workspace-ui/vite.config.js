@@ -1,4 +1,4 @@
-import appConfig from '../app/vite.config.js'
+import appConfig from '../src/app/vite.config.js'
 import { resolve } from 'node:path'
 
 // Reuse the pinned Plan aliases and API proxy, but own the workspace entries/output.

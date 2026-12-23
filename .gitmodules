@@ -22,7 +22,7 @@
 	path = modules/fitness
 	url = https://github.com/Vital-OS/fitness-dev.git
 [submodule "backend"]
-	path = backend/backend
+	path = src/backend/backend
 	url = https://github.com/Vital-OS/backend.git
 [submodule "free-exercise-db"]
 	path = modules/free-exercise-db

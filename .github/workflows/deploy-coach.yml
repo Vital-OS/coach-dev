@@ -25,7 +25,7 @@ on:
       - '.gitmodules'
       - 'pnpm-workspace.yaml'
       - 'modules/plan'
-      - 'app/**'
+      - 'src/app/**'
       - 'workspaces/**'
       - 'modules/kb'
       - 'scripts/**'
