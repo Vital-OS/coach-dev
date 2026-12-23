@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 class RuntimePayloadTest(unittest.TestCase):
     def test_runtime_only_and_persistent_data(self):
