@@ -2,7 +2,7 @@
 # Lokales Firebase-Video-Werkzeug über den bestehenden Coach-Server ausliefern.
 set -euo pipefail
 coach_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-video_root="${SIXPACK_ROOT:-$coach_root/modules/plan/training/6pack}"
+video_root="${SIXPACK_ROOT:-$coach_root/src/modules/plan/training/6pack}"
 if [[ ! -f "$video_root/video-control.html" ]]; then
   printf '%s\n' "Plan training source missing: $video_root" >&2
   exit 1

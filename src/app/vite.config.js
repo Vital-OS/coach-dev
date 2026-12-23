@@ -32,7 +32,7 @@ function fixVitePreloadMarkers() {
 }
 
 // plan-dev stammt aus einem Fitness-Tab und importiert noch Dateien, die nur Fitness hält.
-// Coach trägt diesen Code selbst (app/src): fehlt ein relativer Import in modules/plan/src, gilt dieselbe Datei aus app/src.
+// Coach trägt diesen Code selbst (app/src): fehlt ein relativer Import in src/modules/plan/src, gilt dieselbe Datei aus app/src.
 function planFallbackToCoach() {
   const planSrc = realpathSync(resolve(sharedPlanRoot(), 'src'))
   return {
@@ -50,9 +50,9 @@ function planFallbackToCoach() {
   }
 }
 
-// 6Pack: lokal relativ als Nachbar-Repo (../6pack-dev), in der CI als Gitlink modules/6pack.
+// 6Pack: lokal relativ als Nachbar-Repo (../6pack-dev), in der CI als Gitlink src/modules/6pack.
 function sixpackRoot() {
-  const c = [resolve(__dirname, '../../../6pack-dev'), resolve(__dirname, '../../modules/6pack')]
+  const c = [resolve(__dirname, '../../../6pack-dev'), resolve(__dirname, '../modules/6pack')]
   return c.find((d) => existsSync(resolve(d, 'sixpack.css'))) || c[1]
 }
 

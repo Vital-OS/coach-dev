@@ -2,7 +2,7 @@
   "name": "Coach-Workspace",
   "repos": [
     {"id":"coach","path":".","branch":"master","role":"Coach-Oberfläche, Backends und Werkzeuge","apps":[{"name":"Coach","path":"."}]},
-    {"id":"plan","path":"modules/plan","branch":"master","role":"Eigenständige Plan-App","apps":[{"name":"Plan","path":"."}]},
-    {"id":"fitness-kb","path":"modules/kb","branch":"main","role":"Separater Trainingskatalog und Wissensbasis","apps":[]}
+    {"id":"plan","path":"src/modules/plan","branch":"master","role":"Eigenständige Plan-App","apps":[{"name":"Plan","path":"."}]},
+    {"id":"fitness-kb","path":"src/modules/kb","branch":"main","role":"Separater Trainingskatalog und Wissensbasis","apps":[]}
   ]
 }

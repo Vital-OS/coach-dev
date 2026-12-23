@@ -7,12 +7,12 @@ import { fileURLToPath } from 'node:url'
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 import { homedir } from 'node:os'
 
-// Die KB ist das Repo Vital-OS/fitness, eingehängt als Gitlink modules/kb (lokal Link auf den zentralen Checkout); die CI setzt FITNESS_KB_DIR.
+// Die KB ist das Repo Vital-OS/fitness, eingehängt als Gitlink src/modules/kb (lokal Link auf den zentralen Checkout); die CI setzt FITNESS_KB_DIR.
 export const KB_CANDIDATES = [
   process.env.FITNESS_KB_DIR,
-  join(REPO_ROOT, 'modules/kb'),
+  join(REPO_ROOT, 'src/modules/kb'),
   join(homedir(), '.local/backend/fitness/catalog/kb'),
-  join(REPO_ROOT, 'src/backend/backend/fitness/catalog/kb'),
+  join(REPO_ROOT, 'src/modules/backend/fitness/catalog/kb'),
   join(REPO_ROOT, '..', 'backend/fitness/catalog/kb'),
   join(REPO_ROOT, 'fitness/catalog/kb'),
 ].filter(Boolean)
