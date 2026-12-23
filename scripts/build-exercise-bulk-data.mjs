@@ -14,7 +14,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
 const KB_DIR = kbDir()
 const EXERCISES_DIR = join(KB_DIR, 'exercises')
-// free-exercise-db ist Submodul der KB (vendor/free-exercise-db), lokal einmal unter ~/.local/kb.
+// free-exercise-db ist Submodul der KB (vendor/free-exercise-db), lokal einmal im Backend (~/.local/backend/fitness/catalog/kb).
 const YUHONAS_JSON = join(KB_DIR, 'vendor/free-exercise-db/dist/exercises.json')
 const OUT_FILE = join(REPO_ROOT, 'app/src/lib/db/firestore/exerciseBulkData.generated.js')
 
