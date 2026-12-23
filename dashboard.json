@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T18:06:48+00:00",
+  "generated_at": "2026-12-23T18:49:25+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T18:06:19Z",
+   "pushed_at": "2026-12-23T18:48:55Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "8b659298 2026-12-23T19:05:28+01:00"
+   "master_head": "0cae701d 2026-12-23T19:48:46+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "8b6592980ec940f75af94600ba391860e9758496"
+   "sha": "0cae701de6bf1ad57d5506305d530c257e97d404"
   },
   "commits": [
+   {
+    "sha": "0cae701d",
+    "date": "2026-12-23T19:48:46+01:00",
+    "author": "nimmsel23",
+    "subject": "Bereinigung: byte-identische Kopien aus fitness-dev entfernt"
+   },
+   {
+    "sha": "62c6b541",
+    "date": "2026-12-23T19:13:40+01:00",
+    "author": "nimmsel23",
+    "subject": "src/api (Coach-Backend) und src/modules (alle Gitlinks inkl. backend)"
+   },
    {
     "sha": "8b659298",
     "date": "2026-12-23T19:05:28+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-23T13:55:13+01:00",
     "author": "nimmsel23",
     "subject": "Coach Hub um CoachDeck und Athletenportal ergänzen (#275)"
-   },
-   {
-    "sha": "c9ccbce3",
-    "date": "2026-12-23T13:27:16+01:00",
-    "author": "nimmsel23",
-    "subject": "Athletenportal: Aufgaben, Tagesübersicht, optionale Konto-Synchronisierung; Build- und CI-Fixes (#274)"
-   },
-   {
-    "sha": "bc1c043e",
-    "date": "2026-12-23T13:12:23+01:00",
-    "author": "nimmsel23",
-    "subject": "Link Coach C-Suite dashboards separately from Lagezelt (#273)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-23",
-    "n": 25
+    "n": 27
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T18:06:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51402391712",
-    "sha": "8b65929"
+    "created_at": "2026-12-23T18:48:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51411096202",
+    "sha": "0cae701"
    },
    {
     "name": "Check (Coach)",
@@ -249,19 +249,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T18:06:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51402391702",
-    "sha": "8b65929"
+    "created_at": "2026-12-23T18:48:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51411095910",
+    "sha": "0cae701"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-23T18:04:47Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51402063570",
-    "sha": "3ec1157"
+    "created_at": "2026-12-23T18:08:52Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51402906133",
+    "sha": "8b65929"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -770,7 +770,7 @@
    "live": "https://vos-coach.web.app",
    "apk": null,
    "twa_apk": null,
-   "twa_pending": true
+   "twa_pending": false
   }
  },
  "assessment": {
