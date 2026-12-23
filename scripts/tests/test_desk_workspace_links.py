@@ -4,7 +4,7 @@ import re
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SQL = (ROOT / "supabase/migrations/20261130173009_desk_workspace_links.sql").read_text()
 
 

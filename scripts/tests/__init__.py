@@ -3,7 +3,7 @@
 import sys as _sys
 from pathlib import Path as _Path
 
-_root = _Path(__file__).resolve().parents[1]
+_root = _Path(__file__).resolve().parents[2]
 for _p in (_root / "backend", _root / "backend" / "backend"):
     if _p.is_dir() and str(_p) not in _sys.path:
         _sys.path.insert(0, str(_p))

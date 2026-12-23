@@ -20,7 +20,7 @@ from coach_workspace_stand import (
 import coach_workspace_stand as stand
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class Response:

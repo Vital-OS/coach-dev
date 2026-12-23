@@ -10,9 +10,17 @@ test('CoachDeck and the portal use one conversation task and one completion', {
   skip: !deck && 'Set COACHDECK_DIR to run the cross-repository test',
 }, async (t) => {
   const { portalTasks } = await import(pathToFileURL(resolve(deck, 'lib/portalTasks.ts')))
-  const makeToken = (project, exp = Date.now() / 1000 + 300) => 'test.' + Buffer.from(JSON.stringify({
-    sub: 'coach', aud: project, iss: 'https://securetoken.google.com/' + project, exp,
-  })).toString('base64url') + '.test'
+  const makeToken = (project, exp = Date.now() / 1000 + 300) =>
+    'test.' +
+    Buffer.from(
+      JSON.stringify({
+        sub: 'coach',
+        aud: project,
+        iss: 'https://securetoken.google.com/' + project,
+        exp,
+      }),
+    ).toString('base64url') +
+    '.test'
   assert.throws(() => portalTasks('athlete', makeToken('vitalos-prod')))
   assert.throws(() => portalTasks('athlete', makeToken('fitness-aos', 1)))
   const token = makeToken('fitness-aos')
@@ -36,9 +44,16 @@ test('CoachDeck and the portal use one conversation task and one completion', {
   assert.deepEqual(openTasks([assignment]), [assignment])
   assert.equal((await tasks.list())[0].done, false)
   const reply = { senderRole: 'client', body: 'Erledigt · one · Spaziergang' }
-  rows.push({ document: { name: 'done_one', fields: {
-    senderRole: { stringValue: reply.senderRole }, body: { stringValue: reply.body }, createdAt: { timestampValue: '2026-01-02' },
-  } } })
+  rows.push({
+    document: {
+      name: 'done_one',
+      fields: {
+        senderRole: { stringValue: reply.senderRole },
+        body: { stringValue: reply.body },
+        createdAt: { timestampValue: '2026-01-02' },
+      },
+    },
+  })
   assert.deepEqual(openTasks([assignment, reply]), [])
   assert.equal((await tasks.list())[0].done, true)
 })
