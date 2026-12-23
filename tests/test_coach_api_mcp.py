@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVER = ROOT / "mcp" / "server.py"
+SERVER = ROOT / "backend" / "mcp" / "server.py"
 TOKEN = "token-darf-nicht-in-der-antwort-stehen"
 
 ROUTES = {
@@ -247,7 +247,7 @@ class CoachApiMcpTests(unittest.TestCase):
         self.assertIn("timed out", reply["result"]["content"][0]["text"])
 
     def test_smoke_script_lists_tools(self):
-        proc = subprocess.run([sys.executable, str(ROOT / "mcp" / "smoke.py")], capture_output=True, timeout=8, check=False)
+        proc = subprocess.run([sys.executable, str(ROOT / "backend" / "mcp" / "smoke.py")], capture_output=True, timeout=8, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr.decode())
         text = proc.stdout.decode()
         self.assertIn("server: coach-api", text)
