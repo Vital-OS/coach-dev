@@ -1,0 +1,14 @@
+# Lokale Module: ein Checkout je Repo
+
+Alle VitalOS-Repos liegen in `~/.local` auf einer Ebene (`coach-dev`, `plan-dev`, `fitness-dev`, `vitalos`, `backend`, `kb`, `6pack-dev` …).
+Es gibt je Repo genau einen Checkout. Die Apps liegen physisch in `vitalos/src/apps/*`, `~/.local/<name>-dev` sind Symlinks darauf.
+
+Muster in `coach-dev`, `fitness-dev`, `plan-dev`, `backend` (und analog `vitalos`):
+- Im Repo bleiben **Gitlink und `.gitmodules`**. Die CI und frische Klone checken so aus.
+- Lokal ist jedes Modul ein **relativer Symlink** auf den einen Checkout daneben, keine zweite Kopie.
+- `submodule.<name>.ignore = all` steht nur in der lokalen `.git/config`, damit `git status` die Symlinks nicht meldet.
+- Gesetzt wird das mit `~/.local/bin/vos-link-modules [--apply] <repo> …`. Ohne `--apply` ist es ein Probelauf.
+  Bestehende Klone werden nicht gelöscht, sondern samt Git-Verzeichnis nach `~/.local/_modul-backup/<repo>/` verschoben.
+- Relative Pfade rechnet das Skript von der echten Lage aus (Vite und Node lösen Symlinks auf).
+
+KB: `~/.local/kb` (mit `vendor/free-exercise-db`). `scripts/kb-dir.mjs` nimmt `FITNESS_KB_DIR`, sonst diesen Pfad.

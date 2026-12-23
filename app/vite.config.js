@@ -1,7 +1,7 @@
 import { sharedPlanRoot } from '../scripts/shared-plan.mjs'
 import { sharedFitnessRoot } from '../scripts/shared-fitness-root.mjs'
 import { kbDir } from '../scripts/kb-dir.mjs'
-import { existsSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { copyFileSync } from 'fs'
@@ -34,7 +34,7 @@ function fixVitePreloadMarkers() {
 // plan-dev stammt aus einem Fitness-Tab und importiert noch Dateien, die nur Fitness hält.
 // Coach trägt diesen Code selbst (app/src): fehlt ein relativer Import in modules/plan/src, gilt dieselbe Datei aus app/src.
 function planFallbackToCoach() {
-  const planSrc = resolve(sharedPlanRoot(), 'src')
+  const planSrc = realpathSync(resolve(sharedPlanRoot(), 'src'))
   return {
     name: 'plan-fallback-to-coach',
     enforce: 'pre',
