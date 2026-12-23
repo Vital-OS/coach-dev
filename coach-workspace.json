@@ -3,6 +3,6 @@
   "repos": [
     {"id":"coach","path":".","branch":"master","role":"Coach-Oberfläche, Backends und Werkzeuge","apps":[{"name":"Coach","path":"."}]},
     {"id":"plan","path":"modules/plan","branch":"master","role":"Eigenständige Plan-App","apps":[{"name":"Plan","path":"."}]},
-    {"id":"fitness-kb","path":"~/.local/backend/fitness/catalog/kb","branch":"main","role":"Separater Trainingskatalog und Wissensbasis","apps":[]}
+    {"id":"fitness-kb","path":"modules/kb","branch":"main","role":"Separater Trainingskatalog und Wissensbasis","apps":[]}
   ]
 }
