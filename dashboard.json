@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T15:24:14+00:00",
+  "generated_at": "2026-12-23T15:27:36+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T15:23:43Z",
+   "pushed_at": "2026-12-23T15:26:53Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "fa6018e6 2026-12-23T16:23:40+01:00"
+   "master_head": "1c500dc3 2026-12-23T16:26:50+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "fa6018e64bdcf0bc192553083ce90553e63b444b"
+   "sha": "1c500dc3633c4c6f8706e68251437eb47c4fc08a"
   },
   "commits": [
+   {
+    "sha": "1c500dc3",
+    "date": "2026-12-23T16:26:50+01:00",
+    "author": "nimmsel23",
+    "subject": "CI: KB im Backend-Submodul mit auschecken"
+   },
    {
     "sha": "fa6018e6",
     "date": "2026-12-23T16:23:40+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-21T13:34:21+01:00",
     "author": "nimmsel23",
     "subject": "docs: Begriffspaar App (app/) und Desktop (workspace-ui, desktop, server.py)"
-   },
-   {
-    "sha": "3b91e386",
-    "date": "2026-12-21T13:33:32+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: App.jsx/main.jsx als Kopie aus fitness-dev kennzeichnen, nie Coach-Einstieg"
    }
   ],
   "activity": [
@@ -229,39 +229,39 @@
    },
    {
     "day": "2026-12-23",
-    "n": 13
+    "n": 14
    }
   ],
   "workflows": [
    {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T15:23:45Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368002021",
-    "sha": "fa6018e"
-   },
-   {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T15:23:45Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368001880",
-    "sha": "fa6018e"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T15:26:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368692484",
+    "sha": "1c500dc"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T15:26:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368692005",
+    "sha": "1c500dc"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-23T15:22:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51367698837",
-    "sha": "26d4f12"
+    "created_at": "2026-12-23T15:26:27Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368590254",
+    "sha": "fa6018e"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -412,36 +412,6 @@
     "created_at": "2026-12-23T09:06:13Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293775222",
     "sha": "0b622fc"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/portal-pinned-checkout",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T09:06:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293767793",
-    "sha": "aaba24b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/portal-pinned-checkout",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-23T09:06:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293767775",
-    "sha": "aaba24b"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/portal-pinned-checkout",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T09:06:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293767743",
-    "sha": "aaba24b"
    }
   ],
   "issues": [
@@ -449,7 +419,7 @@
     "number": 277,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-23T15:18:05Z",
-    "updated_at": "2026-12-23T15:20:15Z",
+    "updated_at": "2026-12-23T15:24:27Z",
     "labels": [
      "dashboard"
     ],
@@ -934,21 +904,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, fa6018e)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368002021"
-   },
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, fa6018e)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368001880"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
