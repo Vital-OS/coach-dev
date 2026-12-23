@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process'
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const planRoot =
-  ['modules/plan', 'plan-app', 'plan-dev'].map((n) => join(repoRoot, n)).find(existsSync) ||
+  ['src/modules/plan', 'plan-app', 'plan-dev'].map((n) => join(repoRoot, n)).find(existsSync) ||
   join(repoRoot, '..', 'plan-dev')
 const script = join(planRoot, 'scripts/exercise-data.mjs')
 if (!existsSync(script)) {

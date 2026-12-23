@@ -5,4 +5,4 @@ Description=coach-dev Wochenplan-Entwurf (Issue #47)
 [Service]
 Type=oneshot
 WorkingDirectory=%h/dev/coach-dev
-ExecStart=/usr/bin/python3 %h/.local/coach-dev/backend/coach_weekplan.py
+ExecStart=/usr/bin/python3 %h/.local/coach-dev/src/api/coach_weekplan.py

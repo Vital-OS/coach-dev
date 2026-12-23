@@ -27,7 +27,7 @@ const sibling = (names) => {
   if (!dir) throw new Error(`Checkout fehlt: ${candidates.join(' | ')}`)
   return dir
 }
-const PLAN = sibling(['modules/plan', 'plan-app', 'plan-dev'])
+const PLAN = sibling(['src/modules/plan', 'plan-app', 'plan-dev'])
 
 const SKIP_DIRS = new Set([
   '.git',

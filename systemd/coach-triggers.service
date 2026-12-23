@@ -7,4 +7,4 @@ Description=Coach: Rhythmus-Trigger erzeugen Check-in-Entwürfe in der HITL-Queu
 [Service]
 Type=oneshot
 WorkingDirectory=%h/dev/coach-dev
-ExecStart=/usr/bin/python3 %h/.local/coach-dev/backend/coach_triggers.py
+ExecStart=/usr/bin/python3 %h/.local/coach-dev/src/api/coach_triggers.py

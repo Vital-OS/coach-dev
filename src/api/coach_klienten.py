@@ -55,7 +55,7 @@ SKIPPED_PATHS |= {"/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"}
 
 
 async def run_plan_push(client: str, dry_run: bool = False) -> tuple[int, dict]:
-    args = [PUSH_PYTHON, str(ROOT / "src" / "backend" / "coach_plan_push.py"), client] + (["--dry-run"] if dry_run else [])
+    args = [PUSH_PYTHON, str(ROOT / "src" / "api" / "coach_plan_push.py"), client] + (["--dry-run"] if dry_run else [])
     proc = await asyncio.create_subprocess_exec(
         *args, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
     out, err = await proc.communicate()

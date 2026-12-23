@@ -8,7 +8,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "backend"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "api"))
 
 import coach_pulse as cp
 
