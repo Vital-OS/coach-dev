@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T15:17:58+00:00",
+  "generated_at": "2026-12-23T15:20:05+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T15:17:33Z",
+   "pushed_at": "2026-12-23T15:19:36Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "70662801 2026-12-23T16:16:57+01:00"
+   "master_head": "26d4f126 2026-12-23T16:19:33+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "70662801f58d83c09884af55d8eb411015259717"
+   "sha": "26d4f126e92eca1319a7e53f1ee4974c14bbf9f3"
   },
   "commits": [
+   {
+    "sha": "26d4f126",
+    "date": "2026-12-23T16:19:33+01:00",
+    "author": "nimmsel23",
+    "subject": "video-control nicht als Gitlink führen (privates Repo, CI kann es nicht klonen)"
+   },
    {
     "sha": "70662801",
     "date": "2026-12-23T16:16:57+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-21T13:27:49+01:00",
     "author": "nimmsel23",
     "subject": "docs: Einstiege und Begriffe am Code korrigiert (Coach-Portal, Weiterleitungen, App.jsx)"
-   },
-   {
-    "sha": "1bcb84a8",
-    "date": "2026-12-21T13:14:08+01:00",
-    "author": "nimmsel23",
-    "subject": "refactor(app): localToday lokal statt UTC, doppelte Tab-Views zusammengezogen"
    }
   ],
   "activity": [
@@ -229,39 +229,39 @@
    },
    {
     "day": "2026-12-23",
-    "n": 11
+    "n": 12
    }
   ],
   "workflows": [
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T15:17:36Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51366666962",
-    "sha": "7066280"
-   },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-23T15:17:36Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51366666927",
-    "sha": "7066280"
+    "created_at": "2026-12-23T15:19:39Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51367104090",
+    "sha": "26d4f12"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-23T15:19:38Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51367103690",
+    "sha": "26d4f12"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-23T12:59:50Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51338254727",
-    "sha": "bc97d2a"
+    "created_at": "2026-12-23T15:18:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51366912123",
+    "sha": "7066280"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -442,39 +442,20 @@
     "created_at": "2026-12-23T09:06:10Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293767743",
     "sha": "aaba24b"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/portal-checkout-ephemeral",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T09:05:07Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293559543",
-    "sha": "dd8bee1"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/portal-checkout-ephemeral",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T09:05:07Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293559530",
-    "sha": "dd8bee1"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/portal-checkout-ephemeral",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-23T09:05:07Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293559158",
-    "sha": "dd8bee1"
    }
   ],
   "issues": [
+   {
+    "number": 277,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-23T15:18:05Z",
+    "updated_at": "2026-12-23T15:18:05Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/277",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 263,
     "title": "fuel CLI: Zutaten-Katalog nach Firestore syncen, pots add --zutat",
@@ -939,15 +920,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/131",
     "author": "nimmsel23"
-   },
-   {
-    "number": 126,
-    "title": "Klientenplan: KI-Smart-Vorschlag als editierbaren Entwurf",
-    "created_at": "2026-12-05T23:36:55Z",
-    "updated_at": "2026-12-06T01:12:07Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/126",
-    "author": "nimmsel23"
    }
   ],
   "pulls": [],
@@ -966,15 +938,15 @@
   "signals": [
    {
     "level": "red",
-    "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 7066280)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51366666962"
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 26d4f12)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51367104090"
    },
    {
     "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, 7066280)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51366666927"
+    "key": "ci:Check (Coach):master",
+    "text": "„Check (Coach)“ auf master ist rot (failure, 26d4f12)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51367103690"
    }
   ],
   "ai": null,
