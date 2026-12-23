@@ -61,6 +61,7 @@ jobs:
         with:
           # Coach pins its own KB. Nested legacy gitlinks lack a .gitmodules URL.
           submodules: true
+          persist-credentials: false
           token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Workspace-Pfade setzen
