@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T09:06:14+00:00",
+  "generated_at": "2026-12-23T09:07:08+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T09:06:07Z",
+   "pushed_at": "2026-12-23T09:06:31Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "5317ef58 2026-12-23T10:05:20+01:00"
+   "master_head": "46d9a81e 2026-12-23T10:06:28+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5317ef584f3c27ee28f4d4334b732c34dc4104b6"
+   "sha": "46d9a81eca8b1b3b661a507e3c47f6890760d5b5"
   },
   "commits": [
+   {
+    "sha": "46d9a81e",
+    "date": "2026-12-23T10:06:28+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(Hosting): Direkte Coach-Submodule in eigenem Schritt auschecken (#270)"
+   },
+   {
+    "sha": "df8d3823",
+    "date": "2026-12-23T10:06:22+01:00",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump postcss-selector-parser (#271)"
+   },
    {
     "sha": "5317ef58",
     "date": "2026-12-23T10:05:20+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-21T12:03:01+01:00",
     "author": "nimmsel23",
     "subject": "Merge remote-tracking branch 'origin/codex/coach-workspace-start' into claude/merge-docs"
-   },
-   {
-    "sha": "a2bb73de",
-    "date": "2026-12-20T20:29:39+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(submodules): video-control auf master (23147e3: eigene Hosting-Site vos-video-control)"
-   },
-   {
-    "sha": "a6b5711f",
-    "date": "2026-12-20T19:21:08+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge remote-tracking branch 'origin/master' into codex/coach-local-dec17"
    }
   ],
   "activity": [
@@ -229,10 +229,60 @@
    },
    {
     "day": "2026-12-23",
-    "n": 3
+    "n": 5
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T09:07:04Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293938482",
+    "sha": "46d9a81"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T09:06:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293832578",
+    "sha": "46d9a81"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T09:06:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293832533",
+    "sha": "46d9a81"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/postcss-selector-parser-6.1.6",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-23T09:06:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293777390",
+    "sha": "0b622fc"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/postcss-selector-parser-6.1.6",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-23T09:06:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293777195",
+    "sha": "0b622fc"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/postcss-selector-parser-6.1.6",
@@ -244,21 +294,11 @@
     "sha": "0b622fc"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-12-23T09:06:12Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293774487",
-    "sha": "5317ef5"
-   },
-   {
     "name": "Merge-Agent",
     "branch": "codex/portal-pinned-checkout",
     "event": "pull_request",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-23T09:06:10Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293767793",
     "sha": "aaba24b"
@@ -277,31 +317,11 @@
     "name": "Check (Coach)",
     "branch": "codex/portal-pinned-checkout",
     "event": "pull_request",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-23T09:06:10Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293767743",
     "sha": "aaba24b"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T09:05:23Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293613330",
-    "sha": "5317ef5"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T09:05:23Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293613316",
-    "sha": "5317ef5"
    },
    {
     "name": "Merge-Agent",
@@ -412,36 +432,6 @@
     "created_at": "2026-12-23T07:52:09Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51280274474",
     "sha": "b870cc6"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/vite-6.4.6",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-21T12:40:35Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802765203",
-    "sha": "9fd12fe"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/vite-6.4.6",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-21T12:40:35Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802764736",
-    "sha": "9fd12fe"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/vite-6.4.6",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-21T12:40:35Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/50802764726",
-    "sha": "9fd12fe"
    }
   ],
   "issues": [
@@ -449,7 +439,7 @@
     "number": 266,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-21T13:17:04Z",
-    "updated_at": "2026-12-23T09:05:18Z",
+    "updated_at": "2026-12-23T09:06:21Z",
     "labels": [
      "dashboard"
     ],
@@ -899,37 +889,30 @@
     ],
     "url": "https://github.com/Vital-OS/coach-dev/issues/169",
     "author": "nimmdaniel"
-   }
-  ],
-  "pulls": [
-   {
-    "number": 271,
-    "title": "chore(deps-dev): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /klienten-ui/konsole-src",
-    "created_at": "2026-12-23T09:06:08Z",
-    "updated_at": "2026-12-23T09:06:09Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/271",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/klienten-ui/konsole-src/postcss-selector-parser-6.1.6",
-    "base": "master",
-    "draft": false
    },
    {
-    "number": 270,
-    "title": "fix(Hosting): Direkte Coach-Submodule in eigenem Schritt auschecken",
-    "created_at": "2026-12-23T09:06:07Z",
-    "updated_at": "2026-12-23T09:06:07Z",
+    "number": 168,
+    "title": "Plan-Zustellung an Klienten via Firebase/Firestore (Fitness/Ernährung/Entspannung)",
+    "created_at": "2026-12-09T11:52:19Z",
+    "updated_at": "2026-12-09T11:52:19Z",
+    "labels": [
+     "enhancement",
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/168",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 131,
+    "title": "Impeccable init: PRODUCT.md für Coach erstellen",
+    "created_at": "2026-12-06T12:46:55Z",
+    "updated_at": "2026-12-06T12:46:55Z",
     "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/270",
-    "author": "nimmsel23",
-    "head": "codex/portal-pinned-checkout",
-    "base": "master",
-    "draft": false
+    "url": "https://github.com/Vital-OS/coach-dev/issues/131",
+    "author": "nimmsel23"
    }
   ],
+  "pulls": [],
   "live_sites": [
    "https://vos-coach.web.app"
   ],
@@ -941,21 +924,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 5317ef5)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293613330"
-   },
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, 5317ef5)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293613316"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
