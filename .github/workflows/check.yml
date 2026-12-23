@@ -26,10 +26,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          # Coach pins its own KB. Nested legacy gitlinks lack a .gitmodules URL.
-          submodules: true
           persist-credentials: false
-          token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      # Nested legacy gitlinks have no URL. Only initialize Coach's own pins.
+      - name: Checkout direct Coach submodules
+        env:
+          GH_TOKEN: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: git -c credential.https://github.com.helper='!gh auth git-credential' submodule update --init --checkout
 
       - name: Supabase migration filenames
         run: |
