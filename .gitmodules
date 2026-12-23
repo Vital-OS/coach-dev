@@ -28,4 +28,4 @@
 	url = https://github.com/Vital-OS/fitness-dev.git
 [submodule "backend"]
 	path = backend
-	url = https://github.com/nimmsel23/backend.git
+	url = https://github.com/Vital-OS/backend.git
