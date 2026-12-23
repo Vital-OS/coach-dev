@@ -31,7 +31,7 @@ def _is_tailnet_ip(host: str) -> bool:
 
 ROOT = Path(__file__).resolve().parent.parent
 # Coach-owned copy of the former plan-dev runtime/ (coach-dev#14).
-PLAN_RUNTIME = ROOT / 'plan_runtime'
+PLAN_RUNTIME = ROOT / 'backend' / 'plan_runtime'
 
 def load_plan_module(name):
     spec = importlib.util.spec_from_file_location(f'coach_plan_{name}', PLAN_RUNTIME / f'{name}.py')
@@ -42,7 +42,7 @@ def load_plan_module(name):
 
 def load_taskwarrior_module():
     # Coach-owned copy — plan-dev removed fitness/plan_tasks.py (b91e309).
-    source = ROOT / 'plan_tasks.py'
+    source = ROOT / 'backend' / 'plan_tasks.py'
     spec = importlib.util.spec_from_file_location('coach_plan_tasks', source)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
