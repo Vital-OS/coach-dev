@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T23:09:18+00:00",
+  "generated_at": "2026-12-23T23:11:34+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T23:08:49Z",
+   "pushed_at": "2026-12-23T23:10:48Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "f39f0f8c 2026-12-24T00:08:02+01:00"
+   "master_head": "4bd5d37a 2026-12-24T00:09:19+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "f39f0f8c18776d10abba7abfc8f5fea534274a57"
+   "sha": "4bd5d37acf6ec8fa256caf69ed7cdc8006fa5bcb"
   },
   "commits": [
+   {
+    "sha": "4bd5d37a",
+    "date": "2026-12-24T00:09:19+01:00",
+    "author": "nimmsel23",
+    "subject": "refactor(coach-api): Stammdaten nicht mehr ueber die API ausliefern"
+   },
    {
     "sha": "f39f0f8c",
     "date": "2026-12-24T00:08:02+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T18:17:45+01:00",
     "author": "nimmsel23",
     "subject": "Alias-Symlinks (*-app, kb) im Repo, Pin backend auf 136dee97"
-   },
-   {
-    "sha": "f433d872",
-    "date": "2026-12-23T18:11:27+01:00",
-    "author": "nimmsel23",
-    "subject": "KB (Vital-OS/fitness) als eigener Gitlink modules/kb, nicht mehr verschachtelt im Backend"
    }
   ],
   "activity": [
@@ -234,34 +234,34 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T23:11:29Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51460818729",
+    "sha": "4bd5d37"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T23:08:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51460376570",
-    "sha": "f39f0f8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-23T23:01:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51459114707",
-    "sha": "34cca97"
+    "created_at": "2026-12-23T23:10:50Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51460710064",
+    "sha": "4bd5d37"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T22:59:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51458680659",
-    "sha": "34cca97"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T23:10:50Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51460710036",
+    "sha": "4bd5d37"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -385,6 +385,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 283,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-23T23:09:33Z",
+    "updated_at": "2026-12-23T23:09:33Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/283",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 232,
     "title": "Klientenreise E2E-Smoke-Test: Anfrage → Buchung → Freischaltung → Plan → Client-App",
@@ -849,17 +860,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/126",
     "author": "nimmsel23"
-   },
-   {
-    "number": 119,
-    "title": "Repo-Struktur und Doku aufräumen (Epic)",
-    "created_at": "2026-12-05T15:19:28Z",
-    "updated_at": "2026-12-05T15:20:08Z",
-    "labels": [
-     "epic"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/119",
-    "author": "nimmsel23"
    }
   ],
   "pulls": [],
@@ -874,15 +874,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, 34cca97)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51458680659"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
