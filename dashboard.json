@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T19:18:39+00:00",
+  "generated_at": "2026-12-23T19:39:20+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T19:18:12Z",
+   "pushed_at": "2026-12-23T19:38:54Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,132 +18,132 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "e6d0f7a1 2026-12-23T20:18:10+01:00"
+   "master_head": "a6b692ed 2026-12-23T20:37:44+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e6d0f7a1dc040a0b034f0088a962f7e2f54a15db"
+   "sha": "a6b692ed5d4d12b276e0d83876c7ee841b8a60fa"
   },
   "commits": [
    {
-    "sha": "e6d0f7a1",
+    "sha": "a6b692ed",
+    "date": "2026-12-23T20:37:44+01:00",
+    "author": "nimmsel23",
+    "subject": "pnpm-lock: Plan-Importer unter modules/plan"
+   },
+   {
+    "sha": "a5f7eb08",
+    "date": "2026-12-23T20:37:17+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge remote-tracking branch 'origin/master' into chore/fremd-apps-entfernen2"
+   },
+   {
+    "sha": "0fdd53d1",
     "date": "2026-12-23T20:18:10+01:00",
     "author": "nimmsel23",
     "subject": "Follow Plan workspace move in pnpm lockfile importer (#279)"
    },
    {
-    "sha": "856d063a",
+    "sha": "407656fe",
+    "date": "2026-12-23T20:17:59+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge remote-tracking branch 'origin/master' into chore/fremd-apps-entfernen2"
+   },
+   {
+    "sha": "43cc294d",
     "date": "2026-12-23T20:15:53+01:00",
     "author": "nimmsel23",
     "subject": "Restore CoachDeck task tests after src move, skip core-js postinstall and pin Relax #38 (#278)"
    },
    {
-    "sha": "0cae701d",
-    "date": "2026-12-23T19:48:46+01:00",
+    "sha": "04255077",
+    "date": "2026-12-23T20:08:51+01:00",
     "author": "nimmsel23",
-    "subject": "Bereinigung: byte-identische Kopien aus fitness-dev entfernt"
+    "subject": "modules/ wieder im Root, Cloud-Run-Dateien und Pfade angepasst"
    },
    {
-    "sha": "62c6b541",
+    "sha": "a816acf7",
     "date": "2026-12-23T19:13:40+01:00",
     "author": "nimmsel23",
     "subject": "src/api (Coach-Backend) und src/modules (alle Gitlinks inkl. backend)"
    },
    {
-    "sha": "8b659298",
+    "sha": "1d4afd07",
     "date": "2026-12-23T19:05:28+01:00",
     "author": "nimmsel23",
     "subject": "src/: app/, backend/ und die Alias-Links liegen unter src/"
    },
    {
-    "sha": "3ec11579",
+    "sha": "43173e70",
     "date": "2026-12-23T19:01:26+01:00",
     "author": "nimmsel23",
     "subject": "tests/ nach scripts/tests/ verschoben"
    },
    {
-    "sha": "9ec20007",
+    "sha": "43a58c56",
     "date": "2026-12-23T18:59:47+01:00",
     "author": "nimmsel23",
     "subject": "Pfade nach dem Umzug nach backend/ nachgezogen (mcp, plan_push, Test-Backends)"
    },
    {
-    "sha": "bcb14cb1",
+    "sha": "e7707e4e",
     "date": "2026-12-23T18:55:09+01:00",
     "author": "nimmsel23",
     "subject": "plan_tasks, plan_runtime, mcp nach backend/; Doppelte entfernt"
    },
    {
-    "sha": "8466830b",
+    "sha": "6054516e",
     "date": "2026-12-23T18:44:32+01:00",
     "author": "nimmsel23",
     "subject": "Coach-Backend nach backend/: server.py und coach_*.py, allgemeines Backend als Gitlink backend/backend"
    },
    {
-    "sha": "2d788584",
+    "sha": "d07d19cc",
     "date": "2026-12-23T18:17:45+01:00",
     "author": "nimmsel23",
     "subject": "Alias-Symlinks (*-app, kb) im Repo, Pin backend auf 136dee97"
    },
    {
-    "sha": "a3184f84",
+    "sha": "f433d872",
     "date": "2026-12-23T18:11:27+01:00",
     "author": "nimmsel23",
     "subject": "KB (Vital-OS/fitness) als eigener Gitlink modules/kb, nicht mehr verschachtelt im Backend"
    },
    {
-    "sha": "9a3d3146",
+    "sha": "48750f0f",
     "date": "2026-12-23T17:35:09+01:00",
     "author": "nimmsel23",
     "subject": "KB gehört ins Fitness-Backend (backend/fitness/catalog/kb), nicht in eigenen Ordner"
    },
    {
-    "sha": "9dcc1f19",
+    "sha": "42ec0a65",
     "date": "2026-12-23T17:30:09+01:00",
     "author": "nimmsel23",
     "subject": "free-exercise-db als eigener Gitlink (modules/free-exercise-db)"
    },
    {
-    "sha": "70ddf637",
+    "sha": "0f168758",
     "date": "2026-12-23T16:55:15+01:00",
     "author": "nimmsel23",
     "subject": "Plan-Fallback über realpath, Doku zum lokalen Modul-Muster"
    },
    {
-    "sha": "b6d8347e",
+    "sha": "931ca7e7",
     "date": "2026-12-23T16:43:21+01:00",
     "author": "nimmsel23",
     "subject": "KB fix unter ~/.local/kb, free-exercise-db als KB-Submodul"
    },
    {
-    "sha": "1c500dc3",
+    "sha": "7a063464",
     "date": "2026-12-23T16:26:50+01:00",
     "author": "nimmsel23",
     "subject": "CI: KB im Backend-Submodul mit auschecken"
    },
    {
-    "sha": "fa6018e6",
+    "sha": "384a4e0a",
     "date": "2026-12-23T16:23:40+01:00",
     "author": "nimmsel23",
     "subject": "backend-Submodul zeigt auf Vital-OS/backend (öffentlich)"
-   },
-   {
-    "sha": "26d4f126",
-    "date": "2026-12-23T16:19:33+01:00",
-    "author": "nimmsel23",
-    "subject": "video-control nicht als Gitlink führen (privates Repo, CI kann es nicht klonen)"
-   },
-   {
-    "sha": "70662801",
-    "date": "2026-12-23T16:16:57+01:00",
-    "author": "nimmsel23",
-    "subject": "Toten Alias @aliase entfernt"
-   },
-   {
-    "sha": "79cfe79d",
-    "date": "2026-12-23T16:13:59+01:00",
-    "author": "nimmsel23",
-    "subject": "Apps als einzelne Gitlinks unter modules/, backend als Gitlink, Fremd-Apps und Overlay entfernt"
    }
   ],
   "activity": [
@@ -229,36 +229,56 @@
    },
    {
     "day": "2026-12-23",
-    "n": 29
+    "n": 32
    }
   ],
   "workflows": [
+   {
+    "name": "Clasp push",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-23T19:38:59Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51421156460",
+    "sha": "a6b692e"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T19:18:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51417002488",
-    "sha": "e6d0f7a"
+    "created_at": "2026-12-23T19:38:59Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51421156379",
+    "sha": "a6b692e"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T19:38:59Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51421156278",
+    "sha": "a6b692e"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-23T19:18:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416954581",
-    "sha": "856d063"
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-23T19:20:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51417524669",
+    "sha": "e6d0f7a"
    },
    {
     "name": "Check (Coach)",
     "branch": "fix/plan-lock-importer",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-23T19:17:56Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416941027",
     "sha": "5eff4cc"
@@ -282,16 +302,6 @@
     "created_at": "2026-12-23T19:17:56Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416940704",
     "sha": "5eff4cc"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T19:15:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416542408",
-    "sha": "856d063"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -335,6 +345,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 280,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-23T19:18:49Z",
+    "updated_at": "2026-12-23T19:18:49Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/280",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 232,
     "title": "Klientenreise E2E-Smoke-Test: Anfrage → Buchung → Freischaltung → Plan → Client-App",
@@ -799,17 +820,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/126",
     "author": "nimmsel23"
-   },
-   {
-    "number": 119,
-    "title": "Repo-Struktur und Doku aufräumen (Epic)",
-    "created_at": "2026-12-05T15:19:28Z",
-    "updated_at": "2026-12-05T15:20:08Z",
-    "labels": [
-     "epic"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/119",
-    "author": "nimmsel23"
    }
   ],
   "pulls": [],
@@ -824,15 +834,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, 856d063)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416542408"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
