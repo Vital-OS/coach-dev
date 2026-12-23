@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const sources = process.env.COACH_CATALOG_SOURCE
   ? [resolve(process.env.COACH_CATALOG_SOURCE)]
-  : [resolve(root, 'catalog-ui'), resolve(root, 'fitness-app/catalog-ui'), resolve(root, '../fitness-dev/catalog-ui')]
+  : [resolve(root, 'catalog-ui'), resolve(root, '../fitness-dev/catalog-ui')]
 const source = sources.find((path) => existsSync(resolve(path, 'src/App.jsx')))
 if (!source) throw new Error('Catalog UI source missing. Set COACH_CATALOG_SOURCE to the existing catalog-ui checkout.')
 const vite = resolve(source, 'node_modules/vite/bin/vite.js')

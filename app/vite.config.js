@@ -1,10 +1,11 @@
 import { sharedPlanRoot } from '../scripts/shared-plan.mjs'
 import { sharedFitnessRoot } from '../scripts/shared-fitness-root.mjs'
-import { fitnessOverlay } from '../modules/plan/vite-fitness-overlay.mjs'
+import { kbDir } from '../scripts/kb-dir.mjs'
+import { existsSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { copyFileSync } from 'fs'
-import { resolve } from 'path'
+import { dirname, resolve } from 'path'
 
 const BACKEND = 'http://localhost:9150'
 // Vite-Root ist app/; Repo-Root bleibt darüber (website/, fitness/, modules/, dist-coach/).
@@ -30,6 +31,31 @@ function fixVitePreloadMarkers() {
   }
 }
 
+// plan-dev stammt aus einem Fitness-Tab und importiert noch Dateien, die nur Fitness hält.
+// Coach trägt diesen Code selbst (app/src): fehlt ein relativer Import in modules/plan/src, gilt dieselbe Datei aus app/src.
+function planFallbackToCoach() {
+  const planSrc = resolve(sharedPlanRoot(), 'src')
+  return {
+    name: 'plan-fallback-to-coach',
+    enforce: 'pre',
+    async resolveId(source, importer, opts) {
+      if (!importer || !source.startsWith('.') || !importer.startsWith(planSrc)) return null
+      const hit = await this.resolve(source, importer, { ...opts, skipSelf: true })
+      if (hit) return null
+      const rel = resolve(dirname(importer), source).slice(planSrc.length)
+      const alt = resolve(__dirname, 'src') + rel
+      const found = await this.resolve(alt, undefined, { ...opts, skipSelf: true })
+      return found || null
+    },
+  }
+}
+
+// 6Pack: lokal relativ als Nachbar-Repo (../6pack-dev), in der CI als Gitlink modules/6pack.
+function sixpackRoot() {
+  const c = [resolve(__dirname, '../../6pack-dev'), resolve(__dirname, '../modules/6pack')]
+  return c.find((d) => existsSync(resolve(d, 'sixpack.css'))) || c[1]
+}
+
 export default defineConfig(async ({ mode }) => {
   const isFirebase = mode === 'firebase' || mode === 'coach'
   const isCoach = mode === 'coach'
@@ -43,7 +69,7 @@ export default defineConfig(async ({ mode }) => {
     // Whitescreen). Core4/Door/Game/Fuel haben denselben Fix schon.
     base: './',
     plugins: [
-      fitnessOverlay({ planRoot: sharedPlanRoot(), fitnessRoot: sharedFitnessRoot() }),
+      planFallbackToCoach(),
       react(),
       fixVitePreloadMarkers(),
       // crm.html liegt im Repo-Root; als Build-Input darf es nicht außerhalb des
@@ -61,15 +87,16 @@ export default defineConfig(async ({ mode }) => {
       preserveSymlinks: false,
       alias: {
         '@plan': resolve(sharedPlanRoot(), 'src'),
+        '@6pack': sixpackRoot(),
         '@src': resolve(__dirname, './src'),
         '@db': resolve(__dirname, './src/lib/db/index.firestore.app.js'),
         '@fitness-db': resolve(__dirname, './src/lib/db'),
         '@utils': resolve(__dirname, './src/lib/utils.js'),
         '@cloud/firebase.js': resolve(__dirname, './src/firebase.js'),
         '@firebase-config': resolve(__dirname, './firebase.config.js'),
-        '@aliase': resolve(repoRoot, 'fitness/catalog/kb/aliases.yml'),
+        '@aliase': resolve(kbDir(), 'aliases.yml'),
         // Plan-Submodul (ab 1b4ddc93) importiert @kb/* statt Relativpfade — Alias wie in plan-dev.
-        '@kb': resolve(repoRoot, 'fitness/catalog/kb'),
+        '@kb': kbDir(),
         '@fitness/components': resolve(__dirname, './src/components'),
         '@fitness/constants': resolve(__dirname, './src/constants'),
         '@fitness': resolve(__dirname, './src'),
@@ -143,7 +170,7 @@ export default defineConfig(async ({ mode }) => {
       rollupOptions: {
         input: isCoach
           ? {
-              athlete: resolve(__dirname, "athlet.html"),
+              athlete: resolve(__dirname, 'athlet.html'),
               shell: resolve(__dirname, 'coach-shell.html'),
               index: resolve(__dirname, 'index.html'),
               coach: resolve(__dirname, 'coach.html'),

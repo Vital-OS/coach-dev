@@ -24,11 +24,6 @@ on:
     paths:
       - '.gitmodules'
       - 'pnpm-workspace.yaml'
-      - '6pack-app'
-      - 'fitness-app'
-      - 'fuel-app'
-      - 'journal-app'
-      - 'relax-app'
       - 'modules/plan'
       - 'app/**'
       - 'workspaces/**'
@@ -78,7 +73,6 @@ jobs:
 
       - name: Workspace-Pfade setzen
         run: |
-          echo "FITNESS_ROOT=$GITHUB_WORKSPACE/fitness-app" >> "$GITHUB_ENV"
           echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/backend/fitness/catalog/kb" >> "$GITHUB_ENV"
 
       - uses: pnpm/action-setup@v4

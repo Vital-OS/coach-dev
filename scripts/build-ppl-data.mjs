@@ -5,6 +5,7 @@
 // Yuhonas kommt nicht mehr als YAML-Dump (vendor/exercises.json + Runtime-Mirror).
 // "expert" wie im Python-Resolver: jede Datei in kb/exercises/ außer dem
 // wger-Dump zählt als approved.
+import { kbDir } from './kb-dir.mjs'
 import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -12,7 +13,7 @@ import * as yaml from 'js-yaml'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
-const EXERCISES_DIR = join(REPO_ROOT, 'fitness/catalog/kb/exercises')
+const EXERCISES_DIR = join(kbDir(), 'exercises')
 const OUT_DIR = join(REPO_ROOT, 'app/src/lib/db/firestore')
 
 const UNREVIEWED_FILES = new Set(['unreviewed_wger.yml'])

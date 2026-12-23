@@ -2,12 +2,7 @@
   "name": "Coach-Workspace",
   "repos": [
     {"id":"coach","path":".","branch":"master","role":"Coach-Oberfläche, Backends und Werkzeuge","apps":[{"name":"Coach","path":"."}]},
-    {"id":"fitness-app","path":"fitness-app","branch":"master","role":"Eigenständige Fitness-App","apps":[{"name":"Fitness","path":"."}]},
-    {"id":"6pack-app","path":"6pack-app","branch":"master","role":"Eigenständige Trainings-App","apps":[{"name":"6Pack","path":"."}]},
-    {"id":"fuel-app","path":"fuel-app","branch":"master","role":"Eigenständige Ernährungs-App","apps":[{"name":"Fuel","path":"."}]},
-    {"id":"journal-app","path":"journal-app","branch":"master","role":"Eigenständige Journal-App","apps":[{"name":"Journal","path":"."}]},
     {"id":"plan","path":"modules/plan","branch":"master","role":"Eigenständige Plan-App","apps":[{"name":"Plan","path":"."}]},
-    {"id":"relax-app","path":"relax-app","branch":"master","role":"Eigenständige Entspannungs-App","apps":[{"name":"Relax","path":"."}]},
     {"id":"fitness-kb","path":"backend/fitness/catalog/kb","branch":"main","role":"Separater Trainingskatalog und Wissensbasis","apps":[]}
   ]
 }
