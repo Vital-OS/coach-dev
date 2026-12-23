@@ -29,6 +29,7 @@
     "deploy:firebase": "firebase deploy --only hosting:coach",
     "firebase": "pnpm run build:firebase && pnpm run deploy:firebase",
     "deploy": "node scripts/deploy-runner.mjs",
+    "deploy:cloud:api": "./deploy.sh --cloud-run",
     "deploy:local": "./deploy.sh staging",
     "deploy:prod": "./deploy.sh prod",
     "preview": "vite preview --config src/app/vite.config.js --mode coach",

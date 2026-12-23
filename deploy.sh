@@ -9,8 +9,14 @@ usage() {
   printf '%s\n' \
     'Coach has no local staging/prod service deployment.' \
     'Use: ./deploy.sh seed-kb [--dry-run]  # seed ~/.aos/fitness/kb from fitness/catalog/kb' \
+    'Or:  ./deploy.sh --cloud-run [--iam-only]  # coach-api nach Cloud Run (deploy/cloud-run/deploy.sh)' \
     'Or:  npm run dev locally / bin/coach-release --yes for Firebase Hosting.' >&2
 }
+
+if [[ "${1:-}" == "--cloud-run" ]]; then
+  shift
+  exec "$ROOT/deploy/cloud-run/deploy.sh" "$@"
+fi
 
 if [[ "${1:-}" == "seed-kb" ]]; then
   shift
