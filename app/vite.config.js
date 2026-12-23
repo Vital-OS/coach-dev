@@ -94,7 +94,6 @@ export default defineConfig(async ({ mode }) => {
         '@utils': resolve(__dirname, './src/lib/utils.js'),
         '@cloud/firebase.js': resolve(__dirname, './src/firebase.js'),
         '@firebase-config': resolve(__dirname, './firebase.config.js'),
-        '@aliase': resolve(kbDir(), 'aliases.yml'),
         // Plan-Submodul (ab 1b4ddc93) importiert @kb/* statt Relativpfade — Alias wie in plan-dev.
         '@kb': kbDir(),
         '@fitness/components': resolve(__dirname, './src/components'),
