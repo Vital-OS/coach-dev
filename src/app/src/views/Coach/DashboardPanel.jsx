@@ -36,7 +36,12 @@ function FeedItem({ item }) {
 export default function DashboardPanel({ unread }) {
   const [profiles, setProfiles] = useState({})
   const [inquiries, setInquiries] = useState([])
-  const activity = useClientActivity(Object.keys(profiles))
+  // Nur echte Klienten (clientStatus 'client'); Freunde/Test und Ausgeblendete bleiben aus dem Feed.
+  const clientProfiles = useMemo(
+    () => Object.fromEntries(Object.entries(profiles).filter(([, p]) => p?.clientStatus === 'client')),
+    [profiles],
+  )
+  const activity = useClientActivity(Object.keys(clientProfiles))
 
   useEffect(() => {
     let active = true
@@ -60,12 +65,12 @@ export default function DashboardPanel({ unread }) {
   const feed = useMemo(
     () =>
       buildDashboardFeed({
-        unreadClients: unread?.unreadClients || [],
+        unreadClients: (unread?.unreadClients || []).filter((c) => clientProfiles[c?.uid]),
         inquiries,
         activityByUid: activity,
-        profiles,
+        profiles: clientProfiles,
       }),
-    [unread, inquiries, activity, profiles],
+    [unread, inquiries, activity, clientProfiles],
   )
 
   return (

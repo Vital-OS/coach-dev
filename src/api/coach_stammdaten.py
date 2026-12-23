@@ -31,17 +31,6 @@ def _ensure_clientctl():
     return rename, store, EDITABLE, CONTACT_EDITABLE
 
 
-def _ensure_insight():
-    """Briefing/Überfällig laufen über clientctl.insight (ruft das eigenständige `praxis`, nur lesend)."""
-    if str(CLIENTCTL_LIB) not in sys.path:
-        sys.path.insert(0, str(CLIENTCTL_LIB))
-    try:
-        from clientctl import insight
-    except ImportError as error:
-        raise HTTPException(503, f"clientctl nicht ladbar unter {CLIENTCTL_LIB}: {error}") from error
-    return insight
-
-
 def _root_env() -> None:
     os.environ["CLIENTS_ROOT"] = str(clients_root())
 
@@ -68,24 +57,6 @@ def create_router() -> APIRouter:
     @router.get("/root")
     def root_path():
         return {"ok": True, "path": str(clients_root())}
-
-    @router.get("/overdue")
-    def overdue(days: int = 14, include_contacts: bool = False):
-        insight = _ensure_insight()
-        _root_env()
-        try:
-            return {"ok": True, "clients": insight.overdue_data(days, include_contacts)}
-        except insight.InsightError as error:
-            raise HTTPException(502, str(error)) from error
-
-    @router.get("/{client_id}/briefing")
-    def briefing(client_id: str, days: int = 14):
-        insight = _ensure_insight()
-        _root_env()
-        try:
-            return {"ok": True, "briefing": insight.briefing_data(client_id, days)}
-        except insight.InsightError as error:
-            raise HTTPException(404 if "Kein Klient" in str(error) else 502, str(error)) from error
 
     @router.get("/{client_id}/path")
     def client_path(client_id: str):
