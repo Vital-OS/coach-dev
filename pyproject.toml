@@ -49,23 +49,23 @@ anatomy-agent = "anatomy_kb.cli:main"
 [tool.poetry]
 # Package liegt unter backend/backend/fitness (Gitlink auf Vital-OS/backend)
 packages = [
-    { include = "fitness", from = "src/modules/backend" },
+    { include = "fitness", from = "modules/backend" },
     { include = "db" },
-    { include = "anatomy_kb", from = "src/modules/backend/fitness/anatomy-kb" },
+    { include = "anatomy_kb", from = "modules/backend/fitness/anatomy-kb" },
 ]
 include = [
-    { path = "src/modules/backend/fitness/catalog/config.yml", format = ["sdist", "wheel"] },
-    { path = "src/modules/backend/fitness/catalog/data_source_priority.yml", format = ["sdist", "wheel"] },
-    { path = "src/modules/backend/fitness/catalog/py.typed", format = ["sdist", "wheel"] },
+    { path = "modules/backend/fitness/catalog/config.yml", format = ["sdist", "wheel"] },
+    { path = "modules/backend/fitness/catalog/data_source_priority.yml", format = ["sdist", "wheel"] },
+    { path = "modules/backend/fitness/catalog/py.typed", format = ["sdist", "wheel"] },
 ]
 exclude = [
-    "src/modules/backend/fitness/catalog/state",
-    "src/modules/backend/fitness/catalog/kb",
-    "src/modules/backend/fitness/tests",
-    "src/modules/backend/fitness/notifier/bin",
-    "src/modules/backend/fuel",
-    "src/modules/backend/functions",
-    "src/modules/backend/node",
+    "modules/backend/fitness/catalog/state",
+    "modules/backend/fitness/catalog/kb",
+    "modules/backend/fitness/tests",
+    "modules/backend/fitness/notifier/bin",
+    "modules/backend/fuel",
+    "modules/backend/functions",
+    "modules/backend/node",
 ]
 
 # Catch Python errors without introducing style churn in the existing backend.
@@ -74,7 +74,7 @@ required-version = "==0.17.6"
 target-version = "py311"
 force-exclude = true
 extend-exclude = [
-    ".claude", ".worktrees", ".fitness-dev", "fitness-kb", "vitalos", "website", "modules", "src/modules",
+    ".claude", ".worktrees", ".fitness-dev", "fitness-kb", "vitalos", "website", "modules", "modules",
     "klienten-python", "workspace", "workspaces", "archive",
 ]
 

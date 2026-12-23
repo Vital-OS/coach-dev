@@ -2,7 +2,7 @@
 # VitalOS remains a separate product repo and is not a workspace dependency.
 packages:
   - "."
-  - "src/modules/plan"
+  - "modules/plan"
 
 allowBuilds:
   '@firebase/util': true

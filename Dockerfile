@@ -4,10 +4,10 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app/backend:/app:/app/backend/fitness/anatomy-kb \
+    PYTHONPATH=/app/modules/backend:/app/src/api:/app:/app/modules/backend/fitness/anatomy-kb \
     COACH_HOST=0.0.0.0 \
     COACH_PORT=8080 \
-    COACH_FITNESS_BACKEND_ROOT=/app/backend \
+    COACH_FITNESS_BACKEND_ROOT=/app/modules/backend \
     COACH_ALIAS_PORT=0 \
     FITNESS_SYNC_OWNER=0
 
@@ -23,7 +23,16 @@ RUN pip install --no-cache-dir -r requirements-server.txt \
 # .dockerignore haelt node_modules/dist/.git etc. aus dem Context
 COPY . .
 
+# modules/backend ist ein Gitlink auf Vital-OS/backend (öffentlich) und kommt im Build-Kontext nur als Link/leer an:
+# den im Index gepinnten Stand (BACKEND_REF) laden. Pin ändern: `git ls-tree HEAD modules/backend`.
+ARG BACKEND_REF=136dee97a9d5219000c06e543690d2b72d882cf1
+RUN rm -rf /app/modules/backend && mkdir -p /app/modules/backend \
+    && python3 -c "import sys,urllib.request; urllib.request.urlretrieve('https://codeload.github.com/Vital-OS/backend/tar.gz/'+sys.argv[1], '/tmp/backend.tgz')" "$BACKEND_REF" \
+    && tar -xzf /tmp/backend.tgz -C /app/modules/backend --strip-components=1 \
+    && rm /tmp/backend.tgz \
+    && test -d /app/modules/backend/fitness
+
 # firebase-admin uses Application Default Credentials on Cloud Run (no key file).
 # Secrets from ~/.config/coach/backend.env go in via --set-secrets (see deploy/cloud-run/deploy.sh).
 EXPOSE 8080
-CMD ["python3", "server.py"]
+CMD ["python3", "src/api/server.py"]

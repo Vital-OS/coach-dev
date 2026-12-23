@@ -10,7 +10,7 @@ const barrel = `export * from ${JSON.stringify(macrosUrl)}; export {createRoutin
 registerHooks({
   resolve(specifier, context, next) {
     if (specifier.startsWith('@plan/'))
-      return { url: pathToFileURL(resolve('src/modules/plan/src', specifier.slice(6))).href, shortCircuit: true }
+      return { url: pathToFileURL(resolve('modules/plan/src', specifier.slice(6))).href, shortCircuit: true }
     if (specifier === 'firebase/firestore' || specifier.endsWith('/offline.js'))
       return { url: fakeUrl, shortCircuit: true }
     if (specifier === '@cloud/firebase.js' || specifier.endsWith('/firebase.js'))
@@ -71,7 +71,7 @@ test('Coach assignment creates client exercises as documents and keeps published
 })
 
 // Optional real-consumer check: no production dependency or Plan checkout required for Coach's own build.
-const planRoot = process.env.PLAN_SOURCE || resolve('src/modules/plan')
+const planRoot = process.env.PLAN_SOURCE || resolve('modules/plan')
 test('Actual Plan reader/logger consumes Coach publications; Coach reads Plan composer output', {
   skip: !planRoot,
 }, async () => {

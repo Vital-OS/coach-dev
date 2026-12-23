@@ -1,33 +1,33 @@
 [submodule "plan"]
-	path = src/modules/plan
+	path = modules/plan
 	url = https://github.com/Vital-OS/plan-dev.git
 	branch = master
 	ignore = dirty
 [submodule "6pack"]
-	path = src/modules/6pack
+	path = modules/6pack
 	url = https://github.com/Vital-OS/6pack-dev.git
 [submodule "relax"]
-	path = src/modules/relax
+	path = modules/relax
 	url = https://github.com/Vital-OS/relax-dev.git
 [submodule "fuel"]
-	path = src/modules/fuel
+	path = modules/fuel
 	url = https://github.com/Vital-OS/fuel-dev.git
 [submodule "journal"]
-	path = src/modules/journal
+	path = modules/journal
 	url = https://github.com/Vital-OS/journal-dev.git
 [submodule "skills"]
-	path = src/modules/skills
+	path = modules/skills
 	url = https://github.com/Vital-OS/skills-dev.git
 [submodule "fitness-dev"]
-	path = src/modules/fitness
+	path = modules/fitness
 	url = https://github.com/Vital-OS/fitness-dev.git
 [submodule "backend"]
-	path = src/modules/backend
+	path = modules/backend
 	url = https://github.com/Vital-OS/backend.git
 [submodule "free-exercise-db"]
-	path = src/modules/free-exercise-db
+	path = modules/free-exercise-db
 	url = https://github.com/yuhonas/free-exercise-db.git
 [submodule "kb"]
-	path = src/modules/kb
+	path = modules/kb
 	url = https://github.com/Vital-OS/fitness.git
 	branch = main

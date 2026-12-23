@@ -165,7 +165,7 @@ def fitness_workout_logs_for_uid(uid):
         known.add(workout_id)
     return workouts, available or bool(session_files), updated_at
 
-# Modules are loaded from Coach's own plan_runtime/, never from src/modules/plan or a sibling checkout.
+# Modules are loaded from Coach's own plan_runtime/, never from modules/plan or a sibling checkout.
 plans_module = load_plan_module('local_plans')
 
 

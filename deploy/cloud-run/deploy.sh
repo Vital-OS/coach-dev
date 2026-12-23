@@ -24,7 +24,7 @@ if [[ "${1:-}" != "--iam-only" ]]; then
     --region "$REGION" \
     --port 8080 \
     --allow-unauthenticated \
-    --set-env-vars "COACH_HOST=0.0.0.0,COACH_PORT=8080,COACH_ALIAS_PORT=0,FITNESS_SYNC_OWNER=0,COACH_FITNESS_BACKEND_ROOT=/app/backend,PYTHONPATH=/app/backend:/app:/app/backend/fitness/anatomy-kb" \
+    --set-env-vars "COACH_HOST=0.0.0.0,COACH_PORT=8080,COACH_ALIAS_PORT=0,FITNESS_SYNC_OWNER=0,COACH_FITNESS_BACKEND_ROOT=/app/modules/backend,PYTHONPATH=/app/modules/backend:/app/src/api:/app:/app/modules/backend/fitness/anatomy-kb" \
     --update-secrets "LINEAR_API_KEY=LINEAR_API_KEY:latest" \
     --min-instances 0 \
     --max-instances 5 \

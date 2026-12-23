@@ -34,7 +34,7 @@ def coach_backend_root() -> Path:
     """Domain packages live under …/backend/{fitness,fuel,…}."""
     return Path(os.environ.get(
         "COACH_BACKEND_ROOT",
-        os.environ.get("COACH_FITNESS_BACKEND_ROOT", ROOT / "src" / "modules" / "backend"),
+        os.environ.get("COACH_FITNESS_BACKEND_ROOT", ROOT / "modules" / "backend"),
     )).expanduser().resolve()
 API_PREFIXES = (
     "api", "fitness", "exercise", "exercises", "coverage", "blocks", "coaching-notes",
@@ -314,7 +314,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     relax_embedded = "relax" not in backends
     relax_app = None
     if relax_embedded:
-        loader_path = ROOT / "src" / "modules" / "backend" / "relax_api.py"
+        loader_path = ROOT / "modules" / "backend" / "relax_api.py"
         loader_spec = importlib.util.spec_from_file_location("coach_relax_loader", loader_path)
         if loader_spec is None or loader_spec.loader is None:
             raise RuntimeError(f"Cannot load Coach Relax route module: {loader_path}")

@@ -24,10 +24,10 @@ on:
     paths:
       - '.gitmodules'
       - 'pnpm-workspace.yaml'
-      - 'src/modules/plan'
+      - 'modules/plan'
       - 'src/app/**'
       - 'workspaces/**'
-      - 'src/modules/kb'
+      - 'modules/kb'
       - 'scripts/**'
       - 'firebase.json'
       - '.github/workflows/deploy-coach.yml'
@@ -65,7 +65,7 @@ jobs:
 
       - name: Fetch exercise JSON at each nested pin
         run: |
-          for root in src/modules/kb src/modules/plan; do
+          for root in modules/kb modules/plan; do
             revision=$(git -C "$root" rev-parse HEAD:vendor/free-exercise-db)
             mkdir -p "$root/vendor/free-exercise-db/dist"
             curl -fsSL --retry 3 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/$revision/dist/exercises.json" -o "$root/vendor/free-exercise-db/dist/exercises.json"
@@ -74,7 +74,7 @@ jobs:
 
       - name: Workspace-Pfade setzen
         run: |
-          echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/src/modules/kb" >> "$GITHUB_ENV"
+          echo "FITNESS_KB_DIR=$GITHUB_WORKSPACE/modules/kb" >> "$GITHUB_ENV"
 
       - uses: pnpm/action-setup@v4
         with:
