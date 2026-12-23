@@ -77,6 +77,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Coach and portal message contract
+        run: node --test tests/portal-contract.test.mjs
+
       - name: Install
         run: pnpm install --frozen-lockfile --ignore-scripts
 
