@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T12:27:40+00:00",
+  "generated_at": "2026-12-23T12:55:43+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T12:27:18Z",
+   "pushed_at": "2026-12-23T12:55:16Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "c9ccbce3 2026-12-23T13:27:16+01:00"
+   "master_head": "ba3bd514 2026-12-23T13:55:13+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "c9ccbce3f951a001a64f2420d16761372ecec4f4"
+   "sha": "ba3bd5143d9af3a570ed44bf2653f54cbb40ddee"
   },
   "commits": [
+   {
+    "sha": "ba3bd514",
+    "date": "2026-12-23T13:55:13+01:00",
+    "author": "nimmsel23",
+    "subject": "Coach Hub um CoachDeck und Athletenportal ergänzen (#275)"
+   },
    {
     "sha": "c9ccbce3",
     "date": "2026-12-23T13:27:16+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-21T12:03:26+01:00",
     "author": "nimmsel23",
     "subject": "docs: Spec Coach-Dashboard & Klientenuebersicht (Issue #202, PR-Draft-Regel #188)"
-   },
-   {
-    "sha": "8dc05475",
-    "date": "2026-12-21T12:03:26+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: Hevy-Vergleich gilt nur fuer Features, nicht fuer Frontend/Design (Owner 2026-12-12)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-23",
-    "n": 7
+    "n": 8
    }
   ],
   "workflows": [
@@ -239,19 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T12:27:19Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51332063344",
-    "sha": "c9ccbce"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-23T12:27:19Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51332063339",
-    "sha": "c9ccbce"
+    "created_at": "2026-12-23T12:55:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337404589",
+    "sha": "ba3bd51"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -259,16 +249,56 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-23T12:27:11Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51332034800",
-    "sha": "bc1c043"
+    "created_at": "2026-12-23T12:54:43Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337297955",
+    "sha": "c9ccbce"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "feat/coachdeck-hub",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T12:54:39Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337285224",
+    "sha": "8727642"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "feat/coachdeck-hub",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-23T12:54:39Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337284804",
+    "sha": "8727642"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "feat/coachdeck-hub",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-23T12:54:39Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337284762",
+    "sha": "8727642"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-23T12:27:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51332063339",
+    "sha": "c9ccbce"
    },
    {
     "name": "Check (Coach)",
     "branch": "fix/athlet-data",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-23T12:27:03Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51332013848",
     "sha": "2cd4dd2"
@@ -442,70 +472,9 @@
     "created_at": "2026-12-23T09:04:15Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293395310",
     "sha": "40f1df8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/athletenportal",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-23T09:02:02Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51292977139",
-    "sha": "4160dc2"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/athletenportal",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T09:02:02Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51292977083",
-    "sha": "4160dc2"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/athletenportal",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T09:02:02Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51292977040",
-    "sha": "4160dc2"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T08:41:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51289139715",
-    "sha": "b870cc6"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T07:52:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51280274474",
-    "sha": "b870cc6"
    }
   ],
   "issues": [
-   {
-    "number": 272,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-23T11:48:23Z",
-    "updated_at": "2026-12-23T12:13:07Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/272",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 263,
     "title": "fuel CLI: Zutaten-Katalog nach Firestore syncen, pots add --zutat",
@@ -969,6 +938,15 @@
     "updated_at": "2026-12-06T12:46:55Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/131",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 126,
+    "title": "Klientenplan: KI-Smart-Vorschlag als editierbaren Entwurf",
+    "created_at": "2026-12-05T23:36:55Z",
+    "updated_at": "2026-12-06T01:12:07Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/126",
     "author": "nimmsel23"
    }
   ],
