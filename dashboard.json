@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T19:16:18+00:00",
+  "generated_at": "2026-12-23T19:18:39+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T19:15:56Z",
+   "pushed_at": "2026-12-23T19:18:12Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "856d063a 2026-12-23T20:15:53+01:00"
+   "master_head": "e6d0f7a1 2026-12-23T20:18:10+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "856d063a0d3e0a39146a8e49db89620752cdcedf"
+   "sha": "e6d0f7a1dc040a0b034f0088a962f7e2f54a15db"
   },
   "commits": [
+   {
+    "sha": "e6d0f7a1",
+    "date": "2026-12-23T20:18:10+01:00",
+    "author": "nimmsel23",
+    "subject": "Follow Plan workspace move in pnpm lockfile importer (#279)"
+   },
    {
     "sha": "856d063a",
     "date": "2026-12-23T20:15:53+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T16:13:59+01:00",
     "author": "nimmsel23",
     "subject": "Apps als einzelne Gitlinks unter modules/, backend als Gitlink, Fremd-Apps und Overlay entfernt"
-   },
-   {
-    "sha": "bc97d2ac",
-    "date": "2026-12-23T13:57:11+01:00",
-    "author": "nimmsel23",
-    "subject": "test(coach): Projektgrenze zwischen Zentrale und Portalaufgaben absichern (#276)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-23",
-    "n": 28
+    "n": 29
    }
   ],
   "workflows": [
@@ -239,29 +239,59 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T19:15:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416542424",
-    "sha": "856d063"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-23T19:15:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416542408",
-    "sha": "856d063"
+    "created_at": "2026-12-23T19:18:14Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51417002488",
+    "sha": "e6d0f7a"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T19:18:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416954581",
+    "sha": "856d063"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "fix/plan-lock-importer",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T19:17:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416941027",
+    "sha": "5eff4cc"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "fix/plan-lock-importer",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-23T19:17:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416940733",
+    "sha": "5eff4cc"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "fix/plan-lock-importer",
+    "event": "pull_request",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-23T19:15:29Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416447776",
-    "sha": "0cae701"
+    "created_at": "2026-12-23T19:17:56Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416940704",
+    "sha": "5eff4cc"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-23T19:15:57Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416542408",
+    "sha": "856d063"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -302,16 +332,6 @@
     "created_at": "2026-12-23T16:29:24Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51382124470",
     "sha": "70ddf63"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T15:32:04Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51369803378",
-    "sha": "1c500dc"
    }
   ],
   "issues": [
@@ -804,8 +824,15 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 856d063)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416542408"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
