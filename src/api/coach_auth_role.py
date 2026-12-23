@@ -74,9 +74,19 @@ def merge_claims(existing: dict, role: str) -> dict:
 
 
 def _firebase():
-    from coach_plan_push import get_db
-    from firebase_admin import auth
-    return get_db(), auth
+    """Admin-SDK: lokal mit Schlüsseldatei (get_db), auf Cloud Run mit Application Default Credentials."""
+    import firebase_admin
+    from firebase_admin import auth, firestore
+    from coach_plan_push import CRED_PATH, PROJECT, get_db
+    try:
+        if CRED_PATH.exists():
+            return get_db(), auth
+        if not firebase_admin._apps:
+            firebase_admin.initialize_app(options={'projectId': PROJECT})
+        return firestore.client(), auth
+    except Exception as exc:
+        log.warning('Firebase-Admin nicht verfügbar', exc_info=True)
+        raise HTTPException(503, 'Rollenprüfung am Server nicht verfügbar.') from exc
 
 
 def _lookup(uid: str, db) -> tuple[str | None, str | None]:
