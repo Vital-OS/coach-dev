@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T17:18:52+00:00",
+  "generated_at": "2026-12-23T17:46:10+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T17:18:15Z",
+   "pushed_at": "2026-12-23T17:45:39Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "2d788584 2026-12-23T18:17:45+01:00"
+   "master_head": "8466830b 2026-12-23T18:44:32+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "2d7885845681db2112a9692eb2ead982784e98bb"
+   "sha": "8466830b47e66a7874f512a93be0d730d448fc29"
   },
   "commits": [
+   {
+    "sha": "8466830b",
+    "date": "2026-12-23T18:44:32+01:00",
+    "author": "nimmsel23",
+    "subject": "Coach-Backend nach backend/: server.py und coach_*.py, allgemeines Backend als Gitlink backend/backend"
+   },
    {
     "sha": "2d788584",
     "date": "2026-12-23T18:17:45+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T10:04:29+01:00",
     "author": "nimmsel23",
     "subject": "fix(Hosting): Direkte App-Pins und zentralen Katalog für den Portal-Build laden (#268)"
-   },
-   {
-    "sha": "916ed0c7",
-    "date": "2026-12-23T10:02:34+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(Portal): Eigene Trainingspläne, Abschlüsse und Coach-Gespräch unter /athlet.html öffnen (#267)"
    }
   ],
   "activity": [
@@ -229,39 +229,39 @@
    },
    {
     "day": "2026-12-23",
-    "n": 20
+    "n": 21
    }
   ],
   "workflows": [
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-23T17:18:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51392466483",
-    "sha": "2d78858"
-   },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T17:18:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51392466328",
-    "sha": "2d78858"
+    "created_at": "2026-12-23T17:45:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51398170670",
+    "sha": "8466830"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T17:45:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51398170364",
+    "sha": "8466830"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-23T16:38:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51384029089",
-    "sha": "9a3d314"
+    "created_at": "2026-12-23T17:20:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51392995632",
+    "sha": "2d78858"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -342,36 +342,6 @@
     "created_at": "2026-12-23T12:54:39Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337284762",
     "sha": "8727642"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "fix/athlet-data",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T12:27:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51332013848",
-    "sha": "2cd4dd2"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "fix/athlet-data",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T12:27:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51332013742",
-    "sha": "2cd4dd2"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "fix/athlet-data",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-23T12:27:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51332013720",
-    "sha": "2cd4dd2"
    }
   ],
   "issues": [
@@ -838,6 +808,17 @@
     "updated_at": "2026-12-06T01:12:07Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/126",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 119,
+    "title": "Repo-Struktur und Doku aufräumen (Epic)",
+    "created_at": "2026-12-05T15:19:28Z",
+    "updated_at": "2026-12-05T15:20:08Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/119",
     "author": "nimmsel23"
    }
   ],
