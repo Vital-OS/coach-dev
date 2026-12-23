@@ -566,3 +566,10 @@ Intake-Buchungen, kein Cloud-Zielupdate. Explizites Speichern bleibt erforderlic
 ## Push-Einstellungen
 
 `CoachPushSettings` nutzt `usePushNotifications(user)` für Berechtigung, Geräteanmeldung, Pause und Testnachricht. Der aktuelle Token bestimmt den Status dieses Geräts.
+
+### Aufgaben im Athletenportal
+
+ClientMessages markiert Aufgaben mit dem Präfix `Aufgabe · ` im bestehenden Gespräch.
+Das Portal wertet die letzten 100 Nachrichten aus. Nur Nachrichten mit Coach-Rolle
+erzeugen Aufgaben. Eine bestätigte Klientenantwort mit `Erledigt · <Nachrichten-ID> · <Text>`
+schließt genau diese Aufgabe. Ältere offene Aufgaben können aus der Ansicht fallen.
