@@ -6,6 +6,7 @@
 // gelegentlich einen neuen "WhatsApp Wisdom Drop"), brauchen aber weder
 // Firestore-Sync noch eine Live-API-Abhängigkeit im Firebase-Build. Läuft
 // vor jedem Dev-Start und Build (predev/prebuild → build:kb-data).
+import { kbDir } from './kb-dir.mjs'
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,7 +14,7 @@ import * as yaml from 'js-yaml'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
-const NOTES_DIR = join(REPO_ROOT, 'fitness/catalog/kb/coaching_notes')
+const NOTES_DIR = join(kbDir(), 'coaching_notes')
 const OUT_FILE = join(REPO_ROOT, 'app/src/lib/coachNotesData.generated.js')
 
 function loadYaml(path) {

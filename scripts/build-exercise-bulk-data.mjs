@@ -7,22 +7,23 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
+import { kbDir } from './kb-dir.mjs'
 import { isNonExercise } from '../app/src/lib/db/shared/nonExercises.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
-const kbCandidates = [
-  process.env.FITNESS_KB_DIR,
-  join(REPO_ROOT, 'fitness/catalog/kb'),
-  join(REPO_ROOT, '..', 'fitness'),
-  join(REPO_ROOT, '..', 'coach-dev', 'fitness/catalog/kb'),
-].filter(Boolean)
-const KB_DIR = kbCandidates.find((c) => existsSync(c))
-if (!KB_DIR) {
-  throw new Error(`Fitness-KB nicht gefunden. Gesucht:\n  ${kbCandidates.join('\n  ')}`)
-}
+const KB_DIR = kbDir()
 const EXERCISES_DIR = join(KB_DIR, 'exercises')
-const YUHONAS_JSON = join(KB_DIR, 'vendor/free-exercise-db/dist/exercises.json')
+// free-exercise-db liegt genau einmal zentral am Laptop (~/.local/free-exercise-db), nicht je Repo.
+// FREE_EXERCISE_DB überschreibt; die KB-Vendor-Kopie bleibt letzter Fallback.
+const YUHONAS_JSON =
+  [
+    process.env.FREE_EXERCISE_DB && join(process.env.FREE_EXERCISE_DB, 'dist/exercises.json'),
+    join(REPO_ROOT, '..', 'free-exercise-db/dist/exercises.json'),
+    join(KB_DIR, 'vendor/free-exercise-db/dist/exercises.json'),
+  ]
+    .filter(Boolean)
+    .find((f) => existsSync(f)) || join(KB_DIR, 'vendor/free-exercise-db/dist/exercises.json')
 const OUT_FILE = join(REPO_ROOT, 'app/src/lib/db/firestore/exerciseBulkData.generated.js')
 
 const NON_EXERCISES_FILE = join(KB_DIR, 'registry/non_exercises.yml')
@@ -103,7 +104,8 @@ if (existsSync(wgerPath)) {
 
 if (!existsSync(YUHONAS_JSON)) {
   throw new Error(
-    `Yuhonas vendor JSON fehlt: ${YUHONAS_JSON}\n` + 'In der KB: git submodule update --init vendor/free-exercise-db',
+    `Yuhonas vendor JSON fehlt: ${YUHONAS_JSON}\n` +
+      'Einmal zentral klonen: git clone https://github.com/yuhonas/free-exercise-db ~/.local/free-exercise-db',
   )
 }
 const yuhonasRaw = JSON.parse(readFileSync(YUHONAS_JSON, 'utf-8'))

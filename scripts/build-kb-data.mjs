@@ -9,6 +9,7 @@
 //
 // Stempel: .cache/kb-data/stamps.json (gitignored). Die Eingaben jedes Schritts sind unten
 // aufgelistet; fehlt dort etwas, wird der Schritt zu selten ausgeführt — dann hier ergänzen.
+import { kbDir } from './kb-dir.mjs'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
@@ -26,7 +27,6 @@ const sibling = (names) => {
   if (!dir) throw new Error(`Checkout fehlt: ${candidates.join(' | ')}`)
   return dir
 }
-const SIXPACK = sibling(['6pack-app', 'fitness-app/training/6pack', 'fitness-dev/training/6pack', '6pack-dev'])
 const PLAN = sibling(['modules/plan', 'plan-app', 'plan-dev'])
 
 const SKIP_DIRS = new Set([
@@ -74,22 +74,9 @@ function hashInputs(paths) {
 }
 
 const r = (...p) => join(REPO, ...p)
-const KB = r('fitness/catalog/kb')
+const KB = kbDir()
 
 const STEPS = [
-  {
-    name: 'sixpack-data',
-    script: r('scripts/build-sixpack-data.mjs'),
-    inputs: [
-      r('scripts/build-sixpack-data.mjs'),
-      join(KB, 'exercises/6pack'),
-      join(KB, 'exercises/calisthenics'),
-      join(KB, 'muscles'),
-      r('app/public/videos'),
-      SIXPACK,
-    ],
-    outputs: [r('app/src/views/SixPack/sixpackData.generated.js')],
-  },
   {
     name: 'exercise-data',
     script: r('scripts/exercise-data.mjs'),
