@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
 import uvicorn
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
