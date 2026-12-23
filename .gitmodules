@@ -29,3 +29,6 @@
 [submodule "backend"]
 	path = backend
 	url = https://github.com/Vital-OS/backend.git
+[submodule "free-exercise-db"]
+	path = modules/free-exercise-db
+	url = https://github.com/yuhonas/free-exercise-db.git
