@@ -5,8 +5,12 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+import { homedir } from 'node:os'
+
+// Lokal liegt die KB fix unter ~/.local/kb (mit vendor/free-exercise-db); die CI setzt FITNESS_KB_DIR.
 export const KB_CANDIDATES = [
   process.env.FITNESS_KB_DIR,
+  join(homedir(), '.local/kb'),
   join(REPO_ROOT, 'backend/fitness/catalog/kb'),
   join(REPO_ROOT, '..', 'backend/fitness/catalog/kb'),
   join(REPO_ROOT, 'fitness/catalog/kb'),
