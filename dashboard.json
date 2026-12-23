@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T15:27:36+00:00",
+  "generated_at": "2026-12-23T15:44:34+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T15:26:53Z",
+   "pushed_at": "2026-12-23T15:44:06Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "1c500dc3 2026-12-23T16:26:50+01:00"
+   "master_head": "b6d8347e 2026-12-23T16:43:21+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "1c500dc3633c4c6f8706e68251437eb47c4fc08a"
+   "sha": "b6d8347e7747dd27837542779151d2cba9c286d5"
   },
   "commits": [
+   {
+    "sha": "b6d8347e",
+    "date": "2026-12-23T16:43:21+01:00",
+    "author": "nimmsel23",
+    "subject": "KB fix unter ~/.local/kb, free-exercise-db als KB-Submodul"
+   },
    {
     "sha": "1c500dc3",
     "date": "2026-12-23T16:26:50+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-21T13:38:10+01:00",
     "author": "nimmsel23",
     "subject": "chore: modules/video-control als Submodul entfernt"
-   },
-   {
-    "sha": "b64bf24b",
-    "date": "2026-12-21T13:34:21+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: Begriffspaar App (app/) und Desktop (workspace-ui, desktop, server.py)"
    }
   ],
   "activity": [
    {
     "day": "2026-12-03",
-    "n": 3
+    "n": 2
    },
    {
     "day": "2026-12-04",
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-23",
-    "n": 14
+    "n": 15
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T15:26:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368692484",
-    "sha": "1c500dc"
+    "created_at": "2026-12-23T15:44:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51372403267",
+    "sha": "b6d8347"
    },
    {
     "name": "Check (Coach)",
@@ -249,19 +249,29 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T15:26:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368692005",
+    "created_at": "2026-12-23T15:44:08Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51372403115",
+    "sha": "b6d8347"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-23T15:32:04Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51369803378",
     "sha": "1c500dc"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-23T15:26:27Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51368590254",
-    "sha": "fa6018e"
+    "created_at": "2026-12-23T15:29:48Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51369288511",
+    "sha": "1c500dc"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -382,50 +392,9 @@
     "created_at": "2026-12-23T12:12:10Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51329147567",
     "sha": "2d292b9"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/postcss-selector-parser-6.1.6",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T09:06:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293777390",
-    "sha": "0b622fc"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/postcss-selector-parser-6.1.6",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T09:06:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293777195",
-    "sha": "0b622fc"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/klienten-ui/konsole-src/postcss-selector-parser-6.1.6",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-23T09:06:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51293775222",
-    "sha": "0b622fc"
    }
   ],
   "issues": [
-   {
-    "number": 277,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-23T15:18:05Z",
-    "updated_at": "2026-12-23T15:24:27Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/277",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 263,
     "title": "fuel CLI: Zutaten-Katalog nach Firestore syncen, pots add --zutat",
@@ -889,6 +858,15 @@
     "updated_at": "2026-12-06T12:46:55Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/131",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 126,
+    "title": "Klientenplan: KI-Smart-Vorschlag als editierbaren Entwurf",
+    "created_at": "2026-12-05T23:36:55Z",
+    "updated_at": "2026-12-06T01:12:07Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/126",
     "author": "nimmsel23"
    }
   ],
