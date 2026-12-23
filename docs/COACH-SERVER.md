@@ -154,7 +154,7 @@ bearbeiteten Entwurf über die angemeldete Coach-Supabase-Session. Der
 Altbestand-Import verwendet stabile Pfade und überschreibt abweichende
 Supabase-Dokumente nicht.
 
-`bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand`, `coach_clients`, `coach_pulse` sowie Stammdaten `klienten_*` (Surface aus `~/.local/Klienten/lib/clientctl/registry.py`) gegen `/api/stammdaten` (`coach_stammdaten.py` → clientctl). Rename/Delete brauchen `apply=true`. Entwurf, Notiz und Plan bleiben auf der API. Kein Funnel, kein eigener Port. Bootstrap `klienten-mcp` spricht clientctl noch direkt; langfristig reicht coach-mcp.
+`bin/coach-mcp` ist ein lokaler stdio-MCP davor, für Vibe, Claude und Grok. Er ruft nur `http://127.0.0.1:9150` auf. Die Werkzeuge sind `coach_roles`, `coach_stand`, `coach_clients`, `coach_pulse`. Entwurf, Notiz und Plan bleiben auf der API. Kein Funnel, kein eigener Port. Klienten-Stammdaten (CRM: `client.json`, Kontakt, Telefon) liefert die coach-api bewusst nicht aus; sie liegen im isolierten Klienten-Workspace und werden über den MCP `klienten` (`~/.local/Klienten/bin/klienten-mcp`) oder `praxis` verwaltet.
 
 `mcp/server.py` (`bin/coach-api-mcp`) ist der zweite stdio-MCP für Coding-Agenten und spricht die fachlichen Routen derselben API an: Praxis-Klienten, Sessions, Journal, Pläne, Inbox, Check-in-Rhythmus. Lesen ist der Normalfall; `coach_feedback` schreibt nur mit `confirm=true`. URL und Token kommen aus `COACH_API` / `COACH_API_TOKEN` oder `~/.env/coach.env` (`COACH_MCP_ENV_FILE`). Konfiguration: [mcp/README.md](../mcp/README.md).
 

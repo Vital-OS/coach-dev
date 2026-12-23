@@ -40,8 +40,6 @@ class Handler(BaseHTTPRequestHandler):
             })
         elif self.path == "/api/csuite/coo/overview":
             self._json({"clients": [{"id": "ada", "name": "Ada", "role": "client", "status": "aktiv", "openJobs": 1, "notes": SECRET}]})
-        elif self.path.rstrip("/") == "/api/stammdaten":
-            self._json({"ok": True, "clients": [{"id": "ada", "name": "Ada", "status": "freund"}]})
         else:
             self.send_response(404)
             self.end_headers()
@@ -87,13 +85,12 @@ class CoachMcpTests(unittest.TestCase):
             {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "coach_stand", "arguments": {"role": "coo"}}},
             {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "coach_clients", "arguments": {}}},
             {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "coach_roles", "arguments": {}}},
-            {"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "klienten_list", "arguments": {}}},
         ])
         by_id = {item["id"]: item for item in replies}
         self.assertEqual(by_id[1]["result"]["serverInfo"]["name"], "coach")
         names = [tool["name"] for tool in by_id[2]["result"]["tools"]]
         self.assertEqual(names[:4], ["coach_roles", "coach_stand", "coach_clients", "coach_pulse"])
-        self.assertIn("klienten_list", names)
+        self.assertFalse([name for name in names if name.startswith("klienten_")])
         stand = json.loads(by_id[3]["result"]["content"][0]["text"])
         self.assertEqual(stand["runs"][0]["title"], "Gespräch")
         self.assertNotIn("preview", stand["runs"][0])
@@ -103,8 +100,6 @@ class CoachMcpTests(unittest.TestCase):
         self.assertNotIn(SECRET, json.dumps(clients))
         roles = json.loads(by_id[5]["result"]["content"][0]["text"])
         self.assertIn("senior-ceo", roles["deskOnly"])
-        stammdaten = json.loads(by_id[6]["result"]["content"][0]["text"])
-        self.assertEqual(stammdaten["clients"][0]["id"], "ada")
 
     def test_refuses_a_remote_api(self):
         env = os.environ.copy()

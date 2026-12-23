@@ -2,7 +2,7 @@
 
 Vibe, Claude and Grok start this process. It calls only the loopback
 coach-api and returns the slim stand: titles, status, issue names.
-Stammdaten (klienten_*) gehen über /api/stammdaten (clientctl).
+Klienten-Stammdaten (CRM) gehören nicht hierher: dafür gibt es den MCP `klienten`.
 Run text, client notes and plan bodies stay on the API.
 """
 
@@ -14,14 +14,10 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from pathlib import Path
 
 ROLES = ("coo", "cmo", "cso", "cpo", "cto", "cfo")
 PROTOCOL = "2024-11-05"
 DROP = {"preview", "context", "artifact", "events", "message", "systemPrompt", "skills", "clientContext"}
-CLIENTCTL_LIB = Path(
-    os.getenv("CLIENTCTL_LIB", str(Path.home() / ".local" / "Klienten" / "lib"))
-).expanduser()
 
 
 def api_base() -> str:
@@ -151,73 +147,8 @@ TOOLS = [
 ]
 
 
-def _klienten_tools() -> list[dict]:
-    """Tools aus clientctl.registry — Surface bleibt mit klienten-mcp synchron."""
-    if str(CLIENTCTL_LIB) not in sys.path:
-        sys.path.insert(0, str(CLIENTCTL_LIB))
-    try:
-        from clientctl.registry import mcp_tools
-    except ImportError:
-        return []
-    return mcp_tools()
-
-
 def all_tools() -> list[dict]:
-    return [*TOOLS, *_klienten_tools()]
-
-
-def call_klienten(cmd: str, args: dict) -> dict:
-    """Stammdaten über /api/stammdaten (clientctl hinter der API)."""
-    if cmd == "list":
-        return _get("/api/stammdaten")
-    if cmd == "show":
-        cid = urllib.parse.quote(str(args.get("client_id") or ""), safe="")
-        return _get(f"/api/stammdaten/{cid}")
-    if cmd == "fields":
-        return _get("/api/stammdaten/fields")
-    if cmd == "path":
-        cid = args.get("client_id")
-        if cid:
-            return _get(f"/api/stammdaten/{urllib.parse.quote(str(cid), safe='')}/path")
-        return _get("/api/stammdaten/root")
-    if cmd == "create":
-        return _api("/api/stammdaten", method="POST", body=args)
-    if cmd == "set":
-        cid = urllib.parse.quote(str(args.get("client_id") or ""), safe="")
-        return _api(
-            f"/api/stammdaten/{cid}",
-            method="PATCH",
-            body={"patches": args.get("patches") or {}},
-        )
-    if cmd == "rename":
-        old_id = urllib.parse.quote(str(args.get("old_id") or ""), safe="")
-        return _api(
-            f"/api/stammdaten/{old_id}/rename",
-            method="POST",
-            body={"new_id": args.get("new_id"), "apply": bool(args.get("apply"))},
-        )
-    if cmd == "delete":
-        cid = urllib.parse.quote(str(args.get("client_id") or ""), safe="")
-        return _api(
-            f"/api/stammdaten/{cid}/delete",
-            method="POST",
-            body={"apply": bool(args.get("apply")), "purge": bool(args.get("purge"))},
-        )
-    if cmd == "workout":
-        cid = urllib.parse.quote(str(args.get("client_id") or ""), safe="")
-        return _api(
-            f"/api/stammdaten/{cid}/workout",
-            method="POST",
-            body={
-                "exercises": args.get("exercises") or [],
-                "date": args.get("date"),
-                "block": args.get("block") or "",
-                "location": args.get("location") or "",
-                "duration": args.get("duration") or "",
-                "dry_run": bool(args.get("dry_run")),
-            },
-        )
-    raise RuntimeError(f"Unbekanntes klienten-Werkzeug: {cmd}")
+    return list(TOOLS)
 
 
 def call_tool(name: str, arguments: dict) -> dict:
@@ -233,8 +164,6 @@ def call_tool(name: str, arguments: dict) -> dict:
     if name == "coach_pulse":
         from coach_pulse import copilot_pulse
         return copilot_pulse()
-    if name.startswith("klienten_"):
-        return call_klienten(name[len("klienten_") :], arguments or {})
     raise RuntimeError(f"Unbekanntes Werkzeug: {name}")
 
 
@@ -258,8 +187,7 @@ def handle(message: dict) -> dict | None:
                 "serverInfo": {"name": "coach", "version": "2"},
                 "instructions": (
                     "Coach lokal über diese Werkzeuge. coach_pulse = gemessene Lage. "
-                    "klienten_* = Stammdaten und klienten_workout über /api/stammdaten; "
-                    "rename/delete brauchen apply=true. Workout-Namen ohne erfundene Sätze. "
+                    "Klienten-Stammdaten (CRM) gibt es hier nicht, dafür den MCP klienten. "
                     "Freigaben, Entwürfe und Coaching-Notizen bleiben in der Coach-Oberfläche."
                 ),
             },
