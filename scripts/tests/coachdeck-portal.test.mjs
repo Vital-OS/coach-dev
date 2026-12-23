@@ -1,9 +1,9 @@
-// COACHDECK_DIR=/path/to/coachdeck-proto node --test tests/coachdeck-portal.test.mjs
+// COACHDECK_DIR=/path/to/coachdeck-proto node --test scripts/tests/coachdeck-portal.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { openTasks } from '../app/athleteData.js'
+import { openTasks } from '../../src/app/athleteData.js'
 
 const deck = process.env.COACHDECK_DIR
 test('CoachDeck and the portal use one conversation task and one completion', {
