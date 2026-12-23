@@ -3,7 +3,8 @@
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+_root = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(_root), str(_root / "src" / "api")]
 from coach_mcp import main
 
 raise SystemExit(main())
