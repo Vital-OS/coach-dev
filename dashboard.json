@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T17:56:13+00:00",
+  "generated_at": "2026-12-23T18:03:04+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T17:55:31Z",
+   "pushed_at": "2026-12-23T18:02:19Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "bcb14cb1 2026-12-23T18:55:09+01:00"
+   "master_head": "3ec11579 2026-12-23T19:01:26+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "bcb14cb1dfba1f9f4fb8505359ea70a29c545b86"
+   "sha": "3ec1157963f0e157de17ec8893b407f4210b6d50"
   },
   "commits": [
+   {
+    "sha": "3ec11579",
+    "date": "2026-12-23T19:01:26+01:00",
+    "author": "nimmsel23",
+    "subject": "tests/ nach scripts/tests/ verschoben"
+   },
+   {
+    "sha": "9ec20007",
+    "date": "2026-12-23T18:59:47+01:00",
+    "author": "nimmsel23",
+    "subject": "Pfade nach dem Umzug nach backend/ nachgezogen (mcp, plan_push, Test-Backends)"
+   },
    {
     "sha": "bcb14cb1",
     "date": "2026-12-23T18:55:09+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-23T10:06:28+01:00",
     "author": "nimmsel23",
     "subject": "fix(Hosting): Direkte Coach-Submodule in eigenem Schritt auschecken (#270)"
-   },
-   {
-    "sha": "df8d3823",
-    "date": "2026-12-23T10:06:22+01:00",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump postcss-selector-parser (#271)"
-   },
-   {
-    "sha": "5317ef58",
-    "date": "2026-12-23T10:05:20+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(Hosting): Checkout-Zugangsdaten nach dem Laden der App-Pins verwerfen (#269)"
    }
   ],
   "activity": [
@@ -229,39 +229,39 @@
    },
    {
     "day": "2026-12-23",
-    "n": 22
+    "n": 24
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-23T18:02:30Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51401589670",
+    "sha": "3ec1157"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T17:55:33Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51400168170",
-    "sha": "bcb14cb"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-23T17:48:23Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51398716671",
-    "sha": "8466830"
+    "created_at": "2026-12-23T18:02:22Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51401562274",
+    "sha": "3ec1157"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T17:45:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51398170670",
-    "sha": "8466830"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-23T18:02:22Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51401562191",
+    "sha": "3ec1157"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -302,46 +302,6 @@
     "created_at": "2026-12-23T12:56:59Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337727253",
     "sha": "baae70a"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "feat/coachdeck-identity",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T12:56:59Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337727237",
-    "sha": "baae70a"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "feat/coachdeck-hub",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T12:54:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337285224",
-    "sha": "8727642"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "feat/coachdeck-hub",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-23T12:54:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337284804",
-    "sha": "8727642"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "feat/coachdeck-hub",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T12:54:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51337284762",
-    "sha": "8727642"
    }
   ],
   "issues": [
