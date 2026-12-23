@@ -28,6 +28,7 @@ jobs:
           fetch-depth: 0
           # Coach pins its own KB. Nested legacy gitlinks lack a .gitmodules URL.
           submodules: true
+          persist-credentials: false
           token: ${{ secrets.GH_SUBMODULE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Supabase migration filenames
