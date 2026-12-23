@@ -27,3 +27,7 @@
 [submodule "free-exercise-db"]
 	path = modules/free-exercise-db
 	url = https://github.com/yuhonas/free-exercise-db.git
+[submodule "kb"]
+	path = modules/kb
+	url = https://github.com/Vital-OS/fitness.git
+	branch = main
