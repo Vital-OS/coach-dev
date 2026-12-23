@@ -26,7 +26,7 @@ from starlette.background import BackgroundTask
 
 from coach_sixpack import router as sixpack_router
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 _log = logging.getLogger("uvicorn.error")
 
 
@@ -34,7 +34,7 @@ def coach_backend_root() -> Path:
     """Domain packages live under …/backend/{fitness,fuel,…}."""
     return Path(os.environ.get(
         "COACH_BACKEND_ROOT",
-        os.environ.get("COACH_FITNESS_BACKEND_ROOT", ROOT / "backend"),
+        os.environ.get("COACH_FITNESS_BACKEND_ROOT", ROOT / "backend" / "backend"),
     )).expanduser().resolve()
 API_PREFIXES = (
     "api", "fitness", "exercise", "exercises", "coverage", "blocks", "coaching-notes",

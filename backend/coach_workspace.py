@@ -24,7 +24,7 @@ def workspace_root() -> Path:
     configured = os.environ.get("COACH_WORKSPACE_DIR")
     if configured:
         return Path(configured).expanduser().resolve()
-    link = Path(__file__).resolve().parent / "workspace"
+    link = Path(__file__).resolve().parent.parent / "workspace"
     if link.exists():
         return link.resolve()
     return (Path.home() / "workspace").resolve()

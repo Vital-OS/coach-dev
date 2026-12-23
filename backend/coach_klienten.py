@@ -30,10 +30,10 @@ from fastapi import Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 KLIENTEN_PYTHON = Path(os.environ.get(
     "KLIENTEN_PYTHON_ROOT",
-    Path(__file__).resolve().parent / "klienten-python",
+    Path(__file__).resolve().parent.parent / "klienten-python",
 ))
 for path in (ROOT, KLIENTEN_PYTHON):
     if str(path) not in sys.path:

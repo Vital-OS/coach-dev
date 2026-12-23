@@ -72,7 +72,7 @@ def include_legacy_clients(app):
     source = Path(
         os.getenv(
             "KLIENTEN_PYTHON_ROOT",
-            str(Path(__file__).resolve().parent / "klienten-python"),
+            str(Path(__file__).resolve().parent.parent / "klienten-python"),
         )
     )
     if not (source / "klienten_manager/main.py").is_file():

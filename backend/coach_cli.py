@@ -6,12 +6,12 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 # Fitness-Package: ~/dev/coach-dev/backend/fitness → PYTHONPATH braucht backend/
 FITNESS_ROOT = Path(os.getenv('COACH_DEV', str(ROOT)))
 BACKEND_ROOT = Path(os.getenv(
     'COACH_BACKEND_ROOT',
-    os.getenv('BACKEND_FITNESS_ROOT', str(ROOT / 'backend')),
+    os.getenv('BACKEND_FITNESS_ROOT', str(ROOT / 'backend' / 'backend')),
 ))
 # Legacy-Alias: früher zeigte BACKEND_FITNESS_ROOT fälschlich auf …/backend/fitness
 # oder sogar ~/dev/backend/fitness. Parent von fitness/ = backend/.

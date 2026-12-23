@@ -12,6 +12,7 @@ export const KB_CANDIDATES = [
   process.env.FITNESS_KB_DIR,
   join(REPO_ROOT, 'modules/kb'),
   join(homedir(), '.local/backend/fitness/catalog/kb'),
+  join(REPO_ROOT, 'backend/backend/fitness/catalog/kb'),
   join(REPO_ROOT, 'backend/fitness/catalog/kb'),
   join(REPO_ROOT, '..', 'backend/fitness/catalog/kb'),
   join(REPO_ROOT, 'fitness/catalog/kb'),
