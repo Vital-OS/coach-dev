@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T16:36:07+00:00",
+  "generated_at": "2026-12-23T17:18:52+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T16:35:41Z",
+   "pushed_at": "2026-12-23T17:18:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "9a3d3146 2026-12-23T17:35:09+01:00"
+   "master_head": "2d788584 2026-12-23T18:17:45+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "9a3d3146dc087da998b1126ee52df1167568f943"
+   "sha": "2d7885845681db2112a9692eb2ead982784e98bb"
   },
   "commits": [
+   {
+    "sha": "2d788584",
+    "date": "2026-12-23T18:17:45+01:00",
+    "author": "nimmsel23",
+    "subject": "Alias-Symlinks (*-app, kb) im Repo, Pin backend auf 136dee97"
+   },
+   {
+    "sha": "a3184f84",
+    "date": "2026-12-23T18:11:27+01:00",
+    "author": "nimmsel23",
+    "subject": "KB (Vital-OS/fitness) als eigener Gitlink modules/kb, nicht mehr verschachtelt im Backend"
+   },
    {
     "sha": "9a3d3146",
     "date": "2026-12-23T17:35:09+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-23T10:02:34+01:00",
     "author": "nimmsel23",
     "subject": "feat(Portal): Eigene Trainingspläne, Abschlüsse und Coach-Gespräch unter /athlet.html öffnen (#267)"
-   },
-   {
-    "sha": "b870cc63",
-    "date": "2026-12-21T14:25:41+01:00",
-    "author": "nimmsel23",
-    "subject": "Serve local Centres and the Jobs bookmarks API on coach-api with /coach/centre as desktop entry"
-   },
-   {
-    "sha": "e74492ff",
-    "date": "2026-12-21T14:16:17+01:00",
-    "author": "nimmsel23",
-    "subject": "Rename workspace entry to coach-centre.html and retain legacy hub routes"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-23",
-    "n": 18
+    "n": 20
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T16:35:43Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51383499972",
-    "sha": "9a3d314"
+    "created_at": "2026-12-23T17:18:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51392466483",
+    "sha": "2d78858"
    },
    {
     "name": "Deploy Coach",
@@ -249,19 +249,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T16:35:43Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51383499797",
-    "sha": "9a3d314"
+    "created_at": "2026-12-23T17:18:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51392466328",
+    "sha": "2d78858"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-23T16:33:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51382946698",
-    "sha": "9dcc1f1"
+    "created_at": "2026-12-23T16:38:14Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51384029089",
+    "sha": "9a3d314"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -375,15 +375,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 263,
-    "title": "fuel CLI: Zutaten-Katalog nach Firestore syncen, pots add --zutat",
-    "created_at": "2026-12-20T17:10:57Z",
-    "updated_at": "2026-12-20T17:23:45Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/263",
-    "author": "nimmdaniel"
-   },
    {
     "number": 232,
     "title": "Klientenreise E2E-Smoke-Test: Anfrage → Buchung → Freischaltung → Plan → Client-App",
