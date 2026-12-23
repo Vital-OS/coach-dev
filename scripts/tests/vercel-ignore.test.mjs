@@ -7,7 +7,13 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const script = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../vercel-ignore.sh')
-const watched = ['workspace-ui', 'vercel.json', 'scripts/prepare-workspace-cloud.mjs', 'scripts/vercel-ignore.sh']
+const watched = [
+  'workspace-ui',
+  'pnpm-workspace.yaml',
+  'vercel.json',
+  'scripts/prepare-workspace-cloud.mjs',
+  'scripts/vercel-ignore.sh',
+]
 
 function git(cwd, args) {
   execFileSync('git', ['-c', 'user.email=vercel-ignore@example.com', '-c', 'user.name=vercel-ignore', ...args], {
