@@ -29,7 +29,7 @@ def _is_tailnet_ip(host: str) -> bool:
         return False
     return any(ip in net for net in _TAILNET_NETS)
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 # Coach-owned copy of the former plan-dev runtime/ (coach-dev#14).
 PLAN_RUNTIME = ROOT / 'plan_runtime'
 
@@ -52,7 +52,7 @@ def load_taskwarrior_module():
 def load_client_workspace_module():
     source = Path(os.getenv(
         'KLIENTEN_PYTHON_ROOT',
-        str(Path(__file__).resolve().parent / 'klienten-python'),
+        str(Path(__file__).resolve().parent.parent / 'klienten-python'),
     )).expanduser()
     if not (source / 'klienten_manager/workspace.py').is_file():
         raise FileNotFoundError('klienten-python workspace owner is unavailable')
@@ -173,7 +173,7 @@ def clients_root():
     if os.getenv('CLIENTS_ROOT'): return Path(os.environ['CLIENTS_ROOT']).expanduser()
     source = Path(os.getenv(
         'KLIENTEN_PYTHON_ROOT',
-        str(Path(__file__).resolve().parent / 'klienten-python'),
+        str(Path(__file__).resolve().parent.parent / 'klienten-python'),
     )) / 'klienten_manager/config.py'
     if source.is_file():
         spec = importlib.util.spec_from_file_location('coach_client_config', source)

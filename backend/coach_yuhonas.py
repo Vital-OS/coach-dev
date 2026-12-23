@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse
 
 from coach_local_plans import local_only
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_YUHONAS = ROOT / "fitness/catalog/kb/vendor/free-exercise-db"
 IMG_CDN = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises"
 

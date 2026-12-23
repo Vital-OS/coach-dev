@@ -34,4 +34,4 @@ check:
           sys.exit(1)
       print(f"{len(versions)} migration files, unique 14-digit versions")
       PY
-    - python3 -m py_compile server.py coach_client_copilot.py coach_pulse.py
+    - python3 -m py_compile backend/server.py backend/coach_client_copilot.py backend/coach_pulse.py

@@ -47,25 +47,25 @@ fitness-api = "fitness.api.main:main"
 anatomy-agent = "anatomy_kb.cli:main"
 
 [tool.poetry]
-# Package liegt unter backend/fitness (Sammelordner backend/{fitness,fuel,…})
+# Package liegt unter backend/backend/fitness (Gitlink auf Vital-OS/backend)
 packages = [
-    { include = "fitness", from = "backend" },
+    { include = "fitness", from = "backend/backend" },
     { include = "db" },
-    { include = "anatomy_kb", from = "backend/fitness/anatomy-kb" },
+    { include = "anatomy_kb", from = "backend/backend/fitness/anatomy-kb" },
 ]
 include = [
-    { path = "backend/fitness/catalog/config.yml", format = ["sdist", "wheel"] },
-    { path = "backend/fitness/catalog/data_source_priority.yml", format = ["sdist", "wheel"] },
-    { path = "backend/fitness/catalog/py.typed", format = ["sdist", "wheel"] },
+    { path = "backend/backend/fitness/catalog/config.yml", format = ["sdist", "wheel"] },
+    { path = "backend/backend/fitness/catalog/data_source_priority.yml", format = ["sdist", "wheel"] },
+    { path = "backend/backend/fitness/catalog/py.typed", format = ["sdist", "wheel"] },
 ]
 exclude = [
-    "backend/fitness/catalog/state",
-    "backend/fitness/catalog/kb",
-    "backend/fitness/tests",
-    "backend/fitness/notifier/bin",
-    "backend/fuel",
-    "backend/functions",
-    "backend/node",
+    "backend/backend/fitness/catalog/state",
+    "backend/backend/fitness/catalog/kb",
+    "backend/backend/fitness/tests",
+    "backend/backend/fitness/notifier/bin",
+    "backend/backend/fuel",
+    "backend/backend/functions",
+    "backend/backend/node",
 ]
 
 # Catch Python errors without introducing style churn in the existing backend.

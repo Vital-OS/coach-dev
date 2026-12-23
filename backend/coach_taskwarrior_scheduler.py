@@ -18,7 +18,7 @@ from coach_local_plans import fitness_workout_logs_for_uid
 AUTO_SYNC_PATH = Path('coach/taskwarrior-auto-sync.json')
 CLIENT_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,127}\Z')
 _LOCK_PATH = Path.home() / '.local/state/coach/taskwarrior-sync.lock'
-_ROOT = Path(__file__).resolve().parent
+_ROOT = Path(__file__).resolve().parent.parent
 _FITNESS_PULL_INTERVAL = 300
 _FITNESS_PULL_ATTEMPTS: dict[str, float] = {}
 

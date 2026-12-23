@@ -6,4 +6,4 @@ Description=Coach: ANTWORTEN.md in C-Suite-Aufträge übersetzen (Issue #45)
 [Service]
 Type=oneshot
 WorkingDirectory=%h/dev/coach-dev
-ExecStart=/usr/bin/python3 %h/dev/coach-dev/coach_decisions.py
+ExecStart=/usr/bin/python3 %h/.local/coach-dev/backend/coach_decisions.py

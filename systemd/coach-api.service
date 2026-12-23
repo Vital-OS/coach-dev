@@ -7,7 +7,7 @@ Conflicts=vital-hub-konsole.service
 [Service]
 Type=simple
 WorkingDirectory=%h/.local/coach-dev
-ExecStart=/usr/bin/python3 %h/.local/coach-dev/server.py
+ExecStart=/usr/bin/python3 %h/.local/coach-dev/backend/server.py
 Environment=COACH_HOST=127.0.0.1
 Environment=COACH_PORT=9150
 # Einziger Nutzerdaten-Sync (Firestore <-> ~/.aos/users); fitness-preview.service nicht parallel.

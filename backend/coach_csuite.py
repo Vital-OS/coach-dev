@@ -25,7 +25,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 WORKSPACES = ROOT / "workspaces"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1", "testclient"}
 DEFAULT_TIMEOUT = int(os.environ.get("COACH_CSUITE_TIMEOUT", "120"))
@@ -383,7 +383,7 @@ def run_claude(system: str, user: str) -> str:
         Path(sys_path).unlink(missing_ok=True)
 
 
-COACH_MCP_SERVER_PATH = Path(__file__).resolve().parent / "bin" / "coach-api-mcp"
+COACH_MCP_SERVER_PATH = Path(__file__).resolve().parent.parent / "bin" / "coach-api-mcp"
 ZENTRALE_MCP_TOOLS = ("*coach_*", "*espocrm*")
 
 

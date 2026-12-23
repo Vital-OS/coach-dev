@@ -13,7 +13,7 @@ from fastapi.routing import APIRoute
 
 from coach_local_plans import clients_root, local_only, plans_module
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def ui_root() -> Path:
