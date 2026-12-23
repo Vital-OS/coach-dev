@@ -56,6 +56,30 @@ class StammdatenApiTests(unittest.TestCase):
         self.assertTrue(body["dry_run"])
         self.assertTrue((self.root / "ada" / "client.json").exists())
 
+    def test_briefing_and_overdue_via_praxis(self):
+        import stat
+        import sys
+        fake = self.root / "praxis-fake"
+        fake.write_text(
+            f"#!{sys.executable}\nimport json, sys\na = sys.argv[1:]\n"
+            "if a[0] == 'briefing' and a[1] == 'nobody':\n"
+            "    sys.stderr.write(\"Fehler: Kein Klient 'nobody'\\n\"); sys.exit(1)\n"
+            "print(json.dumps({'id': a[1], 'args': a}) if a[0] == 'briefing' else json.dumps([{'id': 'ada', 'args': a}]))\n"
+        )
+        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+        os.environ["PRAXIS_BIN"] = str(fake)
+        self.addCleanup(os.environ.pop, "PRAXIS_BIN", None)
+
+        ok = self.client.get("/api/stammdaten/ada/briefing?days=7")
+        self.assertEqual(ok.status_code, 200)
+        self.assertEqual(ok.json()["briefing"]["args"], ["briefing", "ada", "--days", "7", "--json"])
+
+        overdue = self.client.get("/api/stammdaten/overdue?days=3&include_contacts=true")
+        self.assertEqual(overdue.status_code, 200)
+        self.assertIn("--all", overdue.json()["clients"][0]["args"])
+
+        self.assertEqual(self.client.get("/api/stammdaten/nobody/briefing").status_code, 404)
+
 
 if __name__ == "__main__":
     unittest.main()

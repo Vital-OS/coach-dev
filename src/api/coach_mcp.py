@@ -203,6 +203,12 @@ def call_klienten(cmd: str, args: dict) -> dict:
             method="POST",
             body={"apply": bool(args.get("apply")), "purge": bool(args.get("purge"))},
         )
+    if cmd == "briefing":
+        cid = urllib.parse.quote(str(args.get("client_id") or ""), safe="")
+        return _get(f"/api/stammdaten/{cid}/briefing?days={int(args.get('days') or 14)}")
+    if cmd == "overdue":
+        flag = "true" if args.get("include_contacts") else "false"
+        return _get(f"/api/stammdaten/overdue?days={int(args.get('days') or 14)}&include_contacts={flag}")
     if cmd == "workout":
         cid = urllib.parse.quote(str(args.get("client_id") or ""), safe="")
         return _api(
