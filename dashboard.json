@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-23T23:23:08+00:00",
+  "generated_at": "2026-12-23T23:27:52+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-23T23:22:37Z",
+   "pushed_at": "2026-12-23T23:27:11Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "96818293 2026-12-24T00:22:29+01:00"
+   "master_head": "3a59ea1a 2026-12-24T00:26:34+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "96818293c18229553293cc1fda11a2542b277815"
+   "sha": "3a59ea1a4e0d020c28bb5038f2bf57bfcf6d522b"
   },
   "commits": [
+   {
+    "sha": "3a59ea1a",
+    "date": "2026-12-24T00:26:34+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: Klientenkreislauf und Firebase-Datenfluss (zu #40, #42, #43)"
+   },
    {
     "sha": "96818293",
     "date": "2026-12-24T00:22:29+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T18:55:09+01:00",
     "author": "nimmsel23",
     "subject": "plan_tasks, plan_runtime, mcp nach backend/; Doppelte entfernt"
-   },
-   {
-    "sha": "6054516e",
-    "date": "2026-12-23T18:44:32+01:00",
-    "author": "nimmsel23",
-    "subject": "Coach-Backend nach backend/: server.py und coach_*.py, allgemeines Backend als Gitlink backend/backend"
    }
   ],
   "activity": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-23T23:22:39Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51462711316",
-    "sha": "9681829"
+    "created_at": "2026-12-23T23:27:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51463464966",
+    "sha": "3a59ea1"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -249,9 +249,9 @@
     "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-23T23:13:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51461115244",
-    "sha": "4bd5d37"
+    "created_at": "2026-12-23T23:25:24Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51463165046",
+    "sha": "9681829"
    },
    {
     "name": "Deploy Coach",
@@ -385,6 +385,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 284,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-23T23:23:24Z",
+    "updated_at": "2026-12-23T23:23:24Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/284",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 232,
     "title": "Klientenreise E2E-Smoke-Test: Anfrage → Buchung → Freischaltung → Plan → Client-App",
@@ -848,17 +859,6 @@
     "updated_at": "2026-12-06T01:12:07Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/126",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 119,
-    "title": "Repo-Struktur und Doku aufräumen (Epic)",
-    "created_at": "2026-12-05T15:19:28Z",
-    "updated_at": "2026-12-05T15:20:08Z",
-    "labels": [
-     "epic"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/119",
     "author": "nimmsel23"
    }
   ],
