@@ -143,6 +143,7 @@ export default defineConfig(async ({ mode }) => {
       rollupOptions: {
         input: isCoach
           ? {
+              athlete: resolve(__dirname, "athlet.html"),
               shell: resolve(__dirname, 'coach-shell.html'),
               index: resolve(__dirname, 'index.html'),
               coach: resolve(__dirname, 'coach.html'),
