@@ -3,7 +3,7 @@
 // Auth (E-Mail-OTP, Code-basiert) und PostgREST laufen ueber fetch.
 // Session liegt in localStorage, der Publishable Key ist kein Secret —
 // alle Datenrechte erzwingt die Datenbank per RLS.
-import { CRM_PUBLIC_URL, supabaseConfig } from './config.js'
+import { authRedirectUrl, supabaseConfig } from './config.js'
 
 const STORAGE_KEY = 'vos.supabase.session'
 const storage = typeof localStorage === 'undefined' ? null : localStorage
@@ -129,10 +129,10 @@ export async function signInWithEmail(email) {
     body: {
       email,
       should_create_user: true,
-      // Redirect immer auf Cloud-CRM (vos-coach), nie auf Laptop/127.0.0.1.
+      // Redirect auf die aufrufende https-Seite, sonst Cloud-CRM (vos-coach), nie Laptop/127.0.0.1.
       options: {
         data: {},
-        email_redirect_to: CRM_PUBLIC_URL,
+        email_redirect_to: authRedirectUrl(),
       },
     },
   })
