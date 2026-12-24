@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-24T01:58:06+00:00",
+  "generated_at": "2026-12-24T11:55:22+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-24T01:57:34Z",
+   "pushed_at": "2026-12-24T01:58:19Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -149,7 +149,7 @@
   "activity": [
    {
     "day": "2026-12-04",
-    "n": 20
+    "n": 16
    },
    {
     "day": "2026-12-05",
@@ -234,11 +234,41 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-24T08:52:04Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51549572043",
+    "sha": "1f9798f"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-24T08:43:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51548142212",
+    "sha": "1f9798f"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-24T07:27:23Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51535992434",
+    "sha": "1f9798f"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-24T01:57:36Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51487061060",
     "sha": "1f9798f"
@@ -247,41 +277,11 @@
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-24T01:57:36Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51487061019",
     "sha": "1f9798f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-24T01:56:02Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51486835145",
-    "sha": "fc3befe"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-24T01:49:28Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51485863674",
-    "sha": "fc3befe"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-24T01:11:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51479973197",
-    "sha": "f22a7d1"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -352,36 +352,6 @@
     "created_at": "2026-12-23T19:17:56Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416940704",
     "sha": "5eff4cc"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "fix/hub-install",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-23T19:15:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416435635",
-    "sha": "759777f"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "fix/hub-install",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T19:15:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416435603",
-    "sha": "759777f"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "fix/hub-install",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-23T19:15:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51416435514",
-    "sha": "759777f"
    }
   ],
   "issues": [
@@ -874,8 +844,21 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Coach):master",
+    "text": "„Check (Coach)“ auf master ist rot (failure, 1f9798f)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51487061060"
+   },
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 1f9798f)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51487061019"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
