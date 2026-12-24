@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-24T01:01:11+00:00",
+  "generated_at": "2026-12-24T01:45:03+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-24T01:00:33Z",
+   "pushed_at": "2026-12-24T01:44:38Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "f22a7d15 2026-12-24T01:59:19+01:00"
+   "master_head": "fc3befe0 2026-12-24T02:43:37+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "f22a7d15f1c5bb86138f6654135536678fa83eb9"
+   "sha": "fc3befe073daea7e712627e5e3cf9252a8c73d90"
   },
   "commits": [
+   {
+    "sha": "fc3befe0",
+    "date": "2026-12-24T02:43:37+01:00",
+    "author": "nimmsel23",
+    "subject": "coach_mcp: lesendes coach_client_chats; Copilot liest contact.phone"
+   },
    {
     "sha": "f22a7d15",
     "date": "2026-12-24T01:59:19+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-23T19:01:26+01:00",
     "author": "nimmsel23",
     "subject": "tests/ nach scripts/tests/ verschoben"
-   },
-   {
-    "sha": "43a58c56",
-    "date": "2026-12-23T18:59:47+01:00",
-    "author": "nimmsel23",
-    "subject": "Pfade nach dem Umzug nach backend/ nachgezogen (mcp, plan_push, Test-Backends)"
    }
   ],
   "activity": [
    {
     "day": "2026-12-04",
-    "n": 22
+    "n": 20
    },
    {
     "day": "2026-12-05",
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-24",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
@@ -239,29 +239,39 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-24T01:00:35Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51478314183",
-    "sha": "f22a7d1"
+    "created_at": "2026-12-24T01:44:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51485145962",
+    "sha": "fc3befe"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-24T01:44:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51485145899",
+    "sha": "fc3befe"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-24T01:00:35Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51478314042",
+    "conclusion": "success",
+    "created_at": "2026-12-24T01:11:03Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51479973197",
     "sha": "f22a7d1"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-23T23:30:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51463902184",
-    "sha": "3a59ea1"
+    "created_at": "2026-12-24T01:03:15Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51478739786",
+    "sha": "f22a7d1"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -271,16 +281,6 @@
     "conclusion": "success",
     "created_at": "2026-12-23T21:30:20Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51442623226",
-    "sha": "9dd2548"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T20:54:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51435781378",
     "sha": "9dd2548"
    },
    {
@@ -389,7 +389,7 @@
     "number": 284,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-23T23:23:24Z",
-    "updated_at": "2026-12-23T23:23:24Z",
+    "updated_at": "2026-12-24T01:01:26Z",
     "labels": [
      "dashboard"
     ],
@@ -411,7 +411,7 @@
     "number": 231,
     "title": "Freischaltung: Zugangs-Anfrage → Klient (clientStatus, Rolle, Klientenliste)",
     "created_at": "2026-12-12T14:21:06Z",
-    "updated_at": "2026-12-12T14:21:06Z",
+    "updated_at": "2026-12-24T01:21:04Z",
     "labels": [
      "enhancement"
     ],
@@ -422,7 +422,7 @@
     "number": 230,
     "title": "dev-kalenda-Buchung nach coach-dev spiegeln (Anfragen-Tab + Slot-Sperre)",
     "created_at": "2026-12-12T14:21:02Z",
-    "updated_at": "2026-12-12T14:26:32Z",
+    "updated_at": "2026-12-24T01:21:02Z",
     "labels": [
      "enhancement"
     ],
@@ -874,15 +874,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, f22a7d1)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51478314042"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
