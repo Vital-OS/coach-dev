@@ -489,6 +489,8 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     from coach_auth_role import create_router as create_auth_role_router
     from coach_local_plans import clients_root as _clients_root
     app.include_router(create_auth_role_router(root_provider=_clients_root))
+    from coach_kalenda_proxy import create_router as create_kalenda_proxy_router
+    app.include_router(create_kalenda_proxy_router())
     from coach_tailnet_login import create_router as create_tailnet_login_router
     app.include_router(create_tailnet_login_router())
     from coach_org import create_router as create_org_router
