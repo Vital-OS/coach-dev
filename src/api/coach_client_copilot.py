@@ -130,7 +130,8 @@ def _run_wacli(args: list[str]) -> Any:
 def _list_chats(client_id: str, query: str | None = None) -> tuple[list[dict], str, str]:
     _folder, profile = _client_profile(client_id)
     name = str(profile.get("name") or client_id).strip()
-    phone = _normalize_phone(profile.get("phone") or profile.get("phoneNumber"))
+    contact = profile.get("contact") if isinstance(profile.get("contact"), dict) else {}
+    phone = _normalize_phone(contact.get("phone") or profile.get("phone") or profile.get("phoneNumber"))
     search = (query or phone or name).strip()[:100]
     payload = _run_wacli(["chats", "list", "--json", "--limit", "200", "--query", search])
     candidates = []

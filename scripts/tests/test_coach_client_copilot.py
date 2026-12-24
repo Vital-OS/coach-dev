@@ -36,6 +36,16 @@ class WacliParsingTests(unittest.TestCase):
         self.assertEqual(query, "436601234567")
         self.assertEqual(len(matches), 2)
 
+    def test_phone_under_contact_is_used_like_in_client_json(self):
+        with patch.object(copilot, "_client_profile", return_value=(None, {
+            "name": "Matthias Mayer", "contact": {"phone": "+43 660 1234567"},
+        })), patch.object(copilot, "_run_wacli", return_value={"chats": [
+            {"jid": "436601234567@s.whatsapp.net", "name": "Matthias"},
+        ]}):
+            _matches, matched_by, query = copilot._list_chats("matthias-mayer")
+        self.assertEqual(matched_by, "phone")
+        self.assertEqual(query, "436601234567")
+
     def test_missing_phone_requires_manual_chat_selection(self):
         with patch.object(copilot, "_client_profile", return_value=(None, {"name": "Matthias Mayer"})), \
              patch.object(copilot, "_run_wacli", return_value={"chats": [

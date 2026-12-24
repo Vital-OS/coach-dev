@@ -38,6 +38,8 @@ class Handler(BaseHTTPRequestHandler):
                 "issues": [{"identifier": "ELD-1", "role": "coo", "title": "Offen", "state": "Todo", "url": "https://linear.app/x"}],
                 "clients": [{"id": "ada", "full_name": "Ada", "status": "aktiv", "note": SECRET}],
             })
+        elif self.path == "/api/client/ada/copilot/chats":
+            self._json({"chats": [{"id": "4300@s.whatsapp.net", "label": "Ada"}], "matchedBy": "phone", "selectionRequired": False, "selectedChatId": "4300@s.whatsapp.net", "search": "4300"})
         elif self.path == "/api/csuite/coo/overview":
             self._json({"clients": [{"id": "ada", "name": "Ada", "role": "client", "status": "aktiv", "openJobs": 1, "notes": SECRET}]})
         else:
@@ -85,11 +87,13 @@ class CoachMcpTests(unittest.TestCase):
             {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "coach_stand", "arguments": {"role": "coo"}}},
             {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "coach_clients", "arguments": {}}},
             {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "coach_roles", "arguments": {}}},
+            {"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "coach_client_chats", "arguments": {"client_id": "ada"}}},
+            {"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "coach_client_chats", "arguments": {"client_id": "../x"}}},
         ])
         by_id = {item["id"]: item for item in replies}
         self.assertEqual(by_id[1]["result"]["serverInfo"]["name"], "coach")
         names = [tool["name"] for tool in by_id[2]["result"]["tools"]]
-        self.assertEqual(names[:4], ["coach_roles", "coach_stand", "coach_clients", "coach_pulse"])
+        self.assertEqual(names[:5], ["coach_roles", "coach_stand", "coach_clients", "coach_pulse", "coach_client_chats"])
         self.assertFalse([name for name in names if name.startswith("klienten_")])
         stand = json.loads(by_id[3]["result"]["content"][0]["text"])
         self.assertEqual(stand["runs"][0]["title"], "Gespräch")
@@ -100,6 +104,9 @@ class CoachMcpTests(unittest.TestCase):
         self.assertNotIn(SECRET, json.dumps(clients))
         roles = json.loads(by_id[5]["result"]["content"][0]["text"])
         self.assertIn("senior-ceo", roles["deskOnly"])
+        chats = json.loads(by_id[6]["result"]["content"][0]["text"])
+        self.assertEqual(chats["chats"][0]["label"], "Ada")
+        self.assertTrue(by_id[7]["result"]["isError"])
 
     def test_refuses_a_remote_api(self):
         env = os.environ.copy()

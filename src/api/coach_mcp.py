@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -144,6 +145,18 @@ TOOLS = [
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False},
     },
+    {
+        "name": "coach_client_chats",
+        "title": "WhatsApp-Chats eines Klienten",
+        "description": "Nur lesend: passende lokale WhatsApp-Chats (Kennung und Anzeigename) zu einem Klienten. Keine Nachrichten, keine Telefonnummern, kein Senden.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"client_id": {"type": "string", "description": "Klientenkennung, z. B. matthias-mayer"}},
+            "required": ["client_id"],
+            "additionalProperties": False,
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False},
+    },
 ]
 
 
@@ -164,6 +177,11 @@ def call_tool(name: str, arguments: dict) -> dict:
     if name == "coach_pulse":
         from coach_pulse import copilot_pulse
         return copilot_pulse()
+    if name == "coach_client_chats":
+        client_id = str((arguments or {}).get("client_id") or "")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", client_id):
+            raise RuntimeError("client_id fehlt oder ist ungültig.")
+        return _api(f"/api/client/{urllib.parse.quote(client_id)}/copilot/chats")
     raise RuntimeError(f"Unbekanntes Werkzeug: {name}")
 
 
