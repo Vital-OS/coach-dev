@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-24T01:45:03+00:00",
+  "generated_at": "2026-12-24T01:58:06+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-24T01:44:38Z",
+   "pushed_at": "2026-12-24T01:57:34Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "fc3befe0 2026-12-24T02:43:37+01:00"
+   "master_head": "1f9798fe 2026-12-24T02:57:05+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "fc3befe073daea7e712627e5e3cf9252a8c73d90"
+   "sha": "1f9798fe14be125ac2de68dae5dbb1944cd3a76b"
   },
   "commits": [
+   {
+    "sha": "1f9798fe",
+    "date": "2026-12-24T02:57:05+01:00",
+    "author": "nimmsel23",
+    "subject": "coach-api: /api/kalenda/admin/* als Coach-geprüfter Proxy auf die Kalenda-Admin-API"
+   },
    {
     "sha": "fc3befe0",
     "date": "2026-12-24T02:43:37+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T19:05:28+01:00",
     "author": "nimmsel23",
     "subject": "src/: app/, backend/ und die Alias-Links liegen unter src/"
-   },
-   {
-    "sha": "43173e70",
-    "date": "2026-12-23T19:01:26+01:00",
-    "author": "nimmsel23",
-    "subject": "tests/ nach scripts/tests/ verschoben"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-24",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-24T01:44:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51485145962",
-    "sha": "fc3befe"
+    "created_at": "2026-12-24T01:57:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51487061060",
+    "sha": "1f9798f"
    },
    {
     "name": "Deploy Coach",
@@ -249,8 +249,28 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-24T01:44:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51485145899",
+    "created_at": "2026-12-24T01:57:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51487061019",
+    "sha": "1f9798f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-24T01:56:02Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51486835145",
+    "sha": "fc3befe"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-24T01:49:28Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51485863674",
     "sha": "fc3befe"
    },
    {
@@ -262,26 +282,6 @@
     "created_at": "2026-12-24T01:11:03Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51479973197",
     "sha": "f22a7d1"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-24T01:03:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51478739786",
-    "sha": "f22a7d1"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-23T21:30:20Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/51442623226",
-    "sha": "9dd2548"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -385,17 +385,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 284,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-23T23:23:24Z",
-    "updated_at": "2026-12-24T01:01:26Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/284",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 232,
     "title": "Klientenreise E2E-Smoke-Test: Anfrage → Buchung → Freischaltung → Plan → Client-App",
@@ -859,6 +848,17 @@
     "updated_at": "2026-12-06T01:12:07Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/126",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 119,
+    "title": "Repo-Struktur und Doku aufräumen (Epic)",
+    "created_at": "2026-12-05T15:19:28Z",
+    "updated_at": "2026-12-05T15:20:08Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/119",
     "author": "nimmsel23"
    }
   ],
