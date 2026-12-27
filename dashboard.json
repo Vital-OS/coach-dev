@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T17:32:13+00:00",
+  "generated_at": "2026-12-27T17:33:18+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-27T17:31:29Z",
+   "pushed_at": "2026-12-27T17:33:09Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "346cfdc1 2026-12-27T18:31:26+01:00"
+   "master_head": "cb70a3f6 2026-12-27T18:32:40+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "346cfdc1f5cfed1996badfdfcb7ece2904aeeaa0"
+   "sha": "cb70a3f61056eead98e940a3d7fc56bad1443162"
   },
   "commits": [
+   {
+    "sha": "cb70a3f6",
+    "date": "2026-12-27T18:32:40+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): backend auf 14f69812 pinnen (coach-dev-bump)"
+   },
    {
     "sha": "346cfdc1",
     "date": "2026-12-27T18:31:26+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T23:42:25+01:00",
     "author": "nimmsel23",
     "subject": "coach-api: POST /api/auth/role setzt Claims role/client (Identity Bridge)"
-   },
-   {
-    "sha": "e689db7d",
-    "date": "2026-12-23T23:27:35+01:00",
-    "author": "nimmsel23",
-    "subject": "Dashboard: Feed nur für Klienten (clientStatus client), nicht Freunde/Test"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-27",
-    "n": 11
+    "n": 12
    }
   ],
   "workflows": [
@@ -237,11 +237,11 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
+    "status": "pending",
     "conclusion": null,
-    "created_at": "2026-12-27T17:31:31Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145518211",
-    "sha": "346cfdc"
+    "created_at": "2026-12-27T17:33:11Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145730081",
+    "sha": "5b05830"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -249,9 +249,9 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-27T17:31:23Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145501112",
-    "sha": "4696a8f"
+    "created_at": "2026-12-27T17:32:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145619475",
+    "sha": "346cfdc"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
