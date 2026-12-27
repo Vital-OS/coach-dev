@@ -31,3 +31,6 @@
 	path = modules/kb
 	url = https://github.com/Vital-OS/fitness.git
 	branch = main
+[submodule "modules/video-control"]
+	path = modules/video-control
+	url = https://github.com/Vital-OS/video-control.git
