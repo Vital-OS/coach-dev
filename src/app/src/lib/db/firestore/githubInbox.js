@@ -120,6 +120,7 @@ export function mergeWithGithub(githubItems, otherItems) {
       ...item,
       html_url: item.html_url || issue.html_url,
       issue_number: item.issue_number || issue.issue_number,
+      inbox_files: item.inbox_files?.length ? item.inbox_files : issue.inbox_files,
     }
   })
   return [...githubItems.filter((issue) => !matched.has(issue)), ...local]

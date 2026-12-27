@@ -117,7 +117,7 @@ export function useInbox({ global = false } = {}) {
     try {
       const ex = exercises.find((e) => e.file_id === fileId)
       const userId = ex?.userId || null
-      await deleteInbox(fileId, userId)
+      await deleteInbox(fileId, userId, ex)
       setExercises((prev) => prev.filter((ex) => ex.file_id !== fileId))
       showToast('Gelöscht')
     } catch (err) {

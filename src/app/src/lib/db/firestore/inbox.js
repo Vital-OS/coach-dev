@@ -20,6 +20,7 @@ import {
 import { db } from '../../../firebase.js'
 import { getUid, LOCAL_FITNESS_API_BASE } from './core.js'
 import { normalizeExerciseRecord } from '../shared/exercise.js'
+import { githubCommand, githubTarget } from './githubDraft.js'
 import { isGithubInboxItem, listGithubInboxIssues, mergeWithGithub } from './githubInbox.js'
 
 const FIREBASE_COACH = import.meta.env.MODE === 'coach'
@@ -350,10 +351,8 @@ export async function approveInbox(id, userId, ex = null) {
   }
 
   const currentData = exercise ? normalizeExerciseRecord(exercise) : null
-  if (FIREBASE_COACH && isGithubInboxItem({ file_id: id, ...(ex || {}) })) {
-    if (ex?.html_url && typeof window !== 'undefined') window.open(ex.html_url, '_blank', 'noopener')
-    return { ok: true, deferred: 'github_issue', url: ex?.html_url || null }
-  }
+  // Cloud-Weg: /approve ans Issue, der Inbox-Bot gibt frei (kein Laptop, kein GitHub-Wechsel).
+  if (FIREBASE_COACH && githubTarget(ex)) return githubCommand(ex, 'approve')
   if (FIREBASE_COACH) return coachCommand('approve', id, targetUid, { current_data: currentData })
   try {
     const res = await fetch(`${LOCAL_FITNESS_API_BASE}/inbox/${id}/approve`, {
@@ -380,11 +379,7 @@ export async function reenrichInbox(id, userId, ex) {
   const targetUid = userId || getUid()
   const data = ex?.exercises?.[0] || ex?.enriched || ex || {}
   const feedback = ex?.coachFeedback || ex?.feedback || null
-  if (FIREBASE_COACH && isGithubInboxItem({ file_id: id, ...(ex || {}) })) {
-    // Re-Enrich läuft im Issue per Kommentar /reenrich <Feedback>; UI öffnet das Issue.
-    if (ex?.html_url && typeof window !== 'undefined') window.open(ex.html_url, '_blank', 'noopener')
-    return { ok: true, deferred: 'github_issue_enrich', url: ex?.html_url || null }
-  }
+  if (FIREBASE_COACH && githubTarget(ex)) return githubCommand(ex, 'reenrich', feedback || '')
   if (FIREBASE_COACH)
     return coachCommand('reenrich', id, targetUid, {
       exercise_id: data.exercise_id || data.id,
@@ -412,8 +407,9 @@ export async function reenrichInbox(id, userId, ex) {
   }
 }
 
-export async function deleteInbox(id, userId) {
+export async function deleteInbox(id, userId, ex = null) {
   const targetUid = userId || getUid()
+  if (FIREBASE_COACH && githubTarget(ex)) return githubCommand(ex, 'reject')
   if (FIREBASE_COACH && isGithubInboxItem({ file_id: id })) {
     return { ok: false, error: 'github_pr_close_on_github' }
   }
