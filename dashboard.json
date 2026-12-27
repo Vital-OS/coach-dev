@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T17:34:24+00:00",
+  "generated_at": "2026-12-27T17:35:24+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-27T17:33:31Z",
+   "pushed_at": "2026-12-27T17:34:37Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "5b058301 2026-12-27T18:33:06+01:00"
+   "master_head": "6b0a7786 2026-12-27T18:34:30+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5b0583012abfee8355d06b12475f62c739d23bdf"
+   "sha": "6b0a7786ff2c18a16079d82f7091905b59f62bc2"
   },
   "commits": [
+   {
+    "sha": "6b0a7786",
+    "date": "2026-12-27T18:34:30+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): backend auf d9d7c5e9 pinnen (coach-dev-bump)"
+   },
    {
     "sha": "5b058301",
     "date": "2026-12-27T18:33:06+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-24T00:09:19+01:00",
     "author": "nimmsel23",
     "subject": "refactor(coach-api): Stammdaten nicht mehr ueber die API ausliefern"
-   },
-   {
-    "sha": "f39f0f8c",
-    "date": "2026-12-24T00:08:02+01:00",
-    "author": "nimmsel23",
-    "subject": "deploy: --cloud-run in deploy.sh und npm run deploy:cloud:api verlinken auf deploy/cloud-run/deploy.sh"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-27",
-    "n": 13
+    "n": 14
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-27T17:34:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145864369",
-    "sha": "5b05830"
+    "created_at": "2026-12-27T17:35:12Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145977452",
+    "sha": "6b0a778"
    },
    {
     "name": "Check (Coach)",
@@ -249,9 +249,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T17:33:11Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145730081",
-    "sha": "5b05830"
+    "created_at": "2026-12-27T17:34:39Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145906805",
+    "sha": "6b0a778"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
