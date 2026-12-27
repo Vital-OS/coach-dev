@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { githubIssueToInbox, listGithubInboxIssues, mergeWithGithub } from './githubInbox.js'
+import { githubIssueToInbox, isGithubInboxItem, listGithubInboxIssues, mergeWithGithub } from './githubInbox.js'
 
 const issue = {
   number: 14,
@@ -71,5 +71,23 @@ test('listing excludes pull requests and still deduplicates laptop drafts', asyn
   }))
   const rows = await listGithubInboxIssues()
   assert.equal(rows.length, 1)
-  assert.equal(mergeWithGithub(rows, [{ file_id: 'inbox_wide_grip_chin_up' }]).length, 1)
+  const merged = mergeWithGithub(rows, [{ file_id: 'inbox_wide_grip_chin_up', cache_source: 'local_prod' }])
+  assert.equal(merged.length, 1)
+})
+
+test('local draft wins over its issue and keeps the issue only as a link', () => {
+  const rows = [githubIssueToInbox(issue)]
+  const [item] = mergeWithGithub(rows, [{ file_id: 'inbox_wide_grip_chin_up', cache_source: 'local_prod' }])
+  assert.equal(item.file_id, 'inbox_wide_grip_chin_up')
+  assert.equal(item.cache_source, 'local_prod')
+  assert.equal(item.html_url, rows[0].html_url)
+  assert.equal(item.issue_number, rows[0].issue_number)
+  assert.equal(isGithubInboxItem(item), false)
+})
+
+test('issue without local copy stays as read-only github row', () => {
+  const rows = [githubIssueToInbox(issue)]
+  const merged = mergeWithGithub(rows, [{ file_id: 'inbox_other' }])
+  assert.equal(merged.length, 2)
+  assert.equal(isGithubInboxItem(merged[0]), true)
 })

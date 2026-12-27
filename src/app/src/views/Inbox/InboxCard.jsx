@@ -312,6 +312,17 @@ export default function InboxCard({
             >
               <Info size={13} /> Details
             </button>
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vos-btn"
+                title="Zugehöriges Issue auf GitHub (optional)"
+              >
+                <ExternalLink size={13} /> Issue
+              </a>
+            )}
             <button onClick={() => onDelete(fileId)} disabled={busy} className="vos-btn no" title="Löschen">
               <Trash2 size={13} /> Löschen
             </button>

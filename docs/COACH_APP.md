@@ -51,6 +51,12 @@ Worker; die Dev-API-Instanz muss also laufen. Ein nicht gestarteter Worker
 laesst Commands in `queued`, ohne eine Freigabe vorzutaueschen. Rules fuer
 diese Collections werden nur aus `~/vitalos` deployed.
 
+**GitHub-Issues sind optional (seit 2026-12-27).** Zu jedem Draft im KB-Repo kann es ein Issue mit
+Label `inbox` geben (Inbox-Bot, `/approve` per Kommentar). Die App behandelt es als Zusatz: Existiert
+die lokale Kopie (`coachInbox`), ist sie die Karte und wird per `coachCommands` bedient; das Issue hängt
+nur als „Issue“-Link daran (`githubInbox.mergeWithGithub`). Nur Issues ohne lokale Kopie erscheinen als
+schreibgeschützte GitHub-Zeile, deren Freigabe/Verbessern/Verwerfen im Issue läuft.
+
 Firestore ist hier Transport und Lesekopie, nicht die Exercise-SSOT. Erst
 lokales Approve aendert die YAML-KB; erst der folgende Client-Build uebernimmt
 die freigegebene Uebung in die PWA.

@@ -1,5 +1,5 @@
 /**
- * Übungs-Inbox auf GitHub (nimmsel23/fitness) — Cloud-SOT der Inbox.
+ * Übungs-Inbox auf GitHub (nimmsel23/fitness) — optionaler Spiegel/Eingang der Inbox.
  * Jeder Draft `inbox/*.yml` hat ein offenes Issue mit Label `inbox`; Befehle
  * (/approve, /reenrich, /unlink …) laufen als Issue-Kommentar über den
  * Inbox-Bot (siehe INBOX.md im KB-Repo). Die App liest nur und verlinkt.
@@ -99,8 +99,28 @@ export function isGithubInboxItem(item) {
   return String(item?.cache_source || '').startsWith('github') || /^(gh|pr)-/.test(String(item?.file_id || ''))
 }
 
-/** GitHub-Einträge zuerst; Laptop-/Firestore-Kopien desselben Drafts ausblenden. */
+/**
+ * Lokale/Firestore-Kopie eines Drafts gewinnt vor dem Issue: nur sie ist über
+ * `coachCommands` bedienbar (freigeben, neu anreichern, Quellen mergen, verwerfen).
+ * Das Issue bleibt als optionaler Link (`html_url`, `issue_number`) an der Kopie.
+ * Issues ohne Kopie (z. B. in der Cloud angelegt, Laptop noch nicht gespiegelt)
+ * erscheinen weiter als schreibgeschützte GitHub-Zeile.
+ */
 export function mergeWithGithub(githubItems, otherItems) {
-  const covered = new Set(githubItems.flatMap((g) => [g.file_id, g.inbox_file_stem].filter(Boolean)))
-  return [...githubItems, ...otherItems.filter((item) => !covered.has(item.file_id))]
+  const issueByKey = new Map()
+  for (const issue of githubItems) {
+    for (const key of [issue.file_id, issue.inbox_file_stem]) if (key) issueByKey.set(key, issue)
+  }
+  const matched = new Set()
+  const local = otherItems.map((item) => {
+    const issue = issueByKey.get(item.file_id)
+    if (!issue) return item
+    matched.add(issue)
+    return {
+      ...item,
+      html_url: item.html_url || issue.html_url,
+      issue_number: item.issue_number || issue.issue_number,
+    }
+  })
+  return [...githubItems.filter((issue) => !matched.has(issue)), ...local]
 }

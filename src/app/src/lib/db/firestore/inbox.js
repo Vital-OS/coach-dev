@@ -300,7 +300,7 @@ export function watchCoachInbox(cb, { includeGithub = true } = {}) {
 
 export async function getGlobalInbox() {
   if (FIREBASE_COACH) {
-    // GitHub-Issues (nimmsel23/fitness, Cloud-SOT) zuerst; coachInbox nur für Altbestand.
+    // Lokale Drafts (coachInbox, per coachCommands bedienbar) gewinnen; Issues nur als Link bzw. wenn keine Kopie existiert.
     let issues = []
     try {
       issues = await listGithubInboxIssues()
