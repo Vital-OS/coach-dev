@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T15:15:55+00:00",
+  "generated_at": "2026-12-27T17:16:09+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-27T15:15:14Z",
+   "pushed_at": "2026-12-27T17:15:26Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "6ca4e130 2026-12-27T16:15:10+01:00"
+   "master_head": "7b8811cf 2026-12-27T18:15:13+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "6ca4e1309e9472dbadb40247f865af2b2d6b5cd2"
+   "sha": "7b8811cfb0a08d007a006ed8e0d41ec899ff73bf"
   },
   "commits": [
+   {
+    "sha": "7b8811cf",
+    "date": "2026-12-27T18:15:13+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): backend auf 9f32b469 pinnen (coach-dev-bump)"
+   },
    {
     "sha": "6ca4e130",
     "date": "2026-12-27T16:15:10+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-23T22:03:28+01:00",
     "author": "nimmsel23",
     "subject": "fix(bin): coach und coach-mcp finden coach_cli/coach_mcp unter src/api"
-   },
-   {
-    "sha": "9dd2548d",
-    "date": "2026-12-23T21:11:58+01:00",
-    "author": "nimmsel23",
-    "subject": "test(CoachDeck): Aufgaben und Erledigungen mit dem eigenständigen Athletenportal prüfen (#281)"
    }
   ],
   "activity": [
    {
     "day": "2026-12-07",
-    "n": 16
+    "n": 3
    },
    {
     "day": "2026-12-08",
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-27",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
@@ -239,19 +239,39 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T15:15:16Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52128595959",
+    "created_at": "2026-12-27T17:15:28Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52143521737",
+    "sha": "7b8811c"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T16:55:28Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52141033640",
     "sha": "6ca4e13"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-27T15:12:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52128283530",
-    "sha": "11702a8"
+    "conclusion": "success",
+    "created_at": "2026-12-27T16:38:43Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52138986484",
+    "sha": "6ca4e13"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T15:31:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52130668661",
+    "sha": "6ca4e13"
    },
    {
     "name": "Merge-Agent",
@@ -322,26 +342,6 @@
     "created_at": "2026-12-27T12:08:12Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106184110",
     "sha": "ae7b3a8"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T10:04:28Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52092202187",
-    "sha": "1f9798f"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T08:15:53Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52080112504",
-    "sha": "1f9798f"
    }
   ],
   "issues": [
@@ -349,7 +349,7 @@
     "number": 288,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-27T12:15:03Z",
-    "updated_at": "2026-12-27T15:11:24Z",
+    "updated_at": "2026-12-27T15:16:10Z",
     "labels": [
      "dashboard"
     ],
