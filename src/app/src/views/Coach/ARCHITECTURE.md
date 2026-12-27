@@ -107,7 +107,7 @@ Der Content reserviert unten Platz über `--mobile-nav-height` (auf dem Shell-Wr
 Sub-Tab, Klient und Detail-Tab stehen im URL-Hash (`coachRoute.js` rein, `useCoachRoute.js` als Hook):
 
 - `#/exercises` · `#/catalog` · `#/clients` · `#/traction`
-- `#/clients/<uid>/<tab>?date=YYYY-MM-DD` — `<tab>` ∈ `workouts` (Standard), `sixpack` (schreibgeschützter 6Pack-Spiegel, `ClientSixPack.jsx`), `insights`, `habits`, `templates`, `trainingplan`, `plan`
+- `#/clients/<uid>/<tab>?date=YYYY-MM-DD` — `<tab>` ∈ `workouts` (Standard), `frame` (Fuel Frame, schreibgeschützt, `ClientFuelFrame.jsx`), `sixpack` (schreibgeschützter 6Pack-Spiegel, `ClientSixPack.jsx`), `insights`, `habits`, `templates`, `trainingplan`, `plan`
 - Älterer Push-Link `#/coach?client=<uid>&date=…` wird nach `#/clients/<uid>` übersetzt.
 
 Zurück-Taste und Reload bleiben an derselben Stelle. Die Push-Links der Cloud Function `onClientWorkout`
@@ -573,3 +573,19 @@ ClientMessages markiert Aufgaben mit dem Präfix `Aufgabe · ` im bestehenden Ge
 Das Portal wertet die letzten 100 Nachrichten aus. Nur Nachrichten mit Coach-Rolle
 erzeugen Aufgaben. Eine bestätigte Klientenantwort mit `Erledigt · <Nachrichten-ID> · <Text>`
 schließt genau diese Aufgabe. Ältere offene Aufgaben können aus der Ansicht fallen.
+
+## Fuel Frame — Lesesicht (2026-12-27)
+
+`ClientFuelFrame.jsx` (Detail-Tab `frame`, unter „Mehr“) zeigt die Ernährungs-Reflexion
+des Klienten: den aktuellen Entwurf (`users/{uid}/meta/fuelFrame`) und den Verlauf
+festgehaltener Stände (`users/{uid}/fuel_frames/{id}`) mit der Zahl der gegenüber dem
+Vorgänger geänderten Antworten. Der Klient schreibt in der Fuel-App, der Coach liest nur.
+
+- Lesepfad: `getClientFuelFrame(clientUid)` in `lib/db/firestore/coach.js` liefert
+  `{ access: 'ok'|'denied'|'error'|'unavailable', draft, snapshots }`. Lokaler Build:
+  Stub `unavailable` (der Frame existiert nur in Firestore). Rules: `users/{uid}/**`
+  (Owner oder Coach) — kein Rules-Deploy nötig.
+- Reine Hilfen in `clientFuelFrame.js` (Test: `clientFuelFrame.test.mjs`). Das ist eine
+  bewusste Kopie von fuel-dev `fuelFrameLogic.js`, weil coach-dev standalone baut. Ändern
+  sich die Fragen, beide Dateien anpassen. Konzept: fuel-dev `docs/FUEL-FRAME.md`.
+- Wie die übrigen Klientenbereiche mit `key={selectedUid}` an die Klientenidentität gebunden.

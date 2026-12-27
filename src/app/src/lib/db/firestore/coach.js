@@ -449,3 +449,28 @@ export async function getClientSixpack(clientUid) {
     sessions: sessionsSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
   }
 }
+
+// Fuel Frame des Klienten (Reflexion zur Ernährung, schreibt die Fuel-App):
+// users/{uid}/meta/fuelFrame = aktueller Entwurf, users/{uid}/fuel_frames = Verlauf.
+// Reiner Lesepfad; die deployten Rules (users/{uid}/**) geben dem Coach Lesezugriff.
+export async function getClientFuelFrame(clientUid) {
+  if (!clientUid) return { access: 'unavailable', draft: null, snapshots: [] }
+  try {
+    const [draftSnap, histSnap] = await Promise.all([
+      getDoc(doc(db, 'users', clientUid, 'meta', 'fuelFrame')),
+      getDocs(collection(db, 'users', clientUid, 'fuel_frames')),
+    ])
+    const snapshots = histSnap.docs
+      .map((d) => ({ id: d.id, ...d.data() }))
+      // Cross-User-Schutz wie in der Fuel-App: fremde owner_uid verwerfen.
+      .filter((s) => !s.owner_uid || s.owner_uid === clientUid)
+    return { access: 'ok', draft: draftSnap.exists() ? draftSnap.data() : null, snapshots }
+  } catch (error) {
+    const code = String(error?.code || '')
+    if (code === 'permission-denied' || /permission/i.test(String(error?.message || ''))) {
+      return { access: 'denied', draft: null, snapshots: [] }
+    }
+    console.error('Error in getClientFuelFrame:', error)
+    return { access: 'error', draft: null, snapshots: [] }
+  }
+}

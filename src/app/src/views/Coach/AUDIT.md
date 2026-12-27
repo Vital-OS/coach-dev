@@ -224,3 +224,11 @@ projektweite Coach-Berechtigung gegen Code und Regeln abgeglichen. Vollständige
 Test-/Freigabe-/Fehlerbild-Anleitung im Runbook. Dokumentation kennzeichnet
 Geräte-/Login-Abnahme, Negativfälle bei Plan-Head-Wechsel und Netzwechsel als
 noch separat zu prüfen; frühere lokale Tests sind kein Live-Deploy-Nachweis.
+
+## 2026-12-27 — Fuel Frame Lesesicht
+
+Neu: `ClientFuelFrame.jsx`, `clientFuelFrame.js`, Detail-Tab `frame` (Registry in
+`clientSubTabs.js`, Route in `coachRoute.js`). Auffälligkeiten:
+- Fragen und Zeit-Hilfen sind eine Kopie aus fuel-dev (siehe `ARCHITECTURE.md`); Drift möglich.
+- Die Rules erlauben dem Coach auch Schreiben unter `users/{uid}/**`. Die Sicht liest nur.
+- Der Frame wird noch nicht in die lokale Klientenakte (`client.json`/`clients.db`) gespiegelt.

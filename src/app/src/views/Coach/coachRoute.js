@@ -22,6 +22,7 @@ export const DETAIL_TAB_IDS = [
   'trainingplan',
   'plan',
   'nutrition',
+  'frame',
 ]
 
 const DEFAULT_ROUTE = { sub: 'dashboard', client: '', detail: 'overview', date: '' }

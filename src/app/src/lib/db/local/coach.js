@@ -79,6 +79,12 @@ export async function getClientNutritionDays() {
   return { access: 'unavailable', days: [] }
 }
 
+// Der Fuel Frame liegt nur in Firestore (Fuel-App Cloud-Kanal). Lokal gibt es
+// ihn nicht — siehe docs/FUEL-FRAME.md im fuel-dev-Repo.
+export async function getClientFuelFrame() {
+  return { access: 'unavailable', draft: null, snapshots: [] }
+}
+
 export async function getAllUserProfiles() {
   const data = await api.get('/fitness/coach/profiles')
   if (data?.ok === false || !data?.profiles || typeof data.profiles !== 'object' || Array.isArray(data.profiles)) {
