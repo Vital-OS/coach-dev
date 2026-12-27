@@ -197,6 +197,17 @@ def attach_fuel_api(app: FastAPI) -> bool:
     # Gleiche Prefixes wie bisheriger Proxy (coach-backends.json / VitalOS).
     app.include_router(fuel_router, prefix="/api/fuel")
     app.include_router(fuel_router, prefix="/fuel-api")
+    # Die lokale Fuel-Oberfläche (/fuel/, Build coach/local) ruft die Pfade ohne Präfix auf
+    # (/nutrition/…, /supplements/…). Nur diese beiden Zweige, kein /health o. ä. der Fuel-API.
+    try:
+        from fuel.api.endpoints import fasting, food, frames, nutrition_query, supplements
+        for module, prefix in (
+            (food, "/nutrition"), (nutrition_query, "/nutrition"), (frames, "/nutrition"),
+            (fasting, "/nutrition"), (supplements, "/supplements"),
+        ):
+            app.include_router(module.router, prefix=prefix)
+    except Exception as exc:
+        _log.warning("fuel.api root routes skipped: %s", exc)
     return True
 
 
