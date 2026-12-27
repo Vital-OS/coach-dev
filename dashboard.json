@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T12:08:52+00:00",
+  "generated_at": "2026-12-27T12:14:51+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-27T12:08:26Z",
+   "pushed_at": "2026-12-27T12:14:24Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "454fb052 2026-12-27T13:08:24+01:00"
+   "master_head": "3f978b1d 2026-12-27T13:14:22+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "454fb052619f665f2f5e93d6114fe1ac33379a03"
+   "sha": "3f978b1d2c9a84864996dc0506d0e30175815366"
   },
   "commits": [
+   {
+    "sha": "3f978b1d",
+    "date": "2026-12-27T13:14:22+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "chore(submodules): fuel auf aktuellen master pinnen (vos-release) (#287)"
+   },
    {
     "sha": "454fb052",
     "date": "2026-12-27T13:08:24+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T20:08:51+01:00",
     "author": "nimmsel23",
     "subject": "modules/ wieder im Root, Cloud-Run-Dateien und Pfade angepasst"
-   },
-   {
-    "sha": "a816acf7",
-    "date": "2026-12-23T19:13:40+01:00",
-    "author": "nimmsel23",
-    "subject": "src/api (Coach-Backend) und src/modules (alle Gitlinks inkl. backend)"
    }
   ],
   "activity": [
@@ -229,46 +229,76 @@
    },
    {
     "day": "2026-12-27",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-27T12:14:51Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106950952",
+    "sha": "3f978b1"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T12:08:27Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106214230",
-    "sha": "454fb05"
+    "created_at": "2026-12-27T12:14:25Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106899370",
+    "sha": "3f978b1"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "chore/bump-fuel-20261227-1314",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T12:14:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106869502",
+    "sha": "3341ad1"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "chore/bump-fuel-20261227-1314",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T12:14:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106869450",
+    "sha": "3341ad1"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "chore/bump-fuel-20261227-1314",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-27T12:14:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106869289",
+    "sha": "3341ad1"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-27T12:08:27Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106214193",
     "sha": "454fb05"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:08:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106189639",
-    "sha": "1f9798f"
-   },
-   {
     "name": "Check (Coach)",
     "branch": "feat/fuel-frame-coach-sicht",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-27T12:08:12Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106184171",
     "sha": "ae7b3a8"
@@ -315,17 +345,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 285,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-24T11:55:36Z",
-    "updated_at": "2026-12-24T11:55:36Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/285",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 232,
     "title": "Klientenreise E2E-Smoke-Test: Anfrage → Buchung → Freischaltung → Plan → Client-App",
@@ -790,6 +809,17 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/126",
     "author": "nimmsel23"
+   },
+   {
+    "number": 119,
+    "title": "Repo-Struktur und Doku aufräumen (Epic)",
+    "created_at": "2026-12-05T15:19:28Z",
+    "updated_at": "2026-12-05T15:20:08Z",
+    "labels": [
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/119",
+    "author": "nimmsel23"
    }
   ],
   "pulls": [],
@@ -804,8 +834,15 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 454fb05)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106214193"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
