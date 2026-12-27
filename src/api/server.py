@@ -408,7 +408,8 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
 
     # Domain APIs in-process — nach /health, vor UI-Catch-alls.
     app.state.fitness_api_local = attach_fitness_api(app) if include_fitness_api else False
-    app.state.fuel_api_local = attach_fuel_api(app) if include_fuel_api else False
+    # Ist "fuel" als Worker in coach-backends.json eingetragen (eigener Dienst :9151), läuft die Fuel-API nicht in-process.
+    app.state.fuel_api_local = attach_fuel_api(app) if include_fuel_api and "fuel" not in backends else False
     fitness_api_local = app.state.fitness_api_local
     fuel_api_local = app.state.fuel_api_local
 
@@ -571,6 +572,13 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
             if name == "fuel" and fuel_api_local:
                 continue
             endpoint = domain_proxy(name, prefix.count("/"))
+            app.add_api_route(prefix, endpoint, methods=METHODS)
+            app.add_api_route(f"{prefix}/{{path:path}}", endpoint, methods=METHODS)
+
+    # Fuel als eigener Dienst: die lokale Oberfläche (/fuel/, Build coach) ruft /nutrition und /supplements ohne Präfix auf.
+    if "fuel" in backends and not fuel_api_local:
+        for prefix in ("/nutrition", "/supplements"):
+            endpoint = domain_proxy("fuel", 0)
             app.add_api_route(prefix, endpoint, methods=METHODS)
             app.add_api_route(f"{prefix}/{{path:path}}", endpoint, methods=METHODS)
 
