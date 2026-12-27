@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T17:30:11+00:00",
+  "generated_at": "2026-12-27T17:32:13+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-27T17:29:44Z",
+   "pushed_at": "2026-12-27T17:31:29Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "4696a8f5 2026-12-27T18:29:41+01:00"
+   "master_head": "346cfdc1 2026-12-27T18:31:26+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "4696a8f5e5189dfa5c15836897c04705eca4b3fe"
+   "sha": "346cfdc1f5cfed1996badfdfcb7ece2904aeeaa0"
   },
   "commits": [
+   {
+    "sha": "346cfdc1",
+    "date": "2026-12-27T18:31:26+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): backend auf ba7db9af pinnen (coach-dev-bump)"
+   },
    {
     "sha": "4696a8f5",
     "date": "2026-12-27T18:29:41+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T23:27:35+01:00",
     "author": "nimmsel23",
     "subject": "Dashboard: Feed nur für Klienten (clientStatus client), nicht Freunde/Test"
-   },
-   {
-    "sha": "444bc95f",
-    "date": "2026-12-23T22:24:02+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(stammdaten): klienten_briefing und klienten_overdue ueber /api/stammdaten (coach-mcp)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-27",
-    "n": 10
+    "n": 11
    }
   ],
   "workflows": [
@@ -239,19 +239,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T17:29:47Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145289807",
-    "sha": "4696a8f"
+    "created_at": "2026-12-27T17:31:31Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145518211",
+    "sha": "346cfdc"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-27T17:18:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52143863382",
-    "sha": "7b8811c"
+    "created_at": "2026-12-27T17:31:23Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52145501112",
+    "sha": "4696a8f"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
