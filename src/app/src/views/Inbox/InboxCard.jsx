@@ -1,7 +1,11 @@
+import { useState } from 'react'
+import DraftEditor from './DraftEditor.jsx'
+import { githubTarget } from '../../lib/db/firestore/githubDraft.js'
 import { translateMuscle } from '../../lib/kb/muscleTranslations.js'
 import { sourceIds } from '../../lib/db/shared/catalogSources.js'
 import {
   CheckCircle2,
+  Pencil,
   Trash2,
   Info,
   AlertTriangle,
@@ -95,9 +99,13 @@ export default function InboxCard({
   })
   const what = twoSentenceWhat(data)
   const origin = originLine(data, refs)
+  const target = githubTarget(ex)
+  const [editing, setEditing] = useState(false)
   const githubUrl = typeof ex.html_url === 'string' && ex.html_url.startsWith('https://') ? ex.html_url : null
   const isGithubPr = Boolean(
-    githubUrl && (/^github/.test(String(ex.cache_source || '')) || /^(gh|pr)-/.test(String(fileId || ''))),
+    githubUrl &&
+      !target &&
+      (/^github/.test(String(ex.cache_source || '')) || /^(gh|pr)-/.test(String(fileId || ''))),
   )
 
   if (asMessage) {
@@ -312,6 +320,22 @@ export default function InboxCard({
             >
               <Info size={13} /> Details
             </button>
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vos-btn"
+                title="Zugehöriges Issue auf GitHub (optional)"
+              >
+                <ExternalLink size={13} /> Issue
+              </a>
+            )}
+            {target && (
+              <button onClick={() => setEditing((v) => !v)} className="vos-btn" title="Felder bearbeiten">
+                <Pencil size={13} /> Bearbeiten
+              </button>
+            )}
             <button onClick={() => onDelete(fileId)} disabled={busy} className="vos-btn no" title="Löschen">
               <Trash2 size={13} /> Löschen
             </button>
@@ -339,6 +363,9 @@ export default function InboxCard({
           </>
         )}
       </div>
+      {editing && target && (
+        <DraftEditor path={target.path} onClose={() => setEditing(false)} onSaved={() => window.dispatchEvent(new Event('fitness-inbox-updated'))} />
+      )}
     </article>
   )
 }
