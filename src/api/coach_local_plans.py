@@ -341,6 +341,17 @@ def create_router(root=None, deliver=None):
         modules = load_plan_module('module_templates')
         return {'modules': [{'id': r['id'], 'name': r['meta']['name'], 'category': r['meta']['category'], 'exerciseCount': r['meta']['exerciseCount']} for r in modules.build_all()]}
 
+    # Rhythmus der Klienten (coach_pulse): wer trainiert wie oft, letzte Einheit, Pause. Nur lokal, mit Klarnamen.
+    @router.get('/api/coach/local/pulse')
+    async def local_pulse(request: Request):
+        local_only(request)
+        try:
+            from coach_pulse import build
+            return await asyncio.to_thread(build, anonymize=False)
+        except Exception:
+            logging.exception('Unable to build local Coach pulse')
+            raise HTTPException(503, 'Puls lokal nicht verfügbar. Serverprotokoll prüfen.')
+
     @router.get('/api/coach/local/modules/{module_id}')
     async def module_detail(module_id: str, request: Request):
         local_only(request)
