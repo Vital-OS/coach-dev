@@ -14,6 +14,7 @@ import importlib.util
 import json
 import logging
 import os
+import threading
 import re
 import sys
 from contextlib import asynccontextmanager
@@ -110,6 +111,10 @@ def _ensure_backend_on_path() -> Path:
     return source_root
 
 
+_userdata_sync_lock = threading.Lock()
+_userdata_sync_state: dict = {"refs": 0, "sync": ([], [])}
+
+
 def start_userdata_sync() -> tuple[list, list]:
     """Nutzerdaten-Sync Firestore <-> ~/.aos/users/<uid>/fitness, nur mit FITNESS_SYNC_OWNER=1.
 
@@ -120,6 +125,13 @@ def start_userdata_sync() -> tuple[list, list]:
     """
     if os.environ.get("FITNESS_SYNC_OWNER") != "1":
         return [], []
+    # Dieselbe App läuft auf mehreren Ports (_serve_all) — jeder uvicorn-Server führt den
+    # Lifespan aus. Ohne diesen Zähler liefen so 4 Firestore-Listener + 4 Datei-Watcher parallel
+    # (jede lokale Änderung wurde 4x gespiegelt). Nur der erste Aufruf startet wirklich.
+    with _userdata_sync_lock:
+        _userdata_sync_state["refs"] += 1
+        if _userdata_sync_state["refs"] > 1:
+            return _userdata_sync_state["sync"]
     watchers, observers = [], []
     try:
         from fitness.firestore.mirror import start_userdata_watchers
@@ -132,10 +144,16 @@ def start_userdata_sync() -> tuple[list, list]:
     except Exception:
         logging.exception("Session-Filesystem-Watcher nicht gestartet")
     logging.info("FITNESS_SYNC_OWNER=1 — coach-api ist der einzige Nutzerdaten-Sync.")
+    _userdata_sync_state["sync"] = (watchers, observers)
     return watchers, observers
 
 
 def stop_userdata_sync(watchers: list, observers: list) -> None:
+    with _userdata_sync_lock:
+        if _userdata_sync_state["refs"] > 0:
+            _userdata_sync_state["refs"] -= 1
+        if _userdata_sync_state["refs"] > 0:
+            return  # ein anderer Port nutzt den Sync noch
     for w in watchers:
         try:
             w.unsubscribe()
