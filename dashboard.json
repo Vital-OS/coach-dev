@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T17:50:43+00:00",
+  "generated_at": "2026-12-27T23:28:48+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-27T17:50:15Z",
+   "pushed_at": "2026-12-27T23:28:26Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "af1c4a3a 2026-12-27T18:50:02+01:00"
+   "master_head": "aa93a9a3 2026-12-28T00:28:23+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "af1c4a3a84d95634f043406b03195c6fa655622e"
+   "sha": "aa93a9a32b5eca8ec13322195f3610b7183fc9ab"
   },
   "commits": [
+   {
+    "sha": "aa93a9a3",
+    "date": "2026-12-28T00:28:23+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Coach-Inbox: lokale Kopie vor Issue, Feld-Editor und Bot-Befehle in der App (#292)"
+   },
    {
     "sha": "af1c4a3a",
     "date": "2026-12-27T18:50:02+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-24T00:26:34+01:00",
     "author": "nimmsel23",
     "subject": "docs: Klientenkreislauf und Firebase-Datenfluss (zu #40, #42, #43)"
-   },
-   {
-    "sha": "96818293",
-    "date": "2026-12-24T00:22:29+01:00",
-    "author": "nimmsel23",
-    "subject": "auth/role: Admin-SDK auf Cloud Run per ADC, 503 statt 500 bei Initialisierungsfehler"
    }
   ],
   "activity": [
    {
     "day": "2026-12-07",
-    "n": 3
+    "n": 0
    },
    {
     "day": "2026-12-08",
@@ -234,24 +234,64 @@
   ],
   "workflows": [
    {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T23:28:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52188180304",
+    "sha": "aa93a9a"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T17:50:18Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52147787016",
-    "sha": "af1c4a3"
+    "created_at": "2026-12-27T23:28:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52188180268",
+    "sha": "aa93a9a"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-27T17:39:41Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52146511497",
-    "sha": "6b0a778"
+    "conclusion": "success",
+    "created_at": "2026-12-27T23:28:12Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52188154830",
+    "sha": "af1c4a3"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "fix/inbox-local-first",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T23:28:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52188150819",
+    "sha": "863d0b8"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "fix/inbox-local-first",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T23:28:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52188150758",
+    "sha": "863d0b8"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "fix/inbox-local-first",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-27T23:28:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52188150640",
+    "sha": "863d0b8"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -259,9 +299,9 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-27T16:55:28Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52141033640",
-    "sha": "6ca4e13"
+    "created_at": "2026-12-27T21:23:49Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52173621225",
+    "sha": "af1c4a3"
    },
    {
     "name": "Merge-Agent",
@@ -269,82 +309,39 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-27T15:31:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52130668661",
-    "sha": "6ca4e13"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "chore/bump-fuel-20261227-1314",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:14:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106869502",
-    "sha": "3341ad1"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "chore/bump-fuel-20261227-1314",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-27T12:14:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106869450",
-    "sha": "3341ad1"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "chore/bump-fuel-20261227-1314",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-27T12:14:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106869289",
-    "sha": "3341ad1"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-27T12:08:27Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106214193",
-    "sha": "454fb05"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "feat/fuel-frame-coach-sicht",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-27T12:08:12Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106184171",
-    "sha": "ae7b3a8"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "feat/fuel-frame-coach-sicht",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T12:08:12Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106184132",
-    "sha": "ae7b3a8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "feat/fuel-frame-coach-sicht",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-27T12:08:12Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106184110",
-    "sha": "ae7b3a8"
+    "created_at": "2026-12-27T20:03:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52163927056",
+    "sha": "af1c4a3"
    }
   ],
   "issues": [
+   {
+    "number": 291,
+    "title": "coach-api: Lifespan läuft je Port (4x) — Taskwarrior-Scheduler vermutlich mehrfach aktiv",
+    "created_at": "2026-12-27T17:50:58Z",
+    "updated_at": "2026-12-27T17:50:58Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/291",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 290,
+    "title": "Coach-PWA (src/app) offline/im Heim-WLAN: Weiche auf die lokale coach-api — Entscheidung nötig",
+    "created_at": "2026-12-27T17:50:56Z",
+    "updated_at": "2026-12-27T17:50:56Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/290",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 289,
+    "title": "Desktop-Oberfläche: /api/coach/local/modules liefert 500 (KB-Datei fehlt)",
+    "created_at": "2026-12-27T17:50:55Z",
+    "updated_at": "2026-12-27T17:50:55Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/289",
+    "author": "nimmdaniel"
+   },
    {
     "number": 288,
     "title": "Dashboard-Lage: rot",
@@ -790,36 +787,6 @@
     ],
     "url": "https://github.com/Vital-OS/coach-dev/issues/169",
     "author": "nimmdaniel"
-   },
-   {
-    "number": 168,
-    "title": "Plan-Zustellung an Klienten via Firebase/Firestore (Fitness/Ernährung/Entspannung)",
-    "created_at": "2026-12-09T11:52:19Z",
-    "updated_at": "2026-12-09T11:52:19Z",
-    "labels": [
-     "enhancement",
-     "epic"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/168",
-    "author": "nimmdaniel"
-   },
-   {
-    "number": 131,
-    "title": "Impeccable init: PRODUCT.md für Coach erstellen",
-    "created_at": "2026-12-06T12:46:55Z",
-    "updated_at": "2026-12-06T12:46:55Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/131",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 126,
-    "title": "Klientenplan: KI-Smart-Vorschlag als editierbaren Entwurf",
-    "created_at": "2026-12-05T23:36:55Z",
-    "updated_at": "2026-12-06T01:12:07Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/126",
-    "author": "nimmsel23"
    }
   ],
   "pulls": [],
@@ -834,15 +801,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, 454fb05)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52106214193"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
