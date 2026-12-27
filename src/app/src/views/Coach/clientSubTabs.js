@@ -1,4 +1,4 @@
-import { Dumbbell, Home, Layers, MessageSquare, Flame, RotateCw, Sparkles, Utensils } from 'lucide-react'
+import { Dumbbell, Home, Layers, MessageSquare, Flame, Compass, RotateCw, Sparkles, Utensils } from 'lucide-react'
 
 /** Primäre Klienten-Bereiche — in Sidebar + Bottom-Nav SubTabs. */
 export const CLIENT_PRIMARY_TABS = [
@@ -13,6 +13,7 @@ export const CLIENT_PRIMARY_TABS = [
 export const CLIENT_MORE_TABS = [
   { id: 'sixpack', label: '6Pack', icon: Flame },
   { id: 'habits', label: 'Habits', icon: RotateCw },
+  { id: 'frame', label: 'Fuel Frame', icon: Compass },
   { id: 'insights', label: 'KI-Insights', icon: Sparkles },
   { id: 'plan', label: 'Rotation', icon: Layers },
 ]

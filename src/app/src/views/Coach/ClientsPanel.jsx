@@ -16,6 +16,7 @@ import AssignPlan from './AssignPlan'
 import ClientTrainingPlans from './ClientTrainingPlans'
 import ClientHabitCycle from './ClientHabitCycle'
 import ClientInsights from './ClientInsights'
+import ClientFuelFrame from './ClientFuelFrame.jsx'
 import ClientSixPack from './ClientSixPack'
 import { useCoachRoute } from './useCoachRoute.js'
 import { CLIENT_ALL_TABS } from './clientSubTabs.js'
@@ -459,6 +460,7 @@ export default function ClientsPanel({ unreadCounts = {} }) {
                 />
               )}
               {detailTab === 'sixpack' && <ClientSixPack key={selectedUid} clientUid={selectedUid} />}
+              {detailTab === 'frame' && <ClientFuelFrame key={selectedUid} clientUid={selectedUid} />}
               {detailTab === 'insights' && <ClientInsights key={selectedUid} clientUid={selectedUid} />}
               {detailTab === 'habits' && <ClientHabitCycle key={selectedUid} clientUid={selectedUid} />}
               {detailTab === 'templates' && (
