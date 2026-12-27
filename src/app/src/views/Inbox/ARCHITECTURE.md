@@ -71,3 +71,10 @@ Abnahme: `source-fusion-browser-server.mjs` + `source-fusion-browser-backend.py`
 (synthetische Rohdaten, temporäre YAMLs), dann `src/tests/source-fusion-browser.mjs`.
 Backend: `fitness.catalog.tests.test_source_fusion`. Suchvertrag:
 `src/lib/db/shared/catalogSources.test.mjs` in Coach und Fitness.
+
+## Übungs-Review (Karte + Editor)
+
+`InboxCard` zeigt Entwürfe als Entscheidungsfläche. Hat ein Eintrag Issue und Draft-Datei, gehen
+Freigeben/Verbessern/Löschen als Bot-Befehle über `lib/db/firestore/githubDraft.js` (Cloud Function
+`coachInboxGithub`), und „Bearbeiten“ öffnet `DraftEditor.jsx` (Formularmodell: `draftModel.js`,
+getestet). Sonst gilt der `coachCommands`-Weg. Details: `docs/COACH_APP.md`.

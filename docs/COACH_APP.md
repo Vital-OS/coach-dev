@@ -51,6 +51,21 @@ Worker; die Dev-API-Instanz muss also laufen. Ein nicht gestarteter Worker
 laesst Commands in `queued`, ohne eine Freigabe vorzutaueschen. Rules fuer
 diese Collections werden nur aus `~/vitalos` deployed.
 
+**GitHub-Issues sind optional (seit 2026-12-27).** Zu jedem Draft im KB-Repo kann es ein Issue mit
+Label `inbox` geben (Inbox-Bot, `/approve` per Kommentar). Die App behandelt es als Zusatz: Existiert
+die lokale Kopie (`coachInbox`), ist sie die Karte und wird per `coachCommands` bedient; das Issue hängt
+nur als „Issue“-Link daran (`githubInbox.mergeWithGithub`). Nur Issues ohne lokale Kopie erscheinen als
+schreibgeschützte GitHub-Zeile.
+
+**Cloud-Weg ohne Laptop und ohne GitHub-Wechsel (seit 2026-12-28):** Hat ein Eintrag Issue und Draft-Datei
+(`issue_number`, `inbox_files[0]`), laufen Freigeben, Verbessern, Löschen und Bearbeiten über die Cloud Function
+`coachInboxGithub` (Backend-Repo `functions/fitness/inboxGithub.js`): Befehle werden als `/approve`,
+`/reenrich`, `/reject` ins Issue kommentiert (der Inbox-Bot in der Cloud führt sie aus), der Feld-Editor
+(`views/Inbox/DraftEditor.jsx`) liest/committet `inbox/*.yml` mit der gelesenen `sha` (Konflikt → „neu laden“).
+Nur Coach-UIDs, nur Pfade `inbox/*.yml`, nur Whitelist-Befehle; Token als Secret `GITHUB_INBOX_TOKEN`
+(fine-grained PAT auf `nimmsel23/fitness`: Contents + Issues). Ohne Issue bleibt der `coachCommands`-Weg.
+**Vor dem ersten Einsatz:** Secret setzen und Function deployen (noch nicht geschehen).
+
 Firestore ist hier Transport und Lesekopie, nicht die Exercise-SSOT. Erst
 lokales Approve aendert die YAML-KB; erst der folgende Client-Build uebernimmt
 die freigegebene Uebung in die PWA.
