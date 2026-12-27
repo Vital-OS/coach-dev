@@ -628,6 +628,110 @@ export default function LocalCoachApp() {
     setClientId(id)
     return true
   }
+  // ── Zurück ───────────────────────────────────────────────────────────────
+  // Die Oberfläche hat Ebenen (Klient → Tab → Ansicht/Bearbeiten/Verlauf …), aber bisher keinen Weg
+  // zurück: weder Escape noch Alt+← noch Browser-Zurück. closeTopLayer() schließt die oberste Ebene;
+  // der Verlauf (pushState je Ebene) hängt Browser-Zurück und die Zurück-Taste der Maus daran.
+  function closeTopLayer() {
+    if (shareCard) {
+      setShareCard(null)
+      return true
+    }
+    if (history) {
+      setHistory(null)
+      return true
+    }
+    if (viewing) {
+      setViewing(null)
+      return true
+    }
+    if (editing) {
+      returnToPlans()
+      return true
+    }
+    if (tractionOpen) {
+      setTractionOpen(false)
+      return true
+    }
+    if (rosterOpen) {
+      setRosterOpen(false)
+      return true
+    }
+    if (clientId && workspaceTab !== 'plans') {
+      selectClient(clientId, 'plans')
+      return true
+    }
+    if (clientId) {
+      selectClient('', 'plans')
+      return true
+    }
+    return false
+  }
+  const layerDepth =
+    (shareCard ? 1 : 0) +
+    (history ? 1 : 0) +
+    (viewing ? 1 : 0) +
+    (editing ? 1 : 0) +
+    (tractionOpen ? 1 : 0) +
+    (rosterOpen ? 1 : 0) +
+    (clientId ? 1 : 0) +
+    (clientId && workspaceTab !== 'plans' ? 1 : 0)
+  const closeRef = useRef(closeTopLayer)
+  closeRef.current = closeTopLayer
+  const pushedLayers = useRef(0)
+  const skipPop = useRef(0)
+  function goBack() {
+    if (pushedLayers.current > 0) window.history.back()
+    else closeRef.current()
+  }
+  // Verlauf an die Ebenen koppeln: je neue Ebene ein Eintrag; wird per Klick eine Ebene geschlossen,
+  // den Eintrag wieder zurücknehmen.
+  useEffect(() => {
+    const have = pushedLayers.current
+    if (layerDepth > have) {
+      for (let i = have; i < layerDepth; i += 1) window.history.pushState({ coachLayer: i + 1 }, '')
+      pushedLayers.current = layerDepth
+    } else if (layerDepth < have) {
+      skipPop.current = 1
+      pushedLayers.current = layerDepth
+      window.history.go(-(have - layerDepth))
+    }
+  }, [layerDepth])
+  useEffect(() => {
+    function onPop() {
+      if (skipPop.current > 0) {
+        skipPop.current = 0
+        return
+      }
+      if (pushedLayers.current <= 0) return
+      pushedLayers.current -= 1
+      if (!closeRef.current()) pushedLayers.current += 1
+    }
+    function onKey(e) {
+      if (e.defaultPrevented) return
+      const t = e.target
+      const typing = t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))
+      if (e.key === 'Escape') {
+        if (typing) {
+          t.blur?.()
+          return
+        } // erst das Feld verlassen, dann zurück
+        if (layerDepth > 0) {
+          e.preventDefault()
+          goBack()
+        }
+      } else if (e.altKey && e.key === 'ArrowLeft' && layerDepth > 0) {
+        e.preventDefault() // im Tauri-Fenster gibt es kein Browser-Zurück
+        goBack()
+      }
+    }
+    window.addEventListener('popstate', onPop)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [layerDepth])
   function editNote(note) {
     if (noteDirty && !confirm('Die ungespeicherte Änderung verwerfen und diese Notiz laden?')) return
     setNoteDate(note.date)
@@ -1246,7 +1350,15 @@ export default function LocalCoachApp() {
           {!rosterOpen && client && (
             <>
               <header className="flex flex-wrap items-center justify-between gap-3">
-                <div>
+                <button
+                  className={button}
+                  onClick={goBack}
+                  title="Zurück (Esc oder Alt+←)"
+                  aria-keyshortcuts="Escape Alt+ArrowLeft"
+                >
+                  ← Zurück
+                </button>
+                <div className="mr-auto">
                   <p className="text-xs font-semibold uppercase tracking-widest text-fit-accent">
                     Vital Coach ·{' '}
                     {workspaceTab === 'plans'
