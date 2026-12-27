@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T14:33:48+00:00",
+  "generated_at": "2026-12-27T15:10:03+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-27T14:33:20Z",
+   "pushed_at": "2026-12-27T15:09:38Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "044a1792 2026-12-27T15:33:17+01:00"
+   "master_head": "5d529d83 2026-12-27T16:09:35+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "044a1792d71212fb3236877f851b1cde40799c7e"
+   "sha": "5d529d836cee877eccb2f258e7878139864dcebb"
   },
   "commits": [
+   {
+    "sha": "5d529d83",
+    "date": "2026-12-27T16:09:35+01:00",
+    "author": "nimmsel23",
+    "subject": "coach-api: Fuel als eigener Dienst (Worker-Modus), Proxy auch für /nutrition und /supplements"
+   },
    {
     "sha": "044a1792",
     "date": "2026-12-27T15:33:17+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-23T20:37:17+01:00",
     "author": "nimmsel23",
     "subject": "Merge remote-tracking branch 'origin/master' into chore/fremd-apps-entfernen2"
-   },
-   {
-    "sha": "0fdd53d1",
-    "date": "2026-12-23T20:18:10+01:00",
-    "author": "nimmsel23",
-    "subject": "Follow Plan workspace move in pnpm lockfile importer (#279)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-27",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T14:33:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52123452561",
-    "sha": "044a179"
+    "created_at": "2026-12-27T15:09:41Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52127891419",
+    "sha": "5d529d8"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -249,9 +249,9 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-27T14:30:56Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52123147220",
-    "sha": "ee146df"
+    "created_at": "2026-12-27T14:36:04Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52123788814",
+    "sha": "044a179"
    },
    {
     "name": "Merge-Agent",
