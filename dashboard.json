@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T01:14:38+00:00",
+  "generated_at": "2026-12-28T01:24:44+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-28T01:14:10Z",
+   "pushed_at": "2026-12-28T01:24:17Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "a6910abd 2026-12-28T02:14:08+01:00"
+   "master_head": "1ad8afae 2026-12-28T02:24:15+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a6910abdc5f658612d2e98a32d14d602c0425b06"
+   "sha": "1ad8afaee40f10cec41a9eddc7dc4da17f2178cc"
   },
   "commits": [
+   {
+    "sha": "1ad8afae",
+    "date": "2026-12-28T02:24:15+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): backend auf ed2ba74a pinnen (coach-dev-bump)"
+   },
    {
     "sha": "a6910abd",
     "date": "2026-12-28T02:14:08+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-27T18:29:41+01:00",
     "author": "nimmsel23",
     "subject": "coach-api: Nutzerdaten-Sync nur einmal pro Prozess starten"
-   },
-   {
-    "sha": "7b8811cf",
-    "date": "2026-12-27T18:15:13+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(submodules): backend auf 9f32b469 pinnen (coach-dev-bump)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-28",
-    "n": 13
+    "n": 14
    }
   ],
   "workflows": [
@@ -239,19 +239,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-28T01:14:13Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52200720784",
-    "sha": "a6910ab"
+    "created_at": "2026-12-28T01:24:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52201978500",
+    "sha": "1ad8afa"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "check_run",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T01:06:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52199701489",
-    "sha": "3741c0b"
+    "conclusion": "skipped",
+    "created_at": "2026-12-28T01:16:52Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52201058701",
+    "sha": "a6910ab"
    },
    {
     "name": "Deploy Coach",
@@ -840,8 +840,32 @@
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52191921859"
    }
   ],
-  "ai": null,
-  "ai_at": null
+  "ai": {
+   "headline": "Deploy Coach fehlgeschlagen; API-Funktionen und Submodule aktualisiert",
+   "lage": "Der Deploy Coach-Workflow auf master schlug fehl (Run 52191921859). Zugleich wurden zahlreiche Submodule gepinnt und neue API-Funktionen für das CoachDeck implementiert (u.a. Pulse-Route mit Fuel-Makros, Streaks und Tester-Rolle).",
+   "auffaelligkeiten": [
+    {
+     "level": "hoch",
+     "text": "Deploy Coach-Workflow auf master ist rot (Run 52191921859)."
+    },
+    {
+     "level": "mittel",
+     "text": "Mehrere offene Issues und Submodul-Anpassungen (u.a. Issues #289, #290, #291 zu Port-Lifespan und KB-Dateien)."
+    }
+   ],
+   "naechste_schritte": [
+    "Fehlerursache im roten Deploy Coach-Workflow (52191921859) analysieren und beheben",
+    "Offene Issues #289 bis #291 bezüglich Server-Ports und KB-Dateien sichten",
+    "Live-Deploy nach erfolgreichem Fix erneut anstoßen"
+   ],
+   "veraendert": "Deploy-Status ist von grün auf rot gewechselt, während API-Funktionen und Submodule stark erweitert wurden.",
+   "fragen": [
+    "Soll der fehlgeschlagene Deploy Coach-Lauf sofort manuell wiederholt werden?",
+    "Wie ist der genaue Status der offenen Submodul-Pins in der Produktion?"
+   ],
+   "model": "gemini-2.5-flash"
+  },
+  "ai_at": "2026-12-28T01:24:45+00:00"
  },
  "inventory": {
   "status": "success",
