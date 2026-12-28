@@ -23,11 +23,12 @@ service cloud.firestore {
     }
     // true, wenn ein Schreibzugriff clientStatus anlegt oder ändert.
     function touchesClientStatus() {
-      return request.resource != null && (
-        resource == null
-          ? request.resource.data.keys().hasAny(['clientStatus'])
-          : request.resource.data.diff(resource.data).affectedKeys().hasAny(['clientStatus'])
-      );
+      return (request.resource == null && resource != null && resource.data.keys().hasAny(['clientStatus']))
+        || (request.resource != null && (
+          resource == null
+            ? request.resource.data.keys().hasAny(['clientStatus'])
+            : request.resource.data.diff(resource.data).affectedKeys().hasAny(['clientStatus'])
+        ));
     }
 
     match /roles/{uid} {
