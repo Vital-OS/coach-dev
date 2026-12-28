@@ -103,9 +103,7 @@ export default function InboxCard({
   const [editing, setEditing] = useState(false)
   const githubUrl = typeof ex.html_url === 'string' && ex.html_url.startsWith('https://') ? ex.html_url : null
   const isGithubPr = Boolean(
-    githubUrl &&
-      !target &&
-      (/^github/.test(String(ex.cache_source || '')) || /^(gh|pr)-/.test(String(fileId || ''))),
+    githubUrl && !target && (/^github/.test(String(ex.cache_source || '')) || /^(gh|pr)-/.test(String(fileId || ''))),
   )
 
   if (asMessage) {
@@ -364,7 +362,11 @@ export default function InboxCard({
         )}
       </div>
       {editing && target && (
-        <DraftEditor path={target.path} onClose={() => setEditing(false)} onSaved={() => window.dispatchEvent(new Event('fitness-inbox-updated'))} />
+        <DraftEditor
+          path={target.path}
+          onClose={() => setEditing(false)}
+          onSaved={() => window.dispatchEvent(new Event('fitness-inbox-updated'))}
+        />
       )}
     </article>
   )

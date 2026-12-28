@@ -52,7 +52,9 @@ export default function DraftEditor({ path, onClose, onSaved }) {
       setState((s) => ({
         ...s,
         status: 'ready',
-        message: conflict ? 'Draft wurde zwischenzeitlich geändert – neu laden.' : e?.message || 'Speichern fehlgeschlagen',
+        message: conflict
+          ? 'Draft wurde zwischenzeitlich geändert – neu laden.'
+          : e?.message || 'Speichern fehlgeschlagen',
         conflict,
       }))
     }
