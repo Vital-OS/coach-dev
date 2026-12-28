@@ -32,3 +32,11 @@ Offene Punkte aus der Session vom 2026-12-23 (Erledigtes steht in `RESULTS.md`).
 - **Kalenda-Proxy ohne Nutzer:** `coach-api-00227-mkk` ist live (Proxy antwortet ohne Token mit 401, mit echtem Coach-Token ungetestet). CoachDeck (`coachdeck-proto`) nutzt ihn nicht, sondern ruft Kalenda direkt über seine Route mit eigenem `KALENDA_ADMIN_TOKEN`. Entscheiden: CoachDeck auf den Proxy umstellen (Token nur serverseitig in `coach-api`) oder den Proxy entfernen.
 - **Aufräumen Calendly:** Calendly ist nicht mehr in Gebrauch; `~/.env/calendly.env` (Token im Klartext im Transcript) löschen, sobald der Owner es sagt.
 - **Kalender-Backend offen:** OpenCalendar (`termin.vitalos.at`, Cloud Run `vitalos-prod`) hat keine REST-API und keinen `ADMIN_TOKEN`; ob es eine schlanke Admin-Schnittstelle bekommt oder Kalenda (Vercel) allein bedient, ist nicht entschieden.
+
+- **Sitzung 2026-12-28 (Fuel/Pulse):** Der Befund zur gestarteten Worker-Aufteilung steht nicht in `COACH-SERVER.md`: Dort steht noch „alles in-process, `backends: {}`“, laufend sind aber Fuel (`:9151`) und Relax (`:9152`) als Worker. Doku nachziehen.
+- **`/health` `fitness_frontend_api: unavailable`:** Fitness antwortet, das Feld meldet trotzdem `unavailable` (kommt aus `load_fitness_app()`). Ursache im Startlog der `coach-api` nicht gesucht; Name und Wert sind irreführend.
+- **Pulse zählt 6Pack nicht als Training:** `coach_pulse` kennt nur Einheiten aus dem lokalen Fitness-Mirror; Klient Jakob gilt trotz 6Pack am 27.12. als „überfällig“. Entscheiden, ob 6Pack in die Aktiv-Regel gehört. Felix hat keine Firebase-UID, für ihn kann nichts angezeigt werden. Die Karte „Aktiv jetzt“ im CoachDeck wurde nur per Typecheck geprüft, nicht im Browser.
+- **Offen aus den neuen Issues:** #289 (fehlende KB-Datei `6pack/week1_workouts.yml`, Plan-Editor ohne Vorlagen), #290 (Coach-PWA im Handy-WLAN), #291 (Scheduler vermutlich 4-fach). Fitness-Firestore-Beobachter (`start_userdata_sync`) verhindern, Fitness wie Fuel/Relax als Worker auszulagern.
+- **Submodul-Checkouts:** `modules/fuel` und `modules/relax` sind absichtlich nur Pins für die CI und lokal nicht initialisiert; `git -C modules/<name>` wirkt dort auf coach-dev selbst. Nicht per `remote set-url` „korrigieren“.
+- **PR #286:** Der Check `check` war beim Merge rot (Ursache nicht untersucht).
+
