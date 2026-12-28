@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T01:54:46+00:00",
+  "generated_at": "2026-12-28T02:46:31+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-28T01:54:21Z",
+   "pushed_at": "2026-12-28T02:46:06Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "609f78f2 2026-12-28T02:54:05+01:00"
+   "master_head": "cb80ea32 2026-12-28T03:45:09+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "609f78f20d099cd4247a1b036caf429f8f1f2ff5"
+   "sha": "cb80ea3248f97cdd5e4ad770169a4f33524a234b"
   },
   "commits": [
+   {
+    "sha": "cb80ea32",
+    "date": "2026-12-28T03:45:09+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(athlet): Athletenportal aus Coach-Build entfernen"
+   },
    {
     "sha": "609f78f2",
     "date": "2026-12-28T02:54:05+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-27T18:33:06+01:00",
     "author": "nimmsel23",
     "subject": "chore(submodules): backend auf 19722f64 pinnen (coach-dev-bump)"
-   },
-   {
-    "sha": "cb70a3f6",
-    "date": "2026-12-27T18:32:40+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(submodules): backend auf 14f69812 pinnen (coach-dev-bump)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-28",
-    "n": 16
+    "n": 17
    }
   ],
   "workflows": [
@@ -239,8 +239,28 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-28T01:54:24Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52205526852",
+    "created_at": "2026-12-28T02:46:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52211900244",
+    "sha": "cb80ea3"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T02:46:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52211900230",
+    "sha": "cb80ea3"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-28T01:56:59Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52205833789",
     "sha": "609f78f"
    },
    {
@@ -252,26 +272,6 @@
     "created_at": "2026-12-28T01:37:52Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52203585509",
     "sha": "1ad8afa"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-28T01:26:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52202298282",
-    "sha": "1ad8afa"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-28T00:02:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52191921859",
-    "sha": "5ac813f"
    },
    {
     "name": "Merge-Agent",
@@ -349,7 +349,7 @@
     "number": 296,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-28T01:01:53Z",
-    "updated_at": "2026-12-28T01:24:56Z",
+    "updated_at": "2026-12-28T01:54:53Z",
     "labels": [
      "dashboard"
     ],
@@ -831,15 +831,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, 5ac813f)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52191921859"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
