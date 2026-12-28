@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T00:02:22+00:00",
+  "generated_at": "2026-12-28T01:01:44+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-28T00:01:59Z",
+   "pushed_at": "2026-12-28T01:01:16Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,43 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "5ac813f0 2026-12-28T01:01:57+01:00"
+   "master_head": "3741c0bb 2026-12-28T02:01:14+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5ac813f00d34245357b31f2528ea57c9dab3ad7d"
+   "sha": "3741c0bbed3b54a602ce143191115dd8c33d5974"
   },
   "commits": [
+   {
+    "sha": "3741c0bb",
+    "date": "2026-12-28T02:01:14+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge remote-tracking branch 'origin/master'"
+   },
+   {
+    "sha": "cf6f36c2",
+    "date": "2026-12-28T01:46:29+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(coach-api): Pulse führt Tester (Rolle tester) mit, Flag appKonto je Klient"
+   },
+   {
+    "sha": "66e5e773",
+    "date": "2026-12-28T01:41:34+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(coach-api): Pulse liefert 6Pack-Streak und 28-Tage-Raster je Klient"
+   },
+   {
+    "sha": "45c1350a",
+    "date": "2026-12-28T01:40:44+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(coach-api): Pulse liefert je Klient den letzten 6Pack-Tag (Datum, Programmtag)"
+   },
+   {
+    "sha": "fabf0a42",
+    "date": "2026-12-28T01:08:29+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(coach-api): Pulse-Route liefert je Klient Fuel-Makros (heute, Ø der letzten 7 geloggten Tage)"
+   },
    {
     "sha": "5ac813f0",
     "date": "2026-12-28T01:01:57+01:00",
@@ -114,42 +144,12 @@
     "date": "2026-12-27T16:15:10+01:00",
     "author": "nimmsel23",
     "subject": "chore(submodules): backend auf cda313f0 pinnen (coach-dev-bump)"
-   },
-   {
-    "sha": "11702a84",
-    "date": "2026-12-27T16:09:59+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(submodules): backend auf 7a491f54 pinnen (coach-dev-bump)"
-   },
-   {
-    "sha": "5d529d83",
-    "date": "2026-12-27T16:09:35+01:00",
-    "author": "nimmsel23",
-    "subject": "coach-api: Fuel als eigener Dienst (Worker-Modus), Proxy auch für /nutrition und /supplements"
-   },
-   {
-    "sha": "044a1792",
-    "date": "2026-12-27T15:33:17+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(submodules): backend auf 81bb5f52 pinnen (coach-dev-bump)"
-   },
-   {
-    "sha": "ee146df4",
-    "date": "2026-12-27T15:28:17+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(submodules): backend auf b08dec2b pinnen (coach-dev-bump)"
-   },
-   {
-    "sha": "6bdddafd",
-    "date": "2026-12-27T14:11:21+01:00",
-    "author": "nimmsel23",
-    "subject": "coach-api: Fuel-Oberfläche /fuel/ erreicht /nutrition und /supplements ohne /api/fuel-Präfix"
    }
   ],
   "activity": [
    {
     "day": "2026-12-08",
-    "n": 20
+    "n": 16
    },
    {
     "day": "2026-12-09",
@@ -229,36 +229,36 @@
    },
    {
     "day": "2026-12-28",
-    "n": 7
+    "n": 12
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-28T00:02:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52191938402",
-    "sha": "5ac813f"
-   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-28T00:02:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52191921876",
+    "created_at": "2026-12-28T01:01:19Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52199126983",
+    "sha": "3741c0b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-28T00:04:49Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52192247127",
     "sha": "5ac813f"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-28T00:02:00Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52191921859",
     "sha": "5ac813f"
@@ -345,17 +345,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 293,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-27T23:35:18Z",
-    "updated_at": "2026-12-28T00:00:12Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/293",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 291,
     "title": "coach-api: Lifespan läuft je Port (4x) — Taskwarrior-Scheduler vermutlich mehrfach aktiv",
@@ -817,6 +806,18 @@
     ],
     "url": "https://github.com/Vital-OS/coach-dev/issues/169",
     "author": "nimmdaniel"
+   },
+   {
+    "number": 168,
+    "title": "Plan-Zustellung an Klienten via Firebase/Firestore (Fitness/Ernährung/Entspannung)",
+    "created_at": "2026-12-09T11:52:19Z",
+    "updated_at": "2026-12-09T11:52:19Z",
+    "labels": [
+     "enhancement",
+     "epic"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/168",
+    "author": "nimmdaniel"
    }
   ],
   "pulls": [],
@@ -831,8 +832,15 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 5ac813f)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52191921859"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
