@@ -78,6 +78,23 @@ def last_sixpack(events: list[dict]) -> dict | None:
     return {"date": last["date"], "day": day if isinstance(day, int) else None}
 
 
+STREAK_DAYS = 28
+
+
+def sixpack_streak(events: list[dict], today=None) -> dict:
+    """Streak und Tagesraster der letzten 28 Tage (älteste zuerst). Aktiv = abgehakter Programmtag oder Einheit."""
+    from datetime import timedelta
+    import coach_sixpack as sp
+    today = today or datetime.now(VIENNA).date()
+    days = sp.active_dates(events)
+    st = sp.compute_streaks(days, today)
+    grid = [
+        {"d": (today - timedelta(days=i)).isoformat(), "on": (today - timedelta(days=i)) in days}
+        for i in range(STREAK_DAYS - 1, -1, -1)
+    ]
+    return {"current": st["current"], "longest": st["longest"], "activeDays": st["activeDays"], "grid": grid}
+
+
 def attach_fuel(pulse: dict, uids_by_client: dict[str, list[str]], get_db=None, today: str | None = None) -> dict:
     """Hängt je Klient im `rhythmus` einen Block `fuel` an. Fehler je Klient bleiben lokal (fuel=None, fuelError)."""
     today = today or datetime.now(VIENNA).date().isoformat()
@@ -102,7 +119,9 @@ def attach_fuel(pulse: dict, uids_by_client: dict[str, list[str]], get_db=None, 
             row["fuelError"] = str(exc)[:120]
         try:
             from coach_sixpack import fetch_client as sixpack_events
-            row["sixpack"] = last_sixpack(sixpack_events(db, uids[0]))
+            events = sixpack_events(db, uids[0])
+            row["sixpack"] = last_sixpack(events)
+            row["sixpackStreak"] = sixpack_streak(events) if events else None
         except Exception as exc:  # noqa: BLE001
             row["fuel"] = None
             row["fuelError"] = str(exc)[:120]
