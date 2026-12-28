@@ -50,6 +50,14 @@ und `anatomy-agent` sowie die separate API unter `backend/fitness/anatomy/`.
 - Remote-Konvention: `upstream` = Vital-OS/fitness-dev.git, `origin` = dieses Repo. Vollständige Linie/Rollen siehe `~/.vibe/AGENTS.md` bzw. Epic vitalos#161.
 - Die klientenseitigen Apps werden als direkte Gitlinks in diesem Repo geführt und in `pnpm-workspace.yaml` gebündelt. `vitalos` als Meta-Repo gehört nicht hier hinein; es würde seine verschachtelten App-Submodule mitbringen. `backend/fitness/catalog/kb` (Repo `nimmsel23/fitness`) bleibt fachlich getrennt von `fitness-app` (Repo `Vital-OS/fitness-dev`).
 
+### Module/Symlinks — CI-Gitlinks vs. lokale relative Symlinks (Owner 2026-12-28)
+
+- `modules/*` sind für CI Git-Submodule/Gitlinks (`.gitmodules`, Mode `160000`). Leere Ordner sind nicht initialisierte Submodule-Pfade, kein fehlender Inhalt.
+- Lokal bleiben die Pfade relative Symlinks auf die zentralen Checkouts, z. B. `modules/backend -> ../../backend` und `modules/6pack -> ../../vitalos/src/apps/6pack`. Nicht entfernen, nicht durch leere Verzeichnisse ersetzen und nicht `git submodule update --init` ausführen, nur um Pulls zu reparieren.
+- In diesem Checkout lokal setzen: `git config submodule.recurse false`. Damit pulled Git nicht in die Submodule und scheitert nicht an den Symlinks. Die Config gehört nicht ins Commit.
+- Falls trotzdem `erwartete, dass der Submodulpfad ... kein symbolischer Link ist` erscheint: `git config --get submodule.recurse` prüfen; notfalls `git fetch --recurse-submodules=no origin` und dann `git merge --ff-only origin/master`. Nach Merges, die Gitlinks ändern, Symlinks auf leere Verzeichnisse prüfen und wiederherstellen.
+- Receipt 2026-12-28: `modules/6pack` und `modules/backend` waren Symlinks; Pull/Merge scheiterte am Symlink. Relative Symlinks plus `submodule.recurse=false` ließen den Pull wieder durchlaufen.
+
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: PR gegen `master`, Check auf dem PR und auf `master`, Org-Bot mergt bei Grün. Kein Promote `dev` → `master`.
 
 **Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
