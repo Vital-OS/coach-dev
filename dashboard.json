@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T15:13:53+00:00",
+  "generated_at": "2026-12-28T17:13:10+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-28T15:13:24Z",
+   "pushed_at": "2026-12-28T17:12:45Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,31 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "fe9b9959 2026-12-28T16:13:17+01:00"
+   "master_head": "8cfeebe6 2026-12-28T18:08:33+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "fe9b9959793dfc22868a60105dc86a2800970f49"
+   "sha": "8cfeebe65dc0c23867762b90bf3c6fbc986e3183"
   },
   "commits": [
+   {
+    "sha": "8cfeebe6",
+    "date": "2026-12-28T18:08:33+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(rules): clientStatus auch beim Löschen schützen"
+   },
+   {
+    "sha": "b6fb5aee",
+    "date": "2026-12-28T17:45:40+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(security): Fuel-API auf Cloud Run und clientStatus absichern"
+   },
+   {
+    "sha": "3375f308",
+    "date": "2026-12-28T16:26:05+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(deploy): Cloud-Run-Backend-Pin aktualisieren"
+   },
    {
     "sha": "fe9b9959",
     "date": "2026-12-28T16:13:17+01:00",
@@ -126,24 +144,6 @@
     "date": "2026-12-28T00:57:45+01:00",
     "author": "nimmsel23",
     "subject": "feat(coach-api): GET /api/coach/local/pulse — Rhythmus der Klienten (coach_pulse) für das CoachDeck"
-   },
-   {
-    "sha": "5d4a97e6",
-    "date": "2026-12-28T00:51:26+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge remote-tracking branch 'origin/master'"
-   },
-   {
-    "sha": "f8c5c576",
-    "date": "2026-12-28T00:51:10+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(submodules): 6pack, fitness, fuel, relax, journal, kb, backend auf aktuelle Remote-master/main pinnen"
-   },
-   {
-    "sha": "9a3d906e",
-    "date": "2026-12-28T00:49:06+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: video-control als Submodul (modules/video-control), NEXT.md und Firestore-clientStatus-Vorschlag"
    }
   ],
   "activity": [
@@ -229,19 +229,29 @@
    },
    {
     "day": "2026-12-28",
-    "n": 22
+    "n": 25
    }
   ],
   "workflows": [
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T17:12:48Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52344910267",
+    "sha": "8cfeebe"
+   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-28T15:13:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52323396174",
-    "sha": "fe9b995"
+    "created_at": "2026-12-28T17:12:48Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52344910257",
+    "sha": "8cfeebe"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -249,9 +259,9 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-28T14:34:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52316480391",
-    "sha": "b962425"
+    "created_at": "2026-12-28T15:16:33Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52323980959",
+    "sha": "fe9b995"
    },
    {
     "name": "Merge-Agent",
@@ -272,16 +282,6 @@
     "created_at": "2026-12-28T08:50:51Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52260269668",
     "sha": "4141671"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T02:46:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52211900230",
-    "sha": "cb80ea3"
    },
    {
     "name": "Merge-Agent",
@@ -322,26 +322,6 @@
     "created_at": "2026-12-27T23:47:40Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52190339149",
     "sha": "f82c6e3"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "fix/inbox-local-first",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-27T23:28:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52188150819",
-    "sha": "863d0b8"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "fix/inbox-local-first",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T23:28:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52188150758",
-    "sha": "863d0b8"
    }
   ],
   "issues": [
