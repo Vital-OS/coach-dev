@@ -25,7 +25,7 @@ COPY . .
 
 # modules/backend ist ein Gitlink auf Vital-OS/backend (öffentlich) und kommt im Build-Kontext nur als Link/leer an:
 # den im Index gepinnten Stand (BACKEND_REF) laden. Pin ändern: `git ls-tree HEAD modules/backend`.
-ARG BACKEND_REF=136dee97a9d5219000c06e543690d2b72d882cf1
+ARG BACKEND_REF=64f76b7d789f12c89f5baed75769398f6d0d4a85
 RUN rm -rf /app/modules/backend && mkdir -p /app/modules/backend \
     && python3 -c "import sys,urllib.request; urllib.request.urlretrieve('https://codeload.github.com/Vital-OS/backend/tar.gz/'+sys.argv[1], '/tmp/backend.tgz')" "$BACKEND_REF" \
     && tar -xzf /tmp/backend.tgz -C /app/modules/backend --strip-components=1 \
