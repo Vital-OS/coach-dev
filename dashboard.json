@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T13:39:14+00:00",
+  "generated_at": "2026-12-28T14:32:23+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-28T03:13:30Z",
+   "pushed_at": "2026-12-28T14:31:59Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "4141671a 2026-12-28T03:57:25+01:00"
+   "master_head": "b9624251 2026-12-28T15:31:52+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "4141671a4a4cf3d89f0d26942b487de0abf3f5b0"
+   "sha": "b96242517fefbb8f873229ee7d8466b759238e0f"
   },
   "commits": [
+   {
+    "sha": "b9624251",
+    "date": "2026-12-28T15:31:52+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(agents): Module-Symlinks und Pull-Regel festhalten"
+   },
    {
     "sha": "4141671a",
     "date": "2026-12-28T03:57:25+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-28T00:34:34+01:00",
     "author": "nimmsel23",
     "subject": "chore(submodules): backend auf 4135b686 pinnen (coach-dev-bump)"
-   },
-   {
-    "sha": "aa93a9a3",
-    "date": "2026-12-28T00:28:23+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Coach-Inbox: lokale Kopie vor Issue, Feld-Editor und Bot-Befehle in der App (#292)"
    }
   ],
   "activity": [
    {
     "day": "2026-12-08",
-    "n": 12
+    "n": 10
    },
    {
     "day": "2026-12-09",
@@ -229,10 +229,30 @@
    },
    {
     "day": "2026-12-28",
-    "n": 20
+    "n": 21
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T14:32:02Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52316004899",
+    "sha": "b962425"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T13:58:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52310074360",
+    "sha": "4141671"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -251,26 +271,6 @@
     "conclusion": "success",
     "created_at": "2026-12-28T08:07:07Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52253604702",
-    "sha": "4141671"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T04:56:53Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52227821705",
-    "sha": "4141671"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T03:12:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52215157553",
     "sha": "4141671"
    },
    {
