@@ -346,8 +346,15 @@ def create_router(root=None, deliver=None):
     async def local_pulse(request: Request):
         local_only(request)
         try:
-            from coach_pulse import build
-            return await asyncio.to_thread(build, anonymize=False)
+            from coach_pulse import build, _read_profiles, clients_root as pulse_clients_root
+            import coach_fuel_macros as fuel
+
+            def with_fuel():
+                pulse = build(anonymize=False)
+                profiles = _read_profiles(pulse_clients_root())
+                return fuel.attach_fuel(pulse, fuel.uids_by_client(profiles))
+
+            return await asyncio.to_thread(with_fuel)
         except Exception:
             logging.exception('Unable to build local Coach pulse')
             raise HTTPException(503, 'Puls lokal nicht verfügbar. Serverprotokoll prüfen.')
