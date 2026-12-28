@@ -86,7 +86,7 @@ def _read_profiles(root: Path) -> list[dict[str, Any]]:
             continue
         status = str(profile.get("status") or "")
         role = profile.get("role") or ("contact" if status in {"freund", "interessent", "lead", "kontakt"} else "client")
-        if role not in {"client", "contact"} or profile.get("coach_visible") is False:
+        if role not in {"client", "contact", "tester"} or profile.get("coach_visible") is False:
             continue
         uids = list(profile.get("firebase_uids") if isinstance(profile.get("firebase_uids"), list) else [])
         if profile.get("firebase_uid"):

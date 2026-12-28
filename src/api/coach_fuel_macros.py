@@ -109,6 +109,7 @@ def attach_fuel(pulse: dict, uids_by_client: dict[str, list[str]], get_db=None, 
         return pulse
     for row in pulse.get("rhythmus") or []:
         uids = uids_by_client.get(row.get("id"), [])
+        row["appKonto"] = bool(uids)
         if not uids:
             row["fuel"] = None
             continue
