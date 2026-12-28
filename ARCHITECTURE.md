@@ -1,3 +1,6 @@
+> **Historisch (2026-11-09).** Aktuelle Architektur und Startpfade: [README](README.md)
+> und [docs/COACH-SERVER.md](docs/COACH-SERVER.md).
+
 # Architektur — Backend-Breakthrough (2026-11-09)
 
 Siehe ausführlich `docs/ARCHITECTURE.md` (Abschnitt Backend-Breakthrough).

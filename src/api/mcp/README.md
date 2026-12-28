@@ -1,6 +1,6 @@
 # Coach-API MCP
 
-Stdio-MCP für die Coach-HTTP-API in diesem Repo (`server.py`, ein Prozess,
+Stdio-MCP für die Coach-HTTP-API in diesem Repo (`src/api/server.py`,
 standardmäßig `http://127.0.0.1:9150`). Gedacht für die Coding-Agenten auf
 dem Laptop (Grok Build/Cursor, Codex, Claude Code, Antigravity, Vibe, Kimi).
 Kein Dateisystem-, Fetch- oder GitHub-Server: nur Coach-Domäne.
@@ -13,14 +13,14 @@ Abhängigkeiten: Python 3.11+ aus der Standardbibliothek. Kein npm, kein npx.
 ## Start
 
 Die Coach-API muss auf dem Laptop laufen (`bin/coach-server status` oder
-`python3 server.py`). Danach:
+`python3 src/api/server.py`). Danach:
 
 ```sh
-python3 mcp/smoke.py
-python3 mcp/smoke.py --live    # ruft zusätzlich coach_health auf
+python3 src/api/mcp/smoke.py
+python3 src/api/mcp/smoke.py --live    # ruft zusätzlich coach_health auf
 ```
 
-`mcp/smoke.py` spricht das MCP-Protokoll (initialize, tools/list) und druckt
+`src/api/mcp/smoke.py` spricht das MCP-Protokoll (initialize, tools/list) und druckt
 die Werkzeugnamen. `--live` braucht die erreichbare API.
 
 ## Umgebungsvariablen
@@ -92,17 +92,17 @@ gekürzt und mit `truncated: true` markiert.
 ## Cursor / Grok Build
 
 In `~/.cursor/mcp.json` nur den Pfad zur Env-Datei, keine Geheimnisse.
-`/home/daniel` durch das echte Home ersetzen, falls der Login anders heißt.
-Checkout auf dem Laptop: `~/dev/coach-dev`.
+Passe das Home in den Beispielpfaden an, falls dein Login anders heißt.
+Checkout auf dem Laptop: `~/.local/coach-dev`.
 
 ```json
 {
   "mcpServers": {
     "coach-api": {
       "command": "python3",
-      "args": ["/home/daniel/dev/coach-dev/mcp/server.py"],
+      "args": ["/home/alpha/.local/coach-dev/src/api/mcp/server.py"],
       "env": {
-        "COACH_MCP_ENV_FILE": "/home/daniel/.env/coach.env"
+        "COACH_MCP_ENV_FILE": "/home/alpha/.env/coach.env"
       }
     }
   }
@@ -116,17 +116,17 @@ In `~/.codex/config.toml`. Dieselbe Env-Datei, kein Token im Toml.
 ```toml
 [mcp_servers.coach-api]
 command = "python3"
-args = ["/home/daniel/dev/coach-dev/mcp/server.py"]
+args = ["/home/alpha/.local/coach-dev/src/api/mcp/server.py"]
 
 [mcp_servers.coach-api.env]
-COACH_MCP_ENV_FILE = "/home/daniel/.env/coach.env"
+COACH_MCP_ENV_FILE = "/home/alpha/.env/coach.env"
 ```
 
 Dieselbe `command`/`args`-Zeile gilt für Claude Code, Antigravity, Vibe und
 Kimi, sobald der Client einen stdio-MCP einträgt. Claude Code zum Beispiel:
 
 ```sh
-claude mcp add coach-api -- python3 /home/daniel/dev/coach-dev/mcp/server.py
+claude mcp add coach-api -- python3 /home/alpha/.local/coach-dev/src/api/mcp/server.py
 ```
 
 und `COACH_MCP_ENV_FILE` in der Umgebung des Clients.
@@ -134,6 +134,6 @@ und `COACH_MCP_ENV_FILE` in der Umgebung des Clients.
 ## Prüfen
 
 ```sh
-python3 -m unittest tests.test_coach_api_mcp -v
-python3 mcp/smoke.py
+python3 -m unittest discover -s scripts/tests -p 'test_coach_api_mcp.py' -v
+python3 src/api/mcp/smoke.py
 ```

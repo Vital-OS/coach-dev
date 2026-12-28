@@ -1,3 +1,6 @@
+> **Historischer Stand 2026-11-09.** Aktuelle Architektur: [README](../README.md)
+> und [Coach-Server](COACH-SERVER.md).
+
 # Coach — Architektur (Backend-Breakthrough)
 
 Stand: 2026-11-09

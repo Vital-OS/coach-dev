@@ -28,27 +28,27 @@ heute importiert, startet oder veröffentlicht. Ein alter Fitness-Pfad allein
 belegt weder eine aktuelle Coach-Vorgabe noch entbehrlichen Code.
 
 Das optionale Anatomie-Werkzeug gehört fachlich zu Fitness und liegt unter
-`backend/fitness/anatomy-kb/`. Prüfe vor Änderungen die Nutzung über `fitness kb`
-und `anatomy-agent` sowie die separate API unter `backend/fitness/anatomy/`.
+`modules/backend/fitness/anatomy-kb/`. Prüfe vor Änderungen die Nutzung über `fitness kb`
+und `anatomy-agent` sowie die separate API unter `modules/backend/fitness/anatomy/`.
 
 ## Grenze zwischen PWA und lokalem Betrieb
 
-- **Ziel** ist eine eigenständige Coach-PWA unter `app/` einschließlich
-  ihrer Build-Ausgabe `app/dist/`. Halte lokale Serverlogik, Desktop und
+- **Ziel** ist eine eigenständige Coach-PWA unter `src/app/` einschließlich
+  ihrer Build-Ausgabe `dist-coach/` im Repo-Root. Halte lokale Serverlogik, Desktop und
   private Arbeitsdaten außerhalb des veröffentlichten Pakets.
-- **Heute** baut Vite aus `app/` nach `dist-coach/` im Repo-Root.
+- **Heute** baut Vite aus `src/app/` nach `dist-coach/` im Repo-Root.
   Firebase Hosting und der lokale Server lesen diese Ausgabe. Bei einem
   Umzug Vite, npm-Skripte, Hosting, CI und Serverpfade gemeinsam nachziehen.
-  Der lokale Server kann die PWA ausliefern, sein Code bleibt außerhalb von `app/`.
+  Der lokale Server kann die PWA ausliefern, sein Code bleibt außerhalb von `src/app/`.
 - **Lokale Werkzeuge** liegen unter `workspace-ui/`, `klienten-ui/` und
-  `desktop/`. Die gemeinsame API startet über `server.py` auf Port 9150.
+  `desktop/`. Die gemeinsame API startet über `src/api/server.py` auf Port 9150.
   Die heutige Verteilung der Python-Module im Root ist keine Vorlage für neue Dateien.
 
 ## VitalOS-Architektur (nur dieses Repo, Stand 2026-12-09)
-- **coach-dev = Backend-SOT** (gesamtes Backend inkl. `backend/fitness`, fuel-Backend-Paket). coach-api = einzige Laptop-Service, auch als Cloud Run.
-- `~/coach-dev` = Coach-Workspace (Symlink auf `~/coach`); dieses Repo = `~/dev/coach-dev`.
-- Remote-Konvention: `upstream` = Vital-OS/fitness-dev.git, `origin` = dieses Repo. Vollständige Linie/Rollen siehe `~/.vibe/AGENTS.md` bzw. Epic vitalos#161.
-- Die klientenseitigen Apps werden als direkte Gitlinks in diesem Repo geführt und in `pnpm-workspace.yaml` gebündelt. `vitalos` als Meta-Repo gehört nicht hier hinein; es würde seine verschachtelten App-Submodule mitbringen. `backend/fitness/catalog/kb` (Repo `nimmsel23/fitness`) bleibt fachlich getrennt von `fitness-app` (Repo `Vital-OS/fitness-dev`).
+- **coach-dev = Backend-SOT** (gesamtes Backend inkl. `modules/backend/fitness`, fuel-Backend-Paket). coach-api = einzige Laptop-Service, auch als Cloud Run.
+- `~/coach-dev`, `~/dev/coach-dev` und `~/.local/dev/coach-dev` sind Symlinks auf diesen Checkout `~/.local/coach-dev`; `~/coach` ist das separate Coaching-Repo.
+- Remotes in diesem Checkout: `origin` = `Vital-OS/coach-dev`, `gitlab` = `nimmsel23/coach-dev`. Die Linie/Rollen sind in `~/.vibe/AGENTS.md` bzw. Epic vitalos#161 beschrieben.
+- Die klientenseitigen Apps werden als direkte Gitlinks in diesem Repo geführt; `pnpm-workspace.yaml` bündelt den Coach-Root und `modules/plan`. `vitalos` als Meta-Repo gehört nicht hier hinein; es würde seine verschachtelten App-Submodule mitbringen. `modules/kb` (Repo `Vital-OS/fitness`) bleibt fachlich getrennt von `modules/fitness` (Repo `Vital-OS/fitness-dev`).
 
 ### Module/Symlinks — CI-Gitlinks vs. lokale relative Symlinks (Owner 2026-12-28)
 
@@ -77,7 +77,7 @@ tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 ### Oberflächen — nicht vermischen (Owner 2026-12-01)
 
 - **`coach-dev`** = Coach-Workspace (alles).
-- **`app/` = PWA, exklusiv (Owner 2026-12-14).** Nur der Teil für Vercel und/oder Firebase (`vos-coach`, Build `dist-coach/`, früher mobiles Portal, ex-`src/`). Kein Backend, kein `server.py`, kein Desktop-Fenster. Die liegen in anderen Trees: `server.py`, `backend/`, `desktop/`, `workspace-ui/`, `klienten-ui/`.
+- **`src/app/` = PWA, exklusiv (Owner 2026-12-14).** Nur der Teil für Vercel und/oder Firebase (`vos-coach`, Build `dist-coach/`, früher mobiles Portal, ex-`src/`). Kein Backend, kein `src/api/server.py`, kein Desktop-Fenster. Die liegen in anderen Trees: `src/api/server.py`, `modules/backend/`, `desktop/`, `workspace-ui/`, `klienten-ui/`.
 - **Hub** = mögliche Laptop-Startseite. Nicht das mobile Portal.
 - Als Coach: **keine mythischen Akten** — Notizen/Daten und Pläne in lokalen Klienten-Workspaces → **Supabase** (nicht Google).
 - **App-/User-Daten** der klientenseitigen Apps (Firebase-Hosting) dürfen in **Firestore** liegen.
@@ -91,7 +91,7 @@ Use pnpm 11.3.0 (`pnpm-workspace.yaml`, `pnpm-lock.yaml`) for the Coach root and
 
 Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` and `bin/coach-release`. Rules are owned by VitalOS. Coach owns `firestore.rules.part`; VitalOS imports a committed copy through `scripts/import-coach-rules.mjs` and composes/deploys the shared ruleset. Do not deploy Firestore rules from Coach.
 
-`app/` is only the PWA for Vercel and/or Firebase and builds to `dist-coach/`. Backend, `server.py`, and other trees stay outside it.
+`src/app/` is only the PWA for Vercel and/or Firebase and builds to `dist-coach/`. Backend, `src/api/server.py`, and other trees stay outside it.
 Workspace surfaces (Hub, local planning, practice, C-Suite entries) live under
 `workspace-ui/` and build separately to `dist-workspace/`. Do not copy prompts,
 knowledge or local configuration into a public build. Historical downloads live
@@ -122,9 +122,10 @@ die gespeicherten Statements unter derselben Version committen und nichts
 erneut anwenden.
 
 Coach is the backend repo plus a specialized coach frontend. **Coach-API-SOT:**
-`server.py` on port 9150 (`coach-api.service`) — one process for catalog/
-inbox/`fitness.api`, Fuel, Relax, and Coach UI. `coach-backends.json` is `{}`
-(no proxied domains). Never configure a domain upstream to loop back to Coach.
+`src/api/server.py` on port 9150 (`coach-api.service`) — Coach UI and catalog/
+inbox/`fitness.api` in-process; Fuel and Relax can run as workers according to
+the loaded unit config. The repo `coach-backends.json` is `{}`; the running unit
+may use a separate file. Never configure a domain upstream to loop back to Coach.
 Do not treat `~/dev/backend` / former `fitness-backend` / Node `:9100` as this
 API’s home.
 
@@ -172,14 +173,15 @@ Leitplanken, die jeder Agent einhalten muss:
 ## `website/` alias (Owner 2026-11-09)
 
 Wenn Daniel **„website/“** sagt, meint er immer das Repo
-`nimmsel23/daniel-vitaltrainer-firebase` — Checkout hier als Submodul
-`coach-dev/website/` (früher auch unter `public-coach/website`, dasselbe Remote).
-Nicht mit VitalOS-App-Repos verwechseln. Verwandt: Vault
+`nimmsel23/daniel-vitaltrainer-firebase`. Der frühere Checkout als Submodul
+`coach-dev/website/` (früher auch unter `public-coach/website`) ist nicht mehr
+aktiv; es gibt aktuell keinen `website/`-Gitlink in diesem Repo. Nicht mit
+VitalOS-App-Repos verwechseln. Verwandt: Vault
 `~/Vitaltrainer/website/` (u. a. `vitalos-dashboard`, CPO/ChatGPT wöchentlich;
 privat https://vitalos-development-hub.nimmdaniel.chatgpt.site).
 
 `klienten-python/` lives inside this repo (own git tree + `.venv`, gitignored).
-Default `KLIENTEN_PYTHON_ROOT` is `~/dev/coach-dev/klienten-python`;
+Default `KLIENTEN_PYTHON_ROOT` is `~/.local/coach-dev/klienten-python`;
 `~/klienten-python` remains a compatibility symlink. Legacy ClientForge/Konsole
 UI build still comes from sibling `~/dev/klienten-dev` (`KLIENTEN_UI_ROOT`) until
 that surface is fully absorbed into Coach. `workspace` is context only, not a
@@ -192,8 +194,8 @@ Praxis-/Klienten-CLIs über den Coach-Dispatcher (nicht mehr nur als lose Binari
 ## Catalog / former fitness-agent (2026-11-09)
 
 YAML-KB-Daten-SOT: `~/.local/fitness` (Spiegel von nimmsel23/fitness). Python
-catalog + FastAPI live under `fitness/` in this repo; `catalog/kb/` ist nur ein
-Submodul-Pin (gitlink, nicht ausgecheckt) — keine physische KB-Kopie im
+catalog + FastAPI live unter `modules/backend/fitness/`; `modules/kb/` ist nur ein
+Submodul-Pin (Gitlink, lokal häufig ein Symlink) — keine physische KB-Kopie im
 Checkout. Entry: `coach catalog`
 (Alias `coach agent`). Node under `~/dev/backend` is **not** the catalog.
 Ownership: [docs/OWNERSHIP-MAP.md](docs/OWNERSHIP-MAP.md).
@@ -206,8 +208,8 @@ maintain a second editor or use an unpinned sibling checkout. Change Plan at
 `~/plan-dev`, commit, verify, then deliberately advance Coach's pointer. Publish
 Plan before pushing a Coach commit referencing it. Since 2026-11-05 `modules/plan` holds
 only Plan-specific files; everything shared comes from `fitness-dev/src` via
-`modules/plan/vite-fitness-overlay.mjs` (path: `FITNESS_ROOT`, else sibling `../fitness-dev` or
-`../fitness-app`; CI checks it out per `modules/plan/fitness.ref`). Coach retains access control,
+`modules/plan/vite-fitness-overlay.mjs` (path: `FITNESS_ROOT`, else sibling
+`../fitness-dev`; CI checks it out per `modules/plan/fitness.ref`). Coach retains access control,
 client selection, navigation and Hosting ownership. `modules/plan` bleibt immer auf dem
 `master`-HEAD von Plan — Checkout und gespeicherter Gitlink zeigen jederzeit auf genau
 diesen Commit; der Gitlink wird nie auf einen anderen Commit verschoben.

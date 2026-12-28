@@ -1,19 +1,20 @@
-> Aktueller Aufbau (2026-12-01): [Coach-Workspace](COACH-WORKSPACE-LAYOUT.md).
-> Frühere Beschreibungen gemeinsamer Hosting-Einträge unten sind historisch.
+> **Historischer Architektur-Bestand.** Aktuelle Einstiege: [README](../README.md),
+> [Coach-Server](COACH-SERVER.md) und [Coach-Workspace](COACH-WORKSPACE-LAYOUT.md).
+> Die folgenden Abschnitte sind datiert; alte Pfade und Release-Beschreibungen
+> darunter sind nicht als aktuelle Anleitung zu verwenden.
 
 # Coach and its client Shell
 
-Coach is the standalone coach-facing product. Trunk und Default-Branch: `master`. Coach has its own pnpm workspace. The client apps are direct Gitlinks listed in `pnpm-workspace.yaml`; the VitalOS meta-repo is intentionally not a Coach submodule.
+Coach is the standalone coach-facing product. Trunk und Default-Branch: `master`. The current layout uses `src/api/`, `src/app/` and Gitlinks under `modules/`; the VitalOS meta-repo is intentionally not a Coach submodule.
 
 ```text
 coach-dev/                  Coach product and pnpm workspace root
-  6pack-app/                Pinned 6Pack app repo
-  fitness-app/              Pinned fitness-dev app repo
-  fuel-app/                 Pinned Fuel app repo
-  journal-app/              Pinned Journal app repo
+  src/api/server.py         Coach API on :9150
+  src/app/                  Coach PWA source; build to dist-coach/
   modules/plan/             Pinned Plan app repo
-  relax-app/                Pinned Relax app repo
-  backend/fitness/catalog/kb/ Separate Fitness catalog repo
+  modules/fitness/          Pinned fitness-dev app repo
+  modules/backend/          Shared backend checkout
+  modules/kb/               Fitness catalog/KB repo
 ```
 
 ## CoachDeck und Athletenportal als zusätzliche Schichten

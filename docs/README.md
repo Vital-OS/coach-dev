@@ -11,4 +11,4 @@ Standalone trainer-facing product for coaching, training plans, Fitness workflow
 
 - [Architecture](COACH-ARCHITECTURE.html)
 - [Repository README](../README.md)
-- [Source repository](https://github.com/nimmsel23/coach-dev)
+- [Source repository](https://github.com/Vital-OS/coach-dev)
