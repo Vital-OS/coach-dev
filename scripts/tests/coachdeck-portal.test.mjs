@@ -1,14 +1,16 @@
-// COACHDECK_DIR=/path/to/coachdeck-proto node --test scripts/tests/coachdeck-portal.test.mjs
+// COACHDECK_DIR=/path/to/coachdeck-proto ATHLETENPORTAL_DIR=/path/to/athletenportal \
+// node --test scripts/tests/coachdeck-portal.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { openTasks } from '../../src/app/athleteData.js'
 
 const deck = process.env.COACHDECK_DIR
+const portal = process.env.ATHLETENPORTAL_DIR
 test('CoachDeck and the portal use one conversation task and one completion', {
-  skip: !deck && 'Set COACHDECK_DIR to run the cross-repository test',
+  skip: !deck || !portal ? 'Set COACHDECK_DIR and ATHLETENPORTAL_DIR to run the cross-repository test' : false,
 }, async (t) => {
+  const { openTasks } = await import(pathToFileURL(resolve(portal, 'athleteData.js')))
   const { portalTasks } = await import(pathToFileURL(resolve(deck, 'lib/portalTasks.ts')))
   const makeToken = (project, exp = Date.now() / 1000 + 300) =>
     'test.' +

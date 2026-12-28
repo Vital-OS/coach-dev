@@ -14,7 +14,6 @@ import { collection, doc, setDoc, getDoc, getDocs, serverTimestamp } from 'fireb
 import { db } from '../../../firebase.js'
 import { getStaticMuscle, getStaticMuscleDocs } from '../../kb/muscles.js'
 import { normalizeExerciseRecord } from '../shared/exercise.js'
-import { EXERCISE_BULK_DATA } from './exerciseBulkData.generated.js'
 import { PUSH_EXERCISES } from './push.generated.js'
 import { PULL_EXERCISES } from './pull.generated.js'
 import { LEGS_EXERCISES } from './legs.generated.js'
@@ -25,11 +24,23 @@ const BUNDLED_EXPERTS = [...PUSH_EXERCISES, ...PULL_EXERCISES, ...LEGS_EXERCISES
 // EXERCISE_BULK_DATA (scripts/build-exercise-bulk-data.mjs, aus
 // unreviewed_wger.yml/unreviewed_yuhonas.yml) deckt den statischen,
 // praktisch nie wechselnden Rohimport-Teil des Katalogs ab (~1700 Übungen).
-// Diese IDs werden aus dem Firestore-Fetch rausgefiltert, damit sie nicht
-// doppelt im Suchindex landen und nicht bei jeder Suche live nachgeladen
-// werden müssen — nur der kleine, aktiv wachsende kuratierte/expert-Teil
-// kommt noch aus Firestore. KB-YAML bleibt SSOT, siehe src/CLAUDE.md.
-const _BULK_IDS = new Set(EXERCISE_BULK_DATA.map((ex) => ex.exercise_id || ex.id))
+// Der große Datenblock wird erst bei der Suche als eigener Chunk geladen,
+// damit er nicht im initialen Coach-Bundle landet.
+let _bulkDataPromise = null
+function _loadBulkData() {
+  if (!_bulkDataPromise) {
+    _bulkDataPromise = import('./exerciseBulkData.generated.js')
+      .then(({ EXERCISE_BULK_DATA }) => ({
+        data: EXERCISE_BULK_DATA,
+        ids: new Set(EXERCISE_BULK_DATA.map((ex) => ex.exercise_id || ex.id)),
+      }))
+      .catch((error) => {
+        _bulkDataPromise = null
+        throw error
+      })
+  }
+  return _bulkDataPromise
+}
 
 // ── Exercises ─────────────────────────────────────────────────────────────────
 
@@ -44,14 +55,14 @@ export async function getAllExercises() {
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }))
 }
 
-// Wie getAllExercises(), aber ohne die Bulk-Übungen, die bereits statisch im
-// Client-Bundle liegen (EXERCISE_BULK_DATA) — vermeidet, ~1700 Docs live zu
-// laden, nur um sie danach wegzufiltern.
-async function _getCuratedExercises() {
+// Wie getAllExercises(), aber ohne die Bulk-Übungen, die als separater Chunk
+// geladen werden (EXERCISE_BULK_DATA) — vermeidet, ~1700 Docs live zu laden,
+// nur um sie danach wegzufiltern.
+async function _getCuratedExercises(bulkIds) {
   const snap = await getDocs(collection(db, 'fitness', 'kb', 'exercises'))
   return snap.docs
     .map((d) => ({ id: d.id, ...d.data() }))
-    .filter((ex) => _isExpert(ex) || !_BULK_IDS.has(ex.exercise_id || ex.id))
+    .filter((ex) => _isExpert(ex) || !bulkIds.has(ex.exercise_id || ex.id))
 }
 
 export async function saveExercise(exerciseId, data) {
@@ -111,8 +122,9 @@ export async function searchExercises(query, limit = 12) {
   const q = String(query || '').trim()
   if (!q) return { ok: true, results: [], query: q, suggestions: [] }
   if (!_searchCache) {
-    const curated = await _getCuratedExercises().catch(() => [])
-    _searchCache = mergeExercisePool(EXERCISE_BULK_DATA, [...BUNDLED_EXPERTS, ...curated])
+    const { data: bulkExercises, ids: bulkIds } = await _loadBulkData()
+    const curated = await _getCuratedExercises(bulkIds).catch(() => [])
+    _searchCache = mergeExercisePool(bulkExercises, [...BUNDLED_EXPERTS, ...curated])
   }
 
   const sources = _loadSessionSources()

@@ -7,7 +7,7 @@ import process from 'node:process'
 import { Buffer } from 'node:buffer'
 
 async function adapter(kind) {
-  const file = resolve(`app/src/lib/db/${kind}/coach.js`)
+  const file = resolve(`src/app/src/lib/db/${kind}/coach.js`)
   const source = await readFile(file, 'utf8')
   const names = [
     ...new Set(

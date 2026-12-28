@@ -8,8 +8,9 @@ import { copyFileSync } from 'fs'
 import { dirname, resolve } from 'path'
 
 const BACKEND = 'http://localhost:9150'
+const appDir = import.meta.dirname
 // Vite-Root ist app/; Repo-Root bleibt darüber (website/, fitness/, modules/, dist-coach/).
-const repoRoot = resolve(__dirname, '..', '..')
+const repoRoot = resolve(appDir, '..', '..')
 
 // Rolldown uniquifiziert Preload-Marker als __VITE_PRELOAD__<32hex>. Vite 8.3.x
 // ersetzt nur "__VITE_PRELOAD__" und lässt den Hash als Syntaxfehler stehen.
@@ -43,7 +44,7 @@ function planFallbackToCoach() {
       const hit = await this.resolve(source, importer, { ...opts, skipSelf: true })
       if (hit) return null
       const rel = resolve(dirname(importer), source).slice(planSrc.length)
-      const alt = resolve(__dirname, 'src') + rel
+      const alt = resolve(appDir, 'src') + rel
       const found = await this.resolve(alt, undefined, { ...opts, skipSelf: true })
       return found || null
     },
@@ -52,18 +53,17 @@ function planFallbackToCoach() {
 
 // 6Pack: lokal relativ als Nachbar-Repo (../6pack-dev), in der CI als Gitlink modules/6pack.
 function sixpackRoot() {
-  const c = [resolve(__dirname, '../../../6pack-dev'), resolve(__dirname, '../../modules/6pack')]
+  const c = [resolve(appDir, '../../../6pack-dev'), resolve(appDir, '../../modules/6pack')]
   return c.find((d) => existsSync(resolve(d, 'sixpack.css'))) || c[1]
 }
 
 export default defineConfig(async ({ mode }) => {
-  const isFirebase = mode === 'firebase' || mode === 'coach'
   const isCoach = mode === 'coach'
 
   return {
-    root: __dirname,
+    root: appDir,
     envDir: repoRoot,
-    publicDir: resolve(__dirname, 'public'),
+    publicDir: resolve(appDir, 'public'),
     // Relativ statt absolut — sonst lösen Assets unter einem Funnel-Pfad-
     // Präfix (z.B. /coach-dev/) fälschlich zur Domain-Wurzel auf (404 →
     // Whitescreen). Core4/Door/Game/Fuel haben denselben Fix schon.
@@ -78,7 +78,7 @@ export default defineConfig(async ({ mode }) => {
       {
         name: 'copy-crm-html-into-root',
         buildStart() {
-          copyFileSync(resolve(repoRoot, 'crm.html'), resolve(__dirname, 'crm.html'))
+          copyFileSync(resolve(repoRoot, 'crm.html'), resolve(appDir, 'crm.html'))
         },
       },
     ],
@@ -88,18 +88,18 @@ export default defineConfig(async ({ mode }) => {
       alias: {
         '@plan': resolve(sharedPlanRoot(), 'src'),
         '@6pack': sixpackRoot(),
-        '@src': resolve(__dirname, './src'),
-        '@db': resolve(__dirname, './src/lib/db/index.firestore.app.js'),
-        '@fitness-db': resolve(__dirname, './src/lib/db'),
-        '@utils': resolve(__dirname, './src/lib/utils.js'),
-        '@cloud/firebase.js': resolve(__dirname, './src/firebase.js'),
-        '@firebase-config': resolve(__dirname, './firebase.config.js'),
+        '@src': resolve(appDir, './src'),
+        '@db': resolve(appDir, './src/lib/db/index.firestore.app.js'),
+        '@fitness-db': resolve(appDir, './src/lib/db'),
+        '@utils': resolve(appDir, './src/lib/utils.js'),
+        '@cloud/firebase.js': resolve(appDir, './src/firebase.js'),
+        '@firebase-config': resolve(appDir, './firebase.config.js'),
         // Plan-Submodul (ab 1b4ddc93) importiert @kb/* statt Relativpfade — Alias wie in plan-dev.
         '@kb': kbDir(),
-        '@fitness/components': resolve(__dirname, './src/components'),
-        '@fitness/constants': resolve(__dirname, './src/constants'),
-        '@fitness': resolve(__dirname, './src'),
-        '@components': resolve(__dirname, './src/components'),
+        '@fitness/components': resolve(appDir, './src/components'),
+        '@fitness/constants': resolve(appDir, './src/constants'),
+        '@fitness': resolve(appDir, './src'),
+        '@components': resolve(appDir, './src/components'),
       },
       // Singleton-Dedup: sibling apps bringen eigene node_modules mit — Vite
       // muss React/Firebase trotzdem als Einzelinstanz auflösen.
@@ -115,7 +115,7 @@ export default defineConfig(async ({ mode }) => {
     },
     server: {
       port: 5902,
-      fs: { allow: [repoRoot, __dirname, sharedFitnessRoot(), sharedPlanRoot()] },
+      fs: { allow: [repoRoot, appDir, sharedFitnessRoot(), sharedPlanRoot()] },
       watch: {
         ignored: [
           '**/dist/**',
@@ -169,11 +169,10 @@ export default defineConfig(async ({ mode }) => {
       rollupOptions: {
         input: isCoach
           ? {
-              athlete: resolve(__dirname, 'athlet.html'),
-              shell: resolve(__dirname, 'coach-shell.html'),
-              index: resolve(__dirname, 'index.html'),
-              coach: resolve(__dirname, 'coach.html'),
-              crm: resolve(__dirname, 'crm.html'),
+              shell: resolve(appDir, 'coach-shell.html'),
+              index: resolve(appDir, 'index.html'),
+              coach: resolve(appDir, 'coach.html'),
+              crm: resolve(appDir, 'crm.html'),
             }
           : undefined,
         output: {

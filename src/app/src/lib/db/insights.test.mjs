@@ -8,7 +8,7 @@ import { Buffer } from 'node:buffer'
 
 // Bundle the real adapters with inert dependencies; no credentials or live data.
 async function adapter(kind) {
-  const file = resolve(`app/src/lib/db/${kind}/coach.js`)
+  const file = resolve(`src/app/src/lib/db/${kind}/coach.js`)
   const source = await readFile(file, 'utf8')
   const names = [
     ...new Set(

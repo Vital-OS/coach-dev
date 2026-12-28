@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 
-const fakeUrl = new URL('../../../../scripts/tests/firestore-double.mjs', import.meta.url).href
+const fakeUrl = new URL('../../../../../scripts/tests/firestore-double.mjs', import.meta.url).href
 const macrosUrl = new URL('../../lib/db/firestore/macrocycles.js', import.meta.url).href
 registerHooks({
   resolve(specifier, context, next) {

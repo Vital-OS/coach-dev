@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { setImmediate } from 'node:timers'
 
 const source = (await readFile(new URL('../../hooks/useCoachAccess.js', import.meta.url), 'utf8'))
-  .replace(/^import .*;\n/gm, '')
+  .replace(/^import .*;?\n/gm, '')
   .replace('export function useCoachAccess', 'return function useCoachAccess')
 const createHook = new Function('useState', 'useEffect', 'doc', 'getDoc', 'db', 'isLocalMode', source)
 const deferred = () => {

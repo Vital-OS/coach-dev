@@ -23,8 +23,10 @@ bleiben eigenständig und direkt nutzbar. Bestehende Einstiege, Berechtigungen
 und Schreibwege bleiben erhalten. Beide neuen Oberflächen sind optional.
 
 - CoachDeck bündelt für den Coach die Betreuung über mehrere Klienten hinweg.
-- Das Athletenportal (`/athlet.html`) zeigt dem angemeldeten Klienten seine
-  freigegebenen Inhalte. Fitness, Fuel, Relax und Memoirs bleiben direkt nutzbar.
+- Das eigenständige Athletenportal (`https://athlet.vitalos.at/`, Repo
+  `Vital-OS/athletenportal`) zeigt dem angemeldeten Klienten seine freigegebenen
+  Inhalte. Es ist nicht Teil des Coach-Builds. Fitness, Fuel, Relax und Memoirs
+  bleiben direkt nutzbar.
 
 CoachDeck nutzt für Portalaufgaben die Firebase-UID des verknüpften
 Workspaces und das Gespräch unter `coachConversations/{uid}/messages`.
