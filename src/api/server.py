@@ -19,6 +19,7 @@ import re
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import unquote
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
@@ -229,6 +230,19 @@ def attach_fuel_api(app: FastAPI) -> bool:
     return True
 
 
+FUEL_API_PREFIXES = ("/api/fuel", "/fuel-api", "/nutrition", "/supplements")
+
+
+def fuel_api_enabled() -> bool:
+    """Cloud Run setzt COACH_FUEL_API_ENABLED=0: die SQL-Fuel-API ist dort nicht vorgesehen."""
+    return os.environ.get("COACH_FUEL_API_ENABLED", "1").strip().casefold() not in {"0", "false", "off", "no"}
+
+
+def is_fuel_api_path(path: str) -> bool:
+    decoded = unquote(path)
+    return any(decoded == prefix or decoded.startswith(prefix + "/") for prefix in FUEL_API_PREFIXES)
+
+
 def end_to_end_headers(headers) -> list[tuple[str, str]]:
     excluded = HOP_HEADERS | {part.strip().lower() for part in headers.get("connection", "").split(",")}
     return [(key, value) for key, value in (headers.multi_items() if hasattr(headers, "multi_items") else headers.items()) if key.lower() not in excluded]
@@ -332,6 +346,16 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     from coach_client_copilot import PrivateNetworkHeader
     app.add_middleware(PrivateNetworkHeader)
 
+    fuel_api_allowed = fuel_api_enabled()
+
+    @app.middleware("http")
+    async def block_disabled_fuel_api(request: Request, call_next):
+        # Die Fuel-SQL-API hat keine UID-Tenancy. Auf Cloud Run ist sie deshalb
+        # fail-closed; Clients nutzen dort Firestore, der lokale Owner-Bridge bleibt unverändert.
+        if not fuel_api_allowed and is_fuel_api_path(request.url.path):
+            return JSONResponse({"detail": "Forbidden"}, status_code=403, headers={"Cache-Control": "no-store"})
+        return await call_next(request)
+
     app.state.backends = backends
     app.state.fitness_api_local = False
     app.state.fuel_api_local = False
@@ -427,7 +451,7 @@ def create_app(*, catalog_directory: Path | None = None, coach_directory: Path |
     # Domain APIs in-process — nach /health, vor UI-Catch-alls.
     app.state.fitness_api_local = attach_fitness_api(app) if include_fitness_api else False
     # Ist "fuel" als Worker in coach-backends.json eingetragen (eigener Dienst :9151), läuft die Fuel-API nicht in-process.
-    app.state.fuel_api_local = attach_fuel_api(app) if include_fuel_api and "fuel" not in backends else False
+    app.state.fuel_api_local = attach_fuel_api(app) if include_fuel_api and fuel_api_allowed and "fuel" not in backends else False
     fitness_api_local = app.state.fitness_api_local
     fuel_api_local = app.state.fuel_api_local
 

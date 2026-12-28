@@ -21,6 +21,14 @@ service cloud.firestore {
             && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role == 'coach')
       );
     }
+    // true, wenn ein Schreibzugriff clientStatus anlegt oder ändert.
+    function touchesClientStatus() {
+      return request.resource != null && (
+        resource == null
+          ? request.resource.data.keys().hasAny(['clientStatus'])
+          : request.resource.data.diff(resource.data).affectedKeys().hasAny(['clientStatus'])
+      );
+    }
 
     match /roles/{uid} {
       allow read: if owner(uid);
@@ -54,7 +62,8 @@ service cloud.firestore {
     // Coach needs full direct access to client fitness records for review,
     // feedback, routine edits, assigned plans, macrocycles and habit-cycle setup.
     match /fitness/{uid}/{document=**} {
-      allow read, write: if owner(uid) || isCoach();
+      allow read: if owner(uid) || isCoach();
+      allow write: if isCoach() || (owner(uid) && !touchesClientStatus());
     }
 
     // Curated KB: clients can read, only Coach can edit.

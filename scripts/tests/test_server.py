@@ -174,6 +174,26 @@ class CoachServerTest(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(response.json().get("status"), "ok")
             self.assertFalse(self.requests)
 
+    async def test_cloud_mode_disables_public_fuel_api(self):
+        with patch.dict("os.environ", {"COACH_FUEL_API_ENABLED": "0"}):
+            async with self.client(backend_urls={}, upstream_url=None, include_fuel_api=True) as client:
+                for method, path in [
+                    ("GET", "/api/fuel/health"),
+                    ("POST", "/api/fuel/nutrition/log"),
+                    ("GET", "/fuel-api/supplements/log"),
+                    ("POST", "/fuel-api/supplements/log"),
+                    ("GET", "/nutrition"),
+                    ("POST", "/supplements/log"),
+                    ("POST", "/api/%66uel/nutrition/log"),
+                ]:
+                    response = await client.request(
+                        method, path, content=b"{}" if method == "POST" else None,
+                        headers={"content-type": "application/json"} if method == "POST" else {},
+                    )
+                    self.assertEqual(response.status_code, 403, f"{method} {path}")
+                self.assertEqual((await client.get("/health")).json().get("fuel_api"), "unavailable")
+                self.assertFalse(self.requests)
+
     async def test_registry_can_add_a_domain_without_server_code_changes(self):
         async with self.client(backend_urls={"skills": "http://skills.test:9300"}) as client:
             self.assertEqual((await client.get("/api/skills/health")).status_code, 200)
