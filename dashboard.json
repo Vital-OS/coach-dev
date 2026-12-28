@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T17:13:10+00:00",
+  "generated_at": "2026-12-28T17:41:07+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-28T17:12:45Z",
+   "pushed_at": "2026-12-28T17:40:42Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "8cfeebe6 2026-12-28T18:08:33+01:00"
+   "master_head": "c9228a73 2026-12-28T18:40:40+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "8cfeebe65dc0c23867762b90bf3c6fbc986e3183"
+   "sha": "c9228a73b9f5a20b13e6fd19279e2d71d65911d7"
   },
   "commits": [
+   {
+    "sha": "c9228a73",
+    "date": "2026-12-28T18:40:40+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(submodules): backend auf c5e9cf6b pinnen (coach-dev-bump)"
+   },
    {
     "sha": "8cfeebe6",
     "date": "2026-12-28T18:08:33+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-28T01:01:57+01:00",
     "author": "Daniel Nimmrichter",
     "subject": "style(inbox): Biome-Format für DraftEditor und InboxCard (#295)"
-   },
-   {
-    "sha": "faf89a6c",
-    "date": "2026-12-28T00:57:45+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(coach-api): GET /api/coach/local/pulse — Rhythmus der Klienten (coach_pulse) für das CoachDeck"
    }
   ],
   "activity": [
@@ -229,39 +229,39 @@
    },
    {
     "day": "2026-12-28",
-    "n": 25
+    "n": 26
    }
   ],
   "workflows": [
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-28T17:12:48Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52344910267",
-    "sha": "8cfeebe"
-   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-28T17:12:48Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52344910257",
+    "created_at": "2026-12-28T17:40:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52349866002",
+    "sha": "c9228a7"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T17:18:45Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52345985892",
     "sha": "8cfeebe"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-28T15:16:33Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52323980959",
-    "sha": "fe9b995"
+    "created_at": "2026-12-28T17:15:38Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52345432328",
+    "sha": "8cfeebe"
    },
    {
     "name": "Merge-Agent",
