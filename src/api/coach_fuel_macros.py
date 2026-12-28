@@ -67,6 +67,17 @@ def fetch_days(db, uid: str, limit: int = 60) -> dict[str, dict]:
     return {k: out[k] for k in keep}
 
 
+def last_sixpack(events: list[dict]) -> dict | None:
+    """Letzte 6Pack-Einheit aus coach_sixpack.fetch_client(): nur Datum und Programmtag, keine Details."""
+    sessions = [e for e in events if e.get("type") in ("session", "session_index") and e.get("date")]
+    if not sessions:
+        return None
+    last = max(sessions, key=lambda e: (str(e.get("date")), str(e.get("ts") or "")))
+    data = last.get("data") if isinstance(last.get("data"), dict) else {}
+    day = (data.get("program") or {}).get("day") if isinstance(data.get("program"), dict) else None
+    return {"date": last["date"], "day": day if isinstance(day, int) else None}
+
+
 def attach_fuel(pulse: dict, uids_by_client: dict[str, list[str]], get_db=None, today: str | None = None) -> dict:
     """Hängt je Klient im `rhythmus` einen Block `fuel` an. Fehler je Klient bleiben lokal (fuel=None, fuelError)."""
     today = today or datetime.now(VIENNA).date().isoformat()
@@ -86,6 +97,12 @@ def attach_fuel(pulse: dict, uids_by_client: dict[str, list[str]], get_db=None, 
             continue
         try:
             row["fuel"] = summarize(fetch_days(db, uids[0]), today)
+        except Exception as exc:  # noqa: BLE001
+            row["fuel"] = None
+            row["fuelError"] = str(exc)[:120]
+        try:
+            from coach_sixpack import fetch_client as sixpack_events
+            row["sixpack"] = last_sixpack(sixpack_events(db, uids[0]))
         except Exception as exc:  # noqa: BLE001
             row["fuel"] = None
             row["fuelError"] = str(exc)[:120]
