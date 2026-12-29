@@ -95,3 +95,27 @@
       allow read: if true;
       allow write: if isCoach();
     }
+
+    // Manuelle Coach-Termine und Follow-ups (#297). Keine Klienten- oder CRM-Registry.
+    match /coach_agenda/{itemId} {
+      function validAgenda(data) {
+        return data.keys().hasAll(['kind', 'title', 'clientUid', 'dueDate', 'dueTime', 'focus', 'status', 'createdAt', 'updatedAt', 'completedAt'])
+          && data.keys().hasOnly(['kind', 'title', 'clientUid', 'dueDate', 'dueTime', 'focus', 'status', 'createdAt', 'updatedAt', 'completedAt'])
+          && data.kind in ['session', 'task']
+          && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+          && (data.clientUid == null || (data.clientUid is string && data.clientUid.size() > 0 && data.clientUid.size() <= 128))
+          && data.dueDate is string && data.dueDate.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && (data.dueTime == null || (data.dueTime is string && data.dueTime.matches('[0-9]{2}:[0-9]{2}')))
+          && data.focus is string && data.focus.size() <= 500
+          && data.status in ['open', 'done', 'cancelled']
+          && data.createdAt is timestamp && data.updatedAt is timestamp
+          && ((data.status == 'done' && data.completedAt is timestamp) || (data.status != 'done' && data.completedAt == null));
+      }
+      allow read, delete: if isCoach();
+      allow create: if isCoach() && validAgenda(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isCoach() && validAgenda(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+    }
