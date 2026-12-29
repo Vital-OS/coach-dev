@@ -32,11 +32,11 @@ Sie enthält keine neue Gesamtnote und keine „Vitalitätsbewertung“. Fehlend
 
 Neue Firestore-Subcollection unter der bereits ausgewählten Klienten-UID:
 
-`fitness/{clientUid}/coaching_timeline/{entryId}`
+`coach_timeline/{clientUid}/items/{entryId}`
 
 Vorteil gegenüber einer zusätzlichen Supabase-Mischung im selben Editor:
 
-- Identität ist in der PWA bereits die Firebase-UID.
+- Der Pfad liegt außerhalb von `fitness/{uid}/...`; die breite Parent-Regel dort würde Klienten den Zugriff sonst zusätzlich über `OR` erlauben.
 - Session- und Journalreferenzen verweisen auf dieselbe Datenwelt.
 - Kein zusätzlicher Supabase-Login in der Coach-PWA nötig.
 - Es entsteht keine weitere Klientenregistry, nur der Coach-Verlauf zu einer bereits vorhandenen UID.
@@ -73,9 +73,9 @@ Vorteil gegenüber einer zusätzlichen Supabase-Mischung im selben Editor:
 
 ## 4. Rules und Rollout
 
-`firestore.rules.part` erhält einen eigenen Block für `fitness/{clientUid}/coaching_timeline/{entryId}`:
+`firestore.rules.part` erhält einen eigenen Block für `coach_timeline/{clientUid}/items/{entryId}`:
 
-- `allow read` nur `isCoach()`; Klienten erhalten über diesen Pfad keine Einsicht.
+- `allow read` nur `isCoach()`; da keine andere Parent-Regel auf diesen Root-Pfad zeigt, ist die Coach-Privatheit auch mit `OR`-Semantik wirksam.
 - `allow create` nur `isCoach()` mit vollständiger Feld-, Typ- und Längenprüfung, `createdBy == request.auth.uid` und `createdAt`/`updatedAt == request.time`.
 - `allow update` nur `isCoach()`; Pfad bleibt gleich, `createdBy` und `createdAt` unverändert, `updatedAt == request.time`.
 - `allow delete` nur `isCoach()`.
