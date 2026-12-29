@@ -1,5 +1,9 @@
 # Audit: Coach
 
+## Update 2026-12-29: Tagesarbeitsweg (#297)
+
+Das Dashboard erhält oberhalb des bisherigen Feeds eine Aufgaben- und Terminansicht. Manuelle Einträge werden in `coach_agenda` gespeichert; offene Anfragen bleiben in `inquiries` und werden nur abgeleitet angezeigt. Lesefehler der Agenda werden als Warnung angezeigt statt als leerer Datenstand. Bis zur Aktivierung der neuen Firestore-Rules ist die manuelle Persistenz nicht produktiv schreibbar; das UI behält Fehlermeldungen und Formulareingaben sichtbar. Keine Live-Abnahme durch diese Codeprüfung.
+
 ## Zweck
 Admin-Ansicht für Coach-seitige Verwaltung — nicht in der Nav, erreichbar per `#coach` (fitness-dev) bzw. eigener Sidebar-Button (vitalos, Sichtbarkeit per UID/Local-Mode-Gate).
 
