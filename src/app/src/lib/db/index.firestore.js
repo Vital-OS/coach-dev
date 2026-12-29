@@ -8,11 +8,11 @@ export * from './firestore/journal.js'
 export * from './firestore/kb.js'
 export * from './firestore/inbox.js'
 export * from './firestore/inquiries.js'
-export * from './firestore/todayAgenda.js'
 export * from './firestore/coach.js'
 export * from './firestore/assignedPlans.js'
 export * from './firestore/macrocycles.js'
 export * from './firestore/progress.js'
+export * from './firestore/coachingTimeline.js'
 export * from './firestore/coachPrograms.js'
 export {
   listRoutines,
