@@ -1,5 +1,9 @@
 # View Architecture: Coach
 
+## Update 2026-12-29: Tagesarbeitsweg im Dashboard (#297)
+
+`DashboardPanel` rendert oberhalb des vorhandenen Feeds `TodayPanel.jsx`. Dieses kombiniert manuelle Agenda-Einträge aus der coach-privaten Firestore-Collection `coach_agenda` mit abgeleiteten offenen `inquiries`. Reine Normalisierung, Sortierung und die maximal drei priorisierten „Als Nächstes“-Einträge liegen in `todayModel.js`. Manuelle Schreibzugriffe laufen über `firestore/todayAgenda.js` und die Offline-Wrapper; die zugehörigen Rules stehen in `firestore.rules.part` und werden separat über VitalOS ausgerollt. Die alte `crm.html` und `/coach/heute` werden nicht verwendet.
+
 Command Center für Coach-seitige Exercise-Freigabe, Klienten-Betreuung und Katalog-Enhancer. Läuft als eigenständige App (`coach.html` → `vos-coach.web.app`) in der Coach-Shell (`src/shell/`, siehe unten); Zugriff prüft Coach-eigene Auth-Logik (`useCoachAccess.js`).
 
 ## Shell & Design (seit 2026-10-15)
