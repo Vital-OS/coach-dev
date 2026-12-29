@@ -96,26 +96,40 @@
       allow write: if isCoach();
     }
 
-    // Manuelle Coach-Termine und Follow-ups (#297). Keine Klienten- oder CRM-Registry.
-    match /coach_agenda/{itemId} {
-      function validAgenda(data) {
-        return data.keys().hasAll(['kind', 'title', 'clientUid', 'dueDate', 'dueTime', 'focus', 'status', 'createdAt', 'updatedAt', 'completedAt'])
-          && data.keys().hasOnly(['kind', 'title', 'clientUid', 'dueDate', 'dueTime', 'focus', 'status', 'createdAt', 'updatedAt', 'completedAt'])
-          && data.kind in ['session', 'task']
-          && data.title is string && data.title.size() > 0 && data.title.size() <= 200
-          && (data.clientUid == null || (data.clientUid is string && data.clientUid.size() > 0 && data.clientUid.size() <= 128))
-          && data.dueDate is string && data.dueDate.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
-          && (data.dueTime == null || (data.dueTime is string && data.dueTime.matches('[0-9]{2}:[0-9]{2}')))
-          && data.focus is string && data.focus.size() <= 500
-          && data.status in ['open', 'done', 'cancelled']
-          && data.createdAt is timestamp && data.updatedAt is timestamp
-          && ((data.status == 'done' && data.completedAt is timestamp) || (data.status != 'done' && data.completedAt == null));
+    // Coach-private qualitative Zeitachse. Liegt bewusst außerhalb von
+    // fitness/{uid}/**, weil die dortige Owner-Regel per OR Klientenzugriff
+    // erlauben würde (#300).
+    match /coach_timeline/{clientUid}/items/{entryId} {
+      function validTimeline(data) {
+        return data.keys().hasAll(['kind', 'title', 'body', 'status', 'occurredOn', 'energy', 'sleep', 'strain', 'bodyContact', 'sources', 'relatedSessionId', 'relatedPlanId', 'reviewFrom', 'reviewTo', 'createdBy', 'createdAt', 'updatedAt', 'approvedAt'])
+          && data.keys().hasOnly(['kind', 'title', 'body', 'status', 'occurredOn', 'energy', 'sleep', 'strain', 'bodyContact', 'sources', 'relatedSessionId', 'relatedPlanId', 'reviewFrom', 'reviewTo', 'createdBy', 'createdAt', 'updatedAt', 'approvedAt'])
+          && data.kind in ['observation', 'note', 'milestone', 'self_assessment', 'review']
+          && data.title is string && data.title.size() <= 200
+          && (data.kind != 'review' || data.title.size() > 0)
+          && data.body is string && data.body.size() > 0 && data.body.size() <= 12000
+          && data.status in ['draft', 'approved']
+          && (data.kind == 'review' || data.status == 'approved')
+          && data.occurredOn is string && data.occurredOn.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && (data.energy == null || (data.energy is number && data.energy >= 1 && data.energy <= 5))
+          && (data.sleep == null || (data.sleep is number && data.sleep >= 1 && data.sleep <= 5))
+          && (data.strain == null || (data.strain is number && data.strain >= 1 && data.strain <= 5))
+          && (data.bodyContact == null || (data.bodyContact is number && data.bodyContact >= 1 && data.bodyContact <= 5))
+          && data.sources is list && data.sources.size() <= 20
+          && (data.relatedSessionId == null || (data.relatedSessionId is string && data.relatedSessionId.size() <= 128))
+          && (data.relatedPlanId == null || (data.relatedPlanId is string && data.relatedPlanId.size() <= 128))
+          && (data.kind != 'review'
+            ? (data.reviewFrom == null && data.reviewTo == null)
+            : (data.reviewFrom is string && data.reviewTo is string && data.reviewFrom.size() == 10 && data.reviewTo.size() == 10 && data.reviewFrom <= data.reviewTo))
+          && data.createdBy is string && data.createdAt is timestamp && data.updatedAt is timestamp
+          && (data.approvedAt == null || data.approvedAt is timestamp);
       }
       allow read, delete: if isCoach();
-      allow create: if isCoach() && validAgenda(request.resource.data)
+      allow create: if isCoach() && validTimeline(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
-      allow update: if isCoach() && validAgenda(request.resource.data)
+      allow update: if isCoach() && validTimeline(request.resource.data)
+        && request.resource.data.createdBy == resource.data.createdBy
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.updatedAt == request.time;
     }
