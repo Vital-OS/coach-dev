@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-29T21:29:15+00:00",
+  "generated_at": "2026-12-29T21:52:52+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-29T21:28:49Z",
+   "pushed_at": "2026-12-29T21:52:20Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "7dd3d96b 2026-12-29T22:28:47+01:00"
+   "master_head": "205157e5 2026-12-29T22:51:36+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "7dd3d96bf2bc18b2f5f193d841097e7761e0f0f7"
+   "sha": "205157e595e66a34f907b3da4ade3c86577ba1b6"
   },
   "commits": [
+   {
+    "sha": "205157e5",
+    "date": "2026-12-29T22:51:36+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(org-bot): open-pr standardmaessig als Draft anlegen"
+   },
    {
     "sha": "7dd3d96b",
     "date": "2026-12-29T22:28:47+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-28T02:54:05+01:00",
     "author": "nimmsel23",
     "subject": "Merge remote-tracking branch 'origin/master'"
-   },
-   {
-    "sha": "b2c84e44",
-    "date": "2026-12-28T02:28:05+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: auto-update NEXT.md (pre-compact)"
    }
   ],
   "activity": [
    {
     "day": "2026-12-09",
-    "n": 3
+    "n": 2
    },
    {
     "day": "2026-12-10",
@@ -229,46 +229,46 @@
    },
    {
     "day": "2026-12-29",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
    {
-    "name": "Deploy Coach",
+    "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
+    "created_at": "2026-12-29T21:52:22Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52621636206",
+    "sha": "205157e"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-29T21:31:16Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52618108891",
+    "sha": "7dd3d96"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-29T21:28:51Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617690931",
     "sha": "7dd3d96"
    },
    {
     "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-29T21:28:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617690898",
-    "sha": "7dd3d96"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T21:28:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617661812",
-    "sha": "c659bab"
-   },
-   {
-    "name": "Check (Coach)",
     "branch": "codex/fix-297-300-integration",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-29T21:28:37Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617654362",
     "sha": "ad12fe3"
@@ -356,17 +356,6 @@
   ],
   "issues": [
    {
-    "number": 312,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-29T21:24:21Z",
-    "updated_at": "2026-12-29T21:25:22Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/312",
-    "author": "github-actions[bot]"
-   },
-   {
     "number": 301,
     "title": "EPIC 05 — Vertriebsbereich: Leads, Angebote und Follow-ups",
     "created_at": "2026-12-29T03:41:52Z",
@@ -379,7 +368,7 @@
     "number": 300,
     "title": "EPIC 04 — Fortschritt: Zeitachse, Verläufe und bedeutsame Coaching-Momente",
     "created_at": "2026-12-29T03:40:59Z",
-    "updated_at": "2026-12-29T20:47:25Z",
+    "updated_at": "2026-12-29T21:29:18Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/300",
     "author": "nimmsel23"
@@ -406,7 +395,7 @@
     "number": 297,
     "title": "EPIC 01 — Heute-Dashboard: Tagesübersicht und nächste Handlungen",
     "created_at": "2026-12-29T03:36:51Z",
-    "updated_at": "2026-12-29T20:47:24Z",
+    "updated_at": "2026-12-29T21:29:18Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/297",
     "author": "nimmsel23"
@@ -793,6 +782,15 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/183",
     "author": "nimmdaniel"
+   },
+   {
+    "number": 182,
+    "title": "Öffentliche Buchungsseite für Erstgespräche (Slots wählen & buchen)",
+    "created_at": "2026-12-12T11:00:04Z",
+    "updated_at": "2026-12-12T11:00:04Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/182",
+    "author": "nimmdaniel"
    }
   ],
   "pulls": [
@@ -800,7 +798,7 @@
     "number": 304,
     "title": "Draft: Implementierungsspezifikation für Heute-Dashboard (#297)",
     "created_at": "2026-12-29T20:47:14Z",
-    "updated_at": "2026-12-29T20:47:14Z",
+    "updated_at": "2026-12-29T21:29:28Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/304",
     "author": "nimmsel23",
@@ -812,7 +810,7 @@
     "number": 303,
     "title": "Draft: Spezifikation für qualitative Zeitachse und Review (#300)",
     "created_at": "2026-12-29T20:47:14Z",
-    "updated_at": "2026-12-29T20:47:14Z",
+    "updated_at": "2026-12-29T21:29:28Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/pull/303",
     "author": "nimmsel23",
