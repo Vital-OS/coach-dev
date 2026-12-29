@@ -81,8 +81,9 @@ jobs:
           [ -n "$title" ] || title="$BRANCH"
           # Zwischen der Liste und dem Anlegen kann ein zweiter Lauf oder ein
           # Agent denselben PR öffnen. "already exists" ist dann Erfolg.
-          if out=$(gh pr create -R "$REPO" --head "$BRANCH" --base "$BASE" --title "$title" \
-            --body "Automatisch vom Org-Bot angelegt (Branch \`$BRANCH\`). Klasse und Merge: siehe org/DECISIONS/2026-11-16-merge-klassen.md in vos." 2>&1); then
+          # Als Draft anlegen, damit Teil-Pushes nicht sofort gemergt werden.
+          if out=$(gh pr create -R "$REPO" --head "$BRANCH" --base "$BASE" --title "$title" --draft \
+            --body "Automatisch vom Org-Bot als Draft angelegt (Branch \`$BRANCH\`). Merge läuft erst nach Ready for review; Klasse und Merge: siehe org/DECISIONS/2026-11-16-merge-klassen.md in vos." 2>&1); then
             printf '%s\n' "$out"
           else
             status=$?
