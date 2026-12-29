@@ -4,6 +4,10 @@
 
 `DashboardPanel` rendert oberhalb des vorhandenen Feeds `TodayPanel.jsx`. Dieses kombiniert manuelle Agenda-Einträge aus der coach-privaten Firestore-Collection `coach_agenda` mit abgeleiteten offenen `inquiries`. Reine Normalisierung, Sortierung und die maximal drei priorisierten „Als Nächstes“-Einträge liegen in `todayModel.js`. Manuelle Schreibzugriffe laufen über `firestore/todayAgenda.js` und die Offline-Wrapper; die zugehörigen Rules stehen in `firestore.rules.part` und werden separat über VitalOS ausgerollt. Die alte `crm.html` und `/coach/heute` werden nicht verwendet.
 
+## Update 2026-12-29: Qualitative Zeitachse und Review (#300)
+
+`ClientOverview` hängt unter dem vorhandenen `ClientProgress` die neue Komponente `ClientQualitativeTimeline.jsx` ein. Die vorhandenen quantitativen Karten bleiben unverändert. Die neue Ansicht kombiniert lesende `getClientJournalFeed`-Daten mit coachseitigen Einträgen aus `coach_timeline/{clientUid}/items` (Coach-only Rules, Root-Pfad außerhalb des breiten `/fitness/{uid}/**`-Blocks). Reine Filter-, Bewertungs- und Review-Helfer liegen in `qualitativeTimeline.js`; CRUD und transaktionale Konfliktkontrolle liegen in `firestore/coachingTimeline.js`. Reviews werden als Entwürfe gespeichert und über `updatedAt` gegen parallele Änderungen geschützt. Für Reviews liest `getClientReviewSources` ohne Fehlerverschlucken; die alte Funktion für `ClientProgress` bleibt unverändert.
+
 Command Center für Coach-seitige Exercise-Freigabe, Klienten-Betreuung und Katalog-Enhancer. Läuft als eigenständige App (`coach.html` → `vos-coach.web.app`) in der Coach-Shell (`src/shell/`, siehe unten); Zugriff prüft Coach-eigene Auth-Logik (`useCoachAccess.js`).
 
 ## Shell & Design (seit 2026-10-15)

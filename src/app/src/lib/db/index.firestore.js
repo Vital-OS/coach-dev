@@ -13,6 +13,7 @@ export * from './firestore/assignedPlans.js'
 export * from './firestore/macrocycles.js'
 export * from './firestore/progress.js'
 export * from './firestore/coachingTimeline.js'
+export * from './firestore/todayAgenda.js'
 export * from './firestore/coachPrograms.js'
 export {
   listRoutines,
