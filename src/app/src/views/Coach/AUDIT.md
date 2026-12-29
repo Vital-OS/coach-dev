@@ -4,6 +4,10 @@
 
 Das Dashboard erhält oberhalb des bisherigen Feeds eine Aufgaben- und Terminansicht. Manuelle Einträge werden in `coach_agenda` gespeichert; offene Anfragen bleiben in `inquiries` und werden nur abgeleitet angezeigt. Lesefehler der Agenda werden als Warnung angezeigt statt als leerer Datenstand. Bis zur Aktivierung der neuen Firestore-Rules ist die manuelle Persistenz nicht produktiv schreibbar; das UI behält Fehlermeldungen und Formulareingaben sichtbar. Keine Live-Abnahme durch diese Codeprüfung.
 
+## Update 2026-12-29: Qualitative Zeitachse und Review (#300)
+
+Unter der vorhandenen `ClientProgress`-Anzeige erscheint eine kombinierte Zeitachse. Die quantitative Auswertung wird nicht dupliziert. Neue Einträge liegen in der Root-Substruktur `coach_timeline` mit Coach-only Rules; eine Platzierung unter `fitness/{clientUid}` wurde verworfen, weil die breite Parent-Regel dort auch Klientenzugriff per `OR` erlaubt. Reviews speichern Entwürfe und setzen nach einer Bearbeitung wieder auf Entwurf zurück. Lese- und Berechtigungsfehler werden im UI angezeigt und nicht in leere Quellenlisten umgewandelt. Die Rules müssen separat über VitalOS deployed werden, bevor der Schreibpfad produktiv genutzt werden kann. Keine Live-Abnahme mit Klientendaten.
+
 ## Zweck
 Admin-Ansicht für Coach-seitige Verwaltung — nicht in der Nav, erreichbar per `#coach` (fitness-dev) bzw. eigener Sidebar-Button (vitalos, Sichtbarkeit per UID/Local-Mode-Gate).
 
