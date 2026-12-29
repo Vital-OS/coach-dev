@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-29T21:25:15+00:00",
+  "generated_at": "2026-12-29T21:29:15+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-29T21:24:25Z",
+   "pushed_at": "2026-12-29T21:28:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "c659bab3 2026-12-29T22:24:23+01:00"
+   "master_head": "7dd3d96b 2026-12-29T22:28:47+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "c659bab395c658d981c7fa124552219c4d27effd"
+   "sha": "7dd3d96bf2bc18b2f5f193d841097e7761e0f0f7"
   },
   "commits": [
+   {
+    "sha": "7dd3d96b",
+    "date": "2026-12-29T22:28:47+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(coach): Integrationsverluste aus Auto-Merges #297/#300 wiederherstellen (index, rules, docs) (#313)"
+   },
    {
     "sha": "c659bab3",
     "date": "2026-12-29T22:24:23+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-28T02:28:05+01:00",
     "author": "nimmsel23",
     "subject": "docs: auto-update NEXT.md (pre-compact)"
-   },
-   {
-    "sha": "1ad8afae",
-    "date": "2026-12-28T02:24:15+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(submodules): backend auf ed2ba74a pinnen (coach-dev-bump)"
    }
   ],
   "activity": [
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-29",
-    "n": 7
+    "n": 8
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Deploy Coach",
     "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-29T21:25:14Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617094541",
-    "sha": "c659bab"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-29T21:28:51Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617690931",
+    "sha": "7dd3d96"
    },
    {
     "name": "Check (Coach)",
@@ -249,19 +249,49 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-29T21:24:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616962501",
+    "created_at": "2026-12-29T21:28:51Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617690898",
+    "sha": "7dd3d96"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-29T21:28:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617661812",
     "sha": "c659bab"
    },
    {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
+    "name": "Check (Coach)",
+    "branch": "codex/fix-297-300-integration",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-29T21:28:37Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617654362",
+    "sha": "ad12fe3"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "codex/fix-297-300-integration",
+    "event": "pull_request",
     "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-29T21:24:26Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616962459",
-    "sha": "c659bab"
+    "conclusion": "success",
+    "created_at": "2026-12-29T21:28:37Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617654324",
+    "sha": "ad12fe3"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/fix-297-300-integration",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-29T21:28:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617653957",
+    "sha": "ad12fe3"
    },
    {
     "name": "Merge-Agent",
@@ -277,8 +307,8 @@
     "name": "Check (Coach)",
     "branch": "codex/feat-qualitative-timeline-300",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-29T21:24:09Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616912581",
     "sha": "11e2d99"
@@ -329,7 +359,7 @@
     "number": 312,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-29T21:24:21Z",
-    "updated_at": "2026-12-29T21:24:21Z",
+    "updated_at": "2026-12-29T21:25:22Z",
     "labels": [
      "dashboard"
     ],
@@ -814,15 +844,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, c659bab)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616962459"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
