@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-29T21:20:07+00:00",
+  "generated_at": "2026-12-29T21:21:17+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-29T21:19:41Z",
+   "pushed_at": "2026-12-29T21:20:16Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "afa74981 2026-12-29T22:18:52+01:00"
+   "master_head": "fffbe0c0 2026-12-29T22:19:39+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "afa7498183a40f43f5811cd4ddafa433a7ebbc78"
+   "sha": "fffbe0c0a35494786647d33295c86571672e4a46"
   },
   "commits": [
+   {
+    "sha": "fffbe0c0",
+    "date": "2026-12-29T22:19:39+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "docs: Implementierungsspezifikation für Heute-Dashboard (#306) (#307)"
+   },
    {
     "sha": "afa74981",
     "date": "2026-12-29T22:18:52+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-28T01:41:34+01:00",
     "author": "nimmsel23",
     "subject": "feat(coach-api): Pulse liefert 6Pack-Streak und 28-Tage-Raster je Klient"
-   },
-   {
-    "sha": "45c1350a",
-    "date": "2026-12-28T01:40:44+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(coach-api): Pulse liefert je Klient den letzten 6Pack-Tag (Datum, Programmtag)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-29",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
@@ -239,16 +239,16 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-29T21:20:06Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616210925",
+    "created_at": "2026-12-29T21:21:10Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616399756",
     "sha": "fffbe0c"
    },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-29T21:19:42Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616140936",
     "sha": "fffbe0c"
@@ -257,8 +257,8 @@
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-29T21:19:42Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616140823",
     "sha": "fffbe0c"
@@ -277,8 +277,8 @@
     "name": "Check (Coach)",
     "branch": "codex/feat-heute-297",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-29T21:19:34Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616119171",
     "sha": "6f9f1c6"
