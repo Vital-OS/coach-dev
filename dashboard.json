@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-29T21:23:07+00:00",
+  "generated_at": "2026-12-29T21:24:12+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-29T21:22:53Z",
+   "pushed_at": "2026-12-29T21:23:50Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "e445c772 2026-12-29T22:22:42+01:00"
+   "master_head": "82faa3fc 2026-12-29T22:23:23+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "e445c7729812575735a05b3393c1e816eb78b817"
+   "sha": "82faa3fc3d2a0910d5d1ec4b76ea4b857e11e24b"
   },
   "commits": [
+   {
+    "sha": "82faa3fc",
+    "date": "2026-12-29T22:23:23+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(coach): Zeitachsen-Modell und Firestore-Datenlayer fuer qualitative Eintraege (#300) (#310)"
+   },
+   {
+    "sha": "af9425ae",
+    "date": "2026-12-29T22:22:46+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "docs(coach): Tagesarbeitsweg in ARCHITECTURE und AUDIT dokumentieren (#297) (#308)"
+   },
    {
     "sha": "e445c772",
     "date": "2026-12-29T22:22:42+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-28T02:14:08+01:00",
     "author": "nimmsel23",
     "subject": "chore(submodules): backend auf f4eedfeb pinnen (coach-dev-bump)"
-   },
-   {
-    "sha": "3741c0bb",
-    "date": "2026-12-28T02:01:14+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge remote-tracking branch 'origin/master'"
-   },
-   {
-    "sha": "cf6f36c2",
-    "date": "2026-12-28T01:46:29+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(coach-api): Pulse führt Tester (Rolle tester) mit, Flag appKonto je Klient"
    }
   ],
   "activity": [
@@ -229,59 +229,69 @@
    },
    {
     "day": "2026-12-29",
-    "n": 4
+    "n": 6
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-29T21:22:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616708996",
-    "sha": "af9425a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/feat-qualitative-timeline-300",
-    "event": "push",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-12-29T21:22:55Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616701600",
-    "sha": "7b6a4a0"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-29T21:22:49Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616684296",
-    "sha": "af9425a"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/feat-qualitative-timeline-300",
-    "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-29T21:22:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616657310",
-    "sha": "f3d4220"
-   },
-   {
     "name": "Merge-Agent",
     "branch": "codex/feat-qualitative-timeline-300",
     "event": "pull_request",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-29T21:24:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616912825",
+    "sha": "11e2d99"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "codex/feat-qualitative-timeline-300",
+    "event": "pull_request",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-29T21:24:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616912581",
+    "sha": "11e2d99"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/feat-qualitative-timeline-300",
+    "event": "pull_request_target",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T21:22:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616657209",
-    "sha": "f3d4220"
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-29T21:24:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616912453",
+    "sha": "11e2d99"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-29T21:23:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616881954",
+    "sha": "82faa3f"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-29T21:23:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616790990",
+    "sha": "82faa3f"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-29T21:23:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616790699",
+    "sha": "82faa3f"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -297,8 +307,8 @@
     "name": "Check (Coach)",
     "branch": "codex/feat-heute-297",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-29T21:22:16Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616589507",
     "sha": "9470f86"
@@ -312,16 +322,6 @@
     "created_at": "2026-12-29T21:22:16Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616589494",
     "sha": "9470f86"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T21:19:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616140823",
-    "sha": "fffbe0c"
    },
    {
     "name": "Merge-Agent",
@@ -392,36 +392,6 @@
     "created_at": "2026-12-29T20:47:17Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52610518152",
     "sha": "f3d4220"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/coachdeck-issue-abgleich-20261229",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T20:40:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52609288570",
-    "sha": "6776d15"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/coachdeck-issue-abgleich-20261229",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T20:40:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52609288497",
-    "sha": "6776d15"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/coachdeck-issue-abgleich-20261229",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-29T20:40:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52609288297",
-    "sha": "6776d15"
    }
   ],
   "issues": [
@@ -852,25 +822,16 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/183",
     "author": "nimmdaniel"
-   },
-   {
-    "number": 182,
-    "title": "Öffentliche Buchungsseite für Erstgespräche (Slots wählen & buchen)",
-    "created_at": "2026-12-12T11:00:04Z",
-    "updated_at": "2026-12-12T11:00:04Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/182",
-    "author": "nimmdaniel"
    }
   ],
   "pulls": [
    {
-    "number": 310,
-    "title": "docs(coach): Tagesarbeitsweg in ARCHITECTURE und AUDIT dokumentieren (#297) (#308)",
-    "created_at": "2026-12-29T21:23:06Z",
-    "updated_at": "2026-12-29T21:23:06Z",
+    "number": 311,
+    "title": "feat(coach): Zeitachsen-Modell und Firestore-Datenlayer fuer qualitative Eintraege (#300) (#310)",
+    "created_at": "2026-12-29T21:24:05Z",
+    "updated_at": "2026-12-29T21:24:05Z",
     "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/pull/310",
+    "url": "https://github.com/Vital-OS/coach-dev/pull/311",
     "author": "vitalos-org-bot[bot]",
     "head": "codex/feat-qualitative-timeline-300",
     "base": "master",
@@ -924,8 +885,15 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 82faa3f)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616790699"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
