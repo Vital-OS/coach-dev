@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T17:41:07+00:00",
+  "generated_at": "2026-12-29T13:00:55+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-28T17:40:42Z",
+   "pushed_at": "2026-12-28T17:41:22Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-12-08",
-    "n": 10
-   },
-   {
     "day": "2026-12-09",
-    "n": 46
+    "n": 5
    },
    {
     "day": "2026-12-10",
@@ -230,15 +226,49 @@
    {
     "day": "2026-12-28",
     "n": 26
+   },
+   {
+    "day": "2026-12-29",
+    "n": 0
    }
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-29T10:45:38Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52503904354",
+    "sha": "c9228a7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-29T10:02:33Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52496838295",
+    "sha": "c9228a7"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-29T04:59:15Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52452881668",
+    "sha": "c9228a7"
+   },
+   {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-28T17:40:45Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52349866002",
     "sha": "c9228a7"
@@ -252,36 +282,6 @@
     "created_at": "2026-12-28T17:18:45Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52345985892",
     "sha": "8cfeebe"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-28T17:15:38Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52345432328",
-    "sha": "8cfeebe"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T13:58:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52310074360",
-    "sha": "4141671"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T08:50:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52260269668",
-    "sha": "4141671"
    },
    {
     "name": "Merge-Agent",
@@ -312,19 +312,54 @@
     "created_at": "2026-12-28T00:01:47Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52191897660",
     "sha": "03e8462"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "fix/inbox-local-first",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-27T23:47:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52190339149",
-    "sha": "f82c6e3"
    }
   ],
   "issues": [
+   {
+    "number": 301,
+    "title": "EPIC 05 — Vertriebsbereich: Leads, Angebote und Follow-ups",
+    "created_at": "2026-12-29T03:41:52Z",
+    "updated_at": "2026-12-29T04:01:28Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/301",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 300,
+    "title": "EPIC 04 — Fortschritt: Zeitachse, Verläufe und bedeutsame Coaching-Momente",
+    "created_at": "2026-12-29T03:40:59Z",
+    "updated_at": "2026-12-29T04:00:35Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/300",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 299,
+    "title": "EPIC 03 — Session-Dokumentation: Beobachtung, Intervention und nächster Schritt",
+    "created_at": "2026-12-29T03:40:10Z",
+    "updated_at": "2026-12-29T03:59:54Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/299",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 298,
+    "title": "EPIC 02 — Klientenbereich: Coaching-Akte und Arbeitsvorbereitung",
+    "created_at": "2026-12-29T03:37:47Z",
+    "updated_at": "2026-12-29T03:59:03Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/298",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 297,
+    "title": "EPIC 01 — Heute-Dashboard: Tagesübersicht und nächste Handlungen",
+    "created_at": "2026-12-29T03:36:51Z",
+    "updated_at": "2026-12-29T03:39:18Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/297",
+    "author": "nimmsel23"
+   },
    {
     "number": 291,
     "title": "coach-api: Lifespan läuft je Port (4x) — Taskwarrior-Scheduler vermutlich mehrfach aktiv",
@@ -742,61 +777,6 @@
     "updated_at": "2026-12-12T10:59:37Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/179",
-    "author": "nimmdaniel"
-   },
-   {
-    "number": 178,
-    "title": "Klientenanfragen & eigene Terminbuchung (Epic)",
-    "created_at": "2026-12-12T10:59:17Z",
-    "updated_at": "2026-12-12T10:59:17Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/178",
-    "author": "nimmdaniel"
-   },
-   {
-    "number": 172,
-    "title": "THE FIRE: Live-Checks als Skript (Stripe-Link, noindex, Preis-Strings, vos-training-Status)",
-    "created_at": "2026-12-10T10:47:03Z",
-    "updated_at": "2026-12-10T10:47:03Z",
-    "labels": [
-     "enhancement"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/172",
-    "author": "nimmdaniel"
-   },
-   {
-    "number": 171,
-    "title": "THE FIRE Landingpage: Publish-Blocker nach Owner-Freigabe (O1 Preis fix · O13 Anrechnung · O11 noindex/Badge)",
-    "created_at": "2026-12-10T10:47:02Z",
-    "updated_at": "2026-12-10T10:47:02Z",
-    "labels": [
-     "needs-decision"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/171",
-    "author": "nimmdaniel"
-   },
-   {
-    "number": 169,
-    "title": "CI auf GitLab ausbauen (GitHub CI consumed — eigenes Kontingent auf gitlab.com)",
-    "created_at": "2026-12-09T11:52:22Z",
-    "updated_at": "2026-12-09T11:52:22Z",
-    "labels": [
-     "enhancement",
-     "epic"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/169",
-    "author": "nimmdaniel"
-   },
-   {
-    "number": 168,
-    "title": "Plan-Zustellung an Klienten via Firebase/Firestore (Fitness/Ernährung/Entspannung)",
-    "created_at": "2026-12-09T11:52:19Z",
-    "updated_at": "2026-12-09T11:52:19Z",
-    "labels": [
-     "enhancement",
-     "epic"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/168",
     "author": "nimmdaniel"
    }
   ],
