@@ -3,6 +3,7 @@ import { CalendarClock, Inbox, MessageSquare, UserMinus } from 'lucide-react'
 import { getAllUserProfiles, subscribeInquiries } from '@db'
 import { useClientActivity } from './useClientActivity.js'
 import { buildDashboardFeed } from './dashboardFeed.js'
+import TodayPanel from './TodayPanel.jsx'
 import './coachDashboard.css'
 
 const TYPE_META = {
@@ -30,9 +31,9 @@ function FeedItem({ item }) {
   )
 }
 
-// Coach-Dashboard (#/dashboard, Issue #202): klientenübergreifender Aktivitäts-Feed.
-// Liest nur bestehende Collections (coachConversations via unread, inquiries) —
-// kein Schreibpfad, keine neue Collection.
+// Coach-Dashboard (#/dashboard): Tagesarbeitsweg (#297) oberhalb des bestehenden
+// klientenübergreifenden Aktivitäts-Feeds. Manuelle Agenda-Items liegen getrennt
+// in coach_agenda; abgeleitete Anfragen werden nicht doppelt gespeichert.
 export default function DashboardPanel({ unread }) {
   const [profiles, setProfiles] = useState({})
   const [inquiries, setInquiries] = useState([])
@@ -75,6 +76,7 @@ export default function DashboardPanel({ unread }) {
 
   return (
     <div className="space-y-6">
+      <TodayPanel inquiries={inquiries} profilesByUid={clientProfiles} />
       <section>
         <h3 className="mb-3 text-sm font-semibold text-fit-ink">Neu ({feed.counts.fresh})</h3>
         {feed.sections.fresh.length === 0 ? (
