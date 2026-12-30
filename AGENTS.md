@@ -191,6 +191,11 @@ Praxis-/Klienten-CLIs über den Coach-Dispatcher (nicht mehr nur als lose Binari
 `coach praxis`, `coach klientenctl` (Alias `coach klienten`), `coach konsolectl`
 (Alias `coach konsole`). Braucht Sibling `~/dev/praxis-dev` (`PRAXIS_DEV_ROOT`).
 
+- **Coach-User / Klienten-Shell (Fish, Repo `nimmsel23/fish-dev` unter `~/.config/fish/`):**
+  - Fish ist die aktive Coach-/Klienten-Shell und exportiert über `conf.d/firebase-uid.fish` global Daniels Coach-UID (`FIREBASE_UID`, `FITNESS_UID`, `JOURNAL_UID` = `pJay0LeAwDN93Q4NT6i5FNxrQHH2`; Zsh/Bash nutzen stattdessen `59ole36uNpNwml5H6VDYCXyCME92`).
+  - Über `conf.d/00-client-names.fish` und die Python-Hilfslogik `lib/coaching.py` (inkl. `lib/test_coaching.py`) stellt Fish dynamische Klienten-Kommandos (`<name> profil|training|ernährung|verlauf|checkin|whatsapp|termine|notiz|plan|kurz|aufgaben|tasks`) direkt auf `~/.local/Klienten/` bereit.
+  - Weiterentwicklung als Coaching-/Klienten-Cockpit (Kontext-Switch, `fitness`/`vlog`/`coach`-Verzahnung, Completions, Briefing) liegt als Issues in `nimmsel23/fish-dev`.
+
 ## Catalog / former fitness-agent (2026-11-09)
 
 YAML-KB-Daten-SOT: `~/.local/fitness` (Spiegel von nimmsel23/fitness). Python
