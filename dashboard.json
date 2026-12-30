@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-29T21:52:52+00:00",
+  "generated_at": "2026-12-30T12:13:58+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-29T21:52:20Z",
+   "pushed_at": "2026-12-29T21:53:06Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -148,10 +148,6 @@
   ],
   "activity": [
    {
-    "day": "2026-12-09",
-    "n": 2
-   },
-   {
     "day": "2026-12-10",
     "n": 2
    },
@@ -230,28 +226,52 @@
    {
     "day": "2026-12-29",
     "n": 9
+   },
+   {
+    "day": "2026-12-30",
+    "n": 0
    }
   ],
   "workflows": [
    {
-    "name": "Check (Coach)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-29T21:52:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52621636206",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-30T11:19:37Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52739135702",
     "sha": "205157e"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Merge-Agent",
     "branch": "master",
-    "event": "check_suite",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-29T21:31:16Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52618108891",
-    "sha": "7dd3d96"
+    "conclusion": "success",
+    "created_at": "2026-12-30T09:00:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52716736960",
+    "sha": "205157e"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-30T07:10:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52700639736",
+    "sha": "205157e"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-29T21:52:22Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52621636206",
+    "sha": "205157e"
    },
    {
     "name": "Deploy Coach",
