@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T13:32:00+00:00",
+  "generated_at": "2026-12-31T14:21:08+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T13:31:32Z",
+   "pushed_at": "2026-12-31T14:20:47Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "5acc0123 2026-12-31T14:31:14+01:00"
+   "master_head": "a535df46 2026-12-31T15:20:44+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5acc01238c7b64ef9a29e30fabe2bbd5a86a0e30"
+   "sha": "a535df46528bbf4b6ce54894358d7fbbbd2f244c"
   },
   "commits": [
+   {
+    "sha": "a535df46",
+    "date": "2026-12-31T15:20:44+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: gas-log-wache als Submodul (eigenes Repo nimmdaniel/gas-log-wache)"
+   },
    {
     "sha": "5acc0123",
     "date": "2026-12-31T14:31:14+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-28T03:57:25+01:00",
     "author": "nimmsel23",
     "subject": "merge: veralteten Fuel-Bump-Branch aufnehmen"
-   },
-   {
-    "sha": "11e5ed7d",
-    "date": "2026-12-28T03:57:11+01:00",
-    "author": "nimmsel23",
-    "subject": "merge: Fuel Frame des Klienten in Coach übernehmen"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-31",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
@@ -239,29 +239,39 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-31T13:31:35Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52973602592",
+    "created_at": "2026-12-31T14:20:50Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52980709253",
+    "sha": "a535df4"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T14:20:50Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52980709232",
+    "sha": "a535df4"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-31T13:34:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52973980446",
     "sha": "5acc012"
    },
    {
     "name": "Clasp push",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-31T13:31:35Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52973602565",
     "sha": "5acc012"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-31T12:34:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52965498915",
-    "sha": "897bdc3"
    },
    {
     "name": "Merge-Agent",
@@ -282,16 +292,6 @@
     "created_at": "2026-12-31T09:49:04Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52942622581",
     "sha": "3569d22"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T21:28:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617690931",
-    "sha": "7dd3d96"
    },
    {
     "name": "Check (Coach)",
