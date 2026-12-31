@@ -27,7 +27,14 @@ Supabase-Akten im Projekt `vos` (`crm.html` im Coach-Hub).
 | `runTerminVorbereitung` | täglich ~19:00 | Kalender morgen (Stichworte Training/Session/Einheit/THE FIRE/Coaching) + Supabase-Akte | Karte je Termin: wer, Ort, letzte Session, THE-FIRE-Woche, was fehlt |
 | `runWochenendAbschluss` | Samstag ~10:00 | Supabase: aktive Klienten mit THE-FIRE-Start | Frage „Solo-Einheiten gemacht?“, ab Woche 4 Fortsetzungstext |
 | `runDienstagsLieferung` | Dienstag ~09:00 | Supabase-Akten, Kalender 7 Tage, Linear Team ELD | Lücken in Akten, THE-FIRE-Stand, Termine, liegengebliebene Issues |
+| `runWorkoutAlert` | stündlich | Firestore (fitness-aos): Sessions mit neuer `updateTime` seit letztem erfolgreichen Lauf | Sammelmail mit Übungen, Effort, Notizen, Schmerz-Warnung (ersetzt den Zapier-Zap „Coach Alert: New Client Workout Logs“) |
 | `runLogBriefing` | täglich ~07:00 | Firestore (fitness-aos): Sessions + Mood gestern, Namen aus `profile` | Wer trainiert hat, Mood-Auffälligkeiten, wer pausiert |
+
+Der Workout-Alert merkt sich den Zeitpunkt des letzten erfolgreichen Laufs
+(`WORKOUT_ALERT_LAST`) und schreibt ihn erst nach versendeter Mail fort. Ein
+fehlgeschlagener Lauf holt beim nächsten Mal nach. Schlagen alle Abfragen fehl,
+bricht er mit Fehler ab (Apps-Script-Benachrichtigung). Probelauf im Editor:
+`testWorkoutAlert24h` (letzte 24 Stunden).
 
 Jede Meldung wird nur einmal geschickt (Gedächtnis in den Script Properties).
 
