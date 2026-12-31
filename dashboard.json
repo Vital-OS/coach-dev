@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T15:12:42+00:00",
+  "generated_at": "2026-12-31T15:13:40+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T15:12:31Z",
+   "pushed_at": "2026-12-31T15:12:53Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "265b739a 2026-12-31T16:12:12+01:00"
+   "master_head": "b0111419 2026-12-31T16:12:29+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "265b739a8c654a7a7ddc8030e5fb6e0e8c2094d6"
+   "sha": "b011141973369801de479247e0fc00e7b43d13c9"
   },
   "commits": [
+   {
+    "sha": "b0111419",
+    "date": "2026-12-31T16:12:29+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: GCP-Projekt je GAS-Skript festgehalten (klienten-wache: vitalos-prod)"
+   },
    {
     "sha": "265b739a",
     "date": "2026-12-31T16:12:12+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-28T18:40:40+01:00",
     "author": "nimmsel23",
     "subject": "chore(submodules): backend auf c5e9cf6b pinnen (coach-dev-bump)"
-   },
-   {
-    "sha": "8cfeebe6",
-    "date": "2026-12-28T18:08:33+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(rules): clientStatus auch beim Löschen schützen"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-31",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
@@ -237,8 +237,8 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-31T15:12:34Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52988333515",
     "sha": "b011141"
@@ -247,8 +247,8 @@
     "name": "Clasp push",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-31T15:12:34Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52988333471",
     "sha": "b011141"
@@ -329,7 +329,7 @@
     "number": 315,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-31T14:47:26Z",
-    "updated_at": "2026-12-31T14:47:26Z",
+    "updated_at": "2026-12-31T15:12:51Z",
     "labels": [
      "dashboard"
     ],
@@ -816,6 +816,12 @@
  "assessment": {
   "status": "red",
   "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Coach):master",
+    "text": "„Check (Coach)“ auf master ist rot (failure, b011141)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52988333515"
+   },
    {
     "level": "red",
     "key": "ci:Deploy Coach:master",
