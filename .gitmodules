@@ -37,3 +37,6 @@
 [submodule "gas-log-wache"]
 	path = gas-log-wache
 	url = git@github.com:nimmsel23/gas-log-wache.git
+[submodule "gas-cto-waechter"]
+	path = gas-cto-waechter
+	url = git@github.com:nimmsel23/gas-cto-waechter.git
