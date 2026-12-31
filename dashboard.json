@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T18:29:19+00:00",
+  "generated_at": "2026-12-31T19:48:58+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T18:28:58Z",
+   "pushed_at": "2026-12-31T19:48:35Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "213831ea 2026-12-31T19:28:55+01:00"
+   "master_head": "a363e547 2026-12-31T20:48:32+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "213831ea22a388be92526e10e692c27314aaf71f"
+   "sha": "a363e547421ae0dab2cbaf35847f42713f65ce41"
   },
   "commits": [
+   {
+    "sha": "a363e547",
+    "date": "2026-12-31T20:48:32+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: gas-buero Pointer (buero-api-verbinden)"
+   },
    {
     "sha": "213831ea",
     "date": "2026-12-31T19:28:55+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-31T13:31:15+01:00",
     "author": "nimmsel23",
     "subject": "feat(gas-klienten-wache): Workout-Alert stündlich, löst Zapier-Zap ab"
-   },
-   {
-    "sha": "3569d22a",
-    "date": "2026-12-30T13:16:43+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(agents): document fish coach/client shell and fish-dev repo"
    }
   ],
   "activity": [
    {
     "day": "2026-12-11",
-    "n": 16
+    "n": 15
    },
    {
     "day": "2026-12-12",
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-31",
-    "n": 19
+    "n": 20
    }
   ],
   "workflows": [
@@ -239,8 +239,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-31T18:29:00Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53017162943",
+    "created_at": "2026-12-31T19:48:37Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53028127452",
+    "sha": "a363e54"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-31T18:31:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53017538067",
     "sha": "213831e"
    },
    {
@@ -251,16 +261,6 @@
     "conclusion": "success",
     "created_at": "2026-12-31T18:25:51Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53016726848",
-    "sha": "1f9b00b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-31T18:10:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53014456167",
     "sha": "1f9b00b"
    },
    {
