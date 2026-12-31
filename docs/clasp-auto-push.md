@@ -124,4 +124,10 @@ stehen (`filePushOrder`, Dateiendungen), bleiben erhalten.
 | --- | --- | --- |
 | `gas-klienten-wache` | vitalos-prod | `149035799731` |
 | `gas-coach-summary` | fitness-aos | `842575255284` |
-| `gas-log-wache` (eigenes Repo `nimmsel23/gas-log-wache`, Submodul) | fitness-aos | `842575255284` |
+| `gas-training-wache` | fitness-aos | `842575255284` |
+
+## Repos (seit 2026-12-31)
+
+Alle `gas-*` sind eigene Repos unter `nimmsel23` und hier als Submodule eingebunden.
+Der Clasp-Push dieses Workflows greift für Submodule nicht (der Checkout zieht sie nicht).
+Bis jedes Repo einen eigenen Push-Workflow hat: im Submodul `clasp push`.

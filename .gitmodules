@@ -34,15 +34,15 @@
 [submodule "modules/video-control"]
 	path = modules/video-control
 	url = https://github.com/Vital-OS/video-control.git
-[submodule "gas-log-wache"]
-	path = gas-log-wache
-	url = git@github.com:nimmsel23/gas-log-wache.git
-[submodule "gas-cto-waechter"]
-	path = gas-cto-waechter
-	url = git@github.com:nimmsel23/gas-cto-waechter.git
-[submodule "gas-postfach"]
-	path = gas-postfach
-	url = git@github.com:nimmsel23/gas-postfach.git
+[submodule "gas-training-wache"]
+	path = gas-training-wache
+	url = git@github.com:nimmsel23/gas-training-wache.git
+[submodule "gas-repo-wache"]
+	path = gas-repo-wache
+	url = git@github.com:nimmsel23/gas-repo-wache.git
+[submodule "gas-posteingang-wache"]
+	path = gas-posteingang-wache
+	url = git@github.com:nimmsel23/gas-posteingang-wache.git
 [submodule "gas-buchungs-wache"]
 	path = gas-buchungs-wache
 	url = git@github.com:nimmsel23/gas-buchungs-wache.git
