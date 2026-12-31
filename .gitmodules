@@ -40,3 +40,6 @@
 [submodule "gas-cto-waechter"]
 	path = gas-cto-waechter
 	url = git@github.com:nimmsel23/gas-cto-waechter.git
+[submodule "gas-postfach"]
+	path = gas-postfach
+	url = git@github.com:nimmsel23/gas-postfach.git
