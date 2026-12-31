@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T14:47:15+00:00",
+  "generated_at": "2026-12-31T15:12:42+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T14:46:40Z",
+   "pushed_at": "2026-12-31T15:12:31Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "c16f83fb 2026-12-31T15:46:37+01:00"
+   "master_head": "265b739a 2026-12-31T16:12:12+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "c16f83fb3758322ba51bcfbbeecc8c184d9b3af6"
+   "sha": "265b739a8c654a7a7ddc8030e5fb6e0e8c2094d6"
   },
   "commits": [
+   {
+    "sha": "265b739a",
+    "date": "2026-12-31T16:12:12+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: gas-log-wache Pointer (kb ausblenden)"
+   },
    {
     "sha": "c16f83fb",
     "date": "2026-12-31T15:46:37+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-28T18:08:33+01:00",
     "author": "nimmsel23",
     "subject": "fix(rules): clientStatus auch beim Löschen schützen"
-   },
-   {
-    "sha": "b6fb5aee",
-    "date": "2026-12-28T17:45:40+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(security): Fuel-API auf Cloud Run und clientStatus absichern"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-31",
-    "n": 7
+    "n": 8
    }
   ],
   "workflows": [
@@ -237,10 +237,30 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-31T15:12:34Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52988333515",
+    "sha": "b011141"
+   },
+   {
+    "name": "Clasp push",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T15:12:34Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52988333471",
+    "sha": "b011141"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-31T14:46:42Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52984514718",
+    "conclusion": "success",
+    "created_at": "2026-12-31T14:54:59Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52985705845",
     "sha": "c16f83f"
    },
    {
@@ -252,26 +272,6 @@
     "created_at": "2026-12-31T14:46:42Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52984514710",
     "sha": "c16f83f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-31T14:36:29Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52983019251",
-    "sha": "7af077c"
-   },
-   {
-    "name": "Clasp push",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T13:31:35Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52973602565",
-    "sha": "5acc012"
    },
    {
     "name": "Merge-Agent",
@@ -325,6 +325,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 315,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-31T14:47:26Z",
+    "updated_at": "2026-12-31T14:47:26Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/315",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 301,
     "title": "EPIC 05 — Vertriebsbereich: Leads, Angebote und Follow-ups",
@@ -752,15 +763,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/183",
     "author": "nimmdaniel"
-   },
-   {
-    "number": 182,
-    "title": "Öffentliche Buchungsseite für Erstgespräche (Slots wählen & buchen)",
-    "created_at": "2026-12-12T11:00:04Z",
-    "updated_at": "2026-12-12T11:00:04Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/182",
-    "author": "nimmdaniel"
    }
   ],
   "pulls": [
@@ -814,12 +816,6 @@
  "assessment": {
   "status": "red",
   "signals": [
-   {
-    "level": "red",
-    "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, c16f83f)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52984514718"
-   },
    {
     "level": "red",
     "key": "ci:Deploy Coach:master",
