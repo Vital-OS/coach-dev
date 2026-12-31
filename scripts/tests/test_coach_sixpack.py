@@ -103,6 +103,47 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(out["synced"][0]["streaks"]["longest"], 2)
         self.assertFalse(list(path.parent.glob(".6pack-*")))
 
+    def test_reset_and_repeat(self):
+        sp.sync_clients(["u1"], get_db=self.db)
+        path = sp.archive_path("u1")
+        original = path.read_bytes()
+        history = path.parent / "6pack-history"
+        sp.sync_clients(["u1"], get_db=self.db)
+        self.assertFalse(history.exists())
+        reset = FakeDb(program={"currentDay": 2, "completedOn": {"1": "2026-11-02"}})
+        self.assertTrue(sp.sync_clients(["u1"], get_db=lambda: reset)["ok"])
+        self.assertEqual([x.read_bytes() for x in history.iterdir()], [original])
+        events = sp.read_archive("u1")
+        self.assertEqual(len(sp.active_dates(events)), 4)
+        self.assertEqual(events[-1]["data"]["currentDay"], 2)
+        self.assertEqual(sum(e["type"] == "program" for e in events), 1)
+        sp.sync_clients(["u1"], get_db=lambda: FakeDb())
+        self.assertEqual(events, sp.read_archive("u1"))
+
+    def test_upgrade_correction_and_partial_sync(self):
+        index = {"type": "session_index", "id": "a", "date": "2026-10-20"}
+        full = {**index, "type": "session", "data": {"note": "a"}}
+        corrected = {**full, "date": "2026-10-21"}
+        self.assertEqual(sp.merge_events([index], [full]), [full])
+        self.assertEqual(sp.merge_events([full], [index]), [full])
+        self.assertEqual(sp.merge_events([full], [corrected]), [corrected])
+
+    def test_training_windows(self):
+        gate = {"startedAt": "2026-10-21T07:00:00Z", "endedAt": "2026-10-21T07:12:00Z"}
+        events = sp.fetch_client(self.db(), "u1")
+        events.extend([
+            {"type": "day_completed", "date": "2026-10-27"},
+            {"type": "session", "date": "2026-10-21", "id": "b", "data": {"sessionGate": gate}},
+        ])
+        report = sp.training_stats(events, date(2026, 10, 27))
+        current, previous = report["weeks"][:2]
+        self.assertEqual((current["trainingDays"], current["sessions"]), (1, 2))
+        self.assertEqual((current["minutes"], current["measured"]), (12, 1))
+        self.assertEqual(previous["trainingDays"], 1)
+        self.assertIsNone(previous["minutes"])
+        self.assertEqual(report["last28"]["trainingDays"], 3)
+        self.assertEqual(report["lastTraining"], "2026-10-21")
+
     def test_klient_ohne_daten_wird_uebersprungen(self):
         out = sp.sync_clients(["u2"], get_db=lambda: FakeDb())
         self.assertEqual(out["synced"][0]["skipped"], "no_sixpack_data")

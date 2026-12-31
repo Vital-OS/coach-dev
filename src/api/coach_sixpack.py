@@ -10,10 +10,11 @@ pro Ereignis):
                                             Kurzfassung (nur wenn die volle Session fehlt)
 
 Selfies (sixpackSelfies/*) werden bewusst nicht gelesen: nur der Eigentümer darf sie.
-Die Datei wird bei jedem Sync komplett neu und atomar geschrieben.
+Änderungen werden zusammengeführt. Vorstände bleiben lokal in 6pack-history/.
 """
 from __future__ import annotations
 
+import fcntl
 import gzip
 import json
 import logging
@@ -104,6 +105,10 @@ def _session_ts(session: dict) -> str:
     return gate.get("endedAt") or gate.get("startedAt") or _iso(session.get("saved_at")) or ""
 
 
+def _event_order(e):
+    return (str(e.get("date") or ""), str(e.get("ts") or ""), _ORDER[e["type"]], str(e.get("id") or e.get("day") or ""))
+
+
 def build_events(uid: str, program: dict | None, sessions: list[dict], index_entries: list[dict]) -> list[dict]:
     """Alle Ereignisse eines Klienten, chronologisch (Datum, Zeitstempel, Art)."""
     events: list[dict] = []
@@ -131,7 +136,7 @@ def build_events(uid: str, program: dict | None, sessions: list[dict], index_ent
             "date": entry.get("date") or entry["id"].split("__")[0], "ts": entry.get("startedAt") or "", "data": entry,
         })
 
-    events.sort(key=lambda e: (str(e.get("date") or ""), str(e.get("ts") or ""), _ORDER[e["type"]], str(e.get("id") or e.get("day") or "")))
+    events.sort(key=_event_order)
     if program is not None:  # aktueller Stand immer als letzte Zeile, unabhängig von Zeitstempeln
         events.append({
             "type": "program", "uid": uid, "date": (program.get("lastCompletedOn") or ""),
@@ -205,6 +210,98 @@ def read_archive(uid: str) -> list[dict]:
         return []
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
+
+
+def merge_events(previous: list[dict], incoming: list[dict]) -> list[dict]:
+    """Eine Einheit je Dokument, ein Abschluss je Programmtag und Datum."""
+    sessions, days = {}, {}
+    program = None
+    for event in previous + incoming:
+        kind = event["type"]
+        if kind == "program":
+            program = event
+        elif kind == "day_completed":
+            days[event["day"], event["date"]] = event
+        elif kind in ("session", "session_index"):
+            key = event["id"]
+            if kind == "session" or sessions.get(key, {}).get("type") != "session":
+                sessions[key] = event
+        else:
+            raise ValueError(f"Unbekannter Archivtyp {kind}")
+    events = [*days.values(), *sessions.values()]
+    events.sort(key=_event_order)
+    if program is not None:
+        events.append(program)
+    return events
+
+
+def update_archive(uid: str, incoming: list[dict]) -> list[dict]:
+    path = archive_path(uid)
+    previous = read_archive(uid)
+    merged = merge_events(previous, incoming)
+    if previous != merged:
+        if path.exists():
+            history = path.parent / "6pack-history"
+            history.mkdir(mode=0o700, exist_ok=True)
+            # Der atomare Austausch lässt den alten Inode unverändert.
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+            os.link(path, history / f"{stamp}.jsonl.gz")
+        write_archive(uid, merged)
+    return merged
+
+
+def _minutes(event: dict) -> int | None:
+    data = event.get("data") or {}
+    gate = data.get("sessionGate") or data
+    try:
+        start, end = (datetime.fromisoformat(str(gate[k]).replace("Z", "+00:00"))
+                      for k in ("startedAt", "endedAt"))
+        seconds = (end - start).total_seconds()
+    except (KeyError, TypeError, ValueError):
+        return None
+    return max(1, int(seconds / 60 + .5)) if seconds > 0 else None
+
+
+def training_stats(events: list[dict], today: date_cls | None = None) -> dict:
+    today = today or date_cls.today()
+    sessions = []
+    for event in events:
+        if event["type"] not in ("session", "session_index"):
+            continue
+        try:
+            day = date_cls.fromisoformat(str(event.get("date"))[:10])
+        except ValueError:
+            continue
+        if day <= today:
+            sessions.append((day, _minutes(event)))
+
+    def period(start, end):
+        rows = [(day, minutes) for day, minutes in sessions if start <= day <= end]
+        measured = [minutes for _, minutes in rows if minutes is not None]
+        return {
+            "from": start.isoformat(), "to": end.isoformat(),
+            "sessions": len(rows), "trainingDays": len({day for day, _ in rows}),
+            "minutes": sum(measured) if measured else None, "measured": len(measured),
+        }
+
+    first = min((day for day, _ in sessions), default=today)
+    last = max((day for day, _ in sessions), default=None)
+    weeks = []
+    for offset in range(0, 56, 7):
+        end = today - timedelta(days=offset)
+        weeks.append(period(end - timedelta(days=6), end))
+    return {"total": period(first, today), "lastTraining": last.isoformat() if last else None,
+            "last28": period(today - timedelta(days=27), today), "weeks": weeks}
+
+
+def training_line(stats: dict) -> str:
+    current, previous = stats["weeks"][:2]
+    month = stats["last28"]
+    duration = (f"{month['minutes']} min aus {month['measured']}/{month['sessions']} Einheiten"
+                if month["measured"] else "keine Dauer erfasst")
+    return (f"Trainingstage · 7 Tage {current['trainingDays']}/7 "
+            f"(davor {previous['trainingDays']}/7) · 28 Tage {month['trainingDays']}/28 "
+            f"· {duration}")
 
 
 def active_dates(events: list[dict]) -> set[date_cls]:
@@ -287,10 +384,11 @@ def build_digest(today: date_cls | None = None) -> dict:
     for uid, meta in sorted(registry.items(), key=lambda kv: str(kv[1].get("name"))):
         if not archive_path(uid).is_file():
             continue
-        streaks = compute_streaks(active_dates(read_archive(uid)), today)
+        events = read_archive(uid)
+        streaks = compute_streaks(active_dates(events), today)
         status = classify(streaks)
         client_status = read_status(uid)
-        entry = {"uid": uid, "name": meta.get("name"), "status": status, "clientStatus": client_status, "streaks": streaks}
+        entry = {"uid": uid, "name": meta.get("name"), "status": status, "clientStatus": client_status, "streaks": streaks, "training": training_stats(events, today)}
         clients.append(entry)
         # Nur zahlende Klienten werden gemeldet; Freunde/Test erscheinen im Digest, bleiben aber still.
         if client_status == "client" and status == "lapsed" and streaks["daysSinceActive"] in NOTIFY_AT_DAYS:
@@ -316,6 +414,8 @@ def render_digest(digest: dict, only_alerts: bool = False) -> str:
             detail = "noch nichts"
         tag = " (Freund)" if c.get("clientStatus") != "client" else ""
         lines.append(f"{icons[c['status']]} {c['name']}{tag}: {detail}")
+        if not only_alerts:
+            lines.append("   " + training_line(c["training"]))
     return "\n".join(lines)
 
 
@@ -355,14 +455,20 @@ def sync_clients(uids: list[str], get_db: Callable = _get_db) -> dict:
     results, errors = [], []
     for uid in uids:
         try:
-            events = fetch_client(db, uid)
-            if not events:
-                results.append({"uid": uid, "events": 0, "skipped": "no_sixpack_data"})
-                continue
-            path = write_archive(uid, events)
-            status = fetch_client_status(db, uid)
-            meta_path(uid).write_text(json.dumps({"clientStatus": status, "syncedAt": datetime.now(timezone.utc).isoformat()}))
-            results.append({**_summary(uid, events, path), "clientStatus": status})
+            # Timer und manueller Abruf dürfen keine veralteten Stände zurückschreiben.
+            root = clients_root()
+            root.mkdir(parents=True, exist_ok=True)
+            with (root / f".6pack-{_check_uid(uid)}.lock").open("a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                events = fetch_client(db, uid)
+                if not events:
+                    results.append({"uid": uid, "events": 0, "skipped": "no_sixpack_data"})
+                    continue
+                path = archive_path(uid)
+                events = update_archive(uid, events)
+                status = fetch_client_status(db, uid)
+                meta_path(uid).write_text(json.dumps({"clientStatus": status, "syncedAt": datetime.now(timezone.utc).isoformat()}))
+                results.append({**_summary(uid, events, path), "clientStatus": status})
         except Exception as exc:  # ein kaputter Klient stoppt die anderen nicht
             log.warning("6pack sync %s: %s", uid, exc)
             errors.append({"uid": uid, "error": str(exc)})
@@ -416,8 +522,9 @@ def get_archive(uid: str, download: bool = Query(False), since: str = Query(""))
             date_cls.fromisoformat(since)
         except ValueError:
             raise HTTPException(400, detail="invalid_since") from None
-    events = [e for e in read_archive(uid) if not since or str(e.get("date") or "") >= since]
-    return {"ok": True, "uid": uid, "streaks": compute_streaks(active_dates(read_archive(uid))), "events": events}
+    archive = read_archive(uid)
+    events = [e for e in archive if not since or str(e.get("date") or "") >= since]
+    return {"ok": True, "uid": uid, "streaks": compute_streaks(active_dates(archive)), "training": training_stats(archive), "events": events}
 
 
 def _cli() -> None:
@@ -427,6 +534,23 @@ def _cli() -> None:
     @cli.callback()
     def _main():
         """6Pack-Archive und Streak-Digest."""
+
+    @cli.command()
+    def stats(uid: str):
+        """Lokaler Trainingsverlauf für eine Klienten-UID, ohne Sync."""
+        if not UID_RE.fullmatch(uid) or not archive_path(uid).is_file():
+            raise typer.BadParameter("Kein Archiv für diese UID")
+        report = training_stats(read_archive(uid))
+        total = report["total"]
+        typer.echo(f"{uid} · {total['sessions']} Einheiten an {total['trainingDays']} Tagen "
+                   f"· letztes Training {report['lastTraining'] or '–'}")
+        typer.echo(training_line(report))
+        for week in report["weeks"]:
+            minutes = week["minutes"]
+            duration = f"{minutes} min ({week['measured']}/{week['sessions']})" if minutes else "–"
+            typer.echo(f"{week['from']} bis {week['to']}  "
+                       f"{'█' * week['trainingDays']}{'·' * (7 - week['trainingDays'])}  "
+                       f"{week['sessions']} Einheiten  {duration}")
 
     @cli.command()
     def daily(
