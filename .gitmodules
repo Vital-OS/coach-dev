@@ -34,3 +34,6 @@
 [submodule "modules/video-control"]
 	path = modules/video-control
 	url = https://github.com/Vital-OS/video-control.git
+[submodule "gas-log-wache"]
+	path = gas-log-wache
+	url = https://github.com/nimmdaniel/gas-log-wache.git
