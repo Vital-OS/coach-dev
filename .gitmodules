@@ -36,37 +36,37 @@
 	url = https://github.com/Vital-OS/video-control.git
 [submodule "gas-training-wache"]
 	path = gas-training-wache
-	url = git@github.com:nimmsel23/gas-training-wache.git
+	url = https://github.com/nimmsel23/gas-training-wache.git
 [submodule "gas-repo-wache"]
 	path = gas-repo-wache
-	url = git@github.com:nimmsel23/gas-repo-wache.git
+	url = https://github.com/nimmsel23/gas-repo-wache.git
 [submodule "gas-posteingang-wache"]
 	path = gas-posteingang-wache
-	url = git@github.com:nimmsel23/gas-posteingang-wache.git
+	url = https://github.com/nimmsel23/gas-posteingang-wache.git
 [submodule "gas-buchungs-wache"]
 	path = gas-buchungs-wache
-	url = git@github.com:nimmsel23/gas-buchungs-wache.git
+	url = https://github.com/nimmsel23/gas-buchungs-wache.git
 [submodule "gas-buero"]
 	path = gas-buero
-	url = git@github.com:nimmsel23/gas-buero.git
+	url = https://github.com/nimmsel23/gas-buero.git
 [submodule "gas-ceo-wache"]
 	path = gas-ceo-wache
-	url = git@github.com:nimmsel23/gas-ceo-wache.git
+	url = https://github.com/nimmsel23/gas-ceo-wache.git
 [submodule "gas-coach-summary"]
 	path = gas-coach-summary
-	url = git@github.com:nimmsel23/gas-coach-summary.git
+	url = https://github.com/nimmsel23/gas-coach-summary.git
 [submodule "gas-cto-signal-wache"]
 	path = gas-cto-signal-wache
-	url = git@github.com:nimmsel23/gas-cto-signal-wache.git
+	url = https://github.com/nimmsel23/gas-cto-signal-wache.git
 [submodule "gas-cto-wache"]
 	path = gas-cto-wache
-	url = git@github.com:nimmsel23/gas-cto-wache.git
+	url = https://github.com/nimmsel23/gas-cto-wache.git
 [submodule "gas-gutschein"]
 	path = gas-gutschein
-	url = git@github.com:nimmsel23/gas-gutschein.git
+	url = https://github.com/nimmsel23/gas-gutschein.git
 [submodule "gas-klienten-wache"]
 	path = gas-klienten-wache
-	url = git@github.com:nimmsel23/gas-klienten-wache.git
+	url = https://github.com/nimmsel23/gas-klienten-wache.git
 [submodule "gas-pr-wache"]
 	path = gas-pr-wache
-	url = git@github.com:nimmsel23/gas-pr-wache.git
+	url = https://github.com/nimmsel23/gas-pr-wache.git
