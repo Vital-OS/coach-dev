@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T14:33:03+00:00",
+  "generated_at": "2026-12-31T14:34:10+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T14:32:37Z",
+   "pushed_at": "2026-12-31T14:33:45Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "9e20046b 2026-12-31T15:32:34+01:00"
+   "master_head": "7af077c3 2026-12-31T15:33:42+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "9e20046ba0b0638b85d1c2d00d346d7d5541f46b"
+   "sha": "7af077c30e36798a7b60bc3568058bf9cc6779cf"
   },
   "commits": [
+   {
+    "sha": "7af077c3",
+    "date": "2026-12-31T15:33:42+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: gas-cto-waechter als Submodul (nimmsel23/gas-cto-waechter)"
+   },
    {
     "sha": "9e20046b",
     "date": "2026-12-31T15:32:34+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-28T16:26:05+01:00",
     "author": "nimmsel23",
     "subject": "fix(deploy): Cloud-Run-Backend-Pin aktualisieren"
-   },
-   {
-    "sha": "fe9b9959",
-    "date": "2026-12-28T16:13:17+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: Coach-Doku bereinigen"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-31",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
@@ -237,11 +237,21 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-31T14:32:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982451995",
-    "sha": "9e20046"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T14:33:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982617969",
+    "sha": "7af077c"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T14:33:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982617961",
+    "sha": "7af077c"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -251,16 +261,6 @@
     "conclusion": "skipped",
     "created_at": "2026-12-31T14:31:44Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982311589",
-    "sha": "fa54632"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-31T14:28:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52981875625",
     "sha": "fa54632"
    },
    {
@@ -322,16 +322,6 @@
     "created_at": "2026-12-29T21:28:36Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52617653957",
     "sha": "ad12fe3"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/feat-qualitative-timeline-300",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T21:24:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616912825",
-    "sha": "11e2d99"
    }
   ],
   "issues": [
@@ -339,7 +329,7 @@
     "number": 314,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-31T14:29:29Z",
-    "updated_at": "2026-12-31T14:29:29Z",
+    "updated_at": "2026-12-31T14:33:15Z",
     "labels": [
      "dashboard"
     ],
@@ -824,21 +814,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 9e20046)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982451995"
-   },
-   {
-    "level": "red",
-    "key": "ci:Deploy Coach:master",
-    "text": "„Deploy Coach“ auf master ist rot (failure, fa54632)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52981875625"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
