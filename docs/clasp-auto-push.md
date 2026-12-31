@@ -117,3 +117,11 @@ Vor dem Push schreibt die Action eine `.clasp.json` mit `scriptId` und
 `rootDir` `.`. Felder, die schon in `.clasp.json` oder `.clasp.json.example`
 stehen (`filePushOrder`, Dateiendungen), bleiben erhalten.
 `clasp-deploy.json` steht in `.claspignore` und geht nicht mit ins Projekt.
+
+## GCP-Projekt je Skript (Stand 2026-12-31)
+
+| Skript | GCP-Projekt | Projektnummer |
+| --- | --- | --- |
+| `gas-klienten-wache` | vitalos-prod | `149035799731` |
+| `gas-coach-summary` | fitness-aos | `842575255284` |
+| `gas-log-wache` (eigenes Repo `nimmsel23/gas-log-wache`, Submodul) | fitness-aos | `842575255284` |
