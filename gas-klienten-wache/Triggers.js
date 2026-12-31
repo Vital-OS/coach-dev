@@ -4,8 +4,6 @@
  */
 const TRIGGER_ = [
   { fn: 'runAntwortWache', art: 'minuten', wert: 30 },
-  { fn: 'runWorkoutAlert', art: 'stunden', wert: 1 },
-  { fn: 'runLogBriefing', art: 'taeglich', stunde: 7 },
   { fn: 'runNachfassWecker', art: 'taeglich', stunde: 18 },
   { fn: 'runTerminVorbereitung', art: 'taeglich', stunde: 19 },
   { fn: 'runWochenendAbschluss', art: 'woche', tag: ScriptApp.WeekDay.SATURDAY, stunde: 10 },
@@ -18,7 +16,6 @@ function installTriggers() {
   TRIGGER_.forEach(t => {
     const b = ScriptApp.newTrigger(t.fn).timeBased().inTimezone('Europe/Vienna');
     if (t.art === 'minuten') b.everyMinutes(t.wert).create();
-    else if (t.art === 'stunden') b.everyHours(t.wert).create();
     else if (t.art === 'taeglich') b.everyDays(1).atHour(t.stunde).create();
     else b.onWeekDay(t.tag).atHour(t.stunde).create();
   });
