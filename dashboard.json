@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T15:34:02+00:00",
+  "generated_at": "2026-12-31T15:36:00+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T15:33:36Z",
+   "pushed_at": "2026-12-31T15:35:30Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "984a329b 2026-12-31T16:33:34+01:00"
+   "master_head": "78f7cdfd 2026-12-31T16:35:27+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "984a329b944ce9922268a0bf8db04227dfb9fe6b"
+   "sha": "78f7cdfd94750418be9ac34dd8c1e193b3803210"
   },
   "commits": [
+   {
+    "sha": "78f7cdfd",
+    "date": "2026-12-31T16:35:27+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(ci): gas-* Submodule nicht im App-Checkout, URLs auf HTTPS"
+   },
    {
     "sha": "984a329b",
     "date": "2026-12-31T16:33:34+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-29T22:22:46+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "docs(coach): Tagesarbeitsweg in ARCHITECTURE und AUDIT dokumentieren (#297) (#308)"
-   },
-   {
-    "sha": "e445c772",
-    "date": "2026-12-29T22:22:42+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "docs: Spezifikation für qualitative Zeitachse und Review (#309)"
    }
   ],
   "activity": [
@@ -229,29 +229,29 @@
    },
    {
     "day": "2026-12-31",
-    "n": 13
+    "n": 14
    }
   ],
   "workflows": [
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-31T15:33:38Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52991497728",
-    "sha": "984a329"
-   },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-31T15:33:38Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52991497707",
-    "sha": "984a329"
+    "created_at": "2026-12-31T15:35:32Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52991784961",
+    "sha": "78f7cdf"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T15:35:32Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52991784921",
+    "sha": "78f7cdf"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -259,8 +259,8 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-31T15:33:38Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52991496740",
+    "created_at": "2026-12-31T15:35:17Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52991745549",
     "sha": "984a329"
    },
    {
@@ -299,7 +299,7 @@
     "number": 317,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-31T15:33:11Z",
-    "updated_at": "2026-12-31T15:33:11Z",
+    "updated_at": "2026-12-31T15:34:19Z",
     "labels": [
      "dashboard"
     ],
@@ -784,15 +784,8 @@
   }
  },
  "assessment": {
-  "status": "red",
-  "signals": [
-   {
-    "level": "red",
-    "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, 984a329)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52991497728"
-   }
-  ],
+  "status": "green",
+  "signals": [],
   "ai": null,
   "ai_at": null
  },
