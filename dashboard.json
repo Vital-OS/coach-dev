@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T14:34:10+00:00",
+  "generated_at": "2026-12-31T14:47:15+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T14:33:45Z",
+   "pushed_at": "2026-12-31T14:46:40Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "7af077c3 2026-12-31T15:33:42+01:00"
+   "master_head": "c16f83fb 2026-12-31T15:46:37+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "7af077c30e36798a7b60bc3568058bf9cc6779cf"
+   "sha": "c16f83fb3758322ba51bcfbbeecc8c184d9b3af6"
   },
   "commits": [
+   {
+    "sha": "c16f83fb",
+    "date": "2026-12-31T15:46:37+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: gas-postfach als Submodul (nimmsel23/gas-postfach)"
+   },
    {
     "sha": "7af077c3",
     "date": "2026-12-31T15:33:42+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-28T17:45:40+01:00",
     "author": "nimmsel23",
     "subject": "fix(security): Fuel-API auf Cloud Run und clientStatus absichern"
-   },
-   {
-    "sha": "3375f308",
-    "date": "2026-12-28T16:26:05+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(deploy): Cloud-Run-Backend-Pin aktualisieren"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-31",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
@@ -237,31 +237,31 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-31T14:33:47Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982617969",
-    "sha": "7af077c"
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T14:46:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52984514718",
+    "sha": "c16f83f"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-31T14:33:47Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982617961",
-    "sha": "7af077c"
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T14:46:42Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52984514710",
+    "sha": "c16f83f"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "check_suite",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-31T14:31:44Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982311589",
-    "sha": "fa54632"
+    "created_at": "2026-12-31T14:36:29Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52983019251",
+    "sha": "7af077c"
    },
    {
     "name": "Clasp push",
@@ -325,17 +325,6 @@
    }
   ],
   "issues": [
-   {
-    "number": 314,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-31T14:29:29Z",
-    "updated_at": "2026-12-31T14:33:15Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/314",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 301,
     "title": "EPIC 05 — Vertriebsbereich: Leads, Angebote und Follow-ups",
@@ -763,6 +752,15 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/183",
     "author": "nimmdaniel"
+   },
+   {
+    "number": 182,
+    "title": "Öffentliche Buchungsseite für Erstgespräche (Slots wählen & buchen)",
+    "created_at": "2026-12-12T11:00:04Z",
+    "updated_at": "2026-12-12T11:00:04Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/182",
+    "author": "nimmdaniel"
    }
   ],
   "pulls": [
@@ -814,8 +812,21 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Coach):master",
+    "text": "„Check (Coach)“ auf master ist rot (failure, c16f83f)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52984514718"
+   },
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, c16f83f)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52984514710"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
