@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T14:29:13+00:00",
+  "generated_at": "2026-12-31T14:33:03+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T14:28:49Z",
+   "pushed_at": "2026-12-31T14:32:37Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "fa54632e 2026-12-31T15:28:46+01:00"
+   "master_head": "9e20046b 2026-12-31T15:32:34+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "fa54632e9753661e954ebe325bf6a1980a6550f0"
+   "sha": "9e20046ba0b0638b85d1c2d00d346d7d5541f46b"
   },
   "commits": [
+   {
+    "sha": "9e20046b",
+    "date": "2026-12-31T15:32:34+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: gas-log-wache Pointer (Sammelaktionen)"
+   },
    {
     "sha": "fa54632e",
     "date": "2026-12-31T15:28:46+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-28T16:13:17+01:00",
     "author": "nimmsel23",
     "subject": "docs: Coach-Doku bereinigen"
-   },
-   {
-    "sha": "b9624251",
-    "date": "2026-12-28T15:31:52+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(agents): Module-Symlinks und Pull-Regel festhalten"
    }
   ],
   "activity": [
@@ -229,39 +229,39 @@
    },
    {
     "day": "2026-12-31",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-31T14:28:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52981875625",
-    "sha": "fa54632"
-   },
    {
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-31T14:28:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52981875565",
-    "sha": "fa54632"
+    "created_at": "2026-12-31T14:32:40Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982451995",
+    "sha": "9e20046"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-12-31T14:23:22Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52981084986",
-    "sha": "a535df4"
+    "created_at": "2026-12-31T14:31:44Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982311589",
+    "sha": "fa54632"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T14:28:51Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52981875625",
+    "sha": "fa54632"
    },
    {
     "name": "Clasp push",
@@ -332,29 +332,20 @@
     "created_at": "2026-12-29T21:24:09Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616912825",
     "sha": "11e2d99"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "codex/feat-qualitative-timeline-300",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-29T21:24:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616912581",
-    "sha": "11e2d99"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/feat-qualitative-timeline-300",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-29T21:24:09Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52616912453",
-    "sha": "11e2d99"
    }
   ],
   "issues": [
+   {
+    "number": 314,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-31T14:29:29Z",
+    "updated_at": "2026-12-31T14:29:29Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/314",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 301,
     "title": "EPIC 05 — Vertriebsbereich: Leads, Angebote und Follow-ups",
@@ -782,15 +773,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/183",
     "author": "nimmdaniel"
-   },
-   {
-    "number": 182,
-    "title": "Öffentliche Buchungsseite für Erstgespräche (Slots wählen & buchen)",
-    "created_at": "2026-12-12T11:00:04Z",
-    "updated_at": "2026-12-12T11:00:04Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/182",
-    "author": "nimmdaniel"
    }
   ],
   "pulls": [
@@ -847,8 +829,14 @@
    {
     "level": "red",
     "key": "ci:Check (Coach):master",
-    "text": "„Check (Coach)“ auf master ist rot (failure, fa54632)",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52981875565"
+    "text": "„Check (Coach)“ auf master ist rot (failure, 9e20046)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52982451995"
+   },
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, fa54632)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52981875625"
    }
   ],
   "ai": null,
