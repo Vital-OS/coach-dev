@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T18:07:43+00:00",
+  "generated_at": "2026-12-31T18:29:19+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T18:07:18Z",
+   "pushed_at": "2026-12-31T18:28:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "1f9b00b8 2026-12-31T19:07:15+01:00"
+   "master_head": "213831ea 2026-12-31T19:28:55+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "1f9b00b828056363b99701aef30c5588e018b114"
+   "sha": "213831ea22a388be92526e10e692c27314aaf71f"
   },
   "commits": [
+   {
+    "sha": "213831ea",
+    "date": "2026-12-31T19:28:55+01:00",
+    "author": "nimmsel23",
+    "subject": "chore: gas-buero mit Büro-API"
+   },
    {
     "sha": "1f9b00b8",
     "date": "2026-12-31T19:07:15+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-30T13:16:43+01:00",
     "author": "nimmsel23",
     "subject": "docs(agents): document fish coach/client shell and fish-dev repo"
-   },
-   {
-    "sha": "205157e5",
-    "date": "2026-12-29T22:51:36+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(org-bot): open-pr standardmaessig als Draft anlegen"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-31",
-    "n": 18
+    "n": 19
    }
   ],
   "workflows": [
@@ -239,16 +239,36 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-31T18:07:20Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53014057830",
+    "created_at": "2026-12-31T18:29:00Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53017162943",
+    "sha": "213831e"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-31T18:25:51Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53016726848",
+    "sha": "1f9b00b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-31T18:10:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53014456167",
     "sha": "1f9b00b"
    },
    {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-31T18:07:20Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53014057729",
     "sha": "1f9b00b"
@@ -261,16 +281,6 @@
     "conclusion": "success",
     "created_at": "2026-12-31T17:50:19Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53011627725",
-    "sha": "d5ae816"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-31T15:38:03Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52992155503",
     "sha": "d5ae816"
    },
    {
