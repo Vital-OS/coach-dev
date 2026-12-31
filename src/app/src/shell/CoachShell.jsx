@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Bell, Shield } from 'lucide-react'
 import Coach from '../views/Coach/index.jsx'
 import { useCoachRoute } from '../views/Coach/useCoachRoute.js'
@@ -50,21 +50,29 @@ function CoachShellInner() {
   const [authError, setAuthError] = useState('')
   const [authRegistering, setAuthRegistering] = useState(false)
   const [showEmailAuth, setShowEmailAuth] = useState(false)
-  const [tailnetLogin, setTailnetLogin] = useState(false)
+  const [tailnetConnecting, setTailnetConnecting] = useState(false)
+  const tailnetAttemptedRef = useRef(false)
   const [inspectorExercise, setInspectorExercise] = useState(null)
   const [taxonomy] = useState(() => getStaticMuscleTaxonomy())
 
-  // Knopf "Mit Tailnet anmelden" nur, wenn coach-api im Tailnet des Owners bestätigt.
+  // Automatisch über Tailnet anmelden, wenn coach-api im Tailnet des Owners erreichbar ist.
   useEffect(() => {
-    if (allowed) return undefined
+    if (authLoading || user || tailnetAttemptedRef.current) return undefined
+    tailnetAttemptedRef.current = true
     let active = true
-    tailnetLoginAvailable().then((ok) => {
-      if (active) setTailnetLogin(ok)
-    })
+    setTailnetConnecting(true)
+    tailnetLoginAvailable()
+      .then((ok) => (ok && active ? signInTailnet() : null))
+      .catch(() => {
+        if (active) setAuthError('Tailnet-Anmeldung fehlgeschlagen.')
+      })
+      .finally(() => {
+        if (active) setTailnetConnecting(false)
+      })
     return () => {
       active = false
     }
-  }, [allowed])
+  }, [authLoading, user])
 
   const reportInquiryCount = useCallback(
     (n) => setCounts((prev) => (prev.inquiries === n ? prev : { ...prev, inquiries: n })),
@@ -293,22 +301,6 @@ function CoachShellInner() {
               <p className="mt-3 text-sm text-fit-dim">
                 Melde dich mit einem Coach-Account an, um Klienten, Katalog und Freigaben zu verwalten.
               </p>
-              {tailnetLogin && (
-                <button
-                  type="button"
-                  onClick={async () => {
-                    try {
-                      setAuthError('')
-                      await signInTailnet()
-                    } catch {
-                      setAuthError('Tailnet-Anmeldung fehlgeschlagen.')
-                    }
-                  }}
-                  className="vos-btn primary mt-6 w-full"
-                >
-                  Mit Tailnet anmelden
-                </button>
-              )}
               <button
                 type="button"
                 onClick={async () => {
@@ -319,10 +311,11 @@ function CoachShellInner() {
                     setAuthError('Anmeldung fehlgeschlagen.')
                   }
                 }}
-                className={`vos-btn primary ${tailnetLogin ? 'mt-2' : 'mt-6'} w-full`}
+                className="vos-btn primary mt-6 w-full"
               >
                 Mit Google anmelden
               </button>
+              {tailnetConnecting && <p className="mt-2 text-xs text-fit-dim">Verbinde mit Tailnet…</p>}
               <button
                 type="button"
                 onClick={() => {
