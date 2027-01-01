@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CalendarClock, Inbox, MessageSquare, UserMinus } from 'lucide-react'
+import { Activity, CalendarClock, Inbox, MessageSquare, UserMinus } from 'lucide-react'
 import { getAllUserProfiles, subscribeInquiries } from '@db'
 import { useClientActivity } from './useClientActivity.js'
 import { buildDashboardFeed } from './dashboardFeed.js'
@@ -11,6 +11,36 @@ const TYPE_META = {
   inquiry: { Icon: Inbox, label: 'Neue Anfrage' },
   booking: { Icon: CalendarClock, label: 'Neue Buchung' },
   inactive: { Icon: UserMinus, label: 'Inaktiv > 14 Tage' },
+}
+
+function ActiveClientCard({ item }) {
+  const logs = Array.isArray(item.activities) ? item.activities.slice(0, 4) : []
+  return (
+    <a href={item.href} className="card flex flex-col gap-2.5 p-3.5 transition-colors hover:border-fit-accent/40">
+      <div className="flex items-center gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-fit-accent/15 text-fit-accent">
+          <Activity size={16} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-semibold text-fit-ink">{item.name}</span>
+          <span className="block text-xs text-fit-dim">{item.label}</span>
+        </div>
+      </div>
+      {logs.length > 0 && (
+        <ul className="space-y-1 border-t border-fit-border/60 pt-2 text-xs text-fit-dim">
+          {logs.map((entry) => (
+            <li key={`${entry.source}-${entry.at}`} className="flex items-center justify-between gap-2">
+              <span className="truncate">
+                <span className="font-medium text-fit-ink">{entry.label}</span>
+                {entry.detail ? ` · ${entry.detail}` : ''}
+              </span>
+              {entry.when && <span className="shrink-0 text-[11px]">{entry.when}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </a>
+  )
 }
 
 function FeedItem({ item }) {
@@ -85,6 +115,18 @@ export default function DashboardPanel({ unread }) {
           <div className="vos-card-grid">
             {feed.sections.fresh.map((item, i) => (
               <FeedItem key={`${item.type}-${item.uid || item.id || i}`} item={item} />
+            ))}
+          </div>
+        )}
+      </section>
+      <section>
+        <h3 className="mb-3 text-sm font-semibold text-fit-ink">Aktive Klienten ({feed.sections.active.length})</h3>
+        {feed.sections.active.length === 0 ? (
+          <p className="card p-4 text-xs text-fit-dim">Keine aktiven Klienten in den letzten 14 Tagen.</p>
+        ) : (
+          <div className="vos-card-grid">
+            {feed.sections.active.map((item) => (
+              <ActiveClientCard key={`active-${item.uid}`} item={item} />
             ))}
           </div>
         )}

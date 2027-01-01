@@ -6,12 +6,13 @@ import {
   extractSessionActivityValues,
   extractSixpackActivityValues,
   extractWorkoutActivityValues,
+  summarizeClientActivities,
 } from './clientActivity.js'
 
-const updateSource = (setSources, uid, source, values) =>
+const updateSource = (setSources, uid, source, data) =>
   setSources((previous) => ({
     ...previous,
-    [uid]: { ...(previous[uid] || {}), [source]: values },
+    [uid]: { ...(previous[uid] || {}), [source]: data },
   }))
 
 export function useClientActivity(uids) {
@@ -29,11 +30,9 @@ export function useClientActivity(uids) {
             setSources,
             uid,
             'traction',
-            snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites
-              ? []
-              : [snapshot.docs[0]?.data()?.lastSeenAt || null],
+            snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites ? null : snapshot.docs[0]?.data() || null,
           ),
-        () => updateSource(setSources, uid, 'traction', []),
+        () => updateSource(setSources, uid, 'traction', null),
       ),
       onSnapshot(
         doc(db, 'users', uid, 'meta', 'sixpack'),
@@ -43,11 +42,9 @@ export function useClientActivity(uids) {
             setSources,
             uid,
             'sixpack',
-            snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites
-              ? []
-              : extractSixpackActivityValues(snapshot.data()),
+            snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites ? null : snapshot.data() || null,
           ),
-        () => updateSource(setSources, uid, 'sixpack', []),
+        () => updateSource(setSources, uid, 'sixpack', null),
       ),
       onSnapshot(
         query(collection(db, 'fitness', uid, 'sessions'), orderBy('date', 'desc'), limit(1)),
@@ -57,11 +54,9 @@ export function useClientActivity(uids) {
             setSources,
             uid,
             'session',
-            snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites
-              ? []
-              : extractSessionActivityValues(snapshot.docs[0]?.data()),
+            snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites ? null : snapshot.docs[0]?.data() || null,
           ),
-        () => updateSource(setSources, uid, 'session', []),
+        () => updateSource(setSources, uid, 'session', null),
       ),
       onSnapshot(
         query(collection(db, 'fitness', uid, 'workouts'), orderBy('started_at', 'desc'), limit(1)),
@@ -71,11 +66,9 @@ export function useClientActivity(uids) {
             setSources,
             uid,
             'workout',
-            snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites
-              ? []
-              : extractWorkoutActivityValues(snapshot.docs[0]?.data()),
+            snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites ? null : snapshot.docs[0]?.data() || null,
           ),
-        () => updateSource(setSources, uid, 'workout', []),
+        () => updateSource(setSources, uid, 'workout', null),
       ),
     ])
     return () => stops.forEach((stop) => stop())
@@ -84,5 +77,22 @@ export function useClientActivity(uids) {
     const timer = window.setInterval(() => setNow(Date.now()), 60000)
     return () => window.clearInterval(timer)
   }, [])
-  return Object.fromEntries(uids.map((uid) => [uid, clientActivity(Object.values(sources[uid] || {}).flat(), now)]))
+  return Object.fromEntries(
+    uids.map((uid) => {
+      const docs = sources[uid] || {}
+      const values = [
+        docs.traction?.lastSeenAt || null,
+        ...extractSixpackActivityValues(docs.sixpack),
+        ...extractSessionActivityValues(docs.session),
+        ...extractWorkoutActivityValues(docs.workout),
+      ]
+      return [
+        uid,
+        {
+          ...clientActivity(values, now),
+          activities: summarizeClientActivities(docs, now),
+        },
+      ]
+    }),
+  )
 }

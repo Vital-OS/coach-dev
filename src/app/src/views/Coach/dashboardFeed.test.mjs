@@ -50,12 +50,23 @@ test('leere Eingaben liefern leeren Feed', () => {
   assert.deepEqual(feed.items, [])
 })
 
-test('aktive Klienten (letzte 14 Tage) erzeugen kein Inactive-Item', () => {
+test('aktive Klienten (letzte 14 Tage) erscheinen in sections.active statt inactive', () => {
   const feed = buildDashboardFeed({
-    activityByUid: { [UID_A]: { status: 'active', label: 'Aktiv' }, [UID_B]: { status: 'inactive', label: 'Inaktiv' } },
-    profiles: {},
+    activityByUid: {
+      [UID_A]: {
+        status: 'active',
+        label: 'Aktiv · zuletzt heute',
+        activities: [{ source: 'sixpack', label: '6Pack', detail: 'Tag 2', at: NOW - 1000, when: 'heute' }],
+      },
+      [UID_B]: { status: 'inactive', label: 'Inaktiv' },
+    },
+    profiles: { [UID_A]: { displayName: 'Matthias Mayer' } },
     now: NOW,
   })
+  assert.equal(feed.sections.active.length, 1)
+  assert.equal(feed.sections.active[0].uid, UID_A)
+  assert.equal(feed.sections.active[0].name, 'Matthias Mayer')
+  assert.equal(feed.sections.active[0].activities[0].detail, 'Tag 2')
   assert.equal(feed.sections.inactive.length, 1)
   assert.equal(feed.sections.inactive[0].uid, UID_B)
 })

@@ -6,6 +6,7 @@ import {
   extractSixpackActivityValues,
   extractWorkoutActivityValues,
   INACTIVE_AFTER_MS,
+  summarizeClientActivities,
 } from './clientActivity.js'
 
 const now = Date.parse('2026-11-24T12:00:00Z')
@@ -36,4 +37,24 @@ test('combines traction, 6pack, session and workout timestamps using the newest 
   const res = clientActivity(values, now)
   assert.equal(res.status, 'active')
   assert.equal(res.label, 'Aktiv · zuletzt heute')
+})
+test('summarizeClientActivities returns per-app summary entries sorted newest first', () => {
+  const twoHoursAgo = now - 2 * 3600000
+  const twoDaysAgo = now - 2 * 86400000
+  const summary = summarizeClientActivities(
+    {
+      sixpack: { updatedAt: twoHoursAgo, currentDay: 2, completedDays: [1, 2] },
+      session: { date: '2026-11-22', title: 'Ganzkörper', sessionGate: { endedAt: twoDaysAgo } },
+      traction: { lastSeenAt: twoDaysAgo, lastSection: 'today' },
+    },
+    now,
+  )
+  assert.equal(summary.length, 3)
+  assert.equal(summary[0].source, 'sixpack')
+  assert.equal(summary[0].label, '6Pack')
+  assert.equal(summary[0].detail, 'Tag 2')
+  assert.equal(summary[0].when, 'heute')
+  assert.equal(summary[1].source, 'session')
+  assert.equal(summary[1].detail, 'Ganzkörper')
+  assert.equal(summary[2].source, 'traction')
 })

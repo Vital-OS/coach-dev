@@ -55,14 +55,18 @@ export function buildDashboardFeed({
   }
 
   for (const [uid, state] of Object.entries(activityByUid || {})) {
-    const status = typeof state === 'string' ? clientActivity(state, now).status : state?.status
-    if (status !== 'inactive') continue
+    const resolved = typeof state === 'string' ? clientActivity(state, now) : state
+    const status = resolved?.status
+    if (status !== 'inactive' && status !== 'active') continue
     const name = profiles[uid]?.displayName || profiles[uid]?.email || uid
+    const activities = Array.isArray(resolved?.activities) ? resolved.activities : []
     items.push({
-      type: 'inactive',
+      type: status,
       uid,
       name,
-      at: 0,
+      label: resolved?.label || (status === 'active' ? 'Aktiv' : 'Inaktiv > 14 Tage'),
+      activities,
+      at: status === 'active' ? activities[0]?.at || 0 : 0,
       href: `#/clients/${encodeURIComponent(uid)}/overview`,
     })
   }
@@ -70,11 +74,12 @@ export function buildDashboardFeed({
   items.sort((a, b) => (b.at || 0) - (a.at || 0))
 
   const fresh = items.filter((i) => i.type === 'message' || i.type === 'inquiry' || i.type === 'booking')
+  const active = items.filter((i) => i.type === 'active')
   const inactive = items.filter((i) => i.type === 'inactive')
 
   return {
     items,
-    sections: { fresh, inactive },
+    sections: { fresh, active, inactive },
     counts: {
       fresh: fresh.length,
       inactive: inactive.length,
