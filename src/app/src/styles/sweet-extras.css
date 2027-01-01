@@ -1,0 +1,36 @@
+/* Sweet-Extras: Arch-Desktop-Gefühl für die Sweet-Themes.
+   - Schrift: JetBrainsMono Nerd Font (wie im Terminal), als Teilmenge unter
+     public/fonts/ (Latin + ein paar Nerd-Symbole, OFL-Lizenz daneben).
+   - Icons: Navigations-Icons (Header, Sidebar, Tab-Leiste) bekommen den
+     Candy-Verlauf. Die Verläufe liegen als <linearGradient> in coach.html
+     (#sweet-icon-grad); Farben kommen aus --sweet-grad-a/b/c des Themes.
+     Status-/Warn-Icons im Inhalt bleiben bewusst einfarbig. */
+
+@font-face {
+  font-family: "JetBrainsMono NF";
+  src: url("/fonts/JetBrainsMonoNF-Regular.woff2") format("woff2");
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrainsMono NF";
+  src: url("/fonts/JetBrainsMonoNF-Bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-theme^="sweet"] body,
+[data-theme^="sweet"] button,
+[data-theme^="sweet"] input,
+[data-theme^="sweet"] select,
+[data-theme^="sweet"] textarea {
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NF", ui-monospace, monospace;
+  letter-spacing: -0.01em;
+}
+
+[data-theme^="sweet"] .vos-bar svg.lucide,
+[data-theme^="sweet"] aside nav svg.lucide {
+  stroke: url(#sweet-icon-grad);
+}

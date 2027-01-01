@@ -2,6 +2,7 @@ export const DARK_THEMES = [
   'vital',
   'nordic',
   'dracula',
+  'dracula-purple',
   'mocha',
   'gruvbox',
   'solarized-dark',
@@ -30,6 +31,7 @@ export const THEMES = {
   vital: { bg: '#0b0e14', accent: '#6ee7b7' },
   nordic: { bg: '#2e3440', accent: '#88c0d0' },
   dracula: { bg: '#1e1f29', accent: '#bd93f9' },
+  'dracula-purple': { bg: '#1a1526', accent: '#ff79c6' },
   mocha: { bg: '#1e1e2e', accent: '#cba6f7' },
   gruvbox: { bg: '#282828', accent: '#fabd2f' },
   'solarized-dark': { bg: '#002b36', accent: '#268bd2' },
@@ -37,7 +39,7 @@ export const THEMES = {
   'arc-dark': { bg: '#404552', accent: '#5294e2' },
   matrix: { bg: '#000000', accent: '#00ff41' },
   nothing: { bg: '#000000', accent: '#ff3333' },
-  'sweet-mars': { bg: '#2b1d1f', accent: '#ff5f5f' },
+  'sweet-mars': { bg: '#1a1e21', accent: '#f67e7d' },
   'sweet-purple': { bg: '#161925', accent: '#c50ed2' },
 
   // Light
