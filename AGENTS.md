@@ -1,5 +1,22 @@
 # Coach — Daniels Workspace als Vitaltrainer
 
+## Gemeinsames Frontend von Fitness, Plan und Coach
+
+- Bei jeder Quellcodeänderung die betroffenen Aufrufer und ähnliche Implementierungen
+  in den drei Projekten prüfen. Im berührten Bereich schrittweise Duplikate abbauen.
+  Gleiche Dateinamen allein belegen keine Austauschbarkeit.
+- Fitness-dev pflegt gemeinsame Fitness-UI wie ExerciseSearchInput, Anatomie und
+  Trainingsprotokoll. Plan-dev pflegt Editor und Planlogik. Coach-dev verantwortet
+  Klientenauswahl, Rechte und Zuweisung. App-spezifische Daten und Aktionen über
+  Props oder Adapter anbinden. Keine gegenseitigen Importzyklen einführen.
+- Gemeinsamen Code an der Quelle ändern und Importpfad, Schnittstelle und Beispiel
+  dort dokumentieren. Tatsächliche Alias-Auflösung prüfen. Erst die Quelle testen
+  und veröffentlichen, dann betroffene Verbraucher gezielt aktualisieren und testen.
+  Keine ganzen Quellbäume kopieren. Im Abschlussbericht die Wiederverwendung oder
+  den Grund für getrennte Implementierungen nennen.
+- Geprüfte Änderungen mit origin/master abgleichen und direkt auf master pushen.
+  Keine neuen PRs anlegen, keine Force-Pushes. Anschließend CI prüfen.
+
 Hier arbeitet Daniel als Coach mit Klienten, plant Training und entwickelt die
 Werkzeuge dafür. Coach bündelt das gemeinsame Backend für Fitness, Fuel und
 Relax sowie die Coach-PWA und lokale Arbeitsoberflächen. Zum Zielbild gehört,
@@ -58,7 +75,7 @@ und `anatomy-agent` sowie die separate API unter `modules/backend/fitness/anatom
 - Falls trotzdem `erwartete, dass der Submodulpfad ... kein symbolischer Link ist` erscheint: `git config --get submodule.recurse` prüfen; notfalls `git fetch --recurse-submodules=no origin` und dann `git merge --ff-only origin/master`. Nach Merges, die Gitlinks ändern, Symlinks auf leere Verzeichnisse prüfen und wiederherstellen.
 - Receipt 2026-12-28: `modules/6pack` und `modules/backend` waren Symlinks; Pull/Merge scheiterte am Symlink. Relative Symlinks plus `submodule.recurse=false` ließen den Pull wieder durchlaufen.
 
-**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: PR gegen `master`, Check auf dem PR und auf `master`, Org-Bot mergt bei Grün. Kein Promote `dev` → `master`.
+**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. Nach dem Push CI prüfen.
 
 **Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
 konkreten Klienten → Substanz in `~/.local/Klienten/<slug>/`, **nicht nur**
@@ -87,7 +104,7 @@ tracken oder committen. TODO/NEXT behalten ihre vorhandene Tracking-Konvention.
 
 Make source-code changes in the owning repository on `codex/`, `vibe/`, `claude/`, `research/` or `orch/`, and always commit scoped finished changes. Every `*-app` checkout is for intended Git merges/integration only and must not be edited directly.
 
-Use pnpm 11.3.0 (`pnpm-workspace.yaml`, `pnpm-lock.yaml`) for the Coach root and its pinned app members. Install once from the Coach root; app submodules keep their standalone lockfiles for their own CI. Commit scoped completed changes and open a PR against `master` (the Org-Bot merges when checks are green; never force-push, never push `master` directly). Hooks aktivieren mit `git config core.hooksPath .githooks` — `pre-commit` formatiert gestagte JS/TS mit Biome 2.6.6 (dieselbe Version wie Check). Preserve unrelated changes.
+Use pnpm 11.3.0 (`pnpm-workspace.yaml`, `pnpm-lock.yaml`) for the Coach root and its pinned app members. Install once from the Coach root; app submodules keep their standalone lockfiles for their own CI. Commit scoped completed changes. Hooks aktivieren mit `git config core.hooksPath .githooks` — `pre-commit` formatiert gestagte JS/TS mit Biome 2.6.6 (dieselbe Version wie Check). Preserve unrelated changes.
 
 Coach owns Hosting preview/production via `.github/workflows/deploy-coach.yml` and `bin/coach-release`. Rules are owned by VitalOS. Coach owns `firestore.rules.part`; VitalOS imports a committed copy through `scripts/import-coach-rules.mjs` and composes/deploys the shared ruleset. Do not deploy Firestore rules from Coach.
 
