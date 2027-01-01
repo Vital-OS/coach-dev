@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2027-01-01T23:33:48+00:00",
+  "generated_at": "2027-01-01T23:39:53+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2027-01-01T23:33:23Z",
+   "pushed_at": "2027-01-01T23:39:20Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "3f1e9f5c 2027-01-02T00:33:20+01:00"
+   "master_head": "173669d1 2027-01-02T00:39:18+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3f1e9f5cbf5bf02877e6c1803a9d025da91fa838"
+   "sha": "173669d130f11539558bb8b1ad222b0f9a99fee5"
   },
   "commits": [
+   {
+    "sha": "173669d1",
+    "date": "2027-01-02T00:39:18+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "fix(ci): vite zurück auf 8.3.8 (passt zum rolldown-1.2.16-Override) (#326)"
+   },
    {
     "sha": "3f1e9f5c",
     "date": "2027-01-02T00:33:20+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-31T16:12:29+01:00",
     "author": "nimmsel23",
     "subject": "docs: GCP-Projekt je GAS-Skript festgehalten (klienten-wache: vitalos-prod)"
-   },
-   {
-    "sha": "265b739a",
-    "date": "2026-12-31T16:12:12+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: gas-log-wache Pointer (kb ausblenden)"
    }
   ],
   "activity": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2027-01-01T23:33:23Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53216909869",
-    "sha": "3f1e9f5"
+    "created_at": "2027-01-01T23:39:21Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53217576743",
+    "sha": "173669d"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -249,9 +249,39 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2027-01-01T23:32:57Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53216861280",
-    "sha": "2429d07"
+    "created_at": "2027-01-01T23:39:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53217562420",
+    "sha": "3f1e9f5"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "fix-vite-838",
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2027-01-01T23:39:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53217556852",
+    "sha": "789306e"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "fix-vite-838",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T23:39:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53217556850",
+    "sha": "789306e"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "fix-vite-838",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2027-01-01T23:39:09Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53217556819",
+    "sha": "789306e"
    },
    {
     "name": "Merge-Agent",
@@ -277,8 +307,8 @@
     "name": "Check (Coach)",
     "branch": "fix-lockfile",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2027-01-01T23:32:54Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53216856411",
     "sha": "d325d0b"
@@ -435,6 +465,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 325,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2027-01-01T23:33:59Z",
+    "updated_at": "2027-01-01T23:33:59Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/325",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 316,
     "title": "App per Subtree-Split aus coach-dev herauslösen (coach-dev wird Meta-Repo)",
@@ -861,15 +902,6 @@
     "updated_at": "2026-12-12T11:00:04Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/184",
-    "author": "nimmdaniel"
-   },
-   {
-    "number": 183,
-    "title": "Buchungs-Status-Flow: bestätigt/absagen, Slot wird bei Absage frei",
-    "created_at": "2026-12-12T11:00:04Z",
-    "updated_at": "2026-12-12T11:00:04Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/183",
     "author": "nimmdaniel"
    }
   ],
