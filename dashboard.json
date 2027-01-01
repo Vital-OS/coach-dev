@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T20:58:36+00:00",
+  "generated_at": "2027-01-01T13:09:38+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2026-12-31T20:58:15Z",
+   "pushed_at": "2027-01-01T06:37:28Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "7cbc3e5c 2026-12-31T21:58:12+01:00"
+   "master_head": "2cd0034a 2027-01-01T06:37:26Z"
   },
   "work": {
    "branch": "master",
-   "sha": "7cbc3e5cc46a468d748330c251b759dd3d92bb97"
+   "sha": "2cd0034a2446a34fb19026f68a697dfa9166d8b7"
   },
   "commits": [
+   {
+    "sha": "2cd0034a",
+    "date": "2027-01-01T06:37:26Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: bump the minor-and-patch group across 1 directory with 6 updates (#321)"
+   },
+   {
+    "sha": "ccbd79a8",
+    "date": "2027-01-01T06:34:47Z",
+    "author": "dependabot[bot]",
+    "subject": "ci: bump pnpm/action-setup from 4 to 6 in the actions group (#320)"
+   },
    {
     "sha": "7cbc3e5c",
     "date": "2026-12-31T21:58:12+01:00",
@@ -132,28 +144,12 @@
     "date": "2026-12-31T15:32:34+01:00",
     "author": "nimmsel23",
     "subject": "chore: gas-log-wache Pointer (Sammelaktionen)"
-   },
-   {
-    "sha": "fa54632e",
-    "date": "2026-12-31T15:28:46+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: gas-log-wache-Submodul auf nimmsel23 umgestellt, Fix-Pointer"
-   },
-   {
-    "sha": "a535df46",
-    "date": "2026-12-31T15:20:44+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: gas-log-wache als Submodul (eigenes Repo nimmdaniel/gas-log-wache)"
    }
   ],
   "activity": [
    {
-    "day": "2026-12-11",
-    "n": 7
-   },
-   {
     "day": "2026-12-12",
-    "n": 26
+    "n": 14
    },
    {
     "day": "2026-12-13",
@@ -230,15 +226,109 @@
    {
     "day": "2026-12-31",
     "n": 22
+   },
+   {
+    "day": "2027-01-01",
+    "n": 2
    }
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T12:38:35Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53139596619",
+    "sha": "2cd0034"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T09:46:58Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53121330455",
+    "sha": "2cd0034"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-91bd79e50f",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2027-01-01T06:37:14Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53101616791",
+    "sha": "08a64a3"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-91bd79e50f",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T06:37:14Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53101616553",
+    "sha": "08a64a3"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-91bd79e50f",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2027-01-01T06:37:13Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53101615174",
+    "sha": "08a64a3"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/github_actions/actions-50acac3281",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T06:34:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53101336373",
+    "sha": "2cb2d14"
+   },
+   {
+    "name": "Check (Coach)",
+    "branch": "dependabot/github_actions/actions-50acac3281",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T06:34:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53101336317",
+    "sha": "2cb2d14"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/github_actions/actions-50acac3281",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2027-01-01T06:34:36Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53101334730",
+    "sha": "2cb2d14"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T05:35:28Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53095301271",
+    "sha": "7cbc3e5"
+   },
+   {
     "name": "Deploy Coach",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-31T20:58:15Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53037251443",
     "sha": "7cbc3e5"
@@ -247,21 +337,11 @@
     "name": "Check (Coach)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-31T20:58:15Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53037251441",
     "sha": "7cbc3e5"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T20:58:05Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53037230030",
-    "sha": "0ccc2f9"
    },
    {
     "name": "Merge-Agent",
@@ -277,8 +357,8 @@
     "name": "Check (Coach)",
     "branch": "codex/sixpack-history",
     "event": "pull_request",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-31T20:58:01Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53037220331",
     "sha": "c4c9d19"
@@ -292,26 +372,6 @@
     "created_at": "2026-12-31T20:58:01Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53037220279",
     "sha": "c4c9d19"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T18:25:51Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53016726848",
-    "sha": "1f9b00b"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T17:50:19Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53011627725",
-    "sha": "d5ae816"
    },
    {
     "name": "Check (Coach)",
@@ -342,16 +402,6 @@
     "created_at": "2026-12-31T15:36:36Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52991943010",
     "sha": "d1d7093"
-   },
-   {
-    "name": "Clasp push",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T15:31:40Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/52991199938",
-    "sha": "53dd6bb"
    }
   ],
   "issues": [
