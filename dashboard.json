@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2027-01-01T13:09:38+00:00",
+  "generated_at": "2027-01-01T18:23:45+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2027-01-01T06:37:28Z",
+   "pushed_at": "2027-01-01T18:23:01Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "2cd0034a 2027-01-01T06:37:26Z"
+   "master_head": "04ffc270 2027-01-01T19:22:52+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "2cd0034a2446a34fb19026f68a697dfa9166d8b7"
+   "sha": "04ffc2703ff5cafe39d34c77245e019cd2491300"
   },
   "commits": [
+   {
+    "sha": "04ffc270",
+    "date": "2027-01-01T19:22:52+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "chore: Plan aktualisieren und gemeinsame Frontend-Regeln festhalten"
+   },
    {
     "sha": "2cd0034a",
     "date": "2027-01-01T06:37:26Z",
@@ -138,18 +144,12 @@
     "date": "2026-12-31T15:33:42+01:00",
     "author": "nimmsel23",
     "subject": "chore: gas-cto-waechter als Submodul (nimmsel23/gas-cto-waechter)"
-   },
-   {
-    "sha": "9e20046b",
-    "date": "2026-12-31T15:32:34+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: gas-log-wache Pointer (Sammelaktionen)"
    }
   ],
   "activity": [
    {
     "day": "2026-12-12",
-    "n": 14
+    "n": 0
    },
    {
     "day": "2026-12-13",
@@ -229,10 +229,50 @@
    },
    {
     "day": "2027-01-01",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Coach)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2027-01-01T18:23:03Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53179982427",
+    "sha": "04ffc27"
+   },
+   {
+    "name": "Deploy Coach",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2027-01-01T18:23:03Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53179982326",
+    "sha": "04ffc27"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T17:46:47Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53175553227",
+    "sha": "2cd0034"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T13:58:06Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53148373529",
+    "sha": "2cd0034"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -241,16 +281,6 @@
     "conclusion": "success",
     "created_at": "2027-01-01T12:38:35Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53139596619",
-    "sha": "2cd0034"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2027-01-01T09:46:58Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53121330455",
     "sha": "2cd0034"
    },
    {
@@ -312,36 +342,6 @@
     "created_at": "2027-01-01T06:34:36Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53101334730",
     "sha": "2cb2d14"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2027-01-01T05:35:28Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53095301271",
-    "sha": "7cbc3e5"
-   },
-   {
-    "name": "Deploy Coach",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T20:58:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53037251443",
-    "sha": "7cbc3e5"
-   },
-   {
-    "name": "Check (Coach)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T20:58:15Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53037251441",
-    "sha": "7cbc3e5"
    },
    {
     "name": "Merge-Agent",
@@ -892,8 +892,21 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Check (Coach):master",
+    "text": "„Check (Coach)“ auf master ist rot (failure, 04ffc27)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53179982427"
+   },
+   {
+    "level": "red",
+    "key": "ci:Deploy Coach:master",
+    "text": "„Deploy Coach“ auf master ist rot (failure, 04ffc27)",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53179982326"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
