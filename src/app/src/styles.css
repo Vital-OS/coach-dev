@@ -2,6 +2,7 @@
 @import "./styles/themes/vital.css";
 @import "./styles/themes/nordic.css";
 @import "./styles/themes/dracula.css";
+@import "./styles/themes/dracula-purple.css";
 @import "./styles/themes/mocha.css";
 @import "./styles/themes/gruvbox.css";
 @import "./styles/themes/solarized-dark.css";
@@ -22,6 +23,7 @@
 @import "./styles/themes/ant.css";
 @import "./styles/themes/alucard.css";
 @import "./styles/themes/sweet-amber-blue.css";
+@import "./styles/sweet-extras.css";
 
 @import "tailwindcss";
 @config "../tailwind.config.cjs";

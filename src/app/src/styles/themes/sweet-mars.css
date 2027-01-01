@@ -1,18 +1,24 @@
+/* Sweet-Mars — Werte aus dem KDE-Farbschema Sweet-Mars.colors (EliverLara).
+   Blaugraue Flächen, Koralle als Akzent, Koralle→Pfirsich als Candy-Verlauf. */
 [data-theme="sweet-mars"] {
-  --bg: #2b1d1f;
-  --bg2: #201517;
-  --panel: #3d2b2d;
-  --card: #5a3e42;
-  --card-hover: #755257;
-  --line: #8b6065;
-  --ink: #f0e6e6;
-  --muted: #b8a0a3;
-  --dim: #8b7577;
-  --accent: #ff5f5f;
-  --accent-glow: rgba(255, 95, 95, 0.2);
-  --green: #8a9a5b;
-  --red: #b83227;
-  --orange: #d9730d;
-  --glass: rgba(43, 29, 31, 0.9);
-  --glass-border: rgba(255, 95, 95, 0.12);
+  --bg: #1a1e21;
+  --bg2: #15181b;
+  --panel: #1c2124;
+  --card: #24292e;
+  --card-hover: #2f343f;
+  --line: #404552;
+  --ink: #d3dae3;
+  --muted: #8c8e92;
+  --dim: #666a73;
+  --accent: #f67e7d;
+  --accent-glow: rgba(246, 126, 125, 0.2);
+  --green: #cae7b9;
+  --red: #ed254e;
+  --orange: #f79f79;
+  --glass: rgba(26, 30, 33, 0.9);
+  --glass-border: rgba(246, 126, 125, 0.12);
+  --sweet-grad-a: #f67e7d;
+  --sweet-grad-b: #f79f79;
+  --sweet-grad-c: #ff79c6;
+  color-scheme: dark;
 }

@@ -584,3 +584,15 @@ samt `result` zurück. Vorher lief dieser Consumer nur als Thread im
   einmal abgelegten Befehl nicht zurückziehen.
 - Betrieb Worker: `coach-sync status|drain` (`~/fitness-dev/bin/coach-sync`),
   Details `~/fitness-dev/docs/COACH_APP.md`.
+
+## Themes (Stand 2027-01-02)
+
+- CSS je Theme in `styles/themes/<id>.css`, eingebunden in `styles.css` (und `plan.styles.css`);
+  registriert in `shell/themes.js` **und** `constants/Themes.js` (sonst fehlt es im Picker).
+- **Sweet-Mars / Sweet-Purple** folgen den echten KDE-Farbschemata von EliverLara
+  (`~/.local/share/color-schemes/Sweet-Mars.colors`, `Sweet.colors`). Nicht nach Gefühl ändern.
+- **Dracula Purple** (`dracula-purple`) wiederhergestellt aus dem alten Build (vor 2026-09-13).
+- **Sweet-Extras** (`styles/sweet-extras.css`, greift für alle `data-theme^="sweet"`):
+  JetBrainsMono Nerd Font als Teilmenge unter `public/fonts/` (OFL.txt daneben; neu erzeugen mit
+  `pyftsubset`, siehe Dateikommentar), Navigations-Icons (Header `.vos-bar`, Sidebar `aside nav`)
+  mit Candy-Verlauf über `#sweet-icon-grad` aus `coach.html`, Farben aus `--sweet-grad-a/b/c`.
