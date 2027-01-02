@@ -588,7 +588,12 @@ samt `result` zurück. Vorher lief dieser Consumer nur als Thread im
 ## Themes (Stand 2027-01-02)
 
 - CSS je Theme in `styles/themes/<id>.css`, eingebunden in `styles.css` (und `plan.styles.css`);
-  registriert in `shell/themes.js` **und** `constants/Themes.js` (sonst fehlt es im Picker).
+  registriert **nur** in `shell/themes.js` (`constants/Themes.js` reicht es weiter).
+- **Theme-Wächter** (`shell/themes.test.mjs`, läuft im CI-Check über `test:coach:functional`):
+  prüft Datei ↔ Picker ↔ `styles.css`, Vorschau-Farben = `--bg`/`--accent`, Pflicht-Variablen und
+  alle Farben gegen `styles/themes/theme-reference.json`. Verschwundenes Theme oder geänderte Farbe
+  → Check rot. Bewusste Änderung: `node scripts/themes/theme-reference.mjs` (zeigt Diff),
+  dann `--write` und die Referenz mitcommitten.
 - **Sweet-Mars / Sweet-Purple** folgen den echten KDE-Farbschemata von EliverLara
   (`~/.local/share/color-schemes/Sweet-Mars.colors`, `Sweet.colors`). Nicht nach Gefühl ändern.
 - **Dracula Purple** (`dracula-purple`) wiederhergestellt aus dem alten Build (vor 2026-09-13).

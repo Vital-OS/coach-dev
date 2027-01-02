@@ -5,6 +5,10 @@ name: Merge-Agent
 # keine PRs ab und closed nie einen PR: mergebar + vorhandene Checks gruen
 # (oder keine Checks) -> Squash-Merge; Konflikte -> gh pr update-branch, sonst
 # nur ein [merge-agent]-Kommentar (einmalig pro PR).
+# Seit 2027-01-02: Laufende oder fehlende Checks zaehlen NICHT als gruen. Der
+# Agent wartet, bis alle Check-Runs fertig sind, und verlangt je Ziel-Branch die
+# Pflicht-Checks aus REQUIRED_CHECKS_<base> (master: "check" aus check.yml).
+# Anlass: #324 wurde gemergt, waehrend "check" noch lief (spaeter rot).
 # Head-Branch wird nur bei dependabot/* nach dem Merge geloescht (niemals
 # master/dev/vitalos/main - die Sync-PRs haben master als Head!).
 # Trigger: pull_request, Cron alle 15 Min. (nur auf dem Default-Branch aktiv),
@@ -15,6 +19,9 @@ name: Merge-Agent
 
 on:
   pull_request:
+  workflow_run:
+    workflows: ["Check (Coach)"]
+    types: [completed]
   schedule:
     - cron: "0,15,30,45 * * * *"
   workflow_dispatch:
@@ -30,6 +37,8 @@ permissions:
 
 env:
   TARGET_BRANCHES: "dev master"
+  # Pflicht-Checks je Ziel-Branch (Check-Run-Namen, Leerzeichen-getrennt).
+  REQUIRED_CHECKS_master: "check"
   GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
 
 jobs:
@@ -62,12 +71,31 @@ jobs:
               2>/dev/null | while IFS=$'\t' read -r pr head sha mergeable state title; do
               echo "::group::PR #$pr ($title) base=$base head=$head mergeable=$mergeable state=$state"
 
-              conclusions=$(gh api "repos/$repo/commits/$sha/check-runs?per_page=100" --jq '[.check_runs[] | .conclusion] | join(" ")' 2>/dev/null || true)
+              # Eigener Job ("merge") laeuft gerade selbst -> nicht mitzaehlen.
+              runs=$(gh api "repos/$repo/commits/$sha/check-runs?per_page=100" \
+                --jq '.check_runs[] | select(.name != "merge") | [.name, .status, (.conclusion // "none")] | @tsv' 2>/dev/null || true)
               states=$(gh api "repos/$repo/commits/$sha/status?per_page=100" --jq '[.statuses[] | .state] | join(" ")' 2>/dev/null || true)
-              failed=$(printf '%s %s\n' "$conclusions" "$states" | tr ' ' '\n' | grep -E '^(failure|cancelled|timed_out|error)$' || true)
+              failed=$( { printf '%s\n' "$runs" | cut -f3; printf '%s\n' "$states" | tr ' ' '\n'; } | grep -E '^(failure|cancelled|timed_out|error|action_required|startup_failure)$' || true)
 
               if [ -n "$failed" ]; then
                 comment "$pr" "Check rot - PR #$pr bleibt offen und wird nicht abgewiesen. Bitte Check fixen, der Agent merged danach automatisch."
+                echo "::endgroup::"; continue
+              fi
+
+              pending=$( { printf '%s\n' "$runs" | awk -F'\t' 'NF && $2 != "completed"'; printf '%s\n' "$states" | tr ' ' '\n' | grep -x pending; } || true)
+              if [ -n "$pending" ]; then
+                echo "Checks laufen noch - PR #$pr wartet auf den naechsten Lauf."
+                echo "::endgroup::"; continue
+              fi
+
+              req_var="REQUIRED_CHECKS_${base//[^A-Za-z0-9_]/_}"
+              missing=""
+              for req in ${!req_var:-}; do
+                ok=$(printf '%s\n' "$runs" | awk -F'\t' -v n="$req" '$1 == n && $3 == "success"' || true)
+                [ -n "$ok" ] || missing="$missing $req"
+              done
+              if [ -n "$missing" ]; then
+                echo "Pflicht-Check(s)${missing} fuer $base noch nicht gruen - PR #$pr wartet."
                 echo "::endgroup::"; continue
               fi
 
