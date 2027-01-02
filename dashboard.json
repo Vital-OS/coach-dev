@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2027-01-02T00:17:32+00:00",
+  "generated_at": "2027-01-02T01:53:12+00:00",
   "repo": "Vital-OS/coach-dev",
   "meta": {
    "name": "coach-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/coach-dev",
-   "pushed_at": "2027-01-02T00:17:09Z",
+   "pushed_at": "2027-01-02T01:52:47Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/coach-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "274ce56c 2027-01-02T01:17:07+01:00"
+   "master_head": "dd8cf678 2027-01-02T02:52:43+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "274ce56cd5df5ffe31fa16a3beacc17905a3deda"
+   "sha": "dd8cf6786fceb9cb0b70987d71aa600cc4ccfdce"
   },
   "commits": [
+   {
+    "sha": "dd8cf678",
+    "date": "2027-01-02T02:52:43+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(coach): show per-client activity summary cards on dashboard"
+   },
+   {
+    "sha": "78162476",
+    "date": "2027-01-02T02:52:43+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(coach): count 6pack, sessions and workouts for client activity"
+   },
    {
     "sha": "274ce56c",
     "date": "2027-01-02T01:17:07+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-31T16:32:05+01:00",
     "author": "nimmsel23",
     "subject": "chore: gas-klienten-wache Pointer (Log-Briefing zurück)"
-   },
-   {
-    "sha": "53dd6bbb",
-    "date": "2026-12-31T16:31:35+01:00",
-    "author": "nimmsel23",
-    "subject": "refactor: alle gas-* Automationen als eigene Repos (nimmsel23) per Subtree-Split, als Submodule eingebunden"
-   },
-   {
-    "sha": "031a8b4e",
-    "date": "2026-12-31T16:16:10+01:00",
-    "author": "nimmsel23",
-    "subject": "chore: gas-postfach Pointer"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2027-01-02",
-    "n": 4
+    "n": 6
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2027-01-02T00:17:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53221757736",
-    "sha": "274ce56"
+    "created_at": "2027-01-02T01:52:49Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53232144127",
+    "sha": "dd8cf67"
    },
    {
     "name": "Check (Coach)",
@@ -249,19 +249,29 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2027-01-02T00:17:10Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53221757712",
-    "sha": "274ce56"
+    "created_at": "2027-01-02T01:52:49Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53232144080",
+    "sha": "dd8cf67"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
     "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2027-01-02T00:19:46Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53222034345",
+    "sha": "274ce56"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
     "conclusion": "success",
-    "created_at": "2027-01-02T00:15:33Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53221578365",
-    "sha": "173669d"
+    "created_at": "2027-01-02T00:18:26Z",
+    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53221894977",
+    "sha": "274ce56"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -384,16 +394,6 @@
     "sha": "70e2e54"
    },
    {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2027-01-01T21:14:17Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53200640064",
-    "sha": "04ffc27"
-   },
-   {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
@@ -462,30 +462,9 @@
     "created_at": "2027-01-01T06:34:36Z",
     "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53101334730",
     "sha": "2cb2d14"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "codex/sixpack-history",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T20:58:01Z",
-    "url": "https://github.com/Vital-OS/coach-dev/actions/runs/53037220472",
-    "sha": "c4c9d19"
    }
   ],
   "issues": [
-   {
-    "number": 325,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2027-01-01T23:33:59Z",
-    "updated_at": "2027-01-01T23:33:59Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/coach-dev/issues/325",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 316,
     "title": "App per Subtree-Split aus coach-dev herauslösen (coach-dev wird Meta-Repo)",
@@ -912,6 +891,15 @@
     "updated_at": "2026-12-12T11:00:04Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/coach-dev/issues/184",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 183,
+    "title": "Buchungs-Status-Flow: bestätigt/absagen, Slot wird bei Absage frei",
+    "created_at": "2026-12-12T11:00:04Z",
+    "updated_at": "2026-12-12T11:00:04Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/coach-dev/issues/183",
     "author": "nimmdaniel"
    }
   ],
